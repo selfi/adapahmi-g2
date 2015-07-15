@@ -1,0 +1,540 @@
+﻿using AdapaHMI.Motors;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Diagnostics;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace AdapaHMI
+{
+    public partial class MainForm : Form
+    {
+        Pages.ProjectsPage projectsPage;
+        Pages.LaserProjectorPage laserProjectorPage;
+        Pages.EventLogPage eventLogPage;
+        Pages.SystemStatusPage systemStatusPage;
+        Pages.SettingsPage settingsPage;
+
+        public MotorController MotorController { get; set; }
+
+        public List<MotorController.MotorError> MotorErrors { get; set; }
+
+        public String StoredPositionsPath { get; set; }
+
+        public Button EventLogButton
+        {
+            get
+            {
+                return eventLogButton;
+            }
+        }
+
+        private bool motorPositionsStored = false;
+        private bool MotorPositionsStored
+        {
+            get
+            {
+                return motorPositionsStored;
+            }
+            set
+            {
+                motorPositionsStored = value;
+            }
+        }
+
+        public MainForm()
+        {
+            InitializeComponent();
+
+            StoredPositionsPath = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), Properties.Settings.Default.StoredPositionsFolder);
+
+            MotorErrors = new List<Motors.MotorController.MotorError>();
+
+            MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
+            MotorController.PropertyChanged += MotorController_PropertyChanged;
+        }
+
+        private void projectsButton_Click(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(projectsButton);
+
+            // Make projectsPage visible
+            projectsPage.Visible = true;
+
+            // Hide other pages
+            laserProjectorPage.Visible = false;
+            eventLogPage.Visible = false;
+            systemStatusPage.Visible = false;
+            settingsPage.Visible = false;
+        }
+        private void laserProjectorButton_Click(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(laserProjectorButton);
+
+            // Make laserProjectorPage visible
+            laserProjectorPage.Visible = true;
+
+            // Hide other pages
+            projectsPage.Visible = false;
+            eventLogPage.Visible = false;
+            systemStatusPage.Visible = false;
+            settingsPage.Visible = false;
+        }
+        private void eventLogButton_Click(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(eventLogButton);
+
+            // Make eventLogPage visible
+            eventLogPage.Visible = true;
+
+            // Hide other pages
+            projectsPage.Visible = false;
+            laserProjectorPage.Visible = false;
+            systemStatusPage.Visible = false;
+            settingsPage.Visible = false;
+        }
+        private void systemStatusButton_Click(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(systemStatusButton);
+
+            // Make systemStatusPage visible
+            systemStatusPage.Visible = true;
+
+            // Hide other pages
+            projectsPage.Visible = false;
+            laserProjectorPage.Visible = false;
+            eventLogPage.Visible = false;
+            settingsPage.Visible = false;
+        }
+        private void settingsButton_Click(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(settingsButton);
+
+            // Make systemStatusPage visible
+            settingsPage.Visible = true;
+
+            // Hide other pages
+            projectsPage.Visible = false;
+            laserProjectorPage.Visible = false;
+            eventLogPage.Visible = false;
+            systemStatusPage.Visible = false;
+        }
+        private void UpdateSelectedPageIndicator(Button selectedPageButton)
+        {
+            selectedPageIndicatorLabel.Location = new Point(selectedPageButton.Location.X, selectedPageIndicatorLabel.Location.Y);
+            selectedPageIndicatorLabel.Width = selectedPageButton.Width;
+        }
+
+        private void MotorController_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MotorController_PropertyChanged(sender, e)));
+                return;
+            }
+
+            CheckForPowerFailure(e);
+
+            if (!MotorController.IsConnected || !MotorController.IsInitialized || MotorController.HasErrors || !MotorController.MovementControllerResponding || MotorController.SafetyStopEngaged)
+            {
+                systemStatusButton.Image = Properties.Resources.status_error_icon;
+            }
+            else if (MotorController.HomeCalibrationNeeded)
+            {
+                systemStatusButton.Image = Properties.Resources.status_warning_icon;
+            }
+            else
+            {
+                systemStatusButton.Image = Properties.Resources.status_ok_icon;
+            }
+
+            TraceMotorControllerEvents(e);
+        }
+
+        private void TraceMotorControllerEvents(PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case "IsConnected":
+                    if (MotorController.IsConnected)
+                    {
+                        Trace.TraceInformation("Connection to the motor bus was established.");
+                    }
+                    else
+                    {
+                        Trace.TraceInformation("Connection to the motor bus was closed.");
+                    }
+                    break;
+                case "IsInitialized":
+                    if (MotorController.IsConnected & MotorController.IsInitialized)
+                    {
+                        Trace.TraceInformation("Motor initialization finished.");
+                    }
+                    break;
+                case "MovementControllerResponding":
+                    if (MotorController.IsConnected)
+                    {
+                        if (MotorController.MovementControllerResponding)
+                        {
+                            Trace.TraceInformation("Movement controller started responding.");
+                        }
+                        else
+                        {
+                            Trace.TraceError("Movement controller stopped responding.");
+                        }
+                    }
+                    break;
+                case "MotorErrorsList":
+                    if (MotorController.IsConnected)
+                    {
+                        // PowerFailure
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.PowerFailure))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.PowerFailure))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.PowerFailure);
+                                Trace.TraceError("One or more motors have lost drive power.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.PowerFailure))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.PowerFailure);
+                                Trace.TraceInformation("Motor power restored.");
+                            }
+                        }
+
+                        // OverTemperature
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.OverTemperature))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.OverTemperature))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.OverTemperature);
+                                Trace.TraceError("Maximum motor temperature exceeded.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.OverTemperature))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.OverTemperature);
+                                Trace.TraceInformation("Motor over temperature error cleared.");
+                            }
+                        }
+
+                        // NotResponding
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.NotResponding))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.NotResponding);
+                                Trace.TraceError("One or more motors have stopped responding.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.NotResponding))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.NotResponding);
+                                Trace.TraceInformation("Motors started responding.");
+                            }
+                        }
+
+                        // MotorFault
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.MotorFault))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.MotorFault))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.MotorFault);
+                                Trace.TraceError("One or more motors have experienced a motor fault.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.MotorFault))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.MotorFault);
+                                Trace.TraceInformation("Motor fault cleared.");
+                            }
+                        }
+                    }
+                    break;
+                case "SafetyStopEngaged":
+                    if (MotorController.IsConnected)
+                    {
+                        if (MotorController.SafetyStopEngaged)
+                        {
+                            Trace.TraceWarning("Motor safety stop has been engaged.");
+                        }
+                        else
+                        {
+                            Trace.TraceInformation("Motor safety stop has been disengaged.");
+                        }
+                    }
+                    break;
+                case "HomeCalibrationNeeded":
+                    if (MotorController.IsConnected & MotorController.IsInitialized)
+                    {
+                        if (MotorController.HomeCalibrationNeeded)
+                        {
+                            Trace.TraceWarning("Motors need home calibration.");
+                        }
+                        else
+                        {
+                            Trace.TraceInformation("Motor home position calibrated.");
+                        }
+                    }
+                    break;
+                case "Moving":
+                    if (MotorController.IsConnected & MotorController.IsInitialized & MotorController.Moving)
+                    {
+                        Trace.TraceInformation("Motors have started moving.");
+                    }
+                    break;
+                case "AtPosition":
+                    if (MotorController.IsConnected & MotorController.IsInitialized & MotorController.AtPosition)
+                    {
+                        Trace.TraceInformation("Motors have stopped at position.");
+
+                        if (!MotorController.PositionReached)
+                        {
+                            Trace.TraceWarning("Motors did not reach the target position.");
+                        }
+                    }
+                    break;
+                case "AtHome":
+                    if (MotorController.IsConnected & MotorController.IsInitialized & MotorController.AtHome)
+                    {
+                        Trace.TraceInformation("Motors have stopped at home.");
+                    }
+                    break;
+
+                case "Stalled":
+                    if (MotorController.IsConnected & MotorController.IsInitialized & MotorController.Stalled)
+                    {
+                        Trace.TraceWarning("Motors have stalled.");
+                    }
+                    break;
+            }
+        }
+
+        private void CheckForPowerFailure(PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "HasErrors" && MotorController.HasErrors && !MotorPositionsStored && MotorController.AtPosition)
+            {
+                if (MotorController.MotorsHaveError(MotorController.MotorError.PowerFailure))
+                {
+                    if (StorePositions())
+                    {
+                        MotorPositionsStored = true;
+                    }
+                }
+            }
+        }
+
+        private bool StorePositions()
+        {
+            while (!MotorController.IsIdle) ;
+
+            int[] positions;
+            int[] encoderPositions;
+
+            if (MotorController.ReadMotorRegister(Motor.Register.Position, out positions))
+            {
+                if (MotorController.ReadMotorRegister(Motor.Register.EncoderPosition, out encoderPositions))
+                {
+                    string positionsOutput = "";
+                    string encoderPositionsOutput = "";
+                    foreach (int position in positions)
+                    {
+                        positionsOutput += position.ToString() + ",";
+                    }
+                    foreach (int encoderPosition in encoderPositions)
+                    {
+                        encoderPositionsOutput += encoderPosition.ToString() + ",";
+                    }
+                    positionsOutput = positionsOutput.Substring(0, positionsOutput.Length - 1);
+                    encoderPositionsOutput = encoderPositionsOutput.Substring(0, encoderPositionsOutput.Length - 1);
+                    try
+                    {
+                        int i = 1;
+                        while (File.Exists(Path.Combine(StoredPositionsPath, "positions" + i + ".csv")) || File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions" + i + ".csv")))
+                        {
+                            ++i;
+                        }
+                        if (!Directory.Exists(StoredPositionsPath))
+                        {
+                            Directory.CreateDirectory(StoredPositionsPath);
+                        }
+                        File.WriteAllText(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), positionsOutput);
+                        File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions" + i + ".csv"), encoderPositionsOutput);
+                    }
+                    catch
+                    {
+                        return false;
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static int[] ReadStoredPositions(string path)
+        {
+            int[] positions;
+            try
+            {
+                string positionsString;
+                using (StreamReader positionsReader = new StreamReader(path))
+                {
+                    positionsString = positionsReader.ReadToEnd();
+                }
+
+                string[] positionsStringArray = positionsString.Split(',');
+                positions = new int[positionsStringArray.Length];
+                for (int i = 0; i < positions.Length; i++)
+                {
+                    NumberFormatInfo nfi = new NumberFormatInfo();
+                    nfi.NumberDecimalSeparator = ".";
+                    nfi.NumberGroupSeparator = "";
+                    nfi.NumberDecimalDigits = 2;
+                    if (!int.TryParse(positionsStringArray[i], System.Globalization.NumberStyles.Integer, nfi, out positions[i]))
+                    {
+                        return null;
+                    }
+                }
+            }
+            catch
+            {
+                return null;
+            }
+            return positions;
+        }
+
+        public void DeleteStoredPositions()
+        {
+            MotorPositionsStored = false;
+
+            try
+            {
+                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
+                if (storedPositionsDir.Exists)
+                {
+                    foreach (FileInfo file in storedPositionsDir.GetFiles())
+                    {
+                        file.Delete();
+                    }
+                }
+            }
+            catch { }
+        }
+
+        public void EnableMenu(bool enable)
+        {
+            projectsButton.Enabled = enable;
+            laserProjectorButton.Enabled = enable;
+            eventLogButton.Enabled = enable;
+            systemStatusButton.Enabled = enable;
+            settingsButton.Enabled = enable;
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            // Load any stored positions
+            int[] storedPositions = null;
+            int[] storedEncoderPositions = null;
+            try
+            {
+                // Find the newest position and encoderposition file
+                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
+                if (storedPositionsDir.Exists)
+                {
+                    FileInfo[] files = storedPositionsDir.GetFiles().OrderByDescending(p => p.LastWriteTime).ToArray();
+                    for (int i = 0; i < 2; ++i)
+                    {
+                        if (files[i].Name.StartsWith("positions"))
+                        {
+                            // Read positions
+                            storedPositions = ReadStoredPositions(files[i].FullName);
+                            if (storedPositions != null && storedPositions.Length != Properties.Settings.Default.MotorCount)
+                            {
+                                storedPositions = null;
+                            }
+                        }
+                        else if (files[i].Name.StartsWith("encoderpositions"))
+                        {
+                            // Read encoder positions
+                            storedEncoderPositions = ReadStoredPositions(files[i].FullName);
+                            if (storedEncoderPositions != null && storedEncoderPositions.Length != Properties.Settings.Default.MotorCount)
+                            {
+                                storedEncoderPositions = null;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+
+            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
+            {
+                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly.");
+                messageBox.ShowDialog();
+            }
+            else
+            {
+                bool initialized = false;
+                if (storedPositions != null && storedEncoderPositions != null)
+                {
+                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
+                }
+                else
+                {
+                    initialized = MotorController.Initialize(false);
+                }
+                if (!initialized)
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected.");
+                    messageBox.ShowDialog();
+                }
+            }
+
+            // Add Projects page
+            projectsPage = new Pages.ProjectsPage();
+            projectsPage.Dock = DockStyle.Fill;
+            projectsPage.Visible = true;
+            pagePanel.Controls.Add(projectsPage);
+
+            // Add LaserProjector page
+            laserProjectorPage = new Pages.LaserProjectorPage();
+            laserProjectorPage.Dock = DockStyle.Fill;
+            laserProjectorPage.Visible = false;
+            pagePanel.Controls.Add(laserProjectorPage);
+
+            // Add EventLog page
+            eventLogPage = new Pages.EventLogPage();
+            eventLogPage.Dock = DockStyle.Fill;
+            eventLogPage.Visible = false;
+            pagePanel.Controls.Add(eventLogPage);
+
+            // Add SystemStatus page
+            systemStatusPage = new Pages.SystemStatusPage();
+            systemStatusPage.Dock = DockStyle.Fill;
+            systemStatusPage.Visible = false;
+            pagePanel.Controls.Add(systemStatusPage);
+
+            // Add Settings page
+            settingsPage = new Pages.SettingsPage();
+            settingsPage.Dock = DockStyle.Fill;
+            settingsPage.Visible = false;
+            pagePanel.Controls.Add(settingsPage);
+        }
+    }
+}

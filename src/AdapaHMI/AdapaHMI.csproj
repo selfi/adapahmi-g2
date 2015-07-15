@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{546393D3-16EA-4D7E-B97F-031C35CDC9D0}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AdapaHMI</RootNamespace>
+    <AssemblyName>AdapaHMI</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="TouchConfirmDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TouchConfirmDialog.Designer.cs">
+      <DependentUpon>TouchConfirmDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainTestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainTestForm.Designer.cs">
+      <DependentUpon>MainTestForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MenuListBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MenuListBox.Designer.cs">
+      <DependentUpon>MenuListBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Motors\Motor.cs" />
+    <Compile Include="Motors\MotorBus.cs" />
+    <Compile Include="Motors\MotorController.cs" />
+    <Compile Include="Motors\MovementController.cs" />
+    <Compile Include="Motors\ProgrammableNode.cs" />
+    <Compile Include="NotifyPropertyChangedBase.cs" />
+    <Compile Include="NumericComparer.cs" />
+    <Compile Include="OnScreenKeyboard.cs" />
+    <Compile Include="Pages\EventLogPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\EventLogPage.Designer.cs">
+      <DependentUpon>EventLogPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\LaserProjectorPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\LaserProjectorPage.Designer.cs">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ProjectsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\ProjectsPage.Designer.cs">
+      <DependentUpon>ProjectsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Projects\PanelPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Projects\PanelPage.Designer.cs">
+      <DependentUpon>PanelPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Projects\PanelSelectPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Projects\PanelSelectPage.Designer.cs">
+      <DependentUpon>PanelSelectPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SettingsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SettingsPage.Designer.cs">
+      <DependentUpon>SettingsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Settings\ExitToWindowsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Settings\ExitToWindowsPage.Designer.cs">
+      <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SystemStatusPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatusPage.Designer.cs">
+      <DependentUpon>SystemStatusPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="StringLogicalComparer.cs" />
+    <Compile Include="TextBoxLogTraceListener.cs" />
+    <Compile Include="TitleLabel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TitleLabel.Designer.cs">
+      <DependentUpon>TitleLabel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TouchListBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="TouchMessageBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TouchMessageBox.Designer.cs">
+      <DependentUpon>TouchMessageBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TouchNumericUpDown.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TouchNumericUpDown.Designer.cs">
+      <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Windows.cs" />
+    <EmbeddedResource Include="TouchConfirmDialog.resx">
+      <DependentUpon>TouchConfirmDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainTestForm.resx">
+      <DependentUpon>MainTestForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MenuListBox.resx">
+      <DependentUpon>MenuListBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\EventLogPage.resx">
+      <DependentUpon>EventLogPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ProjectsPage.resx">
+      <DependentUpon>ProjectsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Projects\PanelPage.resx">
+      <DependentUpon>PanelPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Projects\PanelSelectPage.resx">
+      <DependentUpon>PanelSelectPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SettingsPage.resx">
+      <DependentUpon>SettingsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Settings\ExitToWindowsPage.resx">
+      <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SystemStatusPage.resx">
+      <DependentUpon>SystemStatusPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="TitleLabel.resx">
+      <DependentUpon>TitleLabel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TouchMessageBox.resx">
+      <DependentUpon>TouchMessageBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TouchNumericUpDown.resx">
+      <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\adapalogo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\empty-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\laserprojector-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\projects-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\settings-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\status-error-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\status-ok-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\status-warning-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\info-highlighted-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\info-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow-down-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow-left-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow-right-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow-up-icon.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
