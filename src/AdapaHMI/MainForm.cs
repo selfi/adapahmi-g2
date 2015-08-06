@@ -59,6 +59,18 @@ namespace AdapaHMI
 
             MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
             MotorController.PropertyChanged += MotorController_PropertyChanged;
+
+            if (Properties.Settings.Default.GPIOAvailable)
+            {
+                if (!OutputPins.Initialize())
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize IO port. Application will exit.");
+                    messageBox.ShowDialog();
+                    Application.Exit();
+                }
+                OutputPins.SetPin("Alarm", false);
+                OutputPins.SetPin("SystemPower", true);
+            }
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -535,6 +547,14 @@ namespace AdapaHMI
             settingsPage.Dock = DockStyle.Fill;
             settingsPage.Visible = false;
             pagePanel.Controls.Add(settingsPage);
+        }
+
+        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (Properties.Settings.Default.GPIOAvailable)
+            {
+                OutputPins.Deinitialize();
+            }
         }
     }
 }

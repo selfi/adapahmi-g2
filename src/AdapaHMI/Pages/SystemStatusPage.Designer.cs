@@ -36,6 +36,7 @@
             this.homeCalibrationNeededLabel = new System.Windows.Forms.Label();
             this.safetyStopEngagedLabel = new System.Windows.Forms.Label();
             this.pageHeader = new AdapaHMI.TitleLabel();
+            this.powerButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // calibrateHomePositionButton
@@ -138,11 +139,27 @@
             this.pageHeader.TabIndex = 2;
             this.pageHeader.Title = "System Status";
             // 
+            // powerButton
+            // 
+            this.powerButton.BackColor = System.Drawing.SystemColors.Highlight;
+            this.powerButton.FlatAppearance.BorderSize = 0;
+            this.powerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.powerButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.powerButton.ForeColor = System.Drawing.Color.White;
+            this.powerButton.Location = new System.Drawing.Point(224, 55);
+            this.powerButton.Name = "powerButton";
+            this.powerButton.Size = new System.Drawing.Size(200, 50);
+            this.powerButton.TabIndex = 40;
+            this.powerButton.Text = "Power off";
+            this.powerButton.UseVisualStyleBackColor = false;
+            this.powerButton.Click += new System.EventHandler(this.powerButton_Click);
+            // 
             // SystemStatusPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.powerButton);
             this.Controls.Add(this.safetyStopEngagedLabel);
             this.Controls.Add(this.homeCalibrationNeededLabel);
             this.Controls.Add(this.errorsLabel);
@@ -167,5 +184,6 @@
         private System.Windows.Forms.Label errorsLabel;
         private System.Windows.Forms.Label homeCalibrationNeededLabel;
         private System.Windows.Forms.Label safetyStopEngagedLabel;
+        private System.Windows.Forms.Button powerButton;
     }
 }

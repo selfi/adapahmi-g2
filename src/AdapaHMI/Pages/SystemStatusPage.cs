@@ -40,6 +40,8 @@ namespace AdapaHMI.Pages
 
         private void UpdateStatusControls()
         {
+            powerButton.Visible = Properties.Settings.Default.GPIOAvailable & (!Program.MainForm.MotorController.IsConnected | Program.MainForm.MotorController.AtHome);
+
             if (!Program.MainForm.MotorController.IsConnected)
             {
                 connectedLabel.Text = "Disconnected";
@@ -214,6 +216,26 @@ namespace AdapaHMI.Pages
         private void safetyStopButton_Click(object sender, EventArgs e)
         {
             Program.MainForm.MotorController.EngageSafetyStop(!Program.MainForm.MotorController.SafetyStopEngaged);
+        }
+
+        private void powerButton_Click(object sender, EventArgs e)
+        {
+            if (powerButton.Text == "Power off")
+            {
+                if (Properties.Settings.Default.GPIOAvailable)
+                {
+                    OutputPins.SetPin("SystemPower", false);
+                }
+                powerButton.Text = "Power on";
+            }
+            else
+            {
+                if (Properties.Settings.Default.GPIOAvailable)
+                {
+                    OutputPins.SetPin("SystemPower", true);
+                }
+                powerButton.Text = "Power off";
+            }
         }
     }
 }
