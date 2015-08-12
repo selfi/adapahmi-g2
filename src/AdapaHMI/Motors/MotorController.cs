@@ -586,7 +586,8 @@ namespace AdapaHMI.Motors
         }
         public bool MotorsHaveError(MotorError error)
         {
-            foreach (MotorErrorListItem errorItem in motorErrorsList)
+            MotorErrorListItem[] errorItems = motorErrorsList.ToArray();
+            foreach (MotorErrorListItem errorItem in errorItems)
             {
                 if (errorItem.Error == error)
                 {
