@@ -78,7 +78,7 @@ namespace AdapaHMI
                 if (pinNumber < 0)
                     return false;
 
-                if (!SUSI_GPIO.SusiIOWriteEx(pinNumber, active ? 1 : 0))
+                if (!SUSI_GPIO.SusiIOWriteEx(pinNumber, active ? 0 : 1))
                 {
                     throw new Exception();
                 }
