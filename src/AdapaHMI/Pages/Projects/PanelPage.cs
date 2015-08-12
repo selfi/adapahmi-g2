@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using System.Globalization;
+using System.Threading;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -608,6 +609,17 @@ namespace AdapaHMI.Pages.Projects
                                 TouchMessageBox messageBox = new TouchMessageBox("Movement stopped prematurely.");
                                 messageBox.ShowDialog();
                             }
+                        }
+
+                        if (Properties.Settings.Default.GPIOAvailable)
+                        {
+                            OutputPins.SetPin("Alarm", true);
+                            Thread alarmOffThread = new Thread(() =>
+                                {
+                                    Thread.Sleep(1000 * Properties.Settings.Default.AlarmDuration);
+                                    OutputPins.SetPin("Alarm", false);
+                                });
+                            alarmOffThread.Start();
                         }
                     }
                 }
