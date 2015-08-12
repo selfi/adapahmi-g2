@@ -590,6 +590,17 @@ namespace AdapaHMI.Pages.Projects
                     {
                         while (!Program.MainForm.MotorController.IsIdle) ;
 
+                        if (Properties.Settings.Default.GPIOAvailable)
+                        {
+                            OutputPins.SetPin("Alarm", true);
+                            Thread alarmOffThread = new Thread(() =>
+                            {
+                                Thread.Sleep(1000 * Properties.Settings.Default.AlarmDuration);
+                                OutputPins.SetPin("Alarm", false);
+                            });
+                            alarmOffThread.Start();
+                        }
+
                         if (Program.MainForm.MotorController.PositionReached)
                         {
                             InShape = true;
@@ -610,20 +621,8 @@ namespace AdapaHMI.Pages.Projects
                                 messageBox.ShowDialog();
                             }
                         }
-
-                        if (Properties.Settings.Default.GPIOAvailable)
-                        {
-                            OutputPins.SetPin("Alarm", true);
-                            Thread alarmOffThread = new Thread(() =>
-                                {
-                                    Thread.Sleep(1000 * Properties.Settings.Default.AlarmDuration);
-                                    OutputPins.SetPin("Alarm", false);
-                                });
-                            alarmOffThread.Start();
-                        }
                     }
                 }
-                
             }
         }
 
