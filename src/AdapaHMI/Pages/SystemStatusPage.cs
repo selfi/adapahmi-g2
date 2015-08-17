@@ -18,13 +18,91 @@ namespace AdapaHMI.Pages
         private Color warningColor = Color.Gold;
         private Color okColor = Color.FromArgb(122, 201, 67);
 
+        private TemperatureSensorModule temperatureSensorModule;
+        private Label[] temperatureLabels;
+        private Timer readTemperatureTimer;
+
         public SystemStatusPage()
         {
             InitializeComponent();
 
             UpdateStatusControls();
 
+            IninitalizeTemperatureSensorModule();
+
             Program.MainForm.MotorController.PropertyChanged += MotorController_PropertyChanged;
+        }
+
+        void IninitalizeTemperatureSensorModule()
+        {
+            if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
+            {
+                temperatureSensorModule = new TemperatureSensorModule(Properties.Settings.Default.TemperatureSensorModuleComPortNumber, Properties.Settings.Default.TemperatureSensorCount);
+                if (temperatureSensorModule.Connect())
+                {
+                    temperatureLabels = new Label[Properties.Settings.Default.TemperatureSensorCount];
+                    readTemperatureTimer = new Timer();
+
+                    for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
+                    {
+                        temperatureLabels[i] = new Label();
+                        temperatureLabels[i].Size = new Size(200, 50);
+                        temperatureLabels[i].Location = new Point(812, 55 + i * 62);
+                        temperatureLabels[i].TextAlign = ContentAlignment.MiddleCenter;
+                        temperatureLabels[i].Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+                        temperatureLabels[i].ForeColor = Color.White;
+
+                        float temperature;
+                        if (temperatureSensorModule.GetTemperature(i, out temperature))
+                        {
+                            UpdateTemperatureLabel(i, temperature);
+                        }
+                        else
+                        {
+                            temperatureLabels[i].BackColor = errorColor;
+                            temperatureLabels[i].Text = "-";
+                        }   
+                    }
+
+                    readTemperatureTimer.Tick += readTemperatureTimer_Tick;
+                    readTemperatureTimer.Interval = 500;
+                    readTemperatureTimer.Start();
+                }
+            }
+        }
+
+        void readTemperatureTimer_Tick(object sender, EventArgs e)
+        {
+            for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
+            {
+                float temperature;
+                if (temperatureSensorModule.GetTemperature(i, out temperature))
+                {
+                    UpdateTemperatureLabel(i, temperature);
+                }
+                else
+                {
+                    temperatureLabels[i].BackColor = errorColor;
+                    temperatureLabels[i].Text = "-";
+                }
+            }
+        }
+
+        void UpdateTemperatureLabel(int index, float temperature)
+        {
+            if (temperature > Properties.Settings.Default.TemperatureSensorErrorLevel)
+            {
+                temperatureLabels[index].BackColor = errorColor;
+            }
+            else if (temperature > Properties.Settings.Default.TemperatureSensorWarningLevel)
+            {
+                temperatureLabels[index].BackColor = warningColor;
+            }
+            else
+            {
+                temperatureLabels[index].BackColor = okColor;
+            }
+            temperatureLabels[index].Text = temperature.ToString("F1") + " °C";
         }
 
         void MotorController_PropertyChanged(object sender, PropertyChangedEventArgs e)

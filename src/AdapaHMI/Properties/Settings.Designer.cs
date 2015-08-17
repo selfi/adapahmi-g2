@@ -464,5 +464,77 @@ namespace AdapaHMI.Properties {
                 this["AlarmDuration"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4")]
+        public int TemperatureSensorCount {
+            get {
+                return ((int)(this["TemperatureSensorCount"]));
+            }
+            set {
+                this["TemperatureSensorCount"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("8")]
+        public int TemperatureSensorModuleComPortNumber {
+            get {
+                return ((int)(this["TemperatureSensorModuleComPortNumber"]));
+            }
+            set {
+                this["TemperatureSensorModuleComPortNumber"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("17")]
+        public byte TemperatureSensorRangeCode {
+            get {
+                return ((byte)(this["TemperatureSensorRangeCode"]));
+            }
+            set {
+                this["TemperatureSensorRangeCode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool TemperatureSensorModuleAvailable {
+            get {
+                return ((bool)(this["TemperatureSensorModuleAvailable"]));
+            }
+            set {
+                this["TemperatureSensorModuleAvailable"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("40")]
+        public float TemperatureSensorWarningLevel {
+            get {
+                return ((float)(this["TemperatureSensorWarningLevel"]));
+            }
+            set {
+                this["TemperatureSensorWarningLevel"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        public float TemperatureSensorErrorLevel {
+            get {
+                return ((float)(this["TemperatureSensorErrorLevel"]));
+            }
+            set {
+                this["TemperatureSensorErrorLevel"] = value;
+            }
+        }
     }
 }
