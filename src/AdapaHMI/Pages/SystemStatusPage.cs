@@ -61,7 +61,9 @@ namespace AdapaHMI.Pages
                         {
                             temperatureLabels[i].BackColor = errorColor;
                             temperatureLabels[i].Text = "-";
-                        }   
+                        }
+
+                        this.Controls.Add(temperatureLabels[i]);
                     }
 
                     readTemperatureTimer.Tick += readTemperatureTimer_Tick;

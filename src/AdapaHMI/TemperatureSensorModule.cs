@@ -16,7 +16,7 @@ namespace AdapaHMI
         private AdamCom adamCom;
         private Adam4000Config adamConfig;
 
-        public TemperatureSensorModule(int portNumber, int sensorCount, int address = 1)
+        public TemperatureSensorModule(int portNumber, int sensorCount, int address = 0)
         {
             this.address = address;
             this.portNumber = portNumber;
