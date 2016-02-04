@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Advantech.Common;
 using Advantech.Adam;
+using System.Threading;
 
 namespace AdapaHMI
 {
@@ -72,6 +73,8 @@ namespace AdapaHMI
                     adamCom.CloseComPort();
                     return false;
                 }
+                
+                // TODO: Doesn't work when starting in debug mode from PC. With Thread.Sleep(500) here, it does.
 			}
             return true;
         }

@@ -35,12 +35,17 @@ namespace AdapaHMI.Pages
 
         private void categoryListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            settingsPageList[categoryListBox.ListBox.SelectedIndex].Visible = true;
-
             for (int i = 0; i < settingsPageList.Count; i++)
             {
-                if (i == categoryListBox.ListBox.SelectedIndex) continue;
-                settingsPageList[i].Visible = false;
+                if (i == categoryListBox.ListBox.SelectedIndex)
+                {
+                    settingsPageList[i].Visible = true;
+                }
+                else
+                {
+                    settingsPageList[i].Visible = false;
+                }
+                
             }
         }
     }
