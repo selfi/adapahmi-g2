@@ -474,7 +474,9 @@ namespace AdapaHMI.Pages.Projects
                 panelHeader.Title = panelSelectPage.SelectedPanel + " | " + panelSelectPage.SelectedProject;
 
                 // Load panel motor positions
+                Application.DoEvents();
                 LoadMotorPositions();
+                Application.DoEvents();
 
                 if (MotorPositions == null)
                 {

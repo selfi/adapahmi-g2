@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using System.Globalization;
+using System.Threading;
 
 namespace AdapaHMI.Pages
 {
@@ -20,7 +21,7 @@ namespace AdapaHMI.Pages
 
         private TemperatureSensorModule temperatureSensorModule;
         private Label[] temperatureLabels;
-        private Timer readTemperatureTimer;
+        private System.Timers.Timer readTemperatureTimer;
 
         public SystemStatusPage()
         {
@@ -38,43 +39,47 @@ namespace AdapaHMI.Pages
             if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
             {
                 temperatureSensorModule = new TemperatureSensorModule(Properties.Settings.Default.TemperatureSensorModuleComPortNumber, Properties.Settings.Default.TemperatureSensorCount);
-                if (temperatureSensorModule.Connect())
+
+                temperatureLabels = new Label[Properties.Settings.Default.TemperatureSensorCount];
+                readTemperatureTimer = new System.Timers.Timer();
+
+                for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
                 {
-                    temperatureLabels = new Label[Properties.Settings.Default.TemperatureSensorCount];
-                    readTemperatureTimer = new Timer();
+                    temperatureLabels[i] = new Label();
+                    temperatureLabels[i].Size = new Size(200, 50);
+                    temperatureLabels[i].Location = new Point(812, 55 + i * 62);
+                    temperatureLabels[i].TextAlign = ContentAlignment.MiddleCenter;
+                    temperatureLabels[i].Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+                    temperatureLabels[i].ForeColor = Color.White;
 
-                    for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
-                    {
-                        temperatureLabels[i] = new Label();
-                        temperatureLabels[i].Size = new Size(200, 50);
-                        temperatureLabels[i].Location = new Point(812, 55 + i * 62);
-                        temperatureLabels[i].TextAlign = ContentAlignment.MiddleCenter;
-                        temperatureLabels[i].Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-                        temperatureLabels[i].ForeColor = Color.White;
+                    temperatureLabels[i].BackColor = errorColor;
+                    temperatureLabels[i].Text = "-";
 
-                        float temperature;
-                        if (temperatureSensorModule.GetTemperature(i, out temperature))
-                        {
-                            UpdateTemperatureLabel(i, temperature);
-                        }
-                        else
-                        {
-                            temperatureLabels[i].BackColor = errorColor;
-                            temperatureLabels[i].Text = "-";
-                        }
-
-                        this.Controls.Add(temperatureLabels[i]);
-                    }
-
-                    readTemperatureTimer.Tick += readTemperatureTimer_Tick;
-                    readTemperatureTimer.Interval = 500;
-                    readTemperatureTimer.Start();
+                    this.Controls.Add(temperatureLabels[i]);
                 }
+
+                readTemperatureTimer.Elapsed += readTemperatureTimer_Elapsed;
+                readTemperatureTimer.Interval = 500;
+
+                Thread temperatureSensorModuleInitThread = new Thread(() => {
+                    if (temperatureSensorModule.Connect())
+                    {
+                        readTemperatureTimer.Enabled = true;
+                    }
+                });
+
+                temperatureSensorModuleInitThread.Start();
             }
         }
 
-        void readTemperatureTimer_Tick(object sender, EventArgs e)
+        void readTemperatureTimer_Elapsed(object sender, EventArgs e)
         {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => readTemperatureTimer_Elapsed(sender, e)));
+                return;
+            }
+
             for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
             {
                 float temperature;

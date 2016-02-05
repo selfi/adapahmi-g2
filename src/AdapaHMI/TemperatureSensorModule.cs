@@ -73,8 +73,8 @@ namespace AdapaHMI
                     adamCom.CloseComPort();
                     return false;
                 }
-                
-                // TODO: Doesn't work when starting in debug mode from PC. With Thread.Sleep(500) here, it does.
+
+                Thread.Sleep(500);
 			}
             return true;
         }

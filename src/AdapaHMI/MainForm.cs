@@ -59,18 +59,6 @@ namespace AdapaHMI
 
             MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
             MotorController.PropertyChanged += MotorController_PropertyChanged;
-
-            if (Properties.Settings.Default.GPIOAvailable)
-            {
-                if (!OutputPins.Initialize())
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize IO port. Application will exit.");
-                    messageBox.ShowDialog();
-                    Application.Exit();
-                }
-                OutputPins.SetPin("Alarm", false);
-                OutputPins.SetPin("SystemPower", true);
-            }
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -460,6 +448,48 @@ namespace AdapaHMI
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            // Add Projects page
+            projectsPage = new Pages.ProjectsPage();
+            projectsPage.Dock = DockStyle.Fill;
+            projectsPage.Visible = true;
+            pagePanel.Controls.Add(projectsPage);
+
+            // Add LaserProjector page
+            laserProjectorPage = new Pages.LaserProjectorPage();
+            laserProjectorPage.Dock = DockStyle.Fill;
+            laserProjectorPage.Visible = false;
+            pagePanel.Controls.Add(laserProjectorPage);
+
+            // Add EventLog page
+            eventLogPage = new Pages.EventLogPage();
+            eventLogPage.Dock = DockStyle.Fill;
+            eventLogPage.Visible = false;
+            pagePanel.Controls.Add(eventLogPage);
+
+            // Add SystemStatus page
+            systemStatusPage = new Pages.SystemStatusPage();
+            systemStatusPage.Dock = DockStyle.Fill;
+            systemStatusPage.Visible = false;
+            pagePanel.Controls.Add(systemStatusPage);
+
+            // Add Settings page
+            settingsPage = new Pages.SettingsPage();
+            settingsPage.Dock = DockStyle.Fill;
+            settingsPage.Visible = false;
+            pagePanel.Controls.Add(settingsPage);
+
+            if (Properties.Settings.Default.GPIOAvailable)
+            {
+                if (!OutputPins.Initialize())
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize IO port. Application will exit.");
+                    messageBox.ShowDialog();
+                    Application.Exit();
+                }
+                OutputPins.SetPin("Alarm", false);
+                OutputPins.SetPin("SystemPower", true);
+            }
+
             // Load any stored positions
             int[] storedPositions = null;
             int[] storedEncoderPositions = null;
@@ -517,36 +547,6 @@ namespace AdapaHMI
                     messageBox.ShowDialog();
                 }
             }
-
-            // Add Projects page
-            projectsPage = new Pages.ProjectsPage();
-            projectsPage.Dock = DockStyle.Fill;
-            projectsPage.Visible = true;
-            pagePanel.Controls.Add(projectsPage);
-
-            // Add LaserProjector page
-            laserProjectorPage = new Pages.LaserProjectorPage();
-            laserProjectorPage.Dock = DockStyle.Fill;
-            laserProjectorPage.Visible = false;
-            pagePanel.Controls.Add(laserProjectorPage);
-
-            // Add EventLog page
-            eventLogPage = new Pages.EventLogPage();
-            eventLogPage.Dock = DockStyle.Fill;
-            eventLogPage.Visible = false;
-            pagePanel.Controls.Add(eventLogPage);
-
-            // Add SystemStatus page
-            systemStatusPage = new Pages.SystemStatusPage();
-            systemStatusPage.Dock = DockStyle.Fill;
-            systemStatusPage.Visible = false;
-            pagePanel.Controls.Add(systemStatusPage);
-
-            // Add Settings page
-            settingsPage = new Pages.SettingsPage();
-            settingsPage.Dock = DockStyle.Fill;
-            settingsPage.Visible = false;
-            pagePanel.Controls.Add(settingsPage);
         }
 
         private void MainForm_FormClosed(object sender, FormClosedEventArgs e)

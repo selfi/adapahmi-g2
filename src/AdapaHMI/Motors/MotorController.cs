@@ -700,6 +700,33 @@ namespace AdapaHMI.Motors
                             result = motors[motorIterator].ReadRegister(bus, Motor.Register.Warnings, out warnings);
                             Debug.Assert(result == CommandResult.CommandSuccessful);
 
+                            // MotorFault error
+                            if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverFault) ||
+                                ((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent) ||
+                                ((Motor.Errors)errors).HasFlag(Motor.Errors.EncoderMisalignment))
+                            {
+                                if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent) && (((Motor.Errors)errors).HasFlag(Motor.Errors.LowMotorVoltage) || ((Motor.Warnings)warnings).HasFlag(Motor.Warnings.LowMotorVoltageOccured)))
+                                {
+                                    result = motors[motorIterator].WriteRegister(bus, Motor.Register.Errors, ~(int)Motor.Errors.DriverOverCurrent);
+                                    Debug.Assert(result == CommandResult.CommandSuccessful);
+                                }
+                                else
+                                {
+                                    AddMotorError(motorIterator, MotorError.MotorFault);
+                                }
+                            }
+                            else
+                            {
+                                if (((Motor.Warnings)warnings).HasFlag(Motor.Warnings.EncoderMisalignmentOccured))
+                                {
+                                    AddMotorError(motorIterator, MotorError.MotorFault);
+                                    // Home calibration is needed when the encoder becomes misaligned and then comes back into alignment.
+                                    HomeCalibrationNeeded = true;
+                                    result = motors[motorIterator].WriteRegister(bus, Motor.Register.Warnings, ~(int)Motor.Warnings.EncoderMisalignmentOccured);
+                                    Debug.Assert(result == CommandResult.CommandSuccessful);
+                                }
+                                RemoveMotorError(motorIterator, MotorError.MotorFault);
+                            }
                             // PowerFailure error
                             if (((Motor.Errors)errors).HasFlag(Motor.Errors.LowMotorVoltage))
                             {
@@ -737,25 +764,6 @@ namespace AdapaHMI.Motors
                                     Debug.Assert(result == CommandResult.CommandSuccessful);
                                 }
                                 RemoveMotorError(motorIterator, MotorError.OverTemperature);
-                            }
-                            // MotorFault error
-                            if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverFault) ||
-                                ((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent) ||
-                                ((Motor.Errors)errors).HasFlag(Motor.Errors.EncoderMisalignment))
-                            {
-                                AddMotorError(motorIterator, MotorError.MotorFault);
-                            }
-                            else
-                            {
-                                if (((Motor.Warnings)warnings).HasFlag(Motor.Warnings.EncoderMisalignmentOccured))
-                                {
-                                    AddMotorError(motorIterator, MotorError.MotorFault);
-                                    // Home calibration is needed when the encoder becomes misaligned and then comes back into alignment.
-                                    HomeCalibrationNeeded = true;
-                                    result = motors[motorIterator].WriteRegister(bus, Motor.Register.Warnings, ~(int)Motor.Warnings.EncoderMisalignmentOccured);
-                                    Debug.Assert(result == CommandResult.CommandSuccessful);
-                                }
-                                RemoveMotorError(motorIterator, MotorError.MotorFault);
                             }
                         }
                         else
