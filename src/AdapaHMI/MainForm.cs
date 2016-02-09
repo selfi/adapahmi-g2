@@ -53,12 +53,87 @@ namespace AdapaHMI
         {
             InitializeComponent();
 
-            StoredPositionsPath = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), Properties.Settings.Default.StoredPositionsFolder);
-
             MotorErrors = new List<Motors.MotorController.MotorError>();
 
+            // Initialize GPIO
+            if (Properties.Settings.Default.GPIOAvailable)
+            {
+                if (!OutputPins.Initialize())
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize IO port. Application will exit.");
+                    messageBox.ShowDialog();
+                    Application.Exit();
+                }
+                OutputPins.SetPin("Alarm", false);
+                OutputPins.SetPin("SystemPower", true);
+            }
+
+            // Load any stored positions
+            StoredPositionsPath = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), Properties.Settings.Default.StoredPositionsFolder);
+
+            int[] storedPositions = null;
+            int[] storedEncoderPositions = null;
+            try
+            {
+                // Find the newest position and encoderposition file
+                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
+                if (storedPositionsDir.Exists)
+                {
+                    FileInfo[] files = storedPositionsDir.GetFiles().OrderByDescending(p => p.LastWriteTime).ToArray();
+                    for (int i = 0; i < 2; ++i)
+                    {
+                        if (files[i].Name.StartsWith("positions"))
+                        {
+                            // Read positions
+                            storedPositions = ReadStoredPositions(files[i].FullName);
+                            if (storedPositions != null && storedPositions.Length != Properties.Settings.Default.MotorCount)
+                            {
+                                storedPositions = null;
+                            }
+                        }
+                        else if (files[i].Name.StartsWith("encoderpositions"))
+                        {
+                            // Read encoder positions
+                            storedEncoderPositions = ReadStoredPositions(files[i].FullName);
+                            if (storedEncoderPositions != null && storedEncoderPositions.Length != Properties.Settings.Default.MotorCount)
+                            {
+                                storedEncoderPositions = null;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+
+            // Initialize motor controller
             MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
+
             MotorController.PropertyChanged += MotorController_PropertyChanged;
+
+            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
+            {
+                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly. Application will exit.");
+                messageBox.ShowDialog();
+                Application.Exit();
+            }
+            else
+            {
+                bool initialized = false;
+                if (storedPositions != null && storedEncoderPositions != null)
+                {
+                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
+                }
+                else
+                {
+                    initialized = MotorController.Initialize(false);
+                }
+                if (!initialized)
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected. Application will exit.");
+                    messageBox.ShowDialog();
+                    Application.Exit();
+                }
+            }
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -477,76 +552,6 @@ namespace AdapaHMI
             settingsPage.Dock = DockStyle.Fill;
             settingsPage.Visible = false;
             pagePanel.Controls.Add(settingsPage);
-
-            if (Properties.Settings.Default.GPIOAvailable)
-            {
-                if (!OutputPins.Initialize())
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize IO port. Application will exit.");
-                    messageBox.ShowDialog();
-                    Application.Exit();
-                }
-                OutputPins.SetPin("Alarm", false);
-                OutputPins.SetPin("SystemPower", true);
-            }
-
-            // Load any stored positions
-            int[] storedPositions = null;
-            int[] storedEncoderPositions = null;
-            try
-            {
-                // Find the newest position and encoderposition file
-                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
-                if (storedPositionsDir.Exists)
-                {
-                    FileInfo[] files = storedPositionsDir.GetFiles().OrderByDescending(p => p.LastWriteTime).ToArray();
-                    for (int i = 0; i < 2; ++i)
-                    {
-                        if (files[i].Name.StartsWith("positions"))
-                        {
-                            // Read positions
-                            storedPositions = ReadStoredPositions(files[i].FullName);
-                            if (storedPositions != null && storedPositions.Length != Properties.Settings.Default.MotorCount)
-                            {
-                                storedPositions = null;
-                            }
-                        }
-                        else if (files[i].Name.StartsWith("encoderpositions"))
-                        {
-                            // Read encoder positions
-                            storedEncoderPositions = ReadStoredPositions(files[i].FullName);
-                            if (storedEncoderPositions != null && storedEncoderPositions.Length != Properties.Settings.Default.MotorCount)
-                            {
-                                storedEncoderPositions = null;
-                            }
-                        }
-                    }
-                }
-            }
-            catch { }
-
-            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
-            {
-                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly.");
-                messageBox.ShowDialog();
-            }
-            else
-            {
-                bool initialized = false;
-                if (storedPositions != null && storedEncoderPositions != null)
-                {
-                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
-                }
-                else
-                {
-                    initialized = MotorController.Initialize(false);
-                }
-                if (!initialized)
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected.");
-                    messageBox.ShowDialog();
-                }
-            }
         }
 
         private void MainForm_FormClosed(object sender, FormClosedEventArgs e)

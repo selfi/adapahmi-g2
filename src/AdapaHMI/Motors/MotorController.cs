@@ -292,14 +292,6 @@ namespace AdapaHMI.Motors
             if (IsConnected) return true;
 
             IsConnected = bus.Connect(portName, baudRate);
-            if (IsConnected)
-            {
-                // Start idle monitor thread
-                idleMonitorThread = new Thread(() => IdleMonitor());
-                idleMonitorThread.IsBackground = true;
-                idleMonitorThread.Start();
-                idleMonitorThreadRunEvent.Set();
-            }
             return IsConnected;
         }
         public void Disconnect()
@@ -346,81 +338,391 @@ namespace AdapaHMI.Motors
 
             if (initialPositions.Count != motors.Count ||
                 initialEncoderPositions.Count != motors.Count ||
-                !IsConnected ||
-                !MovementControllerResponding) return false;
-            
-            PauseIdleMonitorThread();
+                !IsConnected)
+                return false;
+
+            CommandResult result;
+            int replyValue;
+
             try
             {
-                if (IsErrorPresent(MotorError.NotResponding)) return false;
+                // Initialize Movement Controller
 
-                CommandResult result;
-
-                // Read SafetyStopEngaged
-                int replyValue;
-                try
+                // SafetyStopEngaged
+                result = movementController.ReadRegister(bus, MovementController.Register.SafetyStopEngaged, out replyValue);
+                if (result != CommandResult.CommandSuccessful)
                 {
-                    result = movementController.ReadRegister(bus, MovementController.Register.SafetyStopEngaged, out replyValue);
-                    if (result != CommandResult.CommandSuccessful)
-                    {
-                        throw new TimeoutException();
-                    }
-                    SafetyStopEngaged = (replyValue == 1);
-                }
-                catch (TimeoutException)
-                {
-                    MovementControllerResponding = false;
                     return false;
                 }
 
-                // Update position and encoder position on both the physical motor and the motor object in this class.
-                for (int i = 0; i < motors.Count; i++)
+                if (replyValue != 0)
                 {
-                    try
+                    result = movementController.WriteRegister(bus, MovementController.Register.SafetyStopEngaged, 0);
+                    if (result != CommandResult.CommandSuccessful)
                     {
-                        // Set in passive mode. In case of low voltage error the motor will be in freewheel mode and return invalidvalue result which is okay.
-                        result = motors[i].WriteRegister(bus, Motor.Register.Mode, (int)Motor.Mode.Passive);
-                        if (result != CommandResult.CommandSuccessful && result != CommandResult.InvalidValue)
-                        {
-                            throw new TimeoutException();
-                        }
-
-                        // Get encoder position and position from motors. The order is important.
-                        if (!overwriteCurrentPositions)
-                        {
-                            result = motors[i].UpdateEncoderPosition(bus);
-                            Debug.Assert(result == CommandResult.CommandSuccessful);
-                            result = motors[i].UpdatePosition(bus);
-                            Debug.Assert(result == CommandResult.CommandSuccessful);
-                        }
-
-                        // Set position on motor if it is 0 or if we should overwrite a current position.
-                        if (overwriteCurrentPositions || motors[i].Position == 0)
-                        {
-                            // Home calibration is needed when we manually write positions to the motors.
-                            HomeCalibrationNeeded = true;
-
-                            result = motors[i].SetEncoderPosition(bus, initialEncoderPositions[i]);
-                            Debug.Assert(result == CommandResult.CommandSuccessful);
-                            result = motors[i].SetPosition(bus, initialPositions[i]);
-                            Debug.Assert(result == CommandResult.CommandSuccessful);
-                        }
-
+                        return false;
                     }
-                    catch (TimeoutException)
+                    result = movementController.StoreRegister(bus, MovementController.Register.SafetyStopEngaged, 0);
+                    if (result != CommandResult.CommandSuccessful)
                     {
-                        AddMotorError(i, MotorError.NotResponding);
+                        return false;
+                    }
+                }
+                SafetyStopEngaged = false;
+
+                // AtPositionWindow
+                result = movementController.ReadRegister(bus, MovementController.Register.AtPositionWindow, out replyValue);
+                if (result != CommandResult.CommandSuccessful)
+                {
+                    return false;
+                }
+
+                if (replyValue != Properties.Settings.Default.AtPositionWindow)
+                {
+                    result = movementController.WriteRegister(bus, MovementController.Register.AtPositionWindow, Properties.Settings.Default.AtPositionWindow);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                    result = movementController.StoreRegister(bus, MovementController.Register.AtPositionWindow, Properties.Settings.Default.AtPositionWindow);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
                         return false;
                     }
                 }
 
-                UpdatePositionProperties();
-                return (IsInitialized = true);
+                // PositioningAttempts
+                result = movementController.ReadRegister(bus, MovementController.Register.PositioningAttempts, out replyValue);
+                if (result != CommandResult.CommandSuccessful)
+                {
+                    return false;
+                }
+
+                if (replyValue != Properties.Settings.Default.PositioningAttempts)
+                {
+                    result = movementController.WriteRegister(bus, MovementController.Register.PositioningAttempts, Properties.Settings.Default.PositioningAttempts);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                    result = movementController.StoreRegister(bus, MovementController.Register.PositioningAttempts, Properties.Settings.Default.PositioningAttempts);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                }
+
+                // StopOnStall
+                result = movementController.ReadRegister(bus, MovementController.Register.StopOnStall, out replyValue);
+                if (result != CommandResult.CommandSuccessful)
+                {
+                    return false;
+                }
+
+                if (replyValue != 1)
+                {
+                    result = movementController.WriteRegister(bus, MovementController.Register.StopOnStall, 1);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                    result = movementController.StoreRegister(bus, MovementController.Register.StopOnStall, 1);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                }
+
+                // MotorCount
+                result = movementController.ReadRegister(bus, MovementController.Register.MotorCount, out replyValue);
+                if (result != CommandResult.CommandSuccessful)
+                {
+                    return false;
+                }
+
+                if (replyValue != motors.Count)
+                {
+                    result = movementController.WriteRegister(bus, MovementController.Register.MotorCount, motors.Count);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                    result = movementController.StoreRegister(bus, MovementController.Register.MotorCount, motors.Count);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                }
+
+                // MotorCommunicationAttempts
+                result = movementController.ReadRegister(bus, MovementController.Register.MotorCommunicationAttempts, out replyValue);
+                if (result != CommandResult.CommandSuccessful)
+                {
+                    return false;
+                }
+
+                if (replyValue != Properties.Settings.Default.MotorBusCommunicationAttempts)
+                {
+                    result = movementController.WriteRegister(bus, MovementController.Register.MotorCommunicationAttempts, Properties.Settings.Default.MotorBusCommunicationAttempts);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                    result = movementController.StoreRegister(bus, MovementController.Register.MotorCommunicationAttempts, Properties.Settings.Default.MotorBusCommunicationAttempts);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+                }
+
+
+                // Initialize Motors
+
+                for (int i = 0; i < motors.Count; i++)
+                {
+                    // CurrentScale
+                    result = motors[i].ReadRegister(bus, Motor.Register.CurrentScale, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.MotorCurrentScale)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.CurrentScale, Properties.Settings.Default.MotorCurrentScale);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.CurrentScale, Properties.Settings.Default.MotorCurrentScale);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // StandbyCurrent
+                    result = motors[i].ReadRegister(bus, Motor.Register.StandbyCurrent, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.MotorStandbyCurrent)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.StandbyCurrent, Properties.Settings.Default.MotorStandbyCurrent);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.StandbyCurrent, Properties.Settings.Default.MotorStandbyCurrent);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // RunCurrent
+                    result = motors[i].ReadRegister(bus, Motor.Register.RunCurrent, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.ShapingCurrent)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.RunCurrent, Properties.Settings.Default.ShapingCurrent);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.RunCurrent, Properties.Settings.Default.ShapingCurrent);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // Mode
+                    result = motors[i].ReadRegister(bus, Motor.Register.Mode, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != (int)Motor.Mode.Freewheel)
+                    {
+                        result = motors[i].StoreRegister(bus, Motor.Register.Mode, (int)Motor.Mode.Freewheel);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    result = motors[i].WriteRegister(bus, Motor.Register.Mode, (int)Motor.Mode.Passive);
+                    if (result != CommandResult.CommandSuccessful && result != CommandResult.InvalidValue)
+                    {
+                        return false;
+                    }
+                    else if (result == CommandResult.CommandSuccessful)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.Warnings, ~(int)Motor.Warnings.LowMotorVoltageOccured);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // MaxVelocity
+                    result = motors[i].ReadRegister(bus, Motor.Register.MaxVelocity, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.ShapingMaxSpeed)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.MaxVelocity, Properties.Settings.Default.ShapingMaxSpeed);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.MaxVelocity, Properties.Settings.Default.ShapingMaxSpeed);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // Acceleration
+                    result = motors[i].ReadRegister(bus, Motor.Register.Acceleration, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.ShapingAcceleration)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.Acceleration, (int)Properties.Settings.Default.ShapingAcceleration);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.Acceleration, (int)Properties.Settings.Default.ShapingAcceleration);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // StandbyDelay
+                    result = motors[i].ReadRegister(bus, Motor.Register.StandbyDelay, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.MotorStandbyDelay)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.StandbyDelay, Properties.Settings.Default.MotorStandbyDelay);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.StandbyDelay, Properties.Settings.Default.MotorStandbyDelay);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // MaxFollowError
+                    result = motors[i].ReadRegister(bus, Motor.Register.MaxFollowError, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if (replyValue != Properties.Settings.Default.ShapingMaxFollowError)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.MaxFollowError, Properties.Settings.Default.ShapingMaxFollowError);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.MaxFollowError, Properties.Settings.Default.ShapingMaxFollowError);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // FreewheelModeOnError
+                    result = motors[i].ReadRegister(bus, Motor.Register.FreewheelModeOnError, out replyValue);
+                    if (result != CommandResult.CommandSuccessful)
+                    {
+                        return false;
+                    }
+
+                    if ((replyValue == 1) != Properties.Settings.Default.MotorFreeWheelModeOnError)
+                    {
+                        result = motors[i].WriteRegister(bus, Motor.Register.FreewheelModeOnError, Properties.Settings.Default.MotorFreeWheelModeOnError ? 1 : 0);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].StoreRegister(bus, Motor.Register.FreewheelModeOnError, Properties.Settings.Default.MotorFreeWheelModeOnError ? 1 : 0);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                for (int i = 0; i < motors.Count; i++)
+                {
+                    // Get encoder position and position from motors. The order is important.
+                    if (!overwriteCurrentPositions)
+                    {
+                        result = motors[i].UpdateEncoderPosition(bus);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                        result = motors[i].UpdatePosition(bus);
+                        if (result != CommandResult.CommandSuccessful)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // Set position on motor if it is 0 or if we should overwrite a current position.
+                    if (overwriteCurrentPositions || motors[i].Position == 0)
+                    {
+                        // Home calibration is needed when we manually write positions to the motors.
+                        HomeCalibrationNeeded = true;
+
+                        result = motors[i].SetEncoderPosition(bus, initialEncoderPositions[i]);
+                        Debug.Assert(result == CommandResult.CommandSuccessful);
+                        result = motors[i].SetPosition(bus, initialPositions[i]);
+                        Debug.Assert(result == CommandResult.CommandSuccessful);
+                    }
+                }
             }
-            finally
+            catch
             {
-                ResumeIdleMonitorThread();
+                return false;
             }
+
+            UpdatePositionProperties();
+
+            // Start idle monitor thread
+            idleMonitorThread = new Thread(() => IdleMonitor());
+            idleMonitorThread.IsBackground = true;
+            idleMonitorThread.Start();
+            idleMonitorThreadRunEvent.Set();
+
+            return (IsInitialized = true);
         }
 
         public bool StartMovement(int[] positions, UInt16 maxSpeed, UInt32 maxAcceleration, Byte current, int maxFollowError)

@@ -536,5 +536,17 @@ namespace AdapaHMI.Properties {
                 this["TemperatureSensorErrorLevel"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public byte MotorCurrentScale {
+            get {
+                return ((byte)(this["MotorCurrentScale"]));
+            }
+            set {
+                this["MotorCurrentScale"] = value;
+            }
+        }
     }
 }

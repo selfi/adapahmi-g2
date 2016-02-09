@@ -123,5 +123,8 @@
     <Setting Name="TemperatureSensorErrorLevel" Type="System.Single" Scope="User">
       <Value Profile="(Default)">50</Value>
     </Setting>
+    <Setting Name="MotorCurrentScale" Type="System.Byte" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
