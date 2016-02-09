@@ -244,7 +244,6 @@ namespace AdapaHMI.Motors
             catch
             {
                 busIdleTime.Restart();
-                // TEMP
                 //int bytesRead = serialPort.BytesToRead;
                 //if (bytesRead > 0)
                 //{
@@ -256,6 +255,7 @@ namespace AdapaHMI.Motors
                 //    bufferString += buffer[i] + " ";
                 //}
                 //MessageBox.Show(bufferString);
+                // Trace.TraceWarning("Communication timeout.");
                 return CommandResult.CommunicationTimeout;
             }
 
@@ -268,13 +268,13 @@ namespace AdapaHMI.Motors
 
             if (checksum != buffer[replyPacketSize - 1])
             {
-                // TEMP
                 //MessageBox.Show(buffer[0].ToString() + " " +
                 //    buffer[1].ToString() + " " +
                 //    buffer[2].ToString() + " " +
                 //    buffer[3].ToString() + " " +
                 //    buffer[4].ToString() + " " +
                 //    buffer[5].ToString());
+                // Trace.TraceWarning("Checksum error.");
                 return CommandResult.ChecksumError;
             }
 

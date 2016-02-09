@@ -18,3 +18,15 @@ src/AdapaHMI/bin/Release/Advantech.Protocol.xml
 src/AdapaHMI/bin/Debug/Advantech.Adam.xml
 src/AdapaHMI/bin/Debug/Advantech.Common.xml
 src/AdapaHMI/bin/Debug/Advantech.Protocol.xml
+src/AdapaHMI/obj/Release/TempPE/Properties.Resources.Designer.cs.dll
+src/AdapaHMI/bin/Debug/Advantech.Adam.dll
+src/AdapaHMI/bin/Debug/Advantech.Common.dll
+src/AdapaHMI/bin/Debug/Advantech.Protocol.dll
+src/AdapaHMI/bin/Debug/StoredPositions/encoderpositions1.csv
+src/AdapaHMI/bin/Debug/StoredPositions/positions1.csv
+src/AdapaHMI/bin/Debug/Susi.dll
+src/AdapaHMI/bin/Release/Advantech.Adam.dll
+src/AdapaHMI/bin/Release/Advantech.Common.dll
+src/AdapaHMI/bin/Release/Advantech.Protocol.dll
+src/AdapaHMI/bin/Release/Susi.dll
+src/AdapaHMI/obj/Debug/TempPE/Properties.Resources.Designer.cs.dll

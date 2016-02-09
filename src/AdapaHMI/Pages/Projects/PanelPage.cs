@@ -383,7 +383,7 @@ namespace AdapaHMI.Pages.Projects
             {
                 osk.WaitForIdle();
             }
-            while (!osk.SetPositionAndSize(0, 384, 1024, 384)); // TODO: Might loop infinitely
+            while (!osk.SetPositionAndSize(0, 384, 1024, 384)); // TODO: Will loop infinitely in Windows 10
 
             minutesInputTextBox.SelectAll();
             minutesInputTextBox.Focus();

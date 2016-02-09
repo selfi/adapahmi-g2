@@ -196,7 +196,7 @@ namespace AdapaHMI.Pages
                 else
                 {
                     safetyStopEngagedLabel.Visible = true;
-                    safetyStopButton.Visible = Program.MainForm.MotorController.IsIdle;
+                    safetyStopButton.Visible = true; // Program.MainForm.MotorController.IsIdle; // TODO: IsIdle is false when pressing engage safety stop and when opening AdapaHMI
                     
 
                     if (Program.MainForm.MotorController.SafetyStopEngaged)
