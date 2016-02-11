@@ -365,7 +365,7 @@ namespace AdapaHMI
                             if (!MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
                             {
                                 MotorErrors.Add(MotorController.MotorError.EncoderMisalignment);
-                                Trace.TraceError("One or more motors have experienced an encoder missalignment error.");
+                                Trace.TraceError("One or more motors have experienced an encoder misalignment error.");
                             }
                         }
                         else
