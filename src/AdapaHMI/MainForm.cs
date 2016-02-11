@@ -324,7 +324,7 @@ namespace AdapaHMI
                         }
 
                         // Driver fault
-                        if (MotorController.MotorsHaveError(MotorController.MotorError.DriverFault)
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.DriverFault))
                         {
                             if (!MotorErrors.Contains(MotorController.MotorError.DriverFault))
                             {
