@@ -323,21 +323,57 @@ namespace AdapaHMI
                             }
                         }
 
-                        // MotorFault
-                        if (MotorController.MotorsHaveError(MotorController.MotorError.MotorFault))
+                        // Driver fault
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.DriverFault)
                         {
-                            if (!MotorErrors.Contains(MotorController.MotorError.MotorFault))
+                            if (!MotorErrors.Contains(MotorController.MotorError.DriverFault))
                             {
-                                MotorErrors.Add(MotorController.MotorError.MotorFault);
-                                Trace.TraceError("One or more motors have experienced a motor fault.");
+                                MotorErrors.Add(MotorController.MotorError.DriverFault);
+                                Trace.TraceError("One or more motors have experienced a driver fault.");
                             }
                         }
                         else
                         {
-                            if (MotorErrors.Contains(MotorController.MotorError.MotorFault))
+                            if (MotorErrors.Contains(MotorController.MotorError.DriverFault))
                             {
-                                MotorErrors.Remove(MotorController.MotorError.MotorFault);
-                                Trace.TraceInformation("Motor fault cleared.");
+                                MotorErrors.Remove(MotorController.MotorError.DriverFault);
+                                Trace.TraceInformation("Driver fault cleared.");
+                            }
+                        }
+
+                        // Driver overcurrent
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.DriverOverCurrent))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.DriverOverCurrent))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.DriverOverCurrent);
+                                Trace.TraceError("One or more motor drivers present an overcurrent error.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.DriverOverCurrent))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.DriverOverCurrent);
+                                Trace.TraceInformation("Overcurrent error cleared.");
+                            }
+                        }
+
+                        // Encoder missalignment
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.EncoderMissalignment))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.EncoderMissalignment))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.EncoderMissalignment);
+                                Trace.TraceError("One or more motors have experienced an encoder missalignment error.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.EncoderMissalignment))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.EncoderMissalignment);
+                                Trace.TraceInformation("Encoder missalignment error cleared.");
                             }
                         }
                     }

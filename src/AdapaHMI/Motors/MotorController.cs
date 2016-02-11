@@ -44,7 +44,9 @@ namespace AdapaHMI.Motors
             NotResponding,
             PowerFailure,
             OverTemperature,
-            MotorFault
+            DriverFault,
+            DriverOverCurrent,
+            EncoderMissalignment
         }
 
         public struct MotorErrorListItem
@@ -1002,11 +1004,10 @@ namespace AdapaHMI.Motors
                             result = motors[motorIterator].ReadRegister(bus, Motor.Register.Warnings, out warnings);
                             Debug.Assert(result == CommandResult.CommandSuccessful);
 
-                            // MotorFault error
-                            if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverFault) ||
-                                ((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent) ||
-                                ((Motor.Errors)errors).HasFlag(Motor.Errors.EncoderMisalignment))
+                            // DriverOvercurrent error error
+                            if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent))
                             {
+                                // Clear Overcurrent error if it was due to a safety/emergency stop
                                 if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent) && (((Motor.Errors)errors).HasFlag(Motor.Errors.LowMotorVoltage) || ((Motor.Warnings)warnings).HasFlag(Motor.Warnings.LowMotorVoltageOccured)))
                                 {
                                     result = motors[motorIterator].WriteRegister(bus, Motor.Register.Errors, ~(int)Motor.Errors.DriverOverCurrent);
@@ -1014,21 +1015,41 @@ namespace AdapaHMI.Motors
                                 }
                                 else
                                 {
-                                    AddMotorError(motorIterator, MotorError.MotorFault);
+                                    AddMotorError(motorIterator, MotorError.DriverOverCurrent);
                                 }
                             }
                             else
                             {
+                                RemoveMotorError(motorIterator, MotorError.DriverOverCurrent);
+                            }
+
+                            // DriverFault error
+                            if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverFault))
+                            {
+                                AddMotorError(motorIterator, MotorError.DriverFault);
+                            }
+                            else
+                            {
+                                RemoveMotorError(motorIterator, MotorError.DriverFault);
+                            }
+
+                            // EncoderMissalignment error
+                            if (((Motor.Errors)errors).HasFlag(Motor.Errors.EncoderMisalignment))
+                            {
+                                AddMotorError(motorIterator, MotorError.EncoderMissalignment);
+                            }
+                            else
+                            {
+                                //If an Encoder Missalignment happened, a new home calibration is needed
                                 if (((Motor.Warnings)warnings).HasFlag(Motor.Warnings.EncoderMisalignmentOccured))
                                 {
-                                    AddMotorError(motorIterator, MotorError.MotorFault);
-                                    // Home calibration is needed when the encoder becomes misaligned and then comes back into alignment.
                                     HomeCalibrationNeeded = true;
                                     result = motors[motorIterator].WriteRegister(bus, Motor.Register.Warnings, ~(int)Motor.Warnings.EncoderMisalignmentOccured);
                                     Debug.Assert(result == CommandResult.CommandSuccessful);
                                 }
-                                RemoveMotorError(motorIterator, MotorError.MotorFault);
+                                RemoveMotorError(motorIterator, MotorError.EncoderMissalignment);
                             }
+
                             // PowerFailure error
                             if (((Motor.Errors)errors).HasFlag(Motor.Errors.LowMotorVoltage))
                             {
