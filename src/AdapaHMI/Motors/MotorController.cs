@@ -1040,7 +1040,7 @@ namespace AdapaHMI.Motors
                             }
                             else
                             {
-                                //If an Encoder Missalignment happened, a new home calibration is needed
+                                //If an Encoder Misalignment happened, a new home calibration is needed
                                 if (((Motor.Warnings)warnings).HasFlag(Motor.Warnings.EncoderMisalignmentOccured))
                                 {
                                     AddMotorError(motorIterator, MotorError.EncoderMisalignment);

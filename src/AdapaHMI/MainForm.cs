@@ -359,7 +359,7 @@ namespace AdapaHMI
                             }
                         }
 
-                        // Encoder missalignment
+                        // Encoder misalignment
                         if (MotorController.MotorsHaveError(MotorController.MotorError.EncoderMisalignment))
                         {
                             if (!MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
@@ -373,7 +373,7 @@ namespace AdapaHMI
                             if (MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
                             {
                                 MotorErrors.Remove(MotorController.MotorError.EncoderMisalignment);
-                                Trace.TraceInformation("Encoder missalignment error cleared.");
+                                Trace.TraceInformation("Encoder misalignment error cleared.");
                             }
                         }
                     }
