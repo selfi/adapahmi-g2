@@ -46,7 +46,7 @@ namespace AdapaHMI.Motors
             OverTemperature,
             DriverFault,
             DriverOverCurrent,
-            EncoderMissalignment
+            EncoderMisalignment
         }
 
         public struct MotorErrorListItem
@@ -1004,7 +1004,7 @@ namespace AdapaHMI.Motors
                             result = motors[motorIterator].ReadRegister(bus, Motor.Register.Warnings, out warnings);
                             Debug.Assert(result == CommandResult.CommandSuccessful);
 
-                            // DriverOvercurrent error error
+                            // DriverOvercurrent error
                             if (((Motor.Errors)errors).HasFlag(Motor.Errors.DriverOverCurrent))
                             {
                                 // Clear Overcurrent error if it was due to a safety/emergency stop
@@ -1033,21 +1033,23 @@ namespace AdapaHMI.Motors
                                 RemoveMotorError(motorIterator, MotorError.DriverFault);
                             }
 
-                            // EncoderMissalignment error
+                            // EncoderMisalignment error
                             if (((Motor.Errors)errors).HasFlag(Motor.Errors.EncoderMisalignment))
                             {
-                                AddMotorError(motorIterator, MotorError.EncoderMissalignment);
+                                AddMotorError(motorIterator, MotorError.EncoderMisalignment);
                             }
                             else
                             {
                                 //If an Encoder Missalignment happened, a new home calibration is needed
                                 if (((Motor.Warnings)warnings).HasFlag(Motor.Warnings.EncoderMisalignmentOccured))
                                 {
+                                    AddMotorError(motorIterator, MotorError.EncoderMisalignment);
+                                    // Home calibration is needed when the encoder becomes misaligned and then comes back into alignment.
                                     HomeCalibrationNeeded = true;
                                     result = motors[motorIterator].WriteRegister(bus, Motor.Register.Warnings, ~(int)Motor.Warnings.EncoderMisalignmentOccured);
                                     Debug.Assert(result == CommandResult.CommandSuccessful);
                                 }
-                                RemoveMotorError(motorIterator, MotorError.EncoderMissalignment);
+                                RemoveMotorError(motorIterator, MotorError.EncoderMisalignment);
                             }
 
                             // PowerFailure error

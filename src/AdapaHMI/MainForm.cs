@@ -360,19 +360,19 @@ namespace AdapaHMI
                         }
 
                         // Encoder missalignment
-                        if (MotorController.MotorsHaveError(MotorController.MotorError.EncoderMissalignment))
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.EncoderMisalignment))
                         {
-                            if (!MotorErrors.Contains(MotorController.MotorError.EncoderMissalignment))
+                            if (!MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
                             {
-                                MotorErrors.Add(MotorController.MotorError.EncoderMissalignment);
+                                MotorErrors.Add(MotorController.MotorError.EncoderMisalignment);
                                 Trace.TraceError("One or more motors have experienced an encoder missalignment error.");
                             }
                         }
                         else
                         {
-                            if (MotorErrors.Contains(MotorController.MotorError.EncoderMissalignment))
+                            if (MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
                             {
-                                MotorErrors.Remove(MotorController.MotorError.EncoderMissalignment);
+                                MotorErrors.Remove(MotorController.MotorError.EncoderMisalignment);
                                 Trace.TraceInformation("Encoder missalignment error cleared.");
                             }
                         }
