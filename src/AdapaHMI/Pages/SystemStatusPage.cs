@@ -233,11 +233,6 @@ namespace AdapaHMI.Pages
                     return;
                 }
 
-                if (Program.MainForm.MotorController.IsConnected & Program.MainForm.MotorController.IsInitialized & !Program.MainForm.MotorController.HasErrors)
-                {
-                    Program.MainForm.DeleteStoredPositions();
-                }
-
                 // Start calibration
                 if (Program.MainForm.MotorController.StartHomeCalibration(offsets,
                     Properties.Settings.Default.HomeCalibrationSpeed,

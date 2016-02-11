@@ -36,19 +36,6 @@ namespace AdapaHMI
             }
         }
 
-        private bool motorPositionsStored = false;
-        private bool MotorPositionsStored
-        {
-            get
-            {
-                return motorPositionsStored;
-            }
-            set
-            {
-                motorPositionsStored = value;
-            }
-        }
-
         public MainForm()
         {
             InitializeComponent();
@@ -71,39 +58,8 @@ namespace AdapaHMI
             // Load any stored positions
             StoredPositionsPath = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), Properties.Settings.Default.StoredPositionsFolder);
 
-            int[] storedPositions = null;
-            int[] storedEncoderPositions = null;
-            try
-            {
-                // Find the newest position and encoderposition file
-                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
-                if (storedPositionsDir.Exists)
-                {
-                    FileInfo[] files = storedPositionsDir.GetFiles().OrderByDescending(p => p.LastWriteTime).ToArray();
-                    for (int i = 0; i < 2; ++i)
-                    {
-                        if (files[i].Name.StartsWith("positions"))
-                        {
-                            // Read positions
-                            storedPositions = ReadStoredPositions(files[i].FullName);
-                            if (storedPositions != null && storedPositions.Length != Properties.Settings.Default.MotorCount)
-                            {
-                                storedPositions = null;
-                            }
-                        }
-                        else if (files[i].Name.StartsWith("encoderpositions"))
-                        {
-                            // Read encoder positions
-                            storedEncoderPositions = ReadStoredPositions(files[i].FullName);
-                            if (storedEncoderPositions != null && storedEncoderPositions.Length != Properties.Settings.Default.MotorCount)
-                            {
-                                storedEncoderPositions = null;
-                            }
-                        }
-                    }
-                }
-            }
-            catch { }
+            int[] storedPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "positions.csv"));
+            int[] storedEncoderPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
 
             // Initialize motor controller
             MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
@@ -215,7 +171,7 @@ namespace AdapaHMI
                 return;
             }
 
-            CheckForPowerFailure(e);
+            UpdateStorePositionsNeeded(e);
 
             if (!MotorController.IsConnected || !MotorController.IsInitialized || MotorController.HasErrors || !MotorController.MovementControllerResponding || MotorController.SafetyStopEngaged)
             {
@@ -437,15 +393,36 @@ namespace AdapaHMI
             }
         }
 
-        private void CheckForPowerFailure(PropertyChangedEventArgs e)
+
+        // Storing positions
+
+        private bool storePositionsNeeded = true;
+
+        private void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == "HasErrors" && MotorController.HasErrors && !MotorPositionsStored && MotorController.AtPosition)
+            while (!MotorController.IsIdle) ;
+
+            if (storePositionsNeeded)
             {
-                if (MotorController.MotorsHaveError(MotorController.MotorError.PowerFailure))
+                if (MotorController.AtHome || MotorController.AtPosition)
                 {
-                    if (StorePositions())
+                    if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
                     {
-                        MotorPositionsStored = true;
+                        storePositionsNeeded = !StorePositions();
+                    }
+                }
+            }
+            else
+            {
+                if (e.PropertyName == "AtPosition" || e.PropertyName == "AtHome")
+                {
+                    if (MotorController.AtHome || MotorController.AtPosition)
+                    {
+                        storePositionsNeeded = true;
+                        if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
+                        {
+                            storePositionsNeeded = !StorePositions();
+                        }
                     }
                 }
             }
@@ -458,44 +435,82 @@ namespace AdapaHMI
             int[] positions;
             int[] encoderPositions;
 
-            if (MotorController.ReadMotorRegister(Motor.Register.Position, out positions))
+            if (!MotorController.ReadMotorRegister(Motor.Register.Position, out positions)) return false;
+            if (!MotorController.ReadMotorRegister(Motor.Register.EncoderPosition, out encoderPositions)) return false;
+
+            string positionsOutput = "";
+            string encoderPositionsOutput = "";
+            foreach (int position in positions)
             {
-                if (MotorController.ReadMotorRegister(Motor.Register.EncoderPosition, out encoderPositions))
+                positionsOutput += position.ToString() + ",";
+            }
+            foreach (int encoderPosition in encoderPositions)
+            {
+                encoderPositionsOutput += encoderPosition.ToString() + ",";
+            }
+            positionsOutput = positionsOutput.Substring(0, positionsOutput.Length - 1);
+            encoderPositionsOutput = encoderPositionsOutput.Substring(0, encoderPositionsOutput.Length - 1);
+
+            try
+            {
+                if (!Directory.Exists(StoredPositionsPath))
                 {
-                    string positionsOutput = "";
-                    string encoderPositionsOutput = "";
-                    foreach (int position in positions)
+                    Directory.CreateDirectory(StoredPositionsPath);
+                }
+
+                int i = 0;
+                int j = 0;
+                if (File.Exists(Path.Combine(StoredPositionsPath, "positions.csv")))
+                {
+                    i = 1;
+                    while (File.Exists(Path.Combine(StoredPositionsPath, "positions" + i + ".csv")))
                     {
-                        positionsOutput += position.ToString() + ",";
+                        ++i;
                     }
-                    foreach (int encoderPosition in encoderPositions)
+                }
+                else
+                {
+                    File.WriteAllText(Path.Combine(StoredPositionsPath, "positions.csv"), positionsOutput);
+                }
+                if (File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions.csv")))
+                {
+                    j = 1;
+                    while (File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions" + j + ".csv")))
                     {
-                        encoderPositionsOutput += encoderPosition.ToString() + ",";
+                        ++j;
                     }
-                    positionsOutput = positionsOutput.Substring(0, positionsOutput.Length - 1);
-                    encoderPositionsOutput = encoderPositionsOutput.Substring(0, encoderPositionsOutput.Length - 1);
-                    try
+                }
+                else
+                {
+                    File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions.csv"), encoderPositionsOutput);
+                }
+
+                if (i > 0)
+                {
+                    File.Delete(Path.Combine(StoredPositionsPath, "positions.csv"));
+                    for (int n = 1; n < i; n++)
                     {
-                        int i = 1;
-                        while (File.Exists(Path.Combine(StoredPositionsPath, "positions" + i + ".csv")) || File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions" + i + ".csv")))
-                        {
-                            ++i;
-                        }
-                        if (!Directory.Exists(StoredPositionsPath))
-                        {
-                            Directory.CreateDirectory(StoredPositionsPath);
-                        }
-                        File.WriteAllText(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), positionsOutput);
-                        File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions" + i + ".csv"), encoderPositionsOutput);
+                        File.Delete(Path.Combine(StoredPositionsPath, "positions" + n + ".csv"));
                     }
-                    catch
+
+                    File.Move(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), Path.Combine(StoredPositionsPath, "positions.csv"));
+                }
+                if (j > 0)
+                {
+                    File.Delete(Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
+                    for (int n = 1; n < j; n++)
                     {
-                        return false;
+                        File.Delete(Path.Combine(StoredPositionsPath, "encoderpositions" + n + ".csv"));
                     }
-                    return true;
+
+                    File.Move(Path.Combine(StoredPositionsPath, "encoderpositions" + j + ".csv"), Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
                 }
             }
-            return false;
+            catch
+            {
+                return false;
+            }
+            return true;
         }
 
         private static int[] ReadStoredPositions(string path)
@@ -528,24 +543,6 @@ namespace AdapaHMI
                 return null;
             }
             return positions;
-        }
-
-        public void DeleteStoredPositions()
-        {
-            MotorPositionsStored = false;
-
-            try
-            {
-                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
-                if (storedPositionsDir.Exists)
-                {
-                    foreach (FileInfo file in storedPositionsDir.GetFiles())
-                    {
-                        file.Delete();
-                    }
-                }
-            }
-            catch { }
         }
 
         public void EnableMenu(bool enable)

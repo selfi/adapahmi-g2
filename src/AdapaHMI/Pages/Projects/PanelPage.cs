@@ -659,11 +659,6 @@ namespace AdapaHMI.Pages.Projects
             confirmShapingDialog.ShowDialog();
             if (confirmShapingDialog.DialogResult == DialogResult.OK)
             {
-                if (Program.MainForm.MotorController.IsConnected & Program.MainForm.MotorController.IsInitialized & !Program.MainForm.MotorController.HasErrors)
-                {
-                    Program.MainForm.DeleteStoredPositions();
-                }
-
                 Program.MainForm.MotorController.StartMovement(motorPositions, (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
             }
         }
@@ -674,11 +669,6 @@ namespace AdapaHMI.Pages.Projects
             confirmShapingDialog.ShowDialog();
             if (confirmShapingDialog.DialogResult == DialogResult.OK)
             {
-                if (Program.MainForm.MotorController.IsConnected & Program.MainForm.MotorController.IsInitialized & !Program.MainForm.MotorController.HasErrors)
-                {
-                    Program.MainForm.DeleteStoredPositions();
-                }
-
                 if (IsTargetShape)
                 {
                     Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
