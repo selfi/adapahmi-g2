@@ -722,7 +722,7 @@ namespace AdapaHMI.Motors
             idleMonitorThread = new Thread(() => IdleMonitor());
             idleMonitorThread.IsBackground = true;
             idleMonitorThread.Start();
-            idleMonitorThreadRunEvent.Set();
+            ResumeIdleMonitorThread();
 
             return (IsInitialized = true);
         }

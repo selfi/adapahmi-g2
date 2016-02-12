@@ -84,7 +84,7 @@
       <Value Profile="(Default)">C:\Program Files\LPM 8.1\LPM.exe</Value>
     </Setting>
     <Setting Name="MotorBusComPort" Type="System.String" Scope="User">
-      <Value Profile="(Default)">COM16</Value>
+      <Value Profile="(Default)">COM20</Value>
     </Setting>
     <Setting Name="StoredPositionsFolder" Type="System.String" Scope="Application">
       <Value Profile="(Default)">StoredPositions</Value>

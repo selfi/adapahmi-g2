@@ -402,7 +402,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM16")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM20")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
