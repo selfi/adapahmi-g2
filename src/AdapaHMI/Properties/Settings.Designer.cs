@@ -77,7 +77,7 @@ namespace AdapaHMI.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Configuration.SettingsDescriptionAttribute("bits / s")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("230400")]
+        [global::System.Configuration.DefaultSettingValueAttribute("115200")]
         public int MotorBusBaudRate {
             get {
                 return ((int)(this["MotorBusBaudRate"]));
@@ -101,7 +101,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("407")]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
         public ushort MotorCount {
             get {
                 return ((ushort)(this["MotorCount"]));
@@ -402,7 +402,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM4")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM16")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));

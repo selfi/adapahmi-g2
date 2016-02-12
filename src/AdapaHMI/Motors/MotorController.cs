@@ -1118,6 +1118,7 @@ namespace AdapaHMI.Motors
         private void ResumeIdleMonitorThread()
         {
             idleMonitorThreadRunEvent.Set();
+            while (!idleMonitorThreadRunning) ;
         }
 
         private void MovementMonitor(int[] positions, UInt16 maxSpeed, UInt32 maxAcceleration, Byte current, int maxFollowError,  bool stopOnStall = true, bool freewheelModeOnError = false)

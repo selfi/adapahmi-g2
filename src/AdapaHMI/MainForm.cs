@@ -400,7 +400,8 @@ namespace AdapaHMI
 
         private void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
         {
-            while (!MotorController.IsIdle) ;
+            if (!MotorController.IsInitialized) return;
+            //while (!MotorController.IsIdle) ;
 
             if (storePositionsNeeded)
             {
@@ -467,6 +468,7 @@ namespace AdapaHMI
                     {
                         ++i;
                     }
+                    File.WriteAllText(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), positionsOutput);
                 }
                 else
                 {
@@ -479,6 +481,7 @@ namespace AdapaHMI
                     {
                         ++j;
                     }
+                    File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions" + j + ".csv"), encoderPositionsOutput);
                 }
                 else
                 {
