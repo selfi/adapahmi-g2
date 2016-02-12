@@ -125,131 +125,117 @@ namespace AdapaHMI.Pages
 
         private void UpdateStatusControls()
         {
-            powerButton.Visible = Properties.Settings.Default.GPIOAvailable & (!Program.MainForm.MotorController.IsConnected | Program.MainForm.MotorController.AtHome);
-
-            if (!Program.MainForm.MotorController.IsConnected)
+            // Home calibration needed
+            if (Program.MainForm.MotorController.HomeCalibrationNeeded)
             {
-                connectedLabel.Text = "Disconnected";
-                connectedLabel.BackColor = errorColor;
-
-                initializedLabel.Visible = false;
-                errorsLabel.Visible = false;
-                safetyStopEngagedLabel.Visible = false;
-                safetyStopButton.Visible = false;
-                homeCalibrationNeededLabel.Visible = false;
-                calibrateHomePositionButton.Visible = false;
+                homeCalibrationNeededLabel.Text = "Home Calibration Needed";
+                homeCalibrationNeededLabel.BackColor = warningColor;
             }
             else
             {
-                connectedLabel.Text = "Connected";
-                connectedLabel.BackColor = okColor;
+                homeCalibrationNeededLabel.Text = "Home Calibration OK";
+                homeCalibrationNeededLabel.BackColor = okColor;
+            }
 
-                initializedLabel.Visible = true;
-                errorsLabel.Visible = true;
-
-                if (!Program.MainForm.MotorController.IsInitialized)
+            calibrateHomePositionButton.Visible = !Program.MainForm.MotorController.HasErrors &
+                !Program.MainForm.MotorController.SafetyStopEngaged &
+                (Program.MainForm.MotorController.AtHome || Program.MainForm.MotorController.AtPosition);
+            if (calibrateHomePositionButton.Visible)
+            {
+                if (Program.MainForm.MotorController.AtPosition)
                 {
-                    initializedLabel.Text = "Not Initialized";
-                    initializedLabel.BackColor = errorColor;
-
-                    homeCalibrationNeededLabel.Visible = false;
-                    calibrateHomePositionButton.Visible = false;
+                    calibrateHomePositionButton.Text = "Home";
                 }
                 else
                 {
-                    initializedLabel.Text = "Initialized";
-                    initializedLabel.BackColor = okColor;
-
-                    homeCalibrationNeededLabel.Visible = true;
-                    if (Program.MainForm.MotorController.HomeCalibrationNeeded)
-                    {
-                        homeCalibrationNeededLabel.Text = "Home Calibration Needed";
-                        homeCalibrationNeededLabel.BackColor = warningColor;
-                    }
-                    else
-                    {
-                        homeCalibrationNeededLabel.Text = "Home Calibration OK";
-                        homeCalibrationNeededLabel.BackColor = okColor;
-                    }
-
-                    calibrateHomePositionButton.Visible = !Program.MainForm.MotorController.HasErrors &
-                        !Program.MainForm.MotorController.SafetyStopEngaged &
-                        Program.MainForm.MotorController.AtHome;
+                    calibrateHomePositionButton.Text = "Calibrate Home Position";
                 }
+            }
 
-                if (!Program.MainForm.MotorController.HasErrors)
+            // Drive power
+            if (!Program.MainForm.MotorController.MovementControllerResponding)
+            {
+                drivePowerLabel.Visible = false;
+                drivePowerButton.Visible = false;
+            }
+            else
+            {
+                drivePowerLabel.Visible = true;
+                drivePowerButton.Visible = true; 
+
+                if (Program.MainForm.MotorController.SafetyStopEngaged)
                 {
-                    errorsLabel.Text = "No Errors";
-                    errorsLabel.BackColor = okColor;
+                    drivePowerLabel.Text = "Drive Power Off";
+                    drivePowerLabel.BackColor = errorColor;
+                    drivePowerButton.Text = "Turn Drive Power On";
                 }
                 else
                 {
-                    errorsLabel.Text = "Errors";
-                    errorsLabel.BackColor = errorColor;
+                    drivePowerLabel.Text = "Drive Power On";
+                    drivePowerLabel.BackColor = okColor;
+                    drivePowerButton.Text = "Turn Drive Power Off";
                 }
-
-                if (!Program.MainForm.MotorController.MovementControllerResponding)
-                {
-                    safetyStopEngagedLabel.Visible = false;
-                    safetyStopButton.Visible = false;
-                }
-                else
-                {
-                    safetyStopEngagedLabel.Visible = true;
-                    safetyStopButton.Visible = true; // Program.MainForm.MotorController.IsIdle; // TODO: IsIdle is false when pressing engage safety stop and when opening AdapaHMI
-                    
-
-                    if (Program.MainForm.MotorController.SafetyStopEngaged)
-                    {
-                        safetyStopEngagedLabel.Text = "Safety Stop Engaged";
-                        safetyStopEngagedLabel.BackColor = errorColor;
-                        safetyStopButton.Text = "Disengage Safety Stop";
-                    }
-                    else
-                    {
-                        safetyStopEngagedLabel.Text = "Safety Stop Disengaged";
-                        safetyStopEngagedLabel.BackColor = okColor;
-                        safetyStopButton.Text = "Engage Safety Stop";
-                    }
                    
-                }
+            }
+
+            // Errors
+            if (!Program.MainForm.MotorController.HasErrors)
+            {
+                errorsLabel.Text = "No Errors";
+                errorsLabel.BackColor = okColor;
+            }
+            else
+            {
+                errorsLabel.Text = "Errors";
+                errorsLabel.BackColor = errorColor;
             }
         }
 
         private void calibrateHomePositionButton_Click(object sender, EventArgs e)
         {
-            TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Start home calibration", "Are you sure you want to start home calibration?");
-            confirmShapingDialog.ShowDialog();
-            if (confirmShapingDialog.DialogResult == DialogResult.OK)
+            if (Program.MainForm.MotorController.AtPosition)
             {
-
-                int[] offsets;
-
-                // Load offsets
-                if (!LoadHomeOffsets(out offsets))
+                TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Move to home", "Are you sure you want to move to home?");
+                confirmShapingDialog.ShowDialog();
+                if (confirmShapingDialog.DialogResult == DialogResult.OK)
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to open home offsets file.");
-                    messageBox.ShowDialog();
-                    return;
+                    Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), Properties.Settings.Default.ShapingMaxSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
                 }
-
-                // Start calibration
-                if (Program.MainForm.MotorController.StartHomeCalibration(offsets,
-                    Properties.Settings.Default.HomeCalibrationSpeed,
-                    Properties.Settings.Default.HomeCalibrationReturnSpeed,
-                    Properties.Settings.Default.HomeCalibrationAcceleration,
-                    Properties.Settings.Default.ShapingAcceleration,
-                    Properties.Settings.Default.HomeCalibrationCurrent,
-                    Properties.Settings.Default.ShapingCurrent,
-                    Properties.Settings.Default.HomeCalibrationMaxFollowError,
-                    Properties.Settings.Default.ShapingMaxFollowError))
+            }
+            else if (Program.MainForm.MotorController.AtHome)
+            {
+                TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Start home calibration", "Are you sure you want to start home calibration?");
+                confirmShapingDialog.ShowDialog();
+                if (confirmShapingDialog.DialogResult == DialogResult.OK)
                 {
-                    Program.MainForm.EnableMenu(false);
-                    while (!Program.MainForm.MotorController.IsIdle)
+                    int[] offsets;
+
+                    // Load offsets
+                    if (!LoadHomeOffsets(out offsets))
                     {
-                        Application.DoEvents();
+                        TouchMessageBox messageBox = new TouchMessageBox("Failed to open home offsets file.");
+                        messageBox.ShowDialog();
+                        return;
                     }
-                    Program.MainForm.EnableMenu(true);
+
+                    // Start calibration
+                    if (Program.MainForm.MotorController.StartHomeCalibration(offsets,
+                        Properties.Settings.Default.HomeCalibrationSpeed,
+                        Properties.Settings.Default.HomeCalibrationReturnSpeed,
+                        Properties.Settings.Default.HomeCalibrationAcceleration,
+                        Properties.Settings.Default.ShapingAcceleration,
+                        Properties.Settings.Default.HomeCalibrationCurrent,
+                        Properties.Settings.Default.ShapingCurrent,
+                        Properties.Settings.Default.HomeCalibrationMaxFollowError,
+                        Properties.Settings.Default.ShapingMaxFollowError))
+                    {
+                        Program.MainForm.EnableMenu(false);
+                        while (!Program.MainForm.MotorController.IsIdle)
+                        {
+                            Application.DoEvents();
+                        }
+                        Program.MainForm.EnableMenu(true);
+                    }
                 }
             }
         }
@@ -293,29 +279,9 @@ namespace AdapaHMI.Pages
             }
         }
 
-        private void safetyStopButton_Click(object sender, EventArgs e)
+        private void drivePowerButton_Click(object sender, EventArgs e)
         {
             Program.MainForm.MotorController.EngageSafetyStop(!Program.MainForm.MotorController.SafetyStopEngaged);
-        }
-
-        private void powerButton_Click(object sender, EventArgs e)
-        {
-            if (powerButton.Text == "Power off")
-            {
-                if (Properties.Settings.Default.GPIOAvailable)
-                {
-                    OutputPins.SetPin("SystemPower", false);
-                }
-                powerButton.Text = "Power on";
-            }
-            else
-            {
-                if (Properties.Settings.Default.GPIOAvailable)
-                {
-                    OutputPins.SetPin("SystemPower", true);
-                }
-                powerButton.Text = "Power off";
-            }
         }
     }
 }

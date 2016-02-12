@@ -861,6 +861,7 @@ namespace AdapaHMI.Motors
                 {
                     try
                     {
+                        Debug.Assert(!idleMonitorThreadRunning);
                         CommandResult result = motors[i].ReadRegister(bus, register, out registerValues[i]);
                         if (result != CommandResult.CommandSuccessful)
                         {
