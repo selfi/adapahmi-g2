@@ -15,6 +15,26 @@ namespace AdapaHMI.Pages.Settings
         public ExitToWindowsPage()
         {
             InitializeComponent();
+
+            Program.MainForm.MotorController.PropertyChanged += MotorController_PropertyChanged;
+        }
+
+        private void MotorController_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MotorController_PropertyChanged(sender, e)));
+                return;
+            }
+
+            if (Program.MainForm.MotorController.AtHome || Program.MainForm.MotorController.AtPosition)
+            {
+                exitButton.Visible = true;
+            }
+            else
+            {
+                exitButton.Visible = false;
+            }
         }
 
         private void exitButton_Click(object sender, EventArgs e)

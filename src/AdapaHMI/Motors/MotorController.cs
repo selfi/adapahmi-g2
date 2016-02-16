@@ -24,6 +24,7 @@ namespace AdapaHMI.Motors
         private volatile MovementController movementController = new MovementController(0);
         private volatile List<Motor> motors;
         private volatile List<MotorErrorListItem> motorErrorsList;
+        private Object motorErrorsListLock = new Object();
 
         private volatile bool stopMovement = false;
 
@@ -157,11 +158,14 @@ namespace AdapaHMI.Motors
                 }
             }
         }
-        public ReadOnlyCollection<MotorErrorListItem> MotorErrorsList
+        public MotorErrorListItem[] MotorErrorsList
         {
             get
             {
-                return motorErrorsList.AsReadOnly();
+                lock (motorErrorsListLock)
+                {
+                    return motorErrorsList.ToArray();
+                }
             }
         }
         public bool SafetyStopEngaged
@@ -861,6 +865,7 @@ namespace AdapaHMI.Motors
                 {
                     try
                     {
+                        Debug.Assert(!idleMonitorThreadRunning);
                         CommandResult result = motors[i].ReadRegister(bus, register, out registerValues[i]);
                         if (result != CommandResult.CommandSuccessful)
                         {
@@ -886,11 +891,18 @@ namespace AdapaHMI.Motors
         public bool MotorHasError(int motorIndex, MotorError error)
         {
             MotorErrorListItem item = new MotorErrorListItem(motorIndex + 1, error);
-            return motorErrorsList.Contains(item);
+            lock (motorErrorsListLock)
+            {
+                return motorErrorsList.Contains(item);
+            }
         }
         public bool MotorsHaveError(MotorError error)
         {
-            MotorErrorListItem[] errorItems = motorErrorsList.ToArray();
+            MotorErrorListItem[] errorItems;
+            lock (motorErrorsListLock)
+            {
+                errorItems = motorErrorsList.ToArray();
+            }
             foreach (MotorErrorListItem errorItem in errorItems)
             {
                 if (errorItem.Error == error)
@@ -1529,9 +1541,17 @@ namespace AdapaHMI.Motors
         private bool AddMotorError(int motorIndex, MotorError error)
         {
             MotorErrorListItem item = new MotorErrorListItem(motorIndex + 1, error);
-            if (!motorErrorsList.Contains(item))
+            bool newError = false;
+            lock (motorErrorsListLock)
             {
-                motorErrorsList.Add(item);
+                if (!motorErrorsList.Contains(item))
+                {
+                    motorErrorsList.Add(item);
+                    newError = true;
+                }
+            }
+            if (newError)
+            {
                 OnPropertyChanged("MotorErrorsList");
                 HasErrors = true;
                 return true;
@@ -1541,10 +1561,17 @@ namespace AdapaHMI.Motors
         private bool RemoveMotorError(int motorIndex, MotorError error)
         {
             MotorErrorListItem item = new MotorErrorListItem(motorIndex + 1, error);
-            int listIndex = motorErrorsList.IndexOf(item);
+            int listIndex;
+            lock (motorErrorsListLock)
+            {
+                listIndex = motorErrorsList.IndexOf(item);
+                if (listIndex != -1)
+                {
+                    motorErrorsList.RemoveAt(listIndex);
+                }
+            }
             if (listIndex != -1)
             {
-                motorErrorsList.RemoveAt(listIndex);
                 OnPropertyChanged("MotorErrorsList");
                 UpdateHasErrors();
                 return true;
@@ -1554,19 +1581,32 @@ namespace AdapaHMI.Motors
         private void RemoveAllErrors(int motorIndex)
         {
             int address = motorIndex + 1;
-            for (int i = motorErrorsList.Count - 1; i >= 0; i--)
+            bool removedAnyErrors = false;
+            lock (motorErrorsListLock)
             {
-                if (motorErrorsList[i].Address == address)
+                for (int i = motorErrorsList.Count - 1; i >= 0; i--)
                 {
-                    motorErrorsList.RemoveAt(i);
-                    OnPropertyChanged("MotorErrorsList");
+                    if (motorErrorsList[i].Address == address)
+                    {
+                        motorErrorsList.RemoveAt(i);
+                        removedAnyErrors = true;
+                    }
                 }
+            }
+            if (removedAnyErrors)
+            {
+                OnPropertyChanged("MotorErrorsList");
             }
             UpdateHasErrors();
         }
         private void UpdateHasErrors()
         {
-            if (!MovementControllerResponding || motorErrorsList.Count != 0)
+            int errorCount = 0;
+            lock (motorErrorsListLock)
+            {
+                errorCount = motorErrorsList.Count;
+            }
+            if (!MovementControllerResponding || errorCount != 0)
             {
                 HasErrors = true;
             }
@@ -1577,9 +1617,12 @@ namespace AdapaHMI.Motors
         }
         private bool IsErrorPresent(MotorError error)
         {
-            for (int i = 0; i < motorErrorsList.Count; i++)
+            lock (motorErrorsListLock)
             {
-                if (motorErrorsList[i].Error == error) return true;
+                for (int i = 0; i < motorErrorsList.Count; i++)
+                {
+                    if (motorErrorsList[i].Error == error) return true;
+                }
             }
             return false;
         }
