@@ -529,35 +529,10 @@ namespace AdapaHMI
             int[] storedPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "positions.csv"));
             int[] storedEncoderPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
 
-            // Initialize motor controller
+            // Create motor controller
             MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
 
             MotorController.PropertyChanged += MotorController_PropertyChanged;
-
-            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
-            {
-                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly. Application will exit.");
-                messageBox.ShowDialog();
-                Application.Exit();
-            }
-            else
-            {
-                bool initialized = false;
-                if (storedPositions != null && storedEncoderPositions != null)
-                {
-                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
-                }
-                else
-                {
-                    initialized = MotorController.Initialize(false);
-                }
-                if (!initialized)
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected. Application will exit.");
-                    messageBox.ShowDialog();
-                    Application.Exit();
-                }
-            }
 
             // Add Projects page
             projectsPage = new Pages.ProjectsPage();
@@ -588,6 +563,32 @@ namespace AdapaHMI
             settingsPage.Dock = DockStyle.Fill;
             settingsPage.Visible = false;
             pagePanel.Controls.Add(settingsPage);
+
+            // Initialize motor controller
+            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
+            {
+                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly. Application will exit.");
+                messageBox.ShowDialog();
+                Application.Exit();
+            }
+            else
+            {
+                bool initialized = false;
+                if (storedPositions != null && storedEncoderPositions != null)
+                {
+                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
+                }
+                else
+                {
+                    initialized = MotorController.Initialize(false);
+                }
+                if (!initialized)
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected. Application will exit.");
+                    messageBox.ShowDialog();
+                    Application.Exit();
+                }
+            }
         }
 
         private void MainForm_FormClosed(object sender, FormClosedEventArgs e)

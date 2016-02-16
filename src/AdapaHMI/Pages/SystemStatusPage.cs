@@ -28,8 +28,6 @@ namespace AdapaHMI.Pages
         {
             InitializeComponent();
 
-            UpdateStatusControls();
-
             IninitalizeTemperatureSensorModule();
 
             Program.MainForm.MotorController.PropertyChanged += MotorController_PropertyChanged;
@@ -163,7 +161,15 @@ namespace AdapaHMI.Pages
             else
             {
                 drivePowerLabel.Visible = true;
-                drivePowerButton.Visible = true; 
+
+                if (Program.MainForm.MotorController.AtHome || Program.MainForm.MotorController.AtPosition)
+                {
+                    drivePowerButton.Visible = true;
+                }
+                else
+                {
+                    drivePowerButton.Visible = false;
+                }
 
                 if (Program.MainForm.MotorController.SafetyStopEngaged)
                 {
@@ -226,7 +232,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor encoder misalignment
-            if (!Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.EncoderMisalignment))
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.EncoderMisalignment))
             {
                 motorEncoderMisalignmentLabel.Visible = true;
             }
@@ -236,7 +242,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor driver over current
-            if (!Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.DriverOverCurrent))
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.DriverOverCurrent))
             {
                 motorDriverOverCurrentLabel.Visible = true;
             }
@@ -246,7 +252,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor over temperature
-            if (!Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.OverTemperature))
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.OverTemperature))
             {
                 motorOverTemperatureLabel.Visible = true;
             }
@@ -256,7 +262,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor driver fault
-            if (!Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.DriverFault))
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.DriverFault))
             {
                 motorDriverFault.Visible = true;
             }
@@ -410,13 +416,13 @@ namespace AdapaHMI.Pages
                 }
             }
 
-            string errorString = "Error\tMotors";
+            string errorString = "";
 
             for (int i = 0; i < motorErrorNames.Length; i++)
             {
                 if (motorErrorAddresses[i].Count != 0)
                 {
-                    errorString += motorErrorNames[i] + ":\t";
+                    errorString += motorErrorNames[i] + ": ";
                     errorString += motorErrorAdressRanges[i];
                     errorString += Environment.NewLine;
                 }
@@ -425,6 +431,7 @@ namespace AdapaHMI.Pages
             errorString.TrimEnd(Environment.NewLine.ToCharArray());
 
             TouchMessageBox messageBox = new TouchMessageBox(errorString);
+            messageBox.ShowDialog();
         }
 
         /// <summary>
