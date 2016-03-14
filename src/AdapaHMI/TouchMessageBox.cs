@@ -14,7 +14,7 @@ namespace AdapaHMI
     {
         Form backgroundForm;
 
-        public TouchMessageBox(string text, bool showOkButton = true)
+        public TouchMessageBox(string text)
         {
             InitializeComponent();
 
@@ -25,10 +25,6 @@ namespace AdapaHMI
             backgroundForm.Opacity = 0.5;
             backgroundForm.WindowState = FormWindowState.Maximized;
             backgroundForm.Show();
-            if (!showOkButton)
-            {
-                okButton.Visible = false;
-            }
 
             textLabel.Text = text;
             this.Height = textLabel.Height + okButton.Height + 24;
@@ -51,7 +47,7 @@ namespace AdapaHMI
             CloseDialog();
         }
 
-        public void CloseDialog()
+        private void CloseDialog()
         {
             this.FormClosing -= new System.Windows.Forms.FormClosingEventHandler(this.TouchMessageBox_FormClosing);
             if (Program.MainForm != null)

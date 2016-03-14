@@ -1,4 +1,5 @@
 ﻿using AdapaHMI.Motors;
+using Microsoft.Win32.SafeHandles;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,6 +9,7 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -348,7 +350,6 @@ namespace AdapaHMI
         // Storing positions
 
         private bool storePositionsNeeded = true;
-        private bool storePositionsHasFailed = false;
 
         private void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
         {
@@ -361,14 +362,7 @@ namespace AdapaHMI
                 {
                     if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
                     {
-                        TouchMessageBox storeMessageBox = new TouchMessageBox("Storing positions... Please do not turn off the mould.");
-                        storeMessageBox.Show();
                         storePositionsNeeded = !StorePositions();
-                        if (!storePositionsNeeded)
-                        {
-                            storePositionsHasFailed = false;
-                        }
-                        storeMessageBox.CloseDialog();
                     }
                 }
             }
@@ -378,38 +372,18 @@ namespace AdapaHMI
                 {
                     if (MotorController.AtHome || MotorController.AtPosition)
                     {
-                        TouchMessageBox storeMessageBox = new TouchMessageBox("Storing positions... Please do not turn off the mould.");
-                        storeMessageBox.Show();
-
                         storePositionsNeeded = true;
                         if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
                         {
                             storePositionsNeeded = !StorePositions();
-                            storeMessageBox.CloseDialog();
-                            if (storePositionsNeeded)
-                            {
-                                if (!storePositionsHasFailed)
-                                {
-                                    storePositionsHasFailed = true;
-                                    TouchMessageBox messageBox = new TouchMessageBox("Failed to store positions.");
-                                    messageBox.ShowDialog();
-                                }
-                            }
-                        }
-                        else
-                        {
-                            storeMessageBox.CloseDialog();
-                            if (!storePositionsHasFailed)
-                            {
-                                storePositionsHasFailed = true;
-                                TouchMessageBox messageBox = new TouchMessageBox("Failed to store positions.");
-                                messageBox.ShowDialog();
-                            }
                         }
                     }
                 }
             }
         }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool FlushFileBuffers(SafeFileHandle hFile);
 
         private bool StorePositions()
         {
@@ -441,54 +415,29 @@ namespace AdapaHMI
                     Directory.CreateDirectory(StoredPositionsPath);
                 }
 
-                int i = 0;
-                int j = 0;
-                if (File.Exists(Path.Combine(StoredPositionsPath, "positions.csv")))
+                string positionsPath = Path.Combine(StoredPositionsPath, "positions.csv");
+                string encoderPositionsPath = Path.Combine(StoredPositionsPath, "encoderpositions.csv");
+
+                if (File.Exists(positionsPath))
                 {
-                    i = 1;
-                    while (File.Exists(Path.Combine(StoredPositionsPath, "positions" + i + ".csv")))
-                    {
-                        ++i;
-                    }
-                    File.WriteAllText(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), positionsOutput);
+                    File.Delete(positionsPath);
                 }
-                else
+                File.WriteAllText(positionsPath, positionsOutput);
+                using (FileStream fileStrem = File.Open(positionsPath, FileMode.Open))
                 {
-                    File.WriteAllText(Path.Combine(StoredPositionsPath, "positions.csv"), positionsOutput);
-                }
-                if (File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions.csv")))
-                {
-                    j = 1;
-                    while (File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions" + j + ".csv")))
-                    {
-                        ++j;
-                    }
-                    File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions" + j + ".csv"), encoderPositionsOutput);
-                }
-                else
-                {
-                    File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions.csv"), encoderPositionsOutput);
+                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    Debug.Assert(result);
                 }
 
-                if (i > 0)
+                if (File.Exists(encoderPositionsPath))
                 {
-                    File.Delete(Path.Combine(StoredPositionsPath, "positions.csv"));
-                    for (int n = 1; n < i; n++)
-                    {
-                        File.Delete(Path.Combine(StoredPositionsPath, "positions" + n + ".csv"));
-                    }
-
-                    File.Move(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), Path.Combine(StoredPositionsPath, "positions.csv"));
+                    File.Delete(encoderPositionsPath);
                 }
-                if (j > 0)
+                File.WriteAllText(encoderPositionsPath, encoderPositionsOutput);
+                using (FileStream fileStrem = File.Open(encoderPositionsPath, FileMode.Open))
                 {
-                    File.Delete(Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
-                    for (int n = 1; n < j; n++)
-                    {
-                        File.Delete(Path.Combine(StoredPositionsPath, "encoderpositions" + n + ".csv"));
-                    }
-
-                    File.Move(Path.Combine(StoredPositionsPath, "encoderpositions" + j + ".csv"), Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
+                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    Debug.Assert(result);
                 }
             }
             catch
