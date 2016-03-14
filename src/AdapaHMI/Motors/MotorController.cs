@@ -843,6 +843,65 @@ namespace AdapaHMI.Motors
             return true;
         }
 
+        public bool GetMotorPositions(out int[] positions)
+        {
+            positions = new int[motors.Count];
+
+            if (!IsConnected ||
+                !IsInitialized ||
+                Moving ||
+                homeCalibrationMonitorThreadRunning ||
+                movementMonitorThreadRunning)
+            {
+                positions = null;
+                return false;
+            }
+
+            PauseIdleMonitorThread();
+            try
+            {
+                for (int i = 0; i < motors.Count; i++)
+                {
+                    Debug.Assert(!idleMonitorThreadRunning);
+                    positions[i] = motors[i].Position;
+                }
+            }
+            finally
+            {
+                ResumeIdleMonitorThread();
+            }
+            return true;
+        }
+        public bool GetMotorEncoderPositions(out int[] encoderPositions)
+        {
+            encoderPositions = new int[motors.Count];
+
+            if (!IsConnected ||
+                !IsInitialized ||
+                Moving ||
+                homeCalibrationMonitorThreadRunning ||
+                movementMonitorThreadRunning)
+            {
+                encoderPositions = null;
+                return false;
+            }
+
+            PauseIdleMonitorThread();
+            try
+            {
+                for (int i = 0; i < motors.Count; i++)
+                {
+                    Debug.Assert(!idleMonitorThreadRunning);
+                    encoderPositions[i] = motors[i].EncoderPosition;
+                }
+            }
+            finally
+            {
+                ResumeIdleMonitorThread();
+            }
+            return true;
+        }
+
         public bool ReadMotorRegister(Motor.Register register, out int[] registerValues)
         {
             registerValues = new int[motors.Count];
@@ -1350,7 +1409,7 @@ namespace AdapaHMI.Motors
                 if (prematureStop)
                 {
                     UInt32 maxTravel = 0;
-                    double completionRatio = 0;
+                    double completionRatio = 1;
                     bool[] motorHasReset = Enumerable.Repeat(false, motors.Count).ToArray();
                     for (int i = 0; i < motors.Count; i++)
                     {

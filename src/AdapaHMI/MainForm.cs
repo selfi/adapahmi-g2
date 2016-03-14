@@ -346,7 +346,6 @@ namespace AdapaHMI
             }
         }
 
-
         // Storing positions
 
         private bool storePositionsNeeded = true;
@@ -360,10 +359,7 @@ namespace AdapaHMI
             {
                 if (MotorController.AtHome || MotorController.AtPosition)
                 {
-                    if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
-                    {
-                        storePositionsNeeded = !StorePositions();
-                    }
+                    storePositionsNeeded = !StorePositions();
                 }
             }
             else
@@ -372,11 +368,7 @@ namespace AdapaHMI
                 {
                     if (MotorController.AtHome || MotorController.AtPosition)
                     {
-                        storePositionsNeeded = true;
-                        if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
-                        {
-                            storePositionsNeeded = !StorePositions();
-                        }
+                        storePositionsNeeded = !StorePositions();
                     }
                 }
             }
@@ -392,8 +384,8 @@ namespace AdapaHMI
             int[] positions;
             int[] encoderPositions;
 
-            if (!MotorController.ReadMotorRegister(Motor.Register.Position, out positions)) return false;
-            if (!MotorController.ReadMotorRegister(Motor.Register.EncoderPosition, out encoderPositions)) return false;
+            if (!MotorController.GetMotorPositions(out positions)) return false;
+            if (!MotorController.GetMotorEncoderPositions(out encoderPositions)) return false;
 
             string positionsOutput = "";
             string encoderPositionsOutput = "";
