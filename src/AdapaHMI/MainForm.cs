@@ -348,6 +348,7 @@ namespace AdapaHMI
         // Storing positions
 
         private bool storePositionsNeeded = true;
+        private bool storePositionsHasFailed = false;
 
         private void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
         {
@@ -360,7 +361,14 @@ namespace AdapaHMI
                 {
                     if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
                     {
+                        TouchMessageBox storeMessageBox = new TouchMessageBox("Storing positions... Please do not turn off the mould.");
+                        storeMessageBox.Show();
                         storePositionsNeeded = !StorePositions();
+                        if (!storePositionsNeeded)
+                        {
+                            storePositionsHasFailed = false;
+                        }
+                        storeMessageBox.CloseDialog();
                     }
                 }
             }
@@ -370,10 +378,33 @@ namespace AdapaHMI
                 {
                     if (MotorController.AtHome || MotorController.AtPosition)
                     {
+                        TouchMessageBox storeMessageBox = new TouchMessageBox("Storing positions... Please do not turn off the mould.");
+                        storeMessageBox.Show();
+
                         storePositionsNeeded = true;
                         if (!MotorController.MotorsHaveError(MotorController.MotorError.NotResponding))
                         {
                             storePositionsNeeded = !StorePositions();
+                            storeMessageBox.CloseDialog();
+                            if (storePositionsNeeded)
+                            {
+                                if (!storePositionsHasFailed)
+                                {
+                                    storePositionsHasFailed = true;
+                                    TouchMessageBox messageBox = new TouchMessageBox("Failed to store positions.");
+                                    messageBox.ShowDialog();
+                                }
+                            }
+                        }
+                        else
+                        {
+                            storeMessageBox.CloseDialog();
+                            if (!storePositionsHasFailed)
+                            {
+                                storePositionsHasFailed = true;
+                                TouchMessageBox messageBox = new TouchMessageBox("Failed to store positions.");
+                                messageBox.ShowDialog();
+                            }
                         }
                     }
                 }
