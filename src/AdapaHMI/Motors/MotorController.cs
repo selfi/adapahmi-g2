@@ -1351,22 +1351,33 @@ namespace AdapaHMI.Motors
                 {
                     UInt32 maxTravel = 0;
                     double completionRatio = 0;
+                    bool[] motorHasReset = Enumerable.Repeat(false, motors.Count).ToArray();
                     for (int i = 0; i < motors.Count; i++)
                     {
                         try
                         {
-                            result = motors[i].UpdateEncoderPosition(bus);
+                            int replyValue;
+                            result = motors[i].ReadRegister(bus, Motor.Register.TargetPosition, out replyValue);
                             Debug.Assert(result == CommandResult.CommandSuccessful);
-                            int oldPosition = motors[i].Position;
-                            result = motors[i].UpdatePosition(bus);
-                            Debug.Assert(result == CommandResult.CommandSuccessful);
-
-                            UInt32 travel = (UInt32)Math.Abs((long)motors[i].Position - (long)oldPosition);
-                            UInt32 targetTravel = (UInt32)Math.Abs((long)positions[i] - (long)oldPosition);
-                            if (travel > maxTravel)
+                            if (replyValue == positions[i] + HomePosition) // If motor has not reset
                             {
-                                maxTravel = travel;
-                                completionRatio = (double)(travel) / (double)(targetTravel);
+                                result = motors[i].UpdateEncoderPosition(bus);
+                                Debug.Assert(result == CommandResult.CommandSuccessful);
+                                int oldPosition = motors[i].Position;
+                                result = motors[i].UpdatePosition(bus);
+                                Debug.Assert(result == CommandResult.CommandSuccessful);
+
+                                UInt32 travel = (UInt32)Math.Abs((long)motors[i].Position - (long)oldPosition);
+                                UInt32 targetTravel = (UInt32)Math.Abs((long)(positions[i] + HomePosition) - (long)oldPosition);
+                                if (travel > maxTravel)
+                                {
+                                    maxTravel = travel;
+                                    completionRatio = (double)(travel) / (double)(targetTravel);
+                                }
+                            }
+                            else
+                            {
+                                motorHasReset[i] = true;
                             }
                         }
                         catch (TimeoutException)
@@ -1377,9 +1388,9 @@ namespace AdapaHMI.Motors
 
                     for (int i = 0; i < motors.Count; i++)
                     {
-                        if (MotorHasError(i, MotorError.NotResponding))
+                        if (MotorHasError(i, MotorError.NotResponding) || motorHasReset[i])
                         {
-                            motors[i].Position = (Int32)Math.Round(((long)positions[i] - (long)motors[i].Position) * completionRatio) + motors[i].Position;
+                            motors[i].Position = (Int32)Math.Round(((long)(positions[i] + HomePosition) - (long)motors[i].Position) * completionRatio) + motors[i].Position;
                             motors[i].EncoderPosition = motors[i].Position;
                         }
                     }
