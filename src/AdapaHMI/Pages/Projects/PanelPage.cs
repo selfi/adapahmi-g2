@@ -16,7 +16,7 @@ namespace AdapaHMI.Pages.Projects
     public partial class PanelPage : UserControl
     {
         private PanelSelectPage panelSelectPage;
-        private OnScreenKeyboard osk;
+        //private OnScreenKeyboard osk;
 
         private string selectedProjection = "";
         private string SelectedProjection
@@ -376,7 +376,7 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
-        private void minutesInputTextBox_Click(object sender, EventArgs e)
+        /*private void minutesInputTextBox_Click(object sender, EventArgs e)
         {
             osk = new OnScreenKeyboard();
             do
@@ -387,14 +387,14 @@ namespace AdapaHMI.Pages.Projects
 
             minutesInputTextBox.SelectAll();
             minutesInputTextBox.Focus();
-        }
+        }*/
 
         private void minutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == '\r')
             {
                 e.Handled = true;
-                osk.Kill();
+                //osk.Kill();
                 this.ActiveControl = null;
             }
             else if (!char.IsDigit(e.KeyChar))
@@ -415,7 +415,7 @@ namespace AdapaHMI.Pages.Projects
             UpdateShapingSpeedAndTime();
         }
 
-        private void secondsInputTextBox_Click(object sender, EventArgs e)
+        /*private void secondsInputTextBox_Click(object sender, EventArgs e)
         {
             osk = new OnScreenKeyboard();
             do
@@ -426,14 +426,14 @@ namespace AdapaHMI.Pages.Projects
 
             secondsInputTextBox.SelectAll();
             secondsInputTextBox.Focus();
-        }
+        }*/
 
         private void secondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == '\r')
             {
                 e.Handled = true;
-                osk.Kill();
+                //osk.Kill();
                 this.ActiveControl = null;
             }
             else if (!char.IsDigit(e.KeyChar))
