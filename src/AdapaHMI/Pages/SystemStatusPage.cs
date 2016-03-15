@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using System.Globalization;
+using System.Threading;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages
 {
@@ -18,13 +20,95 @@ namespace AdapaHMI.Pages
         private Color warningColor = Color.Gold;
         private Color okColor = Color.FromArgb(122, 201, 67);
 
+        private TemperatureSensorModule temperatureSensorModule;
+        private Label[] temperatureLabels;
+        private System.Timers.Timer readTemperatureTimer;
+
         public SystemStatusPage()
         {
             InitializeComponent();
 
-            UpdateStatusControls();
+            IninitalizeTemperatureSensorModule();
 
             Program.MainForm.MotorController.PropertyChanged += MotorController_PropertyChanged;
+        }
+
+        void IninitalizeTemperatureSensorModule()
+        {
+            if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
+            {
+                temperatureSensorModule = new TemperatureSensorModule(Properties.Settings.Default.TemperatureSensorModuleComPortNumber, Properties.Settings.Default.TemperatureSensorCount);
+
+                temperatureLabels = new Label[Properties.Settings.Default.TemperatureSensorCount];
+                readTemperatureTimer = new System.Timers.Timer();
+
+                for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
+                {
+                    temperatureLabels[i] = new Label();
+                    temperatureLabels[i].Size = new Size(200, 44);
+                    temperatureLabels[i].Location = new Point(812, 55 + i * 56);
+                    temperatureLabels[i].TextAlign = ContentAlignment.MiddleCenter;
+                    temperatureLabels[i].Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+                    temperatureLabels[i].ForeColor = Color.White;
+
+                    temperatureLabels[i].BackColor = errorColor;
+                    temperatureLabels[i].Text = "-";
+
+                    this.Controls.Add(temperatureLabels[i]);
+                }
+
+                readTemperatureTimer.Elapsed += readTemperatureTimer_Elapsed;
+                readTemperatureTimer.Interval = 500;
+
+                Thread temperatureSensorModuleInitThread = new Thread(() => {
+                    if (temperatureSensorModule.Connect())
+                    {
+                        readTemperatureTimer.Enabled = true;
+                    }
+                });
+
+                temperatureSensorModuleInitThread.Start();
+            }
+        }
+
+        void readTemperatureTimer_Elapsed(object sender, EventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => readTemperatureTimer_Elapsed(sender, e)));
+                return;
+            }
+
+            for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
+            {
+                float temperature;
+                if (temperatureSensorModule.GetTemperature(i, out temperature))
+                {
+                    UpdateTemperatureLabel(i, temperature);
+                }
+                else
+                {
+                    temperatureLabels[i].BackColor = errorColor;
+                    temperatureLabels[i].Text = "-";
+                }
+            }
+        }
+
+        void UpdateTemperatureLabel(int index, float temperature)
+        {
+            if (temperature > Properties.Settings.Default.TemperatureSensorErrorLevel)
+            {
+                temperatureLabels[index].BackColor = errorColor;
+            }
+            else if (temperature > Properties.Settings.Default.TemperatureSensorWarningLevel)
+            {
+                temperatureLabels[index].BackColor = warningColor;
+            }
+            else
+            {
+                temperatureLabels[index].BackColor = okColor;
+            }
+            temperatureLabels[index].Text = temperature.ToString("F1") + " °C";
         }
 
         void MotorController_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -40,134 +124,199 @@ namespace AdapaHMI.Pages
 
         private void UpdateStatusControls()
         {
-            if (!Program.MainForm.MotorController.IsConnected)
+            // Home calibration needed
+            if (Program.MainForm.MotorController.HomeCalibrationNeeded)
             {
-                connectedLabel.Text = "Disconnected";
-                connectedLabel.BackColor = errorColor;
-
-                initializedLabel.Visible = false;
-                errorsLabel.Visible = false;
-                safetyStopEngagedLabel.Visible = false;
-                safetyStopButton.Visible = false;
-                homeCalibrationNeededLabel.Visible = false;
-                calibrateHomePositionButton.Visible = false;
+                homeCalibrationNeededLabel.Text = "Home Calibration Needed";
+                homeCalibrationNeededLabel.BackColor = warningColor;
             }
             else
             {
-                connectedLabel.Text = "Connected";
-                connectedLabel.BackColor = okColor;
+                homeCalibrationNeededLabel.Text = "Home Calibration OK";
+                homeCalibrationNeededLabel.BackColor = okColor;
+            }
 
-                initializedLabel.Visible = true;
-                errorsLabel.Visible = true;
-
-                if (!Program.MainForm.MotorController.IsInitialized)
+            bool makeCalibrationButtonVisible = !Program.MainForm.MotorController.HasErrors &
+                !Program.MainForm.MotorController.SafetyStopEngaged &
+                (Program.MainForm.MotorController.AtHome || Program.MainForm.MotorController.AtPosition);
+            calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
+            if (makeCalibrationButtonVisible)
+            {
+                if (Program.MainForm.MotorController.AtPosition)
                 {
-                    initializedLabel.Text = "Not Initialized";
-                    initializedLabel.BackColor = errorColor;
-
-                    homeCalibrationNeededLabel.Visible = false;
-                    calibrateHomePositionButton.Visible = false;
+                    calibrateHomePositionButton.Text = "Home";
                 }
                 else
                 {
-                    initializedLabel.Text = "Initialized";
-                    initializedLabel.BackColor = okColor;
-
-                    homeCalibrationNeededLabel.Visible = true;
-                    if (Program.MainForm.MotorController.HomeCalibrationNeeded)
-                    {
-                        homeCalibrationNeededLabel.Text = "Home Calibration Needed";
-                        homeCalibrationNeededLabel.BackColor = warningColor;
-                    }
-                    else
-                    {
-                        homeCalibrationNeededLabel.Text = "Home Calibration OK";
-                        homeCalibrationNeededLabel.BackColor = okColor;
-                    }
-
-                    calibrateHomePositionButton.Visible = !Program.MainForm.MotorController.HasErrors &
-                        !Program.MainForm.MotorController.SafetyStopEngaged &
-                        Program.MainForm.MotorController.AtHome;
+                    calibrateHomePositionButton.Text = "Calibrate Home Position";
                 }
+            }
 
-                if (!Program.MainForm.MotorController.HasErrors)
+            // Drive power
+            if (!Program.MainForm.MotorController.MovementControllerResponding)
+            {
+                drivePowerLabel.Visible = false;
+                drivePowerButton.Visible = false;
+            }
+            else
+            {
+                drivePowerLabel.Visible = true;
+
+                if (Program.MainForm.MotorController.AtHome || Program.MainForm.MotorController.AtPosition)
                 {
-                    errorsLabel.Text = "No Errors";
-                    errorsLabel.BackColor = okColor;
+                    drivePowerButton.Visible = true;
                 }
                 else
                 {
-                    errorsLabel.Text = "Errors";
-                    errorsLabel.BackColor = errorColor;
+                    drivePowerButton.Visible = false;
                 }
 
-                if (!Program.MainForm.MotorController.MovementControllerResponding)
+                if (Program.MainForm.MotorController.SafetyStopEngaged)
                 {
-                    safetyStopEngagedLabel.Visible = false;
-                    safetyStopButton.Visible = false;
+                    drivePowerLabel.Text = "Drive Power Off";
+                    drivePowerLabel.BackColor = errorColor;
+                    drivePowerButton.Text = "Turn Drive Power On";
                 }
                 else
                 {
-                    safetyStopEngagedLabel.Visible = true;
-                    safetyStopButton.Visible = Program.MainForm.MotorController.IsIdle;
-                    
-
-                    if (Program.MainForm.MotorController.SafetyStopEngaged)
-                    {
-                        safetyStopEngagedLabel.Text = "Safety Stop Engaged";
-                        safetyStopEngagedLabel.BackColor = errorColor;
-                        safetyStopButton.Text = "Disengage Safety Stop";
-                    }
-                    else
-                    {
-                        safetyStopEngagedLabel.Text = "Safety Stop Disengaged";
-                        safetyStopEngagedLabel.BackColor = okColor;
-                        safetyStopButton.Text = "Engage Safety Stop";
-                    }
-                   
+                    drivePowerLabel.Text = "Drive Power On";
+                    drivePowerLabel.BackColor = okColor;
+                    drivePowerButton.Text = "Turn Drive Power Off";
                 }
+            }
+
+            // Errors
+            if (!Program.MainForm.MotorController.HasErrors)
+            {
+                errorsLabel.Text = "No Errors";
+                errorsLabel.BackColor = okColor;
+
+                errorsInfoButton.Visible = false;
+            }
+            else
+            {
+                errorsLabel.Text = "Errors";
+                errorsLabel.BackColor = errorColor;
+
+                errorsInfoButton.Visible = true;
+            }
+
+            // Drive power loss
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.PowerFailure))
+            {
+                motorDrivePowerLossLabel.Visible = true;
+            }
+            else
+            {
+                motorDrivePowerLossLabel.Visible = false;
+            }
+
+            // Motor not responding
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.NotResponding))
+            {
+                motorNotRespondingLabel.Visible = true;
+            }
+            else
+            {
+                motorNotRespondingLabel.Visible = false;
+            }
+
+            // Movement controller not responding
+            if (!Program.MainForm.MotorController.MovementControllerResponding)
+            {
+                movementControllerNotRespondingLabel.Visible = true;
+            }
+            else
+            {
+                movementControllerNotRespondingLabel.Visible = false;
+            }
+
+            // Motor encoder misalignment
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.EncoderMisalignment))
+            {
+                motorEncoderMisalignmentLabel.Visible = true;
+            }
+            else
+            {
+                motorEncoderMisalignmentLabel.Visible = false;
+            }
+
+            // Motor driver over current
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.DriverOverCurrent))
+            {
+                motorDriverOverCurrentLabel.Visible = true;
+            }
+            else
+            {
+                motorDriverOverCurrentLabel.Visible = false;
+            }
+
+            // Motor over temperature
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.OverTemperature))
+            {
+                motorOverTemperatureLabel.Visible = true;
+            }
+            else
+            {
+                motorOverTemperatureLabel.Visible = false;
+            }
+
+            // Motor driver fault
+            if (Program.MainForm.MotorController.MotorsHaveError(Motors.MotorController.MotorError.DriverFault))
+            {
+                motorDriverFault.Visible = true;
+            }
+            else
+            {
+                motorDriverFault.Visible = false;
             }
         }
 
         private void calibrateHomePositionButton_Click(object sender, EventArgs e)
         {
-            TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Start home calibration", "Are you sure you want to start home calibration?");
-            confirmShapingDialog.ShowDialog();
-            if (confirmShapingDialog.DialogResult == DialogResult.OK)
+            if (Program.MainForm.MotorController.AtPosition)
             {
-
-                int[] offsets;
-
-                // Load offsets
-                if (!LoadHomeOffsets(out offsets))
+                TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Move to home", "Are you sure you want to move to home?");
+                confirmShapingDialog.ShowDialog();
+                if (confirmShapingDialog.DialogResult == DialogResult.OK)
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to open home offsets file.");
-                    messageBox.ShowDialog();
-                    return;
+                    Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), Properties.Settings.Default.ShapingMaxSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
                 }
-
-                if (Program.MainForm.MotorController.IsConnected & Program.MainForm.MotorController.IsInitialized & !Program.MainForm.MotorController.HasErrors)
+            }
+            else if (Program.MainForm.MotorController.AtHome)
+            {
+                TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Start home calibration", "Are you sure you want to start home calibration?");
+                confirmShapingDialog.ShowDialog();
+                if (confirmShapingDialog.DialogResult == DialogResult.OK)
                 {
-                    Program.MainForm.DeleteStoredPositions();
-                }
+                    int[] offsets;
 
-                // Start calibration
-                if (Program.MainForm.MotorController.StartHomeCalibration(offsets,
-                    Properties.Settings.Default.HomeCalibrationSpeed,
-                    Properties.Settings.Default.HomeCalibrationReturnSpeed,
-                    Properties.Settings.Default.HomeCalibrationAcceleration,
-                    Properties.Settings.Default.ShapingAcceleration,
-                    Properties.Settings.Default.HomeCalibrationCurrent,
-                    Properties.Settings.Default.ShapingCurrent,
-                    Properties.Settings.Default.HomeCalibrationMaxFollowError,
-                    Properties.Settings.Default.ShapingMaxFollowError))
-                {
-                    Program.MainForm.EnableMenu(false);
-                    while (!Program.MainForm.MotorController.IsIdle)
+                    // Load offsets
+                    if (!LoadHomeOffsets(out offsets))
                     {
-                        Application.DoEvents();
+                        TouchMessageBox messageBox = new TouchMessageBox("Failed to open home offsets file.");
+                        messageBox.ShowDialog();
+                        return;
                     }
-                    Program.MainForm.EnableMenu(true);
+
+                    // Start calibration
+                    if (Program.MainForm.MotorController.StartHomeCalibration(offsets,
+                        Properties.Settings.Default.HomeCalibrationSpeed,
+                        Properties.Settings.Default.HomeCalibrationReturnSpeed,
+                        Properties.Settings.Default.HomeCalibrationAcceleration,
+                        Properties.Settings.Default.ShapingAcceleration,
+                        Properties.Settings.Default.HomeCalibrationCurrent,
+                        Properties.Settings.Default.ShapingCurrent,
+                        Properties.Settings.Default.HomeCalibrationMaxFollowError,
+                        Properties.Settings.Default.ShapingMaxFollowError))
+                    {
+                        Program.MainForm.EnableMenu(false);
+                        while (!Program.MainForm.MotorController.IsIdle)
+                        {
+                            Application.DoEvents();
+                        }
+                        Program.MainForm.EnableMenu(true);
+                    }
                 }
             }
         }
@@ -211,9 +360,108 @@ namespace AdapaHMI.Pages
             }
         }
 
-        private void safetyStopButton_Click(object sender, EventArgs e)
+        private void drivePowerButton_Click(object sender, EventArgs e)
         {
             Program.MainForm.MotorController.EngageSafetyStop(!Program.MainForm.MotorController.SafetyStopEngaged);
+        }
+
+        private void errorsInfoButton_Click(object sender, EventArgs e)
+        {
+            Motors.MotorController.MotorErrorListItem[] errorItems = Program.MainForm.MotorController.MotorErrorsList;
+            if (errorItems.Length == 0) return;
+
+            string[] motorErrorNames = Enum.GetNames(typeof(Motors.MotorController.MotorError));
+            Motors.MotorController.MotorError[] motorErrorValues = Enum.GetValues(typeof(Motors.MotorController.MotorError)).Cast<Motors.MotorController.MotorError>().ToArray();
+            List<int>[] motorErrorAddresses = new List<int>[motorErrorNames.Length];
+            for (int i = 0; i < motorErrorAddresses.Length; i++)
+            {
+                motorErrorAddresses[i] = new List<int>();
+            }
+
+            foreach (Motors.MotorController.MotorErrorListItem errorItem in errorItems)
+            {
+                int index = Array.IndexOf(motorErrorValues, errorItem.Error);
+                Debug.Assert(index != -1);
+                motorErrorAddresses[index].Add(errorItem.Address);
+            }
+
+            string[] motorErrorAdressRanges = new string[motorErrorNames.Length];
+
+            for (int i = 0; i < motorErrorAddresses.Length; i++)
+            {
+                motorErrorAdressRanges[i] = "";
+                motorErrorAddresses[i].Sort();
+
+                Tuple<int, int>[] addressRanges = RangeFromNumbers(motorErrorAddresses[i]).ToArray();
+
+                for (int j = 0; j < addressRanges.Length; j++)
+                {
+                    if (addressRanges[j].Item1 == addressRanges[j].Item2)
+                    {
+                        motorErrorAdressRanges[i] += addressRanges[j].Item1.ToString();
+                    }
+                    else
+                    {
+                        motorErrorAdressRanges[i] += addressRanges[j].Item1.ToString() + "-" + addressRanges[j].Item2.ToString();
+                    }
+
+                    if (j == addressRanges.Length - 1)
+                    {
+                        motorErrorAdressRanges[i] += ".";
+                    }
+                    else
+                    {
+                        motorErrorAdressRanges[i] += ", ";
+                    }
+                }
+            }
+
+            string errorString = "";
+
+            for (int i = 0; i < motorErrorNames.Length; i++)
+            {
+                if (motorErrorAddresses[i].Count != 0)
+                {
+                    errorString += motorErrorNames[i] + ": ";
+                    errorString += motorErrorAdressRanges[i];
+                    errorString += Environment.NewLine;
+                }
+            }
+
+            errorString.TrimEnd(Environment.NewLine.ToCharArray());
+
+            TouchMessageBox messageBox = new TouchMessageBox(errorString);
+            messageBox.ShowDialog();
+        }
+
+        /// <summary>
+        /// e.g. 1,3,5,6,7,8,9,10,12
+        /// becomes
+        /// (1,1),(3,3),(5,10),(12,12)
+        /// </summary>
+        private static IEnumerable<Tuple<int, int>> RangeFromNumbers(IEnumerable<int> numberList)
+        {
+            Tuple<int, int> currentRange = null;
+            foreach (var num in numberList)
+            {
+                if (currentRange == null)
+                {
+                    currentRange = Tuple.Create(num, num);
+                }
+                else if (currentRange.Item2 == num - 1)
+                {
+                    currentRange = Tuple.Create(currentRange.Item1, num);
+                }
+                else
+                {
+                    yield return currentRange;
+                    currentRange = Tuple.Create(num, num);
+                }
+            }
+            if (currentRange != null)
+            {
+                yield return currentRange;
+            }
         }
     }
 }

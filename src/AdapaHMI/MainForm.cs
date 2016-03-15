@@ -1,4 +1,5 @@
 ﻿using AdapaHMI.Motors;
+using Microsoft.Win32.SafeHandles;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,6 +9,7 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -36,29 +38,11 @@ namespace AdapaHMI
             }
         }
 
-        private bool motorPositionsStored = false;
-        private bool MotorPositionsStored
-        {
-            get
-            {
-                return motorPositionsStored;
-            }
-            set
-            {
-                motorPositionsStored = value;
-            }
-        }
-
         public MainForm()
         {
             InitializeComponent();
 
-            StoredPositionsPath = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), Properties.Settings.Default.StoredPositionsFolder);
-
             MotorErrors = new List<Motors.MotorController.MotorError>();
-
-            MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
-            MotorController.PropertyChanged += MotorController_PropertyChanged;
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -140,7 +124,7 @@ namespace AdapaHMI
                 return;
             }
 
-            CheckForPowerFailure(e);
+            UpdateStorePositionsNeeded(e);
 
             if (!MotorController.IsConnected || !MotorController.IsInitialized || MotorController.HasErrors || !MotorController.MovementControllerResponding || MotorController.SafetyStopEngaged)
             {
@@ -248,21 +232,57 @@ namespace AdapaHMI
                             }
                         }
 
-                        // MotorFault
-                        if (MotorController.MotorsHaveError(MotorController.MotorError.MotorFault))
+                        // Driver fault
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.DriverFault))
                         {
-                            if (!MotorErrors.Contains(MotorController.MotorError.MotorFault))
+                            if (!MotorErrors.Contains(MotorController.MotorError.DriverFault))
                             {
-                                MotorErrors.Add(MotorController.MotorError.MotorFault);
-                                Trace.TraceError("One or more motors have experienced a motor fault.");
+                                MotorErrors.Add(MotorController.MotorError.DriverFault);
+                                Trace.TraceError("One or more motors have experienced a driver fault.");
                             }
                         }
                         else
                         {
-                            if (MotorErrors.Contains(MotorController.MotorError.MotorFault))
+                            if (MotorErrors.Contains(MotorController.MotorError.DriverFault))
                             {
-                                MotorErrors.Remove(MotorController.MotorError.MotorFault);
-                                Trace.TraceInformation("Motor fault cleared.");
+                                MotorErrors.Remove(MotorController.MotorError.DriverFault);
+                                Trace.TraceInformation("Driver fault cleared.");
+                            }
+                        }
+
+                        // Driver overcurrent
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.DriverOverCurrent))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.DriverOverCurrent))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.DriverOverCurrent);
+                                Trace.TraceError("One or more motor drivers present an overcurrent error.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.DriverOverCurrent))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.DriverOverCurrent);
+                                Trace.TraceInformation("Overcurrent error cleared.");
+                            }
+                        }
+
+                        // Encoder misalignment
+                        if (MotorController.MotorsHaveError(MotorController.MotorError.EncoderMisalignment))
+                        {
+                            if (!MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
+                            {
+                                MotorErrors.Add(MotorController.MotorError.EncoderMisalignment);
+                                Trace.TraceError("One or more motors have experienced an encoder misalignment error.");
+                            }
+                        }
+                        else
+                        {
+                            if (MotorErrors.Contains(MotorController.MotorError.EncoderMisalignment))
+                            {
+                                MotorErrors.Remove(MotorController.MotorError.EncoderMisalignment);
+                                Trace.TraceInformation("Encoder misalignment error cleared.");
                             }
                         }
                     }
@@ -326,65 +346,106 @@ namespace AdapaHMI
             }
         }
 
-        private void CheckForPowerFailure(PropertyChangedEventArgs e)
+        // Storing positions
+
+        public bool StorePositionsNeeded = true;
+
+        public void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == "HasErrors" && MotorController.HasErrors && !MotorPositionsStored && MotorController.AtPosition)
+            if (!MotorController.IsInitialized) return;
+            //while (!MotorController.IsIdle) ;
+
+            if (StorePositionsNeeded)
             {
-                if (MotorController.MotorsHaveError(MotorController.MotorError.PowerFailure))
+                if (MotorController.AtHome || MotorController.AtPosition)
                 {
-                    if (StorePositions())
+                    StorePositionsNeeded = !StorePositions(MotorController.AtHome);
+                }
+            }
+            else
+            {
+                if (e.PropertyName == "AtPosition" || e.PropertyName == "AtHome")
+                {
+                    if (MotorController.AtHome || MotorController.AtPosition)
                     {
-                        MotorPositionsStored = true;
+                        StorePositionsNeeded = !StorePositions(MotorController.AtHome);
                     }
                 }
             }
         }
 
-        private bool StorePositions()
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool FlushFileBuffers(SafeFileHandle hFile);
+
+        private bool StorePositions(bool isAtHome)
         {
             while (!MotorController.IsIdle) ;
 
             int[] positions;
             int[] encoderPositions;
 
-            if (MotorController.ReadMotorRegister(Motor.Register.Position, out positions))
+            if (!MotorController.GetMotorPositions(out positions)) return false;
+            if (!MotorController.GetMotorEncoderPositions(out encoderPositions)) return false;
+
+            string positionsOutput = "";
+            string encoderPositionsOutput = "";
+            foreach (int position in positions)
             {
-                if (MotorController.ReadMotorRegister(Motor.Register.EncoderPosition, out encoderPositions))
+                positionsOutput += position.ToString() + ",";
+            }
+            foreach (int encoderPosition in encoderPositions)
+            {
+                encoderPositionsOutput += encoderPosition.ToString() + ",";
+            }
+            positionsOutput = positionsOutput.Substring(0, positionsOutput.Length - 1);
+            encoderPositionsOutput = encoderPositionsOutput.Substring(0, encoderPositionsOutput.Length - 1);
+
+            try
+            {
+                if (!Directory.Exists(StoredPositionsPath))
                 {
-                    string positionsOutput = "";
-                    string encoderPositionsOutput = "";
-                    foreach (int position in positions)
+                    Directory.CreateDirectory(StoredPositionsPath);
+                }
+
+                if (isAtHome)
+                {
+                    string shapePositionsPath = Path.Combine(StoredPositionsPath, "shapePositions.csv");
+                    if (File.Exists(shapePositionsPath))
                     {
-                        positionsOutput += position.ToString() + ",";
+                        File.Delete(shapePositionsPath);
                     }
-                    foreach (int encoderPosition in encoderPositions)
-                    {
-                        encoderPositionsOutput += encoderPosition.ToString() + ",";
-                    }
-                    positionsOutput = positionsOutput.Substring(0, positionsOutput.Length - 1);
-                    encoderPositionsOutput = encoderPositionsOutput.Substring(0, encoderPositionsOutput.Length - 1);
-                    try
-                    {
-                        int i = 1;
-                        while (File.Exists(Path.Combine(StoredPositionsPath, "positions" + i + ".csv")) || File.Exists(Path.Combine(StoredPositionsPath, "encoderpositions" + i + ".csv")))
-                        {
-                            ++i;
-                        }
-                        if (!Directory.Exists(StoredPositionsPath))
-                        {
-                            Directory.CreateDirectory(StoredPositionsPath);
-                        }
-                        File.WriteAllText(Path.Combine(StoredPositionsPath, "positions" + i + ".csv"), positionsOutput);
-                        File.WriteAllText(Path.Combine(StoredPositionsPath, "encoderpositions" + i + ".csv"), encoderPositionsOutput);
-                    }
-                    catch
-                    {
-                        return false;
-                    }
-                    return true;
+                }
+
+                string positionsPath = Path.Combine(StoredPositionsPath, "positions.csv");
+                string encoderPositionsPath = Path.Combine(StoredPositionsPath, "encoderpositions.csv");
+
+                if (File.Exists(positionsPath))
+                {
+                    File.Delete(positionsPath);
+                }
+                File.WriteAllText(positionsPath, positionsOutput);
+                using (FileStream fileStream = File.Open(positionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
+                    Debug.Assert(result);
+                }
+
+                if (File.Exists(encoderPositionsPath))
+                {
+                    File.Delete(encoderPositionsPath);
+                }
+                File.WriteAllText(encoderPositionsPath, encoderPositionsOutput);
+                using (FileStream fileStream = File.Open(encoderPositionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
+                    Debug.Assert(result);
                 }
             }
-            return false;
+            catch
+            {
+                return false;
+            }
+            return true;
         }
 
         private static int[] ReadStoredPositions(string path)
@@ -399,6 +460,10 @@ namespace AdapaHMI
                 }
 
                 string[] positionsStringArray = positionsString.Split(',');
+                if (positionsStringArray == null || positionsStringArray.Length == 0)
+                {
+                    return null;
+                }
                 positions = new int[positionsStringArray.Length];
                 for (int i = 0; i < positions.Length; i++)
                 {
@@ -419,24 +484,6 @@ namespace AdapaHMI
             return positions;
         }
 
-        public void DeleteStoredPositions()
-        {
-            MotorPositionsStored = false;
-
-            try
-            {
-                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
-                if (storedPositionsDir.Exists)
-                {
-                    foreach (FileInfo file in storedPositionsDir.GetFiles())
-                    {
-                        file.Delete();
-                    }
-                }
-            }
-            catch { }
-        }
-
         public void EnableMenu(bool enable)
         {
             projectsButton.Enabled = enable;
@@ -448,63 +495,39 @@ namespace AdapaHMI
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-            // Load any stored positions
-            int[] storedPositions = null;
-            int[] storedEncoderPositions = null;
-            try
+            // Initialize GPIO
+            if (Properties.Settings.Default.GPIOAvailable)
             {
-                // Find the newest position and encoderposition file
-                DirectoryInfo storedPositionsDir = new DirectoryInfo(StoredPositionsPath);
-                if (storedPositionsDir.Exists)
+                if (!OutputPins.Initialize())
                 {
-                    FileInfo[] files = storedPositionsDir.GetFiles().OrderByDescending(p => p.LastWriteTime).ToArray();
-                    for (int i = 0; i < 2; ++i)
-                    {
-                        if (files[i].Name.StartsWith("positions"))
-                        {
-                            // Read positions
-                            storedPositions = ReadStoredPositions(files[i].FullName);
-                            if (storedPositions != null && storedPositions.Length != Properties.Settings.Default.MotorCount)
-                            {
-                                storedPositions = null;
-                            }
-                        }
-                        else if (files[i].Name.StartsWith("encoderpositions"))
-                        {
-                            // Read encoder positions
-                            storedEncoderPositions = ReadStoredPositions(files[i].FullName);
-                            if (storedEncoderPositions != null && storedEncoderPositions.Length != Properties.Settings.Default.MotorCount)
-                            {
-                                storedEncoderPositions = null;
-                            }
-                        }
-                    }
-                }
-            }
-            catch { }
-
-            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
-            {
-                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly.");
-                messageBox.ShowDialog();
-            }
-            else
-            {
-                bool initialized = false;
-                if (storedPositions != null && storedEncoderPositions != null)
-                {
-                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
-                }
-                else
-                {
-                    initialized = MotorController.Initialize(false);
-                }
-                if (!initialized)
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected.");
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize IO port. Application will exit.");
                     messageBox.ShowDialog();
+                    Application.Exit();
+                }
+                OutputPins.SetPin("Alarm", false);
+                OutputPins.SetPin("SystemPower", true);
+            }
+
+            // Load any stored positions
+            StoredPositionsPath = Path.Combine(Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName), Properties.Settings.Default.StoredPositionsFolder);
+
+            int[] storedPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "positions.csv"));
+            int[] storedEncoderPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
+
+            // Check if there is a shapePositions file we can use
+            if (storedPositions == null || storedEncoderPositions == null)
+            {
+                storedPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "shapePositions.csv"));
+                if (storedPositions != null)
+                {
+                    storedEncoderPositions = storedPositions.Clone() as int[];
                 }
             }
+
+            // Create motor controller
+            MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);
+
+            MotorController.PropertyChanged += MotorController_PropertyChanged;
 
             // Add Projects page
             projectsPage = new Pages.ProjectsPage();
@@ -535,6 +558,40 @@ namespace AdapaHMI
             settingsPage.Dock = DockStyle.Fill;
             settingsPage.Visible = false;
             pagePanel.Controls.Add(settingsPage);
+
+            // Initialize motor controller
+            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
+            {
+                TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly. Application will exit.");
+                messageBox.ShowDialog();
+                Application.Exit();
+            }
+            else
+            {
+                bool initialized = false;
+                if (storedPositions != null && storedEncoderPositions != null)
+                {
+                    initialized = MotorController.Initialize(storedPositions, storedEncoderPositions, false);
+                }
+                else
+                {
+                    initialized = MotorController.Initialize(false);
+                }
+                if (!initialized)
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Make sure all motors are connected. Application will exit.");
+                    messageBox.ShowDialog();
+                    Application.Exit();
+                }
+            }
+        }
+
+        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (Properties.Settings.Default.GPIOAvailable)
+            {
+                OutputPins.Deinitialize();
+            }
         }
     }
 }
