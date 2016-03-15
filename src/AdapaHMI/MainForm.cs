@@ -348,18 +348,18 @@ namespace AdapaHMI
 
         // Storing positions
 
-        private bool storePositionsNeeded = true;
+        public bool StorePositionsNeeded = true;
 
-        private void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
+        public void UpdateStorePositionsNeeded(PropertyChangedEventArgs e)
         {
             if (!MotorController.IsInitialized) return;
             //while (!MotorController.IsIdle) ;
 
-            if (storePositionsNeeded)
+            if (StorePositionsNeeded)
             {
                 if (MotorController.AtHome || MotorController.AtPosition)
                 {
-                    storePositionsNeeded = !StorePositions(MotorController.AtHome);
+                    StorePositionsNeeded = !StorePositions(MotorController.AtHome);
                 }
             }
             else
@@ -368,7 +368,7 @@ namespace AdapaHMI
                 {
                     if (MotorController.AtHome || MotorController.AtPosition)
                     {
-                        storePositionsNeeded = !StorePositions(MotorController.AtHome);
+                        StorePositionsNeeded = !StorePositions(MotorController.AtHome);
                     }
                 }
             }

@@ -665,7 +665,16 @@ namespace AdapaHMI.Pages.Projects
                 // Store shape positions
                 if (!StoreShapePositions())
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start");
+                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
+                    return;
+                }
+
+                // Delete any stored positions
+                if (!DeleteStoredPositions())
+                {
+                    Program.MainForm.StorePositionsNeeded = true;
+                    Program.MainForm.UpdateStorePositionsNeeded(new PropertyChangedEventArgs(""));
+                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
                     return;
                 }
 
@@ -704,6 +713,28 @@ namespace AdapaHMI.Pages.Projects
                 {
                     bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
                     Debug.Assert(result);
+                }
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool DeleteStoredPositions()
+        {
+            try
+            {
+                string positionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "positions.csv");
+                if (File.Exists(positionsPath))
+                {
+                    File.Delete(positionsPath);
+                }
+                string encoderPositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "encoderpositions.csv");
+                if (File.Exists(encoderPositionsPath))
+                {
+                    File.Delete(encoderPositionsPath);
                 }
             }
             catch
