@@ -359,7 +359,7 @@ namespace AdapaHMI
             {
                 if (MotorController.AtHome || MotorController.AtPosition)
                 {
-                    storePositionsNeeded = !StorePositions();
+                    storePositionsNeeded = !StorePositions(MotorController.AtHome);
                 }
             }
             else
@@ -368,7 +368,7 @@ namespace AdapaHMI
                 {
                     if (MotorController.AtHome || MotorController.AtPosition)
                     {
-                        storePositionsNeeded = !StorePositions();
+                        storePositionsNeeded = !StorePositions(MotorController.AtHome);
                     }
                 }
             }
@@ -377,7 +377,7 @@ namespace AdapaHMI
         [DllImport("kernel32.dll", SetLastError = true)]
         static extern bool FlushFileBuffers(SafeFileHandle hFile);
 
-        private bool StorePositions()
+        private bool StorePositions(bool isAtHome)
         {
             while (!MotorController.IsIdle) ;
 
@@ -405,6 +405,15 @@ namespace AdapaHMI
                 if (!Directory.Exists(StoredPositionsPath))
                 {
                     Directory.CreateDirectory(StoredPositionsPath);
+                }
+
+                if (isAtHome)
+                {
+                    string shapePositionsPath = Path.Combine(StoredPositionsPath, "shapePositions.csv");
+                    if (File.Exists(shapePositionsPath))
+                    {
+                        File.Delete(shapePositionsPath);
+                    }
                 }
 
                 string positionsPath = Path.Combine(StoredPositionsPath, "positions.csv");
@@ -500,6 +509,16 @@ namespace AdapaHMI
 
             int[] storedPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "positions.csv"));
             int[] storedEncoderPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "encoderpositions.csv"));
+
+            // Check if there is a shapePositions file we can use
+            if (storedPositions == null || storedEncoderPositions == null)
+            {
+                storedPositions = ReadStoredPositions(Path.Combine(StoredPositionsPath, "shapePositions.csv"));
+                if (storedPositions != null)
+                {
+                    storedEncoderPositions = storedPositions.Clone() as int[];
+                }
+            }
 
             // Create motor controller
             MotorController = new Motors.MotorController(Properties.Settings.Default.MotorCount);

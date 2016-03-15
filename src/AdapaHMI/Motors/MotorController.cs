@@ -1409,7 +1409,17 @@ namespace AdapaHMI.Motors
                 if (prematureStop)
                 {
                     UInt32 maxTravel = 0;
-                    double completionRatio = 1;
+                    bool targetIsHome = true;
+                    foreach (int position in positions)
+                    {
+                        if (position != 0)
+                        {
+                            targetIsHome = false;
+                        }
+                    }
+
+                    double completionRatio = targetIsHome ? 0 : 1;
+
                     bool[] motorHasReset = Enumerable.Repeat(false, motors.Count).ToArray();
                     for (int i = 0; i < motors.Count; i++)
                     {

@@ -10,6 +10,9 @@ using System.Windows.Forms;
 using System.IO;
 using System.Globalization;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
+using System.Runtime.InteropServices;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -659,8 +662,55 @@ namespace AdapaHMI.Pages.Projects
             confirmShapingDialog.ShowDialog();
             if (confirmShapingDialog.DialogResult == DialogResult.OK)
             {
+                // Store shape positions
+                if (!StoreShapePositions())
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start");
+                    return;
+                }
+
                 Program.MainForm.MotorController.StartMovement(motorPositions, (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
             }
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool FlushFileBuffers(SafeFileHandle hFile);
+
+        private bool StoreShapePositions()
+        {
+            string shapePositionsOutput = "";
+            foreach (int position in motorPositions)
+            {
+                shapePositionsOutput += (position + Motors.MotorController.HomePosition).ToString() + ",";
+            }
+
+            shapePositionsOutput = shapePositionsOutput.Substring(0, shapePositionsOutput.Length - 1);
+
+            try
+            {
+                if (!Directory.Exists(Program.MainForm.StoredPositionsPath))
+                {
+                    Directory.CreateDirectory(Program.MainForm.StoredPositionsPath);
+                }
+
+                string shapePositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "shapePositions.csv");
+
+                if (File.Exists(shapePositionsPath))
+                {
+                    File.Delete(shapePositionsPath);
+                }
+                File.WriteAllText(shapePositionsPath, shapePositionsOutput);
+                using (FileStream fileStrem = File.Open(shapePositionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    Debug.Assert(result);
+                }
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
         }
 
         private void homeButton_Click(object sender, EventArgs e)
