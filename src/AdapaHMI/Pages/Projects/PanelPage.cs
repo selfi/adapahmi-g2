@@ -10,13 +10,16 @@ using System.Windows.Forms;
 using System.IO;
 using System.Globalization;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
+using System.Runtime.InteropServices;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages.Projects
 {
     public partial class PanelPage : UserControl
     {
         private PanelSelectPage panelSelectPage;
-        private OnScreenKeyboard osk;
+        //private OnScreenKeyboard osk;
 
         private string selectedProjection = "";
         private string SelectedProjection
@@ -376,7 +379,7 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
-        private void minutesInputTextBox_Click(object sender, EventArgs e)
+        /*private void minutesInputTextBox_Click(object sender, EventArgs e)
         {
             osk = new OnScreenKeyboard();
             do
@@ -387,14 +390,14 @@ namespace AdapaHMI.Pages.Projects
 
             minutesInputTextBox.SelectAll();
             minutesInputTextBox.Focus();
-        }
+        }*/
 
         private void minutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == '\r')
             {
                 e.Handled = true;
-                osk.Kill();
+                //osk.Kill();
                 this.ActiveControl = null;
             }
             else if (!char.IsDigit(e.KeyChar))
@@ -415,7 +418,7 @@ namespace AdapaHMI.Pages.Projects
             UpdateShapingSpeedAndTime();
         }
 
-        private void secondsInputTextBox_Click(object sender, EventArgs e)
+        /*private void secondsInputTextBox_Click(object sender, EventArgs e)
         {
             osk = new OnScreenKeyboard();
             do
@@ -426,14 +429,14 @@ namespace AdapaHMI.Pages.Projects
 
             secondsInputTextBox.SelectAll();
             secondsInputTextBox.Focus();
-        }
+        }*/
 
         private void secondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == '\r')
             {
                 e.Handled = true;
-                osk.Kill();
+                //osk.Kill();
                 this.ActiveControl = null;
             }
             else if (!char.IsDigit(e.KeyChar))
@@ -659,8 +662,98 @@ namespace AdapaHMI.Pages.Projects
             confirmShapingDialog.ShowDialog();
             if (confirmShapingDialog.DialogResult == DialogResult.OK)
             {
+                // Store shape positions
+                if (!StoreShapePositions())
+                {
+                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
+                    return;
+                }
+
+                // Delete any stored positions
+                if (!DeleteStoredPositions())
+                {
+                    Program.MainForm.StorePositionsNeeded = true;
+                    Program.MainForm.UpdateStorePositionsNeeded(new PropertyChangedEventArgs(""));
+                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
+                    return;
+                }
+
                 Program.MainForm.MotorController.StartMovement(motorPositions, (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
             }
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool FlushFileBuffers(SafeFileHandle hFile);
+
+        private bool StoreShapePositions()
+        {
+            string shapePositionsOutput = "";
+            foreach (int position in motorPositions)
+            {
+                shapePositionsOutput += (position + Motors.MotorController.HomePosition).ToString() + ",";
+            }
+
+            shapePositionsOutput = shapePositionsOutput.Substring(0, shapePositionsOutput.Length - 1);
+
+            try
+            {
+                if (!Directory.Exists(Program.MainForm.StoredPositionsPath))
+                {
+                    Directory.CreateDirectory(Program.MainForm.StoredPositionsPath);
+                }
+
+                string shapePositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "shapePositions.csv");
+
+                if (File.Exists(shapePositionsPath))
+                {
+                    File.Delete(shapePositionsPath);
+                }
+                File.WriteAllText(shapePositionsPath, shapePositionsOutput);
+                using (FileStream fileStream = File.Open(shapePositionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
+                    Debug.Assert(result);
+                }
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool DeleteStoredPositions()
+        {
+            try
+            {
+                string positionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "positions.csv");
+                if (File.Exists(positionsPath))
+                {
+                    File.Delete(positionsPath);
+                }
+                File.WriteAllText(positionsPath, "");
+                using (FileStream fileStream = File.Open(positionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
+                    Debug.Assert(result);
+                }
+                string encoderPositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "encoderpositions.csv");
+                if (File.Exists(encoderPositionsPath))
+                {
+                    File.Delete(encoderPositionsPath);
+                }
+                File.WriteAllText(encoderPositionsPath, "");
+                using (FileStream fileStream = File.Open(encoderPositionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
+                    Debug.Assert(result);
+                }
+            }
+            catch
+            {
+                return false;
+            }
+            return true;
         }
 
         private void homeButton_Click(object sender, EventArgs e)

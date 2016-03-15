@@ -131,7 +131,6 @@
             this.minutesInputTextBox.TabIndex = 31;
             this.minutesInputTextBox.Text = "0";
             this.minutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.minutesInputTextBox.Click += new System.EventHandler(this.minutesInputTextBox_Click);
             this.minutesInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.minutesInputTextBox_KeyPress);
             this.minutesInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.minutesInputTextBox_Validating);
             // 
@@ -165,7 +164,6 @@
             this.secondsInputTextBox.TabIndex = 34;
             this.secondsInputTextBox.Text = "0";
             this.secondsInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.secondsInputTextBox.Click += new System.EventHandler(this.secondsInputTextBox_Click);
             this.secondsInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.secondsInputTextBox_KeyPress);
             this.secondsInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.secondsInputTextBox_Validating);
             // 

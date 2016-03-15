@@ -64,9 +64,9 @@ namespace AdapaHMI.Motors
                 serialPort.Parity = Parity.None;
                 serialPort.DataBits = 8;
                 serialPort.StopBits = StopBits.One;
-                readTimeout = 100; // TEMP: 10;
+                readTimeout = 15; // TEMP: 10;
                 serialPort.ReadTimeout = readTimeout;
-                serialPort.WriteTimeout = 100; // TEMP: 10;
+                serialPort.WriteTimeout = 15; // TEMP: 10;
                 serialPort.Open();
                 if (serialPort.IsOpen)
                 {
