@@ -460,6 +460,10 @@ namespace AdapaHMI
                 }
 
                 string[] positionsStringArray = positionsString.Split(',');
+                if (positionsStringArray == null || positionsStringArray.Length == 0)
+                {
+                    return null;
+                }
                 positions = new int[positionsStringArray.Length];
                 for (int i = 0; i < positions.Length; i++)
                 {

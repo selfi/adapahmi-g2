@@ -731,10 +731,22 @@ namespace AdapaHMI.Pages.Projects
                 {
                     File.Delete(positionsPath);
                 }
+                File.WriteAllText(positionsPath, "");
+                using (FileStream fileStrem = File.Open(positionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    Debug.Assert(result);
+                }
                 string encoderPositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "encoderpositions.csv");
                 if (File.Exists(encoderPositionsPath))
                 {
                     File.Delete(encoderPositionsPath);
+                }
+                File.WriteAllText(encoderPositionsPath, "");
+                using (FileStream fileStrem = File.Open(encoderPositionsPath, FileMode.Open))
+                {
+                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    Debug.Assert(result);
                 }
             }
             catch
