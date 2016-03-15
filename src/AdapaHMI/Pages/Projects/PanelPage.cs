@@ -709,9 +709,9 @@ namespace AdapaHMI.Pages.Projects
                     File.Delete(shapePositionsPath);
                 }
                 File.WriteAllText(shapePositionsPath, shapePositionsOutput);
-                using (FileStream fileStrem = File.Open(shapePositionsPath, FileMode.Open))
+                using (FileStream fileStream = File.Open(shapePositionsPath, FileMode.Open))
                 {
-                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
                     Debug.Assert(result);
                 }
             }
@@ -732,9 +732,9 @@ namespace AdapaHMI.Pages.Projects
                     File.Delete(positionsPath);
                 }
                 File.WriteAllText(positionsPath, "");
-                using (FileStream fileStrem = File.Open(positionsPath, FileMode.Open))
+                using (FileStream fileStream = File.Open(positionsPath, FileMode.Open))
                 {
-                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
                     Debug.Assert(result);
                 }
                 string encoderPositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "encoderpositions.csv");
@@ -743,9 +743,9 @@ namespace AdapaHMI.Pages.Projects
                     File.Delete(encoderPositionsPath);
                 }
                 File.WriteAllText(encoderPositionsPath, "");
-                using (FileStream fileStrem = File.Open(encoderPositionsPath, FileMode.Open))
+                using (FileStream fileStream = File.Open(encoderPositionsPath, FileMode.Open))
                 {
-                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
                     Debug.Assert(result);
                 }
             }

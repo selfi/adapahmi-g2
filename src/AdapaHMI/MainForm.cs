@@ -424,9 +424,9 @@ namespace AdapaHMI
                     File.Delete(positionsPath);
                 }
                 File.WriteAllText(positionsPath, positionsOutput);
-                using (FileStream fileStrem = File.Open(positionsPath, FileMode.Open))
+                using (FileStream fileStream = File.Open(positionsPath, FileMode.Open))
                 {
-                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
                     Debug.Assert(result);
                 }
 
@@ -435,9 +435,9 @@ namespace AdapaHMI
                     File.Delete(encoderPositionsPath);
                 }
                 File.WriteAllText(encoderPositionsPath, encoderPositionsOutput);
-                using (FileStream fileStrem = File.Open(encoderPositionsPath, FileMode.Open))
+                using (FileStream fileStream = File.Open(encoderPositionsPath, FileMode.Open))
                 {
-                    bool result = FlushFileBuffers(fileStrem.SafeFileHandle);
+                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
                     Debug.Assert(result);
                 }
             }
