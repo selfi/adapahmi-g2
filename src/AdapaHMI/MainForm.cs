@@ -363,9 +363,9 @@ namespace AdapaHMI
                                 string stalledMotorsString = "";
                                 for (int i = 0; i < stalledMotors.Count; i++)
                                 {
-                                    stalledMotorsString += stalledMotors[i].ToString() + ",";
+                                    stalledMotorsString += stalledMotors[i].ToString() + ", ";
                                 }
-                                stalledMotorsString = stalledMotorsString.Substring(0, stalledMotorsString.Length - 1);
+                                stalledMotorsString = stalledMotorsString.Substring(0, stalledMotorsString.Length - 2);
                                 Trace.TraceWarning("Motors " + stalledMotorsString + " have stalled.");
                             }
                             else
