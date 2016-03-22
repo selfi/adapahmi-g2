@@ -340,7 +340,43 @@ namespace AdapaHMI
                 case "Stalled":
                     if (MotorController.IsConnected & MotorController.IsInitialized & MotorController.Stalled)
                     {
-                        Trace.TraceWarning("Motors have stalled.");
+                        while (!MotorController.IsIdle) ;
+
+                        int[] registerValues;
+                        List<int> stalledMotors = new List<int>();
+                        if (MotorController.ReadMotorRegister(Motor.Register.Warnings, out registerValues))
+                        {
+                            for (int i = 0; i < registerValues.Length; i++)
+                            {
+                                if (((Motor.Warnings)registerValues[i]).HasFlag(Motor.Warnings.FollowErrorLimitOccured))
+                                {
+                                    stalledMotors.Add(i + 1);
+                                }
+                            }
+
+                            if (stalledMotors.Count == 1)
+                            {
+                                Trace.TraceWarning("Motor " + stalledMotors[0].ToString() + " has stalled.");
+                            }
+                            else if (stalledMotors.Count > 1)
+                            {
+                                string stalledMotorsString = "";
+                                for (int i = 0; i < stalledMotors.Count; i++)
+                                {
+                                    stalledMotorsString += stalledMotors[i].ToString() + ",";
+                                }
+                                stalledMotorsString = stalledMotorsString.Substring(0, stalledMotorsString.Length - 1);
+                                Trace.TraceWarning("Motors " + stalledMotorsString + " have stalled.");
+                            }
+                            else
+                            {
+                                Trace.TraceWarning("Motors have stalled.");
+                            }
+                        }
+                        else
+                        {
+                            Trace.TraceWarning("Motors have stalled.");
+                        }
                     }
                     break;
             }
