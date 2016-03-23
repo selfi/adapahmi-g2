@@ -596,7 +596,7 @@ namespace AdapaHMI
             pagePanel.Controls.Add(settingsPage);
 
             // Initialize motor controller
-            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate))
+            if (!MotorController.Connect(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate, Properties.Settings.Default.ReadTimeout, Properties.Settings.Default.WriteTimeout))
             {
                 TouchMessageBox messageBox = new TouchMessageBox("Failed to connect to motor bus. Make sure the communication port is set correctly. Application will exit.");
                 messageBox.ShowDialog();

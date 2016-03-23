@@ -402,7 +402,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM20")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM5")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -546,6 +546,30 @@ namespace AdapaHMI.Properties {
             }
             set {
                 this["MotorCurrentScale"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        public int ReadTimeout {
+            get {
+                return ((int)(this["ReadTimeout"]));
+            }
+            set {
+                this["ReadTimeout"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        public int WriteTimeout {
+            get {
+                return ((int)(this["WriteTimeout"]));
+            }
+            set {
+                this["WriteTimeout"] = value;
             }
         }
     }
