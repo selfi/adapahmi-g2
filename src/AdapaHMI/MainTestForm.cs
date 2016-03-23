@@ -29,7 +29,7 @@ namespace AdapaHMI
 
         private void connectButton_Click(object sender, EventArgs e)
         {
-            motorController.Connect("COM13", MotorBus.BaudRates[8]);
+            motorController.Connect("COM13", MotorBus.BaudRates[8], Properties.Settings.Default.ReadTimeout, Properties.Settings.Default.WriteTimeout);
         }
 
         private void disconnectButton_Click(object sender, EventArgs e)

@@ -53,7 +53,7 @@ namespace AdapaHMI.Motors
         /// <param name="portName">Name of the serial port used for the motor bus.</param>
         /// <param name="baudRate">Baud rate to use. Must be a value from BaudRates</param>
         /// <returns></returns>
-        public bool Connect(string portName, int baudRate)
+        public bool Connect(string portName, int baudRate, int readTimeout, int writeTimeout)
         {
             if (Array.IndexOf(BaudRates, baudRate) == -1) return false;
             busMinimumIdleTime = TimeSpan.FromMilliseconds((frameBitSize + 1) / (double)baudRate);
@@ -64,9 +64,9 @@ namespace AdapaHMI.Motors
                 serialPort.Parity = Parity.None;
                 serialPort.DataBits = 8;
                 serialPort.StopBits = StopBits.One;
-                readTimeout = 15; // TEMP: 10;
-                serialPort.ReadTimeout = readTimeout;
-                serialPort.WriteTimeout = 15; // TEMP: 10;
+                this.readTimeout = readTimeout;
+                serialPort.ReadTimeout = this.readTimeout;
+                serialPort.WriteTimeout = writeTimeout;
                 serialPort.Open();
                 if (serialPort.IsOpen)
                 {

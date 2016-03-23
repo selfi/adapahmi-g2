@@ -293,11 +293,11 @@ namespace AdapaHMI.Motors
             }
         }
 
-        public bool Connect(string portName, int baudRate)
+        public bool Connect(string portName, int baudRate, int readTimeout, int writeTimeout)
         {
             if (IsConnected) return true;
 
-            IsConnected = bus.Connect(portName, baudRate);
+            IsConnected = bus.Connect(portName, baudRate, readTimeout, writeTimeout);
             return IsConnected;
         }
         public void Disconnect()
@@ -1349,7 +1349,7 @@ namespace AdapaHMI.Motors
                 {
                     // Run Start command on MovementController
                     result = movementController.Start(bus);
-                    Debug.Assert(result == CommandResult.CommandSuccessful);
+                    Debug.Assert(result == CommandResult.CommandSuccessful || result == CommandResult.CommandCurrentlyNotAvailable);
 
                     // Wait for movement to complete by checking the movement controllers status register
                     int status = 0;
