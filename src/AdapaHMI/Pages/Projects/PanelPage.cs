@@ -13,6 +13,7 @@ using System.Threading;
 using Microsoft.Win32.SafeHandles;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
+using System.Net;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -368,8 +369,12 @@ namespace AdapaHMI.Pages.Projects
                     string lasFilePath = Path.Combine(Properties.Settings.Default.ProjectsPath, panelSelectPage.SelectedProject);
                     lasFilePath = Path.Combine(lasFilePath, panelSelectPage.SelectedPanel);
                     lasFilePath = Path.Combine(lasFilePath, SelectedProjection);
-                    string destFilePath = Path.Combine(Properties.Settings.Default.ZLaserProjectorPlotPath, SelectedProjection);
-                    File.Copy(lasFilePath, destFilePath, true);
+
+                    using (WebClient client = new WebClient())
+                    {
+                        client.Credentials = new NetworkCredential("plot", "");
+                        client.UploadFile("ftp://" + Properties.Settings.Default.ZLaserProjectorIP + "/" + SelectedProjection, "STOR", lasFilePath);
+                    }
                 }
                 catch
                 {
