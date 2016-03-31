@@ -9,10 +9,7 @@
       <Value Profile="(Default)">C:\Mould\HomeOffsets\homeoffsets.csv</Value>
     </Setting>
     <Setting Name="ZLaserProjectorIP" Type="System.String" Scope="User">
-      <Value Profile="(Default)">192.168.1.254</Value>
-    </Setting>
-    <Setting Name="ZLaserProjectorPlotPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">\\1200003676\Plot</Value>
+      <Value Profile="(Default)">192.168.1.101</Value>
     </Setting>
     <Setting Name="MotorBusBaudRate" Description="bits / s" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">115200</Value>
@@ -21,7 +18,7 @@
       <Value Profile="(Default)">5</Value>
     </Setting>
     <Setting Name="MotorCount" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">3</Value>
+      <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="MotorMaxCurrent" Description="A" Type="System.Byte" Scope="Application">
       <Value Profile="(Default)">120</Value>
@@ -51,19 +48,19 @@
       <Value Profile="(Default)">120</Value>
     </Setting>
     <Setting Name="ShapingMaxFollowError" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">50</Value>
+      <Value Profile="(Default)">100</Value>
     </Setting>
     <Setting Name="HomeCalibrationSpeed" Description="microsteps / s" Type="System.UInt16" Scope="User">
       <Value Profile="(Default)">500</Value>
     </Setting>
     <Setting Name="HomeCalibrationAcceleration" Description="microsteps / s^2" Type="System.UInt32" Scope="User">
-      <Value Profile="(Default)">500</Value>
+      <Value Profile="(Default)">200</Value>
     </Setting>
     <Setting Name="HomeCalibrationCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">84</Value>
+      <Value Profile="(Default)">120</Value>
     </Setting>
     <Setting Name="HomeCalibrationMaxFollowError" Description="microsteps" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">20</Value>
+      <Value Profile="(Default)">50</Value>
     </Setting>
     <Setting Name="PositioningAttempts" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">3</Value>
@@ -72,7 +69,7 @@
       <Value Profile="(Default)">5</Value>
     </Setting>
     <Setting Name="ShapingAcceleration" Description="microsteps / s^2" Type="System.UInt32" Scope="User">
-      <Value Profile="(Default)">500</Value>
+      <Value Profile="(Default)">200</Value>
     </Setting>
     <Setting Name="ShapingMinSpeedResolution" Description="(microsteps/s)/mm" Type="System.Double" Scope="User">
       <Value Profile="(Default)">0.2</Value>
@@ -81,10 +78,10 @@
       <Value Profile="(Default)">2000</Value>
     </Setting>
     <Setting Name="ZLaserLPMPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\Program Files\LPM 8.1\LPM.exe</Value>
+      <Value Profile="(Default)">C:\Z-LASER\LPM 9.0\LPM.exe</Value>
     </Setting>
     <Setting Name="MotorBusComPort" Type="System.String" Scope="User">
-      <Value Profile="(Default)">COM5</Value>
+      <Value Profile="(Default)">COM8</Value>
     </Setting>
     <Setting Name="StoredPositionsFolder" Type="System.String" Scope="Application">
       <Value Profile="(Default)">StoredPositions</Value>
@@ -106,7 +103,7 @@
       <Value Profile="(Default)">3</Value>
     </Setting>
     <Setting Name="TemperatureSensorCount" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">4</Value>
+      <Value Profile="(Default)">0</Value>
     </Setting>
     <Setting Name="TemperatureSensorModuleComPortNumber" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">3</Value>
@@ -127,10 +124,10 @@
       <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="ReadTimeout" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">50</Value>
+      <Value Profile="(Default)">15</Value>
     </Setting>
     <Setting Name="WriteTimeout" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">50</Value>
+      <Value Profile="(Default)">15</Value>
     </Setting>
   </Settings>
 </SettingsFile>

@@ -49,25 +49,13 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.254")]
+        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.101")]
         public string ZLaserProjectorIP {
             get {
                 return ((string)(this["ZLaserProjectorIP"]));
             }
             set {
                 this["ZLaserProjectorIP"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("\\\\1200003676\\Plot")]
-        public string ZLaserProjectorPlotPath {
-            get {
-                return ((string)(this["ZLaserProjectorPlotPath"]));
-            }
-            set {
-                this["ZLaserProjectorPlotPath"] = value;
             }
         }
         
@@ -101,7 +89,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
         public ushort MotorCount {
             get {
                 return ((ushort)(this["MotorCount"]));
@@ -238,7 +226,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        [global::System.Configuration.DefaultSettingValueAttribute("100")]
         public int ShapingMaxFollowError {
             get {
                 return ((int)(this["ShapingMaxFollowError"]));
@@ -270,7 +258,7 @@ namespace AdapaHMI.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Configuration.SettingsDescriptionAttribute("microsteps / s^2")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("500")]
+        [global::System.Configuration.DefaultSettingValueAttribute("200")]
         public uint HomeCalibrationAcceleration {
             get {
                 return ((uint)(this["HomeCalibrationAcceleration"]));
@@ -286,7 +274,7 @@ namespace AdapaHMI.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Configuration.SettingsDescriptionAttribute("A")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("84")]
+        [global::System.Configuration.DefaultSettingValueAttribute("120")]
         public byte HomeCalibrationCurrent {
             get {
                 return ((byte)(this["HomeCalibrationCurrent"]));
@@ -302,7 +290,7 @@ namespace AdapaHMI.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Configuration.SettingsDescriptionAttribute("microsteps")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("20")]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
         public int HomeCalibrationMaxFollowError {
             get {
                 return ((int)(this["HomeCalibrationMaxFollowError"]));
@@ -346,7 +334,7 @@ namespace AdapaHMI.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Configuration.SettingsDescriptionAttribute("microsteps / s^2")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("500")]
+        [global::System.Configuration.DefaultSettingValueAttribute("200")]
         public uint ShapingAcceleration {
             get {
                 return ((uint)(this["ShapingAcceleration"]));
@@ -390,7 +378,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Program Files\\LPM 8.1\\LPM.exe")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\LPM 9.0\\LPM.exe")]
         public string ZLaserLPMPath {
             get {
                 return ((string)(this["ZLaserLPMPath"]));
@@ -402,7 +390,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM8")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -467,7 +455,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("4")]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
         public int TemperatureSensorCount {
             get {
                 return ((int)(this["TemperatureSensorCount"]));
@@ -551,7 +539,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        [global::System.Configuration.DefaultSettingValueAttribute("15")]
         public int ReadTimeout {
             get {
                 return ((int)(this["ReadTimeout"]));
@@ -563,7 +551,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        [global::System.Configuration.DefaultSettingValueAttribute("15")]
         public int WriteTimeout {
             get {
                 return ((int)(this["WriteTimeout"]));
