@@ -22,30 +22,6 @@ namespace AdapaHMI.Pages
             InitializeComponent();
         }
 
-        private void calibrateButton_Click(object sender, EventArgs e)
-        {
-            Process lpmProcess;
-            string lpmFileName = Path.GetFileNameWithoutExtension(Properties.Settings.Default.ZLaserLPMPath);
-            if (Windows.FindProcess(lpmFileName, out lpmProcess))
-            {
-                try
-                {
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.Restore);
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
-                }
-                catch { }
-            }
-            else
-            {
-                lpmProcess = Process.Start(Properties.Settings.Default.ZLaserLPMPath);
-                try
-                {
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
-                }
-                catch { }
-            }
-        }
-
         private void projectorOnButton_Click(object sender, EventArgs e)
         {
             try
@@ -84,6 +60,51 @@ namespace AdapaHMI.Pages
             catch
             {
                 TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning off projection. Please check the connection to the laser projector.");
+                messageBox.ShowDialog();
+            }
+        }
+
+        private void openLPMButton_Click(object sender, EventArgs e)
+        {
+            Process lpmProcess;
+            string lpmFileName = Path.GetFileNameWithoutExtension(Properties.Settings.Default.ZLaserLPMPath);
+            if (Windows.FindProcess(lpmFileName, out lpmProcess))
+            {
+                try
+                {
+                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.Restore);
+                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
+                }
+                catch { }
+            }
+            else
+            {
+                lpmProcess = Process.Start(Properties.Settings.Default.ZLaserLPMPath);
+                try
+                {
+                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
+                }
+                catch { }
+            }
+        }
+
+        private void calibrateButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
+                {
+                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.ZLaserProjectorIP), 23);
+                    socket.Connect(iep);
+                    ASCIIEncoding enc = new ASCIIEncoding();
+                    byte[] content = enc.GetBytes("ZD;");
+                    socket.LingerState = new LingerOption(true, 1);
+                    socket.Send(content);
+                }
+            }
+            catch
+            {
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while calibrating projector. Please check the connection to the laser projector.");
                 messageBox.ShowDialog();
             }
         }
