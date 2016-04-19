@@ -56,7 +56,7 @@ namespace AdapaHMI.Motors
         public bool Connect(string portName, int baudRate, int readTimeout, int writeTimeout)
         {
             if (Array.IndexOf(BaudRates, baudRate) == -1) return false;
-            busMinimumIdleTime = TimeSpan.FromMilliseconds((frameBitSize + 1) / (double)baudRate);
+            busMinimumIdleTime = TimeSpan.FromTicks((long)Math.Ceiling(TimeSpan.TicksPerSecond * ((frameBitSize + 1) / (double)baudRate)));
             try
             {
                 serialPort.PortName = portName;
