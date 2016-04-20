@@ -131,7 +131,6 @@ namespace AdapaHMI.Pages.Projects
             InitializeComponent();
 
             this.panelSelectPage = panelSelectPage;
-            Program.MainForm.MotorController.PropertyChanged += MotorController_PropertyChanged;
             projectionsListBox.TitleLabel.Title = "Projections";
             projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
         }
@@ -479,7 +478,7 @@ namespace AdapaHMI.Pages.Projects
         {
             if (this.Visible)
             {
-                panelHeader.Title = panelSelectPage.SelectedPanel + " | " + panelSelectPage.SelectedProject;
+               panelHeader.Title = panelSelectPage.SelectedPanel + " | " + panelSelectPage.SelectedProject;
 
                 // Load panel motor positions
                 Application.DoEvents();
@@ -528,52 +527,7 @@ namespace AdapaHMI.Pages.Projects
                     // Update actual shaping speed and time
                     UpdateShapingSpeedAndTime();
 
-                    if (Program.MainForm.MotorController.AtPosition)
-                    {
-                        int[] targetPositions;
-                        if (Program.MainForm.MotorController.ReadMotorRegister(Motors.Motor.Register.TargetPosition, out targetPositions))
-                        {
-                            IsTargetShape = true;
-                            for (int i = 0; i < motorPositions.Length; i++)
-                            {
-                                if (motorPositions[i] != targetPositions[i] - Motors.MotorController.HomePosition)
-                                {
-                                    IsTargetShape = false;
-                                    break;
-                                }
-                            }
-
-                            int[] positions;
-                            if (Program.MainForm.MotorController.ReadMotorRegister(Motors.Motor.Register.Position, out positions))
-                            {
-                                InShape = true;
-                                for (int i = 0; i < positions.Length; i++)
-                                {
-                                    if (positions[i] != targetPositions[i])
-                                    {
-                                        InShape = false;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                InShape = false;
-                            }
-                        }
-                        else
-                        {
-                            IsTargetShape = false;
-                        }
-                    }
-                    else if (Program.MainForm.MotorController.AtHome)
-                    {
-                        IsTargetShape = true;
-                    }
-                    else
-                    {
-                        IsTargetShape = false;
-                    }
-                }
+                  }
 
                 // Load available projections and populate listbox with them
                 LoadProjections();
@@ -586,79 +540,18 @@ namespace AdapaHMI.Pages.Projects
         {
             if (e.PropertyName == "AtHome")
             {
-                if (Program.MainForm.MotorController.AtHome)
-                {
-                    IsTargetShape = true;
-                    InShape = false;
-                }
+
             }
             else if (e.PropertyName == "AtPosition")
             {
                 if (this.Visible)
                 {
-                    if (Program.MainForm.MotorController.AtPosition)
-                    {
-                        while (!Program.MainForm.MotorController.IsIdle) ;
-
-                        if (Properties.Settings.Default.GPIOAvailable)
-                        {
-                            OutputPins.SetPin("Alarm", true);
-                            Thread alarmOffThread = new Thread(() =>
-                            {
-                                Thread.Sleep(1000 * Properties.Settings.Default.AlarmDuration);
-                                OutputPins.SetPin("Alarm", false);
-                            });
-                            alarmOffThread.Start();
-                        }
-
-                        if (Program.MainForm.MotorController.PositionReached)
-                        {
-                            InShape = true;
-                            TouchMessageBox messageBox = new TouchMessageBox("Shaping finished.");
-                            messageBox.ShowDialog();
-                        }
-                        else
-                        {
-                            InShape = false;
-                            if (Program.MainForm.MotorController.Stalled)
-                            {
-                                TouchMessageBox messageBox = new TouchMessageBox("Movement stopped prematurely due to a stall.");
-                                messageBox.ShowDialog();
-                            }
-                            else
-                            {
-                                TouchMessageBox messageBox = new TouchMessageBox("Movement stopped prematurely.");
-                                messageBox.ShowDialog();
-                            }
-                        }
-                    }
                 }
             }
         }
 
         private void UpdateButtons()
         {
-            shapeButton.Visible = Program.MainForm.MotorController.IsConnected &
-                Program.MainForm.MotorController.IsInitialized &
-                !Program.MainForm.MotorController.HasErrors &
-                !Program.MainForm.MotorController.SafetyStopEngaged &
-                !Program.MainForm.MotorController.HomeCalibrationNeeded &
-                !Program.MainForm.MotorController.Moving &
-                motorPositions != null &
-                !InShape &
-                IsTargetShape;
-
-            homeButton.Visible = Program.MainForm.MotorController.IsConnected &
-                Program.MainForm.MotorController.IsInitialized &
-                Program.MainForm.MotorController.AtPosition &
-                !Program.MainForm.MotorController.HasErrors &
-                !Program.MainForm.MotorController.SafetyStopEngaged;
-
-            backButton.Enabled = Program.MainForm.MotorController.AtHome | !IsTargetShape;
-
-            stopButton.Visible = Program.MainForm.MotorController.IsConnected &
-                Program.MainForm.MotorController.IsInitialized &
-                Program.MainForm.MotorController.Moving;
         }
 
         private void shapeButton_Click(object sender, EventArgs e)
@@ -682,8 +575,6 @@ namespace AdapaHMI.Pages.Projects
                     TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
                     return;
                 }
-
-                Program.MainForm.MotorController.StartMovement(motorPositions, (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
             }
         }
 
@@ -695,7 +586,6 @@ namespace AdapaHMI.Pages.Projects
             string shapePositionsOutput = "";
             foreach (int position in motorPositions)
             {
-                shapePositionsOutput += (position + Motors.MotorController.HomePosition).ToString() + ",";
             }
 
             shapePositionsOutput = shapePositionsOutput.Substring(0, shapePositionsOutput.Length - 1);
@@ -769,18 +659,15 @@ namespace AdapaHMI.Pages.Projects
             {
                 if (IsTargetShape)
                 {
-                    Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
                 }
                 else
                 {
-                    Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), Properties.Settings.Default.ShapingMaxSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
                 }
             }
         }
 
         private void stopButton_Click(object sender, EventArgs e)
         {
-            Program.MainForm.MotorController.StopMovement();
         }
     }
 }

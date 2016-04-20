@@ -54,7 +54,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Splash.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Splash.Designer.cs">
+      <DependentUpon>Splash.cs</DependentUpon>
+    </Compile>
     <Compile Include="OutputPins.cs" />
+    <Compile Include="Properties\MovControllerSettings.Designer.cs">
+      <DependentUpon>MovControllerSettings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Properties\MotorSettings.Designer.cs">
+      <DependentUpon>MotorSettings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
     <Compile Include="SUSI.cs" />
     <Compile Include="TemperatureSensorModule.cs" />
     <Compile Include="TouchConfirmDialog.cs">
@@ -69,23 +85,12 @@
     <Compile Include="MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="MainTestForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="MainTestForm.Designer.cs">
-      <DependentUpon>MainTestForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="MenuListBox.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="MenuListBox.Designer.cs">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Motors\Motor.cs" />
-    <Compile Include="Motors\MotorBus.cs" />
-    <Compile Include="Motors\MotorController.cs" />
-    <Compile Include="Motors\MovementController.cs" />
-    <Compile Include="Motors\ProgrammableNode.cs" />
     <Compile Include="NotifyPropertyChangedBase.cs" />
     <Compile Include="NumericComparer.cs" />
     <Compile Include="OnScreenKeyboard.cs" />
@@ -164,14 +169,14 @@
       <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
     </Compile>
     <Compile Include="Windows.cs" />
+    <EmbeddedResource Include="Splash.resx">
+      <DependentUpon>Splash.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="TouchConfirmDialog.resx">
       <DependentUpon>TouchConfirmDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MainTestForm.resx">
-      <DependentUpon>MainTestForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MenuListBox.resx">
       <DependentUpon>MenuListBox.cs</DependentUpon>
@@ -219,6 +224,14 @@
     <EmbeddedResource Include="TouchNumericUpDown.resx">
       <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Properties\MovControllerSettings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>MovControllerSettings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\MotorSettings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>MotorSettings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

@@ -100,32 +100,6 @@ namespace AdapaHMI.Properties {
         }
         
         /// <summary>
-        /// A
-        /// </summary>
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("A")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("120")]
-        public byte MotorMaxCurrent {
-            get {
-                return ((byte)(this["MotorMaxCurrent"]));
-            }
-        }
-        
-        /// <summary>
-        /// A
-        /// </summary>
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("A")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("60")]
-        public byte MotorMinCurrent {
-            get {
-                return ((byte)(this["MotorMinCurrent"]));
-            }
-        }
-        
-        /// <summary>
         /// microsteps / rev
         /// </summary>
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
@@ -135,50 +109,6 @@ namespace AdapaHMI.Properties {
         public int MotorStepsPerRevolution {
             get {
                 return ((int)(this["MotorStepsPerRevolution"]));
-            }
-        }
-        
-        /// <summary>
-        /// A
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("A")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("60")]
-        public byte MotorStandbyCurrent {
-            get {
-                return ((byte)(this["MotorStandbyCurrent"]));
-            }
-            set {
-                this["MotorStandbyCurrent"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// ms
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("ms")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("500")]
-        public int MotorStandbyDelay {
-            get {
-                return ((int)(this["MotorStandbyDelay"]));
-            }
-            set {
-                this["MotorStandbyDelay"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool MotorFreeWheelModeOnError {
-            get {
-                return ((bool)(this["MotorFreeWheelModeOnError"]));
-            }
-            set {
-                this["MotorFreeWheelModeOnError"] = value;
             }
         }
         
@@ -205,126 +135,6 @@ namespace AdapaHMI.Properties {
         public double ActuatorLead {
             get {
                 return ((double)(this["ActuatorLead"]));
-            }
-        }
-        
-        /// <summary>
-        /// A
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("A")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("120")]
-        public byte ShapingCurrent {
-            get {
-                return ((byte)(this["ShapingCurrent"]));
-            }
-            set {
-                this["ShapingCurrent"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("100")]
-        public int ShapingMaxFollowError {
-            get {
-                return ((int)(this["ShapingMaxFollowError"]));
-            }
-            set {
-                this["ShapingMaxFollowError"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// microsteps / s
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps / s")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("500")]
-        public ushort HomeCalibrationSpeed {
-            get {
-                return ((ushort)(this["HomeCalibrationSpeed"]));
-            }
-            set {
-                this["HomeCalibrationSpeed"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// microsteps / s^2
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps / s^2")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("200")]
-        public uint HomeCalibrationAcceleration {
-            get {
-                return ((uint)(this["HomeCalibrationAcceleration"]));
-            }
-            set {
-                this["HomeCalibrationAcceleration"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// A
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("A")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("120")]
-        public byte HomeCalibrationCurrent {
-            get {
-                return ((byte)(this["HomeCalibrationCurrent"]));
-            }
-            set {
-                this["HomeCalibrationCurrent"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// microsteps
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("50")]
-        public int HomeCalibrationMaxFollowError {
-            get {
-                return ((int)(this["HomeCalibrationMaxFollowError"]));
-            }
-            set {
-                this["HomeCalibrationMaxFollowError"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("3")]
-        public int PositioningAttempts {
-            get {
-                return ((int)(this["PositioningAttempts"]));
-            }
-            set {
-                this["PositioningAttempts"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// microsteps
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
-        public int AtPositionWindow {
-            get {
-                return ((int)(this["AtPositionWindow"]));
-            }
-            set {
-                this["AtPositionWindow"] = value;
             }
         }
         
@@ -406,18 +216,6 @@ namespace AdapaHMI.Properties {
         public string StoredPositionsFolder {
             get {
                 return ((string)(this["StoredPositionsFolder"]));
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
-        public ushort HomeCalibrationReturnSpeed {
-            get {
-                return ((ushort)(this["HomeCalibrationReturnSpeed"]));
-            }
-            set {
-                this["HomeCalibrationReturnSpeed"] = value;
             }
         }
         
@@ -522,18 +320,6 @@ namespace AdapaHMI.Properties {
             }
             set {
                 this["TemperatureSensorErrorLevel"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1")]
-        public byte MotorCurrentScale {
-            get {
-                return ((byte)(this["MotorCurrentScale"]));
-            }
-            set {
-                this["MotorCurrentScale"] = value;
             }
         }
         

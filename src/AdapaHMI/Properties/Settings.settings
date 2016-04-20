@@ -20,53 +20,14 @@
     <Setting Name="MotorCount" Type="System.UInt16" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>
-    <Setting Name="MotorMaxCurrent" Description="A" Type="System.Byte" Scope="Application">
-      <Value Profile="(Default)">120</Value>
-    </Setting>
-    <Setting Name="MotorMinCurrent" Description="A" Type="System.Byte" Scope="Application">
-      <Value Profile="(Default)">60</Value>
-    </Setting>
     <Setting Name="MotorStepsPerRevolution" Description="microsteps / rev" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">1600</Value>
-    </Setting>
-    <Setting Name="MotorStandbyCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">60</Value>
-    </Setting>
-    <Setting Name="MotorStandbyDelay" Description="ms" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">500</Value>
-    </Setting>
-    <Setting Name="MotorFreeWheelModeOnError" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="ActuatorTravel" Description="mm" Type="System.Double" Scope="Application">
       <Value Profile="(Default)">700</Value>
     </Setting>
     <Setting Name="ActuatorLead" Description="mm / rev" Type="System.Double" Scope="Application">
       <Value Profile="(Default)">4</Value>
-    </Setting>
-    <Setting Name="ShapingCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">120</Value>
-    </Setting>
-    <Setting Name="ShapingMaxFollowError" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">100</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationSpeed" Description="microsteps / s" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">500</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationAcceleration" Description="microsteps / s^2" Type="System.UInt32" Scope="User">
-      <Value Profile="(Default)">200</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">120</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationMaxFollowError" Description="microsteps" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">50</Value>
-    </Setting>
-    <Setting Name="PositioningAttempts" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">3</Value>
-    </Setting>
-    <Setting Name="AtPositionWindow" Description="microsteps" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">5</Value>
     </Setting>
     <Setting Name="ShapingAcceleration" Description="microsteps / s^2" Type="System.UInt32" Scope="User">
       <Value Profile="(Default)">200</Value>
@@ -85,9 +46,6 @@
     </Setting>
     <Setting Name="StoredPositionsFolder" Type="System.String" Scope="Application">
       <Value Profile="(Default)">StoredPositions</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationReturnSpeed" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">1000</Value>
     </Setting>
     <Setting Name="GPIOAvailable" Type="System.Boolean" Scope="Application">
       <Value Profile="(Default)">False</Value>
@@ -119,9 +77,6 @@
     </Setting>
     <Setting Name="TemperatureSensorErrorLevel" Type="System.Single" Scope="User">
       <Value Profile="(Default)">50</Value>
-    </Setting>
-    <Setting Name="MotorCurrentScale" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="ReadTimeout" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">15</Value>
