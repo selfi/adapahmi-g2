@@ -54,11 +54,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Splash.cs">
-      <SubType>Form</SubType>
+    <Compile Include="HeaderMenu.cs">
+      <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Splash.Designer.cs">
-      <DependentUpon>Splash.cs</DependentUpon>
+    <Compile Include="HeaderMenu.Designer.cs">
+      <DependentUpon>HeaderMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InitializationPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="InitializationPage.Designer.cs">
+      <DependentUpon>InitializationPage.cs</DependentUpon>
     </Compile>
     <Compile Include="OutputPins.cs" />
     <Compile Include="Properties\MovControllerSettings.Designer.cs">
@@ -169,8 +175,11 @@
       <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
     </Compile>
     <Compile Include="Windows.cs" />
-    <EmbeddedResource Include="Splash.resx">
-      <DependentUpon>Splash.cs</DependentUpon>
+    <EmbeddedResource Include="HeaderMenu.resx">
+      <DependentUpon>HeaderMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InitializationPage.resx">
+      <DependentUpon>InitializationPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="TouchConfirmDialog.resx">
       <DependentUpon>TouchConfirmDialog.cs</DependentUpon>

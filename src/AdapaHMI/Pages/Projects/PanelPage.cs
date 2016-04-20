@@ -556,26 +556,7 @@ namespace AdapaHMI.Pages.Projects
 
         private void shapeButton_Click(object sender, EventArgs e)
         {
-            TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Start shaping", "Are you sure you want to start shaping?");
-            confirmShapingDialog.ShowDialog();
-            if (confirmShapingDialog.DialogResult == DialogResult.OK)
-            {
-                // Store shape positions
-                if (!StoreShapePositions())
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
-                    return;
-                }
 
-                // Delete any stored positions
-                if (!DeleteStoredPositions())
-                {
-                    Program.MainForm.StorePositionsNeeded = true;
-                    Program.MainForm.UpdateStorePositionsNeeded(new PropertyChangedEventArgs(""));
-                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
-                    return;
-                }
-            }
         }
 
         [DllImport("kernel32.dll", SetLastError = true)]

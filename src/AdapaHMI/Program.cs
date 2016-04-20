@@ -12,8 +12,8 @@ namespace AdapaHMI
 {
     static class Program
     {
-        public static MainForm MainForm { get; set; }
-        public static Form Splash;
+        public static MainForm MainForm { get; set; } // TODO: Remove
+        //public static InitializationForm initForm;
 
         /// <summary>
         /// The main entry point for the application.
@@ -23,8 +23,8 @@ namespace AdapaHMI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Splash = new Splash();
             MainForm = new MainForm();
+            //Application.Run(new InitializationForm());
             Application.Run(MainForm);
         }
     }
