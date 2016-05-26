@@ -13,6 +13,7 @@ namespace AdapaHMI
     public partial class TouchConfirmDialog : Form
     {
         Form backgroundForm;
+        MainForm FormParent;
 
         public TouchConfirmDialog(string title, string text)
         {
@@ -21,7 +22,7 @@ namespace AdapaHMI
             backgroundForm = new Form();
             backgroundForm.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             backgroundForm.BackColor = Color.Black;
-            backgroundForm.Owner = Program.MainForm;
+            backgroundForm.Owner = FormParent;
             backgroundForm.Opacity = 0.5;
             backgroundForm.WindowState = FormWindowState.Maximized;
             backgroundForm.Show();
@@ -58,7 +59,7 @@ namespace AdapaHMI
         private void CloseDialog()
         {
             this.FormClosing -= new System.Windows.Forms.FormClosingEventHandler(this.ConfirmDialog_FormClosing);
-            Program.MainForm.Activate();
+            FormParent.Activate();
             this.Close();
         }
     }

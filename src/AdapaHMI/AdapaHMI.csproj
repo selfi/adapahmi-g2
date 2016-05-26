@@ -9,8 +9,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>AdapaHMI</RootNamespace>
     <AssemblyName>AdapaHMI</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -54,11 +55,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="HeaderMenu.cs">
+    <Compile Include="MainPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="HeaderMenu.Designer.cs">
-      <DependentUpon>HeaderMenu.cs</DependentUpon>
+    <Compile Include="MainPage.Designer.cs">
+      <DependentUpon>MainPage.cs</DependentUpon>
     </Compile>
     <Compile Include="InitializationPage.cs">
       <SubType>UserControl</SubType>
@@ -175,8 +176,8 @@
       <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
     </Compile>
     <Compile Include="Windows.cs" />
-    <EmbeddedResource Include="HeaderMenu.resx">
-      <DependentUpon>HeaderMenu.cs</DependentUpon>
+    <EmbeddedResource Include="MainPage.resx">
+      <DependentUpon>MainPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="InitializationPage.resx">
       <DependentUpon>InitializationPage.cs</DependentUpon>
@@ -300,6 +301,12 @@
     <Content Include="Susi.dll">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ext\adapalib\src\Adapa\Adapa.csproj">
+      <Project>{e5f4edfb-0cf2-49e8-9869-1b7885b79b69}</Project>
+      <Name>Adapa</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

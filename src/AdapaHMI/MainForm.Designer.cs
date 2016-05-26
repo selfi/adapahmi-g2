@@ -28,15 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pagePanel = new System.Windows.Forms.Panel();
             this.SuspendLayout();
-            // 
-            // pagePanel
-            // 
-            this.pagePanel.Location = new System.Drawing.Point(0, 120);
-            this.pagePanel.Name = "pagePanel";
-            this.pagePanel.Size = new System.Drawing.Size(1024, 648);
-            this.pagePanel.TabIndex = 1;
             // 
             // MainForm
             // 
@@ -44,7 +36,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1024, 768);
-            this.Controls.Add(this.pagePanel);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "MainForm";
@@ -57,6 +48,5 @@
         }
 
         #endregion
-        private System.Windows.Forms.Panel pagePanel;
     }
 }

@@ -8,13 +8,13 @@ using System.IO;
 using System.Diagnostics;
 using System.Globalization;
 
+using Adapa;
+using Adapa.Serial;
+
 namespace AdapaHMI
 {
     static class Program
     {
-        public static MainForm MainForm { get; set; } // TODO: Remove
-        //public static InitializationForm initForm;
-
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -23,9 +23,8 @@ namespace AdapaHMI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            MainForm = new MainForm();
             //Application.Run(new InitializationForm());
-            Application.Run(MainForm);
+            Application.Run(new MainForm());
         }
     }
 }

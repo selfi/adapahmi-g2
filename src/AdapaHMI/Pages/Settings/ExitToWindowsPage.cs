@@ -17,16 +17,6 @@ namespace AdapaHMI.Pages.Settings
             InitializeComponent();
         }
 
-        private void MotorController_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            if (InvokeRequired)
-            {
-                BeginInvoke((Action)(() => MotorController_PropertyChanged(sender, e)));
-                return;
-            }
-               exitButton.Visible = true;
-        }
-
         private void exitButton_Click(object sender, EventArgs e)
         {
             Application.Exit();

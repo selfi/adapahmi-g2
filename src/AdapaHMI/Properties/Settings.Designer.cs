@@ -62,16 +62,13 @@ namespace AdapaHMI.Properties {
         /// <summary>
         /// bits / s
         /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Configuration.SettingsDescriptionAttribute("bits / s")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("115200")]
         public int MotorBusBaudRate {
             get {
                 return ((int)(this["MotorBusBaudRate"]));
-            }
-            set {
-                this["MotorBusBaudRate"] = value;
             }
         }
         
@@ -198,15 +195,12 @@ namespace AdapaHMI.Properties {
             }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("COM8")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
-            }
-            set {
-                this["MotorBusComPort"] = value;
             }
         }
         
@@ -344,6 +338,30 @@ namespace AdapaHMI.Properties {
             }
             set {
                 this["WriteTimeout"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM7")]
+        public string ControlBusComPort {
+            get {
+                return ((string)(this["ControlBusComPort"]));
+            }
+            set {
+                this["ControlBusComPort"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("115200")]
+        public int ControlBusBaudRate {
+            get {
+                return ((int)(this["ControlBusBaudRate"]));
+            }
+            set {
+                this["ControlBusBaudRate"] = value;
             }
         }
     }

@@ -1,6 +1,6 @@
 ﻿namespace AdapaHMI
 {
-    partial class HeaderMenu
+    partial class MainPage
     {
         /// <summary> 
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HeaderMenu));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainPage));
             this.selectedPageIndicatorLabel = new System.Windows.Forms.Label();
             this.laserProjectorButton = new System.Windows.Forms.Button();
             this.projectsButton = new System.Windows.Forms.Button();
@@ -36,14 +36,16 @@
             this.systemStatusButton = new System.Windows.Forms.Button();
             this.eventLogButton = new System.Windows.Forms.Button();
             this.horizontalRuleLabel = new System.Windows.Forms.Label();
+            this.pagePanel = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             // 
             // selectedPageIndicatorLabel
             // 
             this.selectedPageIndicatorLabel.BackColor = System.Drawing.SystemColors.Highlight;
-            this.selectedPageIndicatorLabel.Location = new System.Drawing.Point(260, 92);
+            this.selectedPageIndicatorLabel.Location = new System.Drawing.Point(353, 112);
+            this.selectedPageIndicatorLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.selectedPageIndicatorLabel.Name = "selectedPageIndicatorLabel";
-            this.selectedPageIndicatorLabel.Size = new System.Drawing.Size(87, 8);
+            this.selectedPageIndicatorLabel.Size = new System.Drawing.Size(116, 10);
             this.selectedPageIndicatorLabel.TabIndex = 10;
             // 
             // laserProjectorButton
@@ -56,11 +58,11 @@
             this.laserProjectorButton.ForeColor = System.Drawing.Color.Black;
             this.laserProjectorButton.Image = global::AdapaHMI.Properties.Resources.laserprojector_icon;
             this.laserProjectorButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.laserProjectorButton.Location = new System.Drawing.Point(347, 0);
+            this.laserProjectorButton.Location = new System.Drawing.Point(471, -1);
             this.laserProjectorButton.Margin = new System.Windows.Forms.Padding(0);
             this.laserProjectorButton.Name = "laserProjectorButton";
-            this.laserProjectorButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.laserProjectorButton.Size = new System.Drawing.Size(138, 100);
+            this.laserProjectorButton.Padding = new System.Windows.Forms.Padding(7, 27, 7, 12);
+            this.laserProjectorButton.Size = new System.Drawing.Size(184, 123);
             this.laserProjectorButton.TabIndex = 11;
             this.laserProjectorButton.TabStop = false;
             this.laserProjectorButton.Text = "Laser Projector";
@@ -78,11 +80,11 @@
             this.projectsButton.ForeColor = System.Drawing.Color.Black;
             this.projectsButton.Image = global::AdapaHMI.Properties.Resources.projects_icon;
             this.projectsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.projectsButton.Location = new System.Drawing.Point(260, 0);
+            this.projectsButton.Location = new System.Drawing.Point(353, -1);
             this.projectsButton.Margin = new System.Windows.Forms.Padding(0);
             this.projectsButton.Name = "projectsButton";
-            this.projectsButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.projectsButton.Size = new System.Drawing.Size(87, 100);
+            this.projectsButton.Padding = new System.Windows.Forms.Padding(7, 27, 7, 12);
+            this.projectsButton.Size = new System.Drawing.Size(116, 123);
             this.projectsButton.TabIndex = 9;
             this.projectsButton.TabStop = false;
             this.projectsButton.Text = "Projects";
@@ -100,11 +102,11 @@
             this.settingsButton.ForeColor = System.Drawing.Color.Black;
             this.settingsButton.Image = global::AdapaHMI.Properties.Resources.settings_icon;
             this.settingsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.settingsButton.Location = new System.Drawing.Point(936, 0);
+            this.settingsButton.Location = new System.Drawing.Point(1255, -1);
             this.settingsButton.Margin = new System.Windows.Forms.Padding(0);
             this.settingsButton.Name = "settingsButton";
-            this.settingsButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.settingsButton.Size = new System.Drawing.Size(88, 100);
+            this.settingsButton.Padding = new System.Windows.Forms.Padding(7, 27, 7, 12);
+            this.settingsButton.Size = new System.Drawing.Size(117, 123);
             this.settingsButton.TabIndex = 14;
             this.settingsButton.TabStop = false;
             this.settingsButton.Text = "Settings";
@@ -122,11 +124,11 @@
             this.systemStatusButton.ForeColor = System.Drawing.Color.Black;
             this.systemStatusButton.Image = global::AdapaHMI.Properties.Resources.status_error_icon;
             this.systemStatusButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.systemStatusButton.Location = new System.Drawing.Point(806, 0);
+            this.systemStatusButton.Location = new System.Drawing.Point(1081, -1);
             this.systemStatusButton.Margin = new System.Windows.Forms.Padding(0);
             this.systemStatusButton.Name = "systemStatusButton";
-            this.systemStatusButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.systemStatusButton.Size = new System.Drawing.Size(130, 100);
+            this.systemStatusButton.Padding = new System.Windows.Forms.Padding(7, 27, 7, 12);
+            this.systemStatusButton.Size = new System.Drawing.Size(173, 123);
             this.systemStatusButton.TabIndex = 12;
             this.systemStatusButton.TabStop = false;
             this.systemStatusButton.Text = "System Status";
@@ -144,11 +146,11 @@
             this.eventLogButton.ForeColor = System.Drawing.Color.Black;
             this.eventLogButton.Image = ((System.Drawing.Image)(resources.GetObject("eventLogButton.Image")));
             this.eventLogButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.eventLogButton.Location = new System.Drawing.Point(706, 0);
+            this.eventLogButton.Location = new System.Drawing.Point(948, -1);
             this.eventLogButton.Margin = new System.Windows.Forms.Padding(0);
             this.eventLogButton.Name = "eventLogButton";
-            this.eventLogButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.eventLogButton.Size = new System.Drawing.Size(100, 100);
+            this.eventLogButton.Padding = new System.Windows.Forms.Padding(7, 27, 7, 12);
+            this.eventLogButton.Size = new System.Drawing.Size(133, 123);
             this.eventLogButton.TabIndex = 13;
             this.eventLogButton.TabStop = false;
             this.eventLogButton.Text = "Event Log";
@@ -159,17 +161,27 @@
             // horizontalRuleLabel
             // 
             this.horizontalRuleLabel.BackColor = System.Drawing.Color.Silver;
-            this.horizontalRuleLabel.Location = new System.Drawing.Point(4, 99);
+            this.horizontalRuleLabel.Location = new System.Drawing.Point(349, 122);
+            this.horizontalRuleLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.horizontalRuleLabel.Name = "horizontalRuleLabel";
-            this.horizontalRuleLabel.Size = new System.Drawing.Size(1024, 1);
+            this.horizontalRuleLabel.Size = new System.Drawing.Size(1023, 1);
             this.horizontalRuleLabel.TabIndex = 15;
             // 
-            // HeaderMenu
+            // pagePanel
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.pagePanel.Location = new System.Drawing.Point(8, 126);
+            this.pagePanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pagePanel.Name = "pagePanel";
+            this.pagePanel.Size = new System.Drawing.Size(1365, 798);
+            this.pagePanel.TabIndex = 16;
+            // 
+            // MainPage
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.pagePanel);
             this.Controls.Add(this.horizontalRuleLabel);
             this.Controls.Add(this.selectedPageIndicatorLabel);
             this.Controls.Add(this.laserProjectorButton);
@@ -178,8 +190,9 @@
             this.Controls.Add(this.systemStatusButton);
             this.Controls.Add(this.eventLogButton);
             this.Margin = new System.Windows.Forms.Padding(0);
-            this.Name = "HeaderMenu";
-            this.Size = new System.Drawing.Size(1031, 103);
+            this.Name = "MainPage";
+            this.Size = new System.Drawing.Size(1739, 926);
+            this.Load += new System.EventHandler(this.MainPage_Load);
             this.ResumeLayout(false);
 
         }
@@ -193,5 +206,6 @@
         private System.Windows.Forms.Button systemStatusButton;
         private System.Windows.Forms.Button eventLogButton;
         private System.Windows.Forms.Label horizontalRuleLabel;
+        private System.Windows.Forms.Panel pagePanel;
     }
 }
