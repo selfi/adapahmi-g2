@@ -15,7 +15,7 @@ namespace AdapaHMI
         Form backgroundForm;
         MainForm FormParent;
 
-        public TouchConfirmDialog(string title, string text)
+        public TouchConfirmDialog(string title, string text, MainForm FormParent)
         {
             InitializeComponent();
 
@@ -30,6 +30,7 @@ namespace AdapaHMI
             titleLabel.Title = title;
             textLabel.Text = text;
             this.Height = textLabel.Height + okButton.Height + titleLabel.Height + 36;
+            this.FormParent = FormParent;
         }
 
         private void ConfirmDialog_FormClosed(object sender, FormClosedEventArgs e)

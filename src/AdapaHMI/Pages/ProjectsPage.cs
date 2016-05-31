@@ -16,7 +16,7 @@ namespace AdapaHMI.Pages
         Projects.PanelSelectPage panelSelectPage;
         Projects.PanelPage panelPage;
 
-        public ProjectsPage()
+        public ProjectsPage(MainForm mainForm)
         {
             InitializeComponent();
 
@@ -26,7 +26,7 @@ namespace AdapaHMI.Pages
             panelSelectPage.PropertyChanged += panelSelectPage_PropertyChanged;
             contentPanel.Controls.Add(panelSelectPage);
 
-            panelPage = new Projects.PanelPage(panelSelectPage);
+            panelPage = new Projects.PanelPage(panelSelectPage, mainForm);
             panelPage.Dock = DockStyle.Fill;
             panelPage.Visible = false;
             contentPanel.Controls.Add(panelPage);

@@ -17,9 +17,13 @@ namespace AdapaHMI.Pages
 {
     public partial class LaserProjectorPage : UserControl
     {
-        public LaserProjectorPage()
+        MainForm mainForm;
+
+        public LaserProjectorPage(MainForm mainForm)
         {
             InitializeComponent();
+
+            this.mainForm = mainForm;
         }
 
         private void projectorOnButton_Click(object sender, EventArgs e)
@@ -38,7 +42,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning on projection. Please check the connection to the laser projector.");
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning on projection. Please check the connection to the laser projector.", mainForm);
                 messageBox.ShowDialog();
             }
         }
@@ -59,7 +63,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning off projection. Please check the connection to the laser projector.");
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning off projection. Please check the connection to the laser projector.", mainForm);
                 messageBox.ShowDialog();
             }
         }
@@ -104,7 +108,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while calibrating projector. Please check the connection to the laser projector.");
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while calibrating projector. Please check the connection to the laser projector.", mainForm);
                 messageBox.ShowDialog();
             }
         }

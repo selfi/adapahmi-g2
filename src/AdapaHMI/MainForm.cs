@@ -24,6 +24,11 @@ namespace AdapaHMI
         MainPage mainPage;
         InitializationPage initializationPage;
 
+        public BusMaster controlBus;
+        public BusMaster motorBus;
+        public MovementController movementController;
+        public List<Motor> motors;
+
         public String StoredPositionsPath { get; set; }
 
         public MainForm()
@@ -42,12 +47,12 @@ namespace AdapaHMI
         private void MainForm_Load(object sender, EventArgs e)
         {
             // Show initialization screen
-            initializationPage = new InitializationPage();
+            initializationPage = new InitializationPage(this);
             initializationPage.Visible = true;
             this.Controls.Add(initializationPage);
             initializationPage.Visible = false;
 
-            mainPage = new MainPage();
+            mainPage = new MainPage(this);
             mainPage.Visible = true;
             this.Controls.Add(mainPage);
         }

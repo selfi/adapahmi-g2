@@ -15,7 +15,7 @@ namespace AdapaHMI
         Form backgroundForm;
         MainForm FormParent;
 
-        public TouchMessageBox(string text)
+        public TouchMessageBox(string text, MainForm FormParent)
         {
             InitializeComponent();
 
@@ -29,6 +29,8 @@ namespace AdapaHMI
 
             textLabel.Text = text;
             this.Height = textLabel.Height + okButton.Height + 24;
+
+            this.FormParent = FormParent;
         }
 
         private void TouchMessageBox_FormClosed(object sender, FormClosedEventArgs e)

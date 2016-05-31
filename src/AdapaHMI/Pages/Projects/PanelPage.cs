@@ -20,6 +20,8 @@ namespace AdapaHMI.Pages.Projects
     public partial class PanelPage : UserControl
     {
         private PanelSelectPage panelSelectPage;
+
+        MainForm mainForm;
         //private OnScreenKeyboard osk;
 
         private string selectedProjection = "";
@@ -35,10 +37,12 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
-        public PanelPage(PanelSelectPage panelSelectPage)
+        public PanelPage(PanelSelectPage panelSelectPage, MainForm mainForm)
         {
             InitializeComponent();
             this.panelSelectPage = panelSelectPage;
+
+            this.mainForm = mainForm;
         }
 
         private void backButton_Click(object sender, EventArgs e)
@@ -124,7 +128,7 @@ namespace AdapaHMI.Pages.Projects
                 }
                 catch
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("An error occured while starting the projection. Please check the connection to the laser projector.");
+                    TouchMessageBox messageBox = new TouchMessageBox("An error occured while starting the projection. Please check the connection to the laser projector.", mainForm);
                     messageBox.ShowDialog();
                 }
             }

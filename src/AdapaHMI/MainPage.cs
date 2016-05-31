@@ -20,9 +20,13 @@ namespace AdapaHMI
         private SystemStatusPage systemStatusPage;
         private SettingsPage settingsPage;
 
-        public MainPage()
+        MainForm mainForm;
+
+        public MainPage(MainForm mainForm)
         {
             InitializeComponent();
+
+            this.mainForm = mainForm;
         }
 
         public Button EventLogButton
@@ -109,13 +113,13 @@ namespace AdapaHMI
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new Pages.ProjectsPage();
+            projectsPage = new Pages.ProjectsPage(mainForm);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);
 
             // Add LaserProjector page
-            laserProjectorPage = new Pages.LaserProjectorPage();
+            laserProjectorPage = new Pages.LaserProjectorPage(mainForm);
             laserProjectorPage.Dock = DockStyle.Fill;
             laserProjectorPage.Visible = false;
             pagePanel.Controls.Add(laserProjectorPage);
