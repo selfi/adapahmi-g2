@@ -27,6 +27,7 @@ namespace AdapaHMI
             InitializeComponent();
 
             this.mainForm = mainForm;
+
         }
 
         public Button EventLogButton

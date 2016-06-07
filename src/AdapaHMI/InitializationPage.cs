@@ -17,6 +17,8 @@ namespace AdapaHMI
     {
 
         MainForm mainForm;
+        public Task initializationTask;
+        public bool initializationComplete = false;
 
         public InitializationPage(MainForm mainForm)
         {
@@ -24,9 +26,13 @@ namespace AdapaHMI
             InitializeComponent();
         }
 
-        private async void InitializationPage_Load(object sender, EventArgs e)
+        private void InitializationPage_Load(object sender, EventArgs e)
         {
+            initializationTask = initializationAsync();
+        }
 
+        async Task initializationAsync()
+        {
             // Configure buses 
             /* TODO: 
              - Check that COM ports are not the same
@@ -34,8 +40,25 @@ namespace AdapaHMI
              - Add timeouts
             */
 
-            mainForm.motorBus = new BusMaster(new BusPort(Properties.Settings.Default.MotorBusComPort, (BaudRate)Properties.Settings.Default.MotorBusBaudRate));
-            mainForm.controlBus = new BusMaster(new BusPort(Properties.Settings.Default.ControlBusComPort, (BaudRate)Properties.Settings.Default.ControlBusBaudRate));
+            BusPort motorBusPort = new BusPort(Properties.Settings.Default.MotorBusComPort, (BaudRate)Properties.Settings.Default.MotorBusBaudRate);
+            BusPort controlBusPort = new BusPort(Properties.Settings.Default.ControlBusComPort, (BaudRate)Properties.Settings.Default.ControlBusBaudRate);
+
+            motorBusPort.ReceiveTimeoutConstant = TimeSpan.FromMilliseconds(Properties.Settings.Default.ReceiveTimeoutConstant);
+            motorBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpan.FromMilliseconds(Properties.Settings.Default.ReceiveInterCharacterTimeoutConstant);
+            motorBusPort.TransmitTimeoutConstant = TimeSpan.FromMilliseconds(Properties.Settings.Default.TransmitTimeoutConstant);
+
+            controlBusPort.ReceiveTimeoutConstant = TimeSpan.FromMilliseconds(Properties.Settings.Default.ReceiveTimeoutConstant);
+            controlBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpan.FromMilliseconds(Properties.Settings.Default.ReceiveInterCharacterTimeoutConstant);
+            controlBusPort.TransmitTimeoutConstant = TimeSpan.FromMilliseconds(Properties.Settings.Default.TransmitTimeoutConstant);
+
+            motorBusPort.Open();
+            controlBusPort.Open();
+
+            mainForm.motorBus = new BusMaster(motorBusPort);
+            mainForm.controlBus = new BusMaster(controlBusPort);
+
+            mainForm.motorBus.BusPropagationDelay = TimeSpan.FromMilliseconds(Properties.Settings.Default.BusPropagationDelay);
+            mainForm.controlBus.SlaveProcessingDelay = TimeSpan.FromMilliseconds(Properties.Settings.Default.SlaveProcessingDelay);
 
             Task<bool> motorInitializationTask = initializeMotors(mainForm.movementController, mainForm.motors, mainForm.motorBus, mainForm.controlBus);
 
@@ -43,47 +66,49 @@ namespace AdapaHMI
             {
                 //TODO: Initialize temperature sensors
             }
-            
+
             if (Properties.Settings.Default.GPIOAvailable)
             {
                 //TODO: Initialize GPIO
             }
 
-            if(!await motorInitializationTask)
+            if (!(await motorInitializationTask))
             {
                 //Inialization failed
                 TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Application will exit.", mainForm);
-                
+
                 messageBox.ShowDialog();
                 Application.Exit();
             }
-            
-
-
+            else
+            {
+                initializationComplete = true;
+            }
         }
 
         async Task<bool> initializeMotors(MovementController movementController, List<Motor> motors, BusMaster motorBus, BusMaster controlBus)
         {
 
             bool motorsInitalized = true;
-            
-            // Create list of tasks
             List<Task<bool>> configurationTasks = new List<Task<bool>>();
 
             // Movement controller
-            movementController = new MovementController(0, controlBus);
-            Task<bool> configureMovementControllerTask = configureMovementControllerAsync(movementController);
-            configurationTasks.Add(configureMovementControllerTask);
-
+            movementController = new MovementController(1, controlBus);
 
             // Set up motors
             #region MotorSetup
-            await movementController.WriteRegisterAsync(MovementController.Register.MotorLogicPowerOn, 1); //Don't start configuring the motors before the logic power has been turned on
+            await movementController.WriteRegisterAsync(MovementController.Register.MotorLogicPowerOn, (byte)1); //Don't start configuring the motors before the logic power has been turned on
+            await movementController.WriteRegisterAsync(MovementController.Register.MotorDrivePowerOn, (byte)1); //Don't start configuring the motors before the drive power is on.
+
+            Task<bool> configureMovementControllerTask = configureMovementControllerAsync(movementController);
+            configurationTasks.Add(configureMovementControllerTask);
+
+            motors = new List<Motor>();
 
             for (int i = 1; i <= Properties.Settings.Default.MotorCount; i++)
             {
-                motors[i] = new Motor((ushort)i, motorBus);
-                configurationTasks.Add(configureMotorAsync(motors[i]));
+                motors.Add(new Motor((ushort)i, motorBus));
+                configurationTasks.Add(configureMotorAsync(motors[i-1]));
             }
 
             int configuredMotors = 0;
@@ -91,6 +116,7 @@ namespace AdapaHMI
             while (configurationTasks.Count > 0)
             {
                 Task<bool> finishedTask = await Task.WhenAny(configurationTasks);
+                configurationTasks.Remove(finishedTask);
 
                 if (finishedTask == configureMovementControllerTask)
                 {
@@ -183,21 +209,15 @@ namespace AdapaHMI
         {
             try
             {
-                // Drive power
-                if(await mainForm.movementController.ReadRegisterAsync(MovementController.Register.MotorDrivePowerOn) == 1)
-                {
-                    await mainForm.movementController.WriteRegisterAsync(MovementController.Register.MotorDrivePowerOn, 0);
-                }
-
                 // Set AtPositionWindow ??
 
                 // Set PositioningAttemps
-                await mainForm.movementController.WriteRegisterAsync(MovementController.Register.PositioningAttempts, Properties.MovControllerSettings.Default.PositioningAttempts);
+                await movementController.WriteRegisterAsync(MovementController.Register.PositioningAttempts, Properties.MovControllerSettings.Default.PositioningAttempts);
 
                 // Set StopOnStall ??
 
                 // Set MotorComAttempts
-                await mainForm.movementController.WriteRegisterAsync(MovementController.Register.MotorCommunicationAttempts, Properties.MovControllerSettings.Default.MotorBusCommunicationAttempts);
+                await movementController.WriteRegisterAsync(MovementController.Register.MotorCommunicationAttempts, Properties.MovControllerSettings.Default.MotorBusCommunicationAttempts);
             }
             catch(Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
             {

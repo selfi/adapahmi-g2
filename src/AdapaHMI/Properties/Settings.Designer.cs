@@ -86,7 +86,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
         public ushort MotorCount {
             get {
                 return ((ushort)(this["MotorCount"]));
@@ -343,7 +343,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM7")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM9")]
         public string ControlBusComPort {
             get {
                 return ((string)(this["ControlBusComPort"]));
@@ -362,6 +362,66 @@ namespace AdapaHMI.Properties {
             }
             set {
                 this["ControlBusBaudRate"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public int ReceiveTimeoutConstant {
+            get {
+                return ((int)(this["ReceiveTimeoutConstant"]));
+            }
+            set {
+                this["ReceiveTimeoutConstant"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public int ReceiveInterCharacterTimeoutConstant {
+            get {
+                return ((int)(this["ReceiveInterCharacterTimeoutConstant"]));
+            }
+            set {
+                this["ReceiveInterCharacterTimeoutConstant"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public int TransmitTimeoutConstant {
+            get {
+                return ((int)(this["TransmitTimeoutConstant"]));
+            }
+            set {
+                this["TransmitTimeoutConstant"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("48")]
+        public int BusPropagationDelay {
+            get {
+                return ((int)(this["BusPropagationDelay"]));
+            }
+            set {
+                this["BusPropagationDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4")]
+        public int SlaveProcessingDelay {
+            get {
+                return ((int)(this["SlaveProcessingDelay"]));
+            }
+            set {
+                this["SlaveProcessingDelay"] = value;
             }
         }
     }

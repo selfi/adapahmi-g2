@@ -44,7 +44,7 @@ namespace AdapaHMI
             }
         }
 
-        private void MainForm_Load(object sender, EventArgs e)
+        private async void MainForm_Load(object sender, EventArgs e)
         {
             // Show initialization screen
             initializationPage = new InitializationPage(this);
@@ -52,6 +52,8 @@ namespace AdapaHMI
             this.Controls.Add(initializationPage);
             initializationPage.Visible = false;
 
+            await initializationPage.initializationTask;
+         
             mainPage = new MainPage(this);
             mainPage.Visible = true;
             this.Controls.Add(mainPage);
