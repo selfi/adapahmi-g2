@@ -67,6 +67,7 @@
     <Compile Include="InitializationPage.Designer.cs">
       <DependentUpon>InitializationPage.cs</DependentUpon>
     </Compile>
+    <Compile Include="MotorMonitor.cs" />
     <Compile Include="OutputPins.cs" />
     <Compile Include="Properties\MovControllerSettings.Designer.cs">
       <DependentUpon>MovControllerSettings.settings</DependentUpon>

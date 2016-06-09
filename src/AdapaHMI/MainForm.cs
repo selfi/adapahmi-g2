@@ -24,8 +24,6 @@ namespace AdapaHMI
         MainPage mainPage;
         InitializationPage initializationPage;
 
-        public BusMaster controlBus;
-        public BusMaster motorBus;
         public MovementController movementController;
         public List<Motor> motors;
 
@@ -53,7 +51,8 @@ namespace AdapaHMI
             initializationPage.Visible = false;
 
             await initializationPage.initializationTask;
-         
+
+            // Start main interface                              
             mainPage = new MainPage(this);
             mainPage.Visible = true;
             this.Controls.Add(mainPage);
