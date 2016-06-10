@@ -33,9 +33,46 @@ namespace AdapaHMI
             EncoderMisalignment
         }
 
-        public bool MotorHasError(int motorIndex, MotorError error)
+
+        private bool AddMotorError(Motor motor, MotorError error)
         {
-            MotorErrorListItem item = new MotorErrorListItem(motorIndex + 1, error);
+            MotorErrorListItem item = new MotorErrorListItem(motor.Address, error);
+            bool newError = false;
+            if (!motorErrorsList.Contains(item))
+            {
+                motorErrorsList.Add(item);
+                newError = true;
+            }
+            if (newError)
+            {
+                OnPropertyChanged("MotorErrorsList");
+                HasErrors = true;
+                return true;
+            }
+            return false;
+        }
+
+        private bool RemoveMotorError(Motor motor, MotorError error)
+        {
+            MotorErrorListItem item = new MotorErrorListItem(motor.Address, error);
+            int listIndex;
+            listIndex = motorErrorsList.IndexOf(item);
+            if (listIndex != -1)
+            {
+                motorErrorsList.RemoveAt(listIndex);
+            }
+            if (listIndex != -1)
+            {
+                OnPropertyChanged("MotorErrorsList");
+                UpdateHasErrors();
+                return true;
+            }
+            return false;
+        }
+
+        public bool MotorHasError(Motor motor, MotorError error)
+        {
+            MotorErrorListItem item = new MotorErrorListItem(motor.Address, error);
             return motorErrorsList.Contains(item);
         }
 
@@ -109,8 +146,8 @@ namespace AdapaHMI
         private volatile bool safetyStopEngaged = false;
         private volatile bool homeCalibrationNeeded = false;
 
-        private volatile bool atPosition = false;
-        private volatile bool atHome = false;
+        private volatile bool atPosition = true;
+        private volatile bool atHome = true;
         private volatile bool moving = false;
         private volatile bool stalled = false;
         private volatile bool positionReached = false;
@@ -279,6 +316,84 @@ namespace AdapaHMI
 
         #endregion
 
+
+
+        async Task<bool> configureMovementControllerAsync(MovementController movementController)
+        {
+            try
+            {
+                // Set AtPositionWindow ??
+
+                // Set PositioningAttemps
+                await movementController.WriteRegisterAsync(MovementController.Register.PositioningAttempts, Properties.MovControllerSettings.Default.PositioningAttempts);
+
+                // Set StopOnStall ??
+
+                // Set MotorComAttempts.
+                await movementController.WriteRegisterAsync(MovementController.Register.MotorCommunicationAttempts, Properties.MovControllerSettings.Default.MotorBusCommunicationAttempts);
+
+                // Clear initialization needed bit.
+                await movementController.WriteRegisterAsync(MovementController.Register.Warnings, ~(byte)MovementController.Warnings.InitializationNeeded);
+            }
+            catch (Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
+            {
+                // Show movement controller could not be connected
+                return false;
+            }
+            return true;
+        }
+
+        async Task<bool> configureMotorAsync(Motor motor)
+        {
+            try
+            {
+                // CurrentScale
+                await motor.WriteRegisterAsync(Motor.Register.CurrentScale, Properties.MotorSettings.Default.MotorCurrentScale);
+                await motor.StoreRegisterAsync(Motor.Register.CurrentScale, Properties.MotorSettings.Default.MotorCurrentScale);
+
+                // StandbyCurrent
+                await motor.WriteRegisterAsync(Motor.Register.StandbyCurrent, Properties.MotorSettings.Default.MotorStandbyCurrent);
+                await motor.StoreRegisterAsync(Motor.Register.StandbyCurrent, Properties.MotorSettings.Default.MotorStandbyCurrent);
+
+                // RunCurrent
+                await motor.WriteRegisterAsync(Motor.Register.RunCurrent, Properties.MotorSettings.Default.ShapingCurrent);
+                await motor.StoreRegisterAsync(Motor.Register.RunCurrent, Properties.MotorSettings.Default.ShapingCurrent);
+
+                // Mode
+                await motor.WriteRegisterAsync(Motor.Register.Mode, (int)Motor.Mode.Passive);
+                await motor.StoreRegisterAsync(Motor.Register.Mode, (int)Motor.Mode.Positioning);
+
+                // Velocity
+                await motor.WriteRegisterAsync(Motor.Register.Velocity, Properties.MotorSettings.Default.ShapingMaxSpeed);
+                await motor.StoreRegisterAsync(Motor.Register.Velocity, Properties.MotorSettings.Default.ShapingMaxSpeed);
+
+                // Acceleration
+                await motor.WriteRegisterAsync(Motor.Register.Acceleration, (int)Properties.MotorSettings.Default.ShapingAcceleration);
+                await motor.StoreRegisterAsync(Motor.Register.Acceleration, (int)Properties.MotorSettings.Default.ShapingAcceleration);
+
+                // StandbyDelay
+                await motor.WriteRegisterAsync(Motor.Register.StandbyDelay, Properties.MotorSettings.Default.MotorStandbyDelay);
+                await motor.StoreRegisterAsync(Motor.Register.StandbyDelay, Properties.MotorSettings.Default.MotorStandbyDelay);
+
+                // MaxFollowError
+                await motor.WriteRegisterAsync(Motor.Register.MaxFollowError, (int)Properties.MotorSettings.Default.ShapingMaxFollowError);
+                await motor.StoreRegisterAsync(Motor.Register.MaxFollowError, (int)Properties.MotorSettings.Default.ShapingMaxFollowError);
+
+                // FreeWheelOnError
+                await motor.WriteRegisterAsync(Motor.Register.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
+                await motor.StoreRegisterAsync(Motor.Register.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
+
+                // Clear initialization needed bit
+                await motor.WriteRegisterAsync(Motor.Register.Warnings, ~(byte)Motor.Warnings.InitializationNeeded);
+
+            }
+            catch (Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
+            {
+                return false;
+            }
+            return true;
+        }
+
         public async Task idleMonitor(CancellationToken ct)
         {
             while(true)
@@ -295,28 +410,39 @@ namespace AdapaHMI
                 // Check status
                 // - If errors check errros
                 // - If warnings, check warnings
+
                 int result = 0;
+                int resultStatus = 0;
                 try
                 {
-                    result = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.Status);
+                    resultStatus = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.Status);
                     if (!MovementControllerResponding)
                     {
                         MovementControllerResponding = true;
-                        if (((MovementController.Status)result).HasFlag(MovementController.Status.Warnings))
-                        {
-                            result = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.Warnings);
-                            if (((MovementController.Warnings)result).HasFlag(MovementController.Warnings.InitializationNeeded))
-                            {
-                                //Configure movement controller again
-                                await InitializationPage.configureMovementControllerAsync(mainForm.movementController);
-                            }
-                        }
                         // The movement controller is responding again.
                             // Check if restarted
                                 // If restarted setup again
                             // If communication lost check configuration
                     }
-                    
+                    if (((MovementController.Status)resultStatus).HasFlag(MovementController.Status.Warnings))
+                    {
+                        result = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.Warnings);
+                        if (((MovementController.Warnings)result).HasFlag(MovementController.Warnings.InitializationNeeded))
+                        {
+                            //Configure movement controller again
+                            await configureMovementControllerAsync(mainForm.movementController);
+                        }
+                    }
+                    if (await mainForm.movementController.ReadRegisterAsync(MovementController.Register.EmergencyStopActivated) == 1)
+                    {
+                        SafetyStopEngaged = false;
+                    }
+                    else
+                    {
+                        SafetyStopEngaged = true;
+                    }
+
+
                 }
                 catch(TimeoutException)
                 {
@@ -325,7 +451,90 @@ namespace AdapaHMI
                     MovementControllerResponding = false;
                 }
 
-                await Task.Delay(100);
+                bool allMotorsInitialized = true;
+          
+                foreach(Motor motor in mainForm.motors)
+                {
+                    try
+                    {
+                        resultStatus = await motor.ReadRegisterAsync(Motor.Register.Status);
+                        if(MotorHasError(motor, MotorError.NotResponding))
+                        {
+                            RemoveMotorError(motor, MotorError.NotResponding);
+                        }
+                        // Check for errors
+                        if (((Motor.Status)resultStatus).HasFlag(Motor.Status.Errors))
+                        {
+                            result = await motor.ReadRegisterAsync(Motor.Register.Errors);
+
+                        }
+                        // Check for warnings
+                        if (((Motor.Status)resultStatus).HasFlag(Motor.Status.Warnings))
+                        {
+                            result = await motor.ReadRegisterAsync(Motor.Register.Warnings);
+
+                            // Initialization needed
+                            if (((Motor.Warnings)result).HasFlag(Motor.Warnings.InitializationNeeded))
+                            {
+                                allMotorsInitialized = false;                             
+                                //await configureMotorAsync(motor);
+                            }
+
+                            // Calibration needed
+                            if (((Motor.Warnings)result).HasFlag(Motor.Warnings.PositionCalibrationNeeded))
+                            {
+                                HomeCalibrationNeeded = true;
+                            }
+
+                            // Low accuracy
+                            if (((Motor.Warnings)result).HasFlag(Motor.Warnings.EncoderAccuracyReduced))
+                            {
+                                // Notify that one or more needs works with low accuracy
+                                // TODO:
+                                    // Add property lowAccuracy
+                                    // Add trace for eventlog
+                            }
+
+                            // Low Voltage
+                            if (((Motor.Warnings)result).HasFlag(Motor.Warnings.LowMotorVoltage))
+                            {
+                                if (((Motor.Errors)(await motor.ReadRegisterAsync(Motor.Register.Errors))).HasFlag(Motor.Errors.LowMotorVoltage))
+                                {
+                                    int drivePowerOn = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.MotorDrivePowerOn);
+                                    int emergencyStopActivated = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.EmergencyStopActivated);
+                                    if ((drivePowerOn == 1) && !safetyStopEngaged)
+                                    {
+                                        AddMotorError(motor, MotorError.PowerFailure);
+                                    }
+                                }
+                                else
+                                {
+                                    await motor.WriteRegisterAsync(Motor.Register.Warnings, ~(byte)Motor.Warnings.LowMotorVoltage);
+                                    if (MotorHasError(motor, MotorError.PowerFailure))
+                                    {
+                                        RemoveMotorError(motor, MotorError.PowerFailure);
+                                    }
+                                }
+                            }
+                        }
+                        
+                    }
+                    catch(TimeoutException)
+                    {
+                        AddMotorError(motor, MotorError.NotResponding);
+                    }
+                }
+
+                if (allMotorsInitialized)
+                {
+                    IsInitialized = true;
+                }
+                else
+                {
+                    IsInitialized = false;
+                }
+
+                //await Task.Delay(100);
             }
         }
     }

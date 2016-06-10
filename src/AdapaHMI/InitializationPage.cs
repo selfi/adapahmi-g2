@@ -191,6 +191,9 @@ namespace AdapaHMI
                 await motor.WriteRegisterAsync(Motor.Register.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
                 await motor.StoreRegisterAsync(Motor.Register.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
 
+                // Clear initialization needed bit
+                await motor.WriteRegisterAsync(Motor.Register.Warnings, ~(byte)Motor.Warnings.InitializationNeeded);
+
             }
             catch (Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
             {
@@ -199,7 +202,7 @@ namespace AdapaHMI
             return true;
         }
 
-        public static async Task<bool> configureMovementControllerAsync (MovementController movementController)
+        async Task<bool> configureMovementControllerAsync (MovementController movementController)
         {
             try
             {
@@ -214,7 +217,7 @@ namespace AdapaHMI
                 await movementController.WriteRegisterAsync(MovementController.Register.MotorCommunicationAttempts, Properties.MovControllerSettings.Default.MotorBusCommunicationAttempts);
 
                 // Clear initialization needed bit.
-                await movementController.WriteRegisterAsync(MovementController.Register.Warnings, ~(0x01 << (byte)MovementController.Warnings.InitializationNeeded));
+                await movementController.WriteRegisterAsync(MovementController.Register.Warnings, ~(byte)MovementController.Warnings.InitializationNeeded);
             }
             catch(Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
             {

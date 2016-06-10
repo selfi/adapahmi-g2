@@ -24,7 +24,6 @@ namespace AdapaHMI
 
         MainForm mainForm;
 
-
         public MotorMonitor monitor;
         public CancellationToken ctIdleMonitor;
         Task idleMonitorTask;
@@ -36,6 +35,7 @@ namespace AdapaHMI
             InitializeComponent();
 
             this.mainForm = mainForm;
+            MotorErrors = new List<MotorMonitor.MotorError>();
         }
 
         public Button EventLogButton
@@ -121,12 +121,6 @@ namespace AdapaHMI
 
         private void MotorMonitor_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (InvokeRequired)
-            {
-                BeginInvoke((Action)(() => MotorMonitor_PropertyChanged(sender, e)));
-                return;
-            }
-
             if (!monitor.IsConnected || !monitor.IsInitialized || monitor.HasErrors || !monitor.MovementControllerResponding || monitor.SafetyStopEngaged)
             {
                 systemStatusButton.Image = Properties.Resources.status_error_icon;
@@ -349,6 +343,10 @@ namespace AdapaHMI
 
         private void MainPage_Load(object sender, EventArgs e)
         {
+            // Set up Motor Monitor
+            monitor = new MotorMonitor(mainForm);
+            monitor.PropertyChanged += MotorMonitor_PropertyChanged;
+
             // Add Projects page
             projectsPage = new Pages.ProjectsPage(mainForm);
             projectsPage.Dock = DockStyle.Fill;
@@ -369,7 +367,7 @@ namespace AdapaHMI
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new Pages.SystemStatusPage();
+            systemStatusPage = new Pages.SystemStatusPage(mainForm, monitor);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);
@@ -380,9 +378,7 @@ namespace AdapaHMI
             settingsPage.Visible = false;
             pagePanel.Controls.Add(settingsPage);
 
-            // Kick off idle the monitor after initialization
-            monitor = new MotorMonitor(mainForm);
-            monitor.PropertyChanged += MotorMonitor_PropertyChanged;
+            // Kick-off idleMonitor
             idleMonitorTask = monitor.idleMonitor(ctIdleMonitor);
         }
     }
