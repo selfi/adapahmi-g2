@@ -142,12 +142,13 @@ namespace AdapaHMI
         private bool isConnected = true;
         private bool isInitialized = false;
         private volatile bool hasErrors = false;
-        private volatile bool movementControllerResponding = true;
-        private volatile bool safetyStopEngaged = false;
+        private volatile bool movementControllerResponding = false;
+        private volatile bool motorDrivePowerOn = false;
+        private volatile bool emergencyStopEngaged = false;
         private volatile bool homeCalibrationNeeded = false;
 
-        private volatile bool atPosition = true;
-        private volatile bool atHome = true;
+        private volatile bool atPosition = false;
+        private volatile bool atHome = false;
         private volatile bool moving = false;
         private volatile bool stalled = false;
         private volatile bool positionReached = false;
@@ -207,21 +208,38 @@ namespace AdapaHMI
             }
         }
 
-        public bool SafetyStopEngaged
+        public bool MotorDrivePowerOn
         {
             get
             {
-                return safetyStopEngaged;
+                return motorDrivePowerOn;
             }
             private set
             {
-                if (safetyStopEngaged != value)
+                if (motorDrivePowerOn != value)
                 {
-                    safetyStopEngaged = value;
-                    OnPropertyChanged("SafetyStopEngaged");
+                    motorDrivePowerOn = value;
+                    OnPropertyChanged("MotorDrivePowerOn");
                 }
             }
         }
+
+        public bool EmergencyStopEngaged
+        {
+            get
+            {
+                return emergencyStopEngaged;
+            }
+            private set
+            {
+                if (emergencyStopEngaged != value)
+                {
+                    emergencyStopEngaged = value;
+                    OnPropertyChanged("EmergencyStopEngaged");
+                }
+            }
+        }
+
         public bool HomeCalibrationNeeded
         {
             get
@@ -423,23 +441,36 @@ namespace AdapaHMI
                             // Check if restarted
                                 // If restarted setup again
                             // If communication lost check configuration
+                        // Check for idle: if not idle big problems...
                     }
-                    if (((MovementController.Status)resultStatus).HasFlag(MovementController.Status.Warnings))
+
+                    if (((MovementController.Status)resultStatus).HasFlag(MovementController.Status.Warnings) || EmergencyStopEngaged)
                     {
                         result = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.Warnings);
+                        // Initialization needed
                         if (((MovementController.Warnings)result).HasFlag(MovementController.Warnings.InitializationNeeded))
                         {
                             //Configure movement controller again
                             await configureMovementControllerAsync(mainForm.movementController);
                         }
+                        
+                        // Emergency stop activated
+                        if (((MovementController.Warnings)result).HasFlag(MovementController.Warnings.EmergencyStopActivated))
+                        {
+                            EmergencyStopEngaged = true;
+                        }
+                        else EmergencyStopEngaged = false;
+
                     }
-                    if (await mainForm.movementController.ReadRegisterAsync(MovementController.Register.EmergencyStopActivated) == 1)
+
+                    // Poll motor drive power
+                    if (await mainForm.movementController.ReadRegisterAsync(MovementController.Register.MotorDrivePowerOn) == 1)
                     {
-                        SafetyStopEngaged = false;
+                        MotorDrivePowerOn = true;
                     }
                     else
                     {
-                        SafetyStopEngaged = true;
+                        MotorDrivePowerOn = false;
                     }
 
 
@@ -496,20 +527,18 @@ namespace AdapaHMI
                             }
 
                             // Low Voltage
-                            if (((Motor.Warnings)result).HasFlag(Motor.Warnings.LowMotorVoltage))
+                            if (((Motor.Warnings)result).HasFlag(Motor.Warnings.LowMotorVoltageHasOccurred))
                             {
                                 if (((Motor.Errors)(await motor.ReadRegisterAsync(Motor.Register.Errors))).HasFlag(Motor.Errors.LowMotorVoltage))
                                 {
-                                    int drivePowerOn = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.MotorDrivePowerOn);
-                                    int emergencyStopActivated = await mainForm.movementController.ReadRegisterAsync(MovementController.Register.EmergencyStopActivated);
-                                    if ((drivePowerOn == 1) && !safetyStopEngaged)
+                                    if (!EmergencyStopEngaged && MotorDrivePowerOn)
                                     {
                                         AddMotorError(motor, MotorError.PowerFailure);
                                     }
                                 }
                                 else
                                 {
-                                    await motor.WriteRegisterAsync(Motor.Register.Warnings, ~(byte)Motor.Warnings.LowMotorVoltage);
+                                    await motor.WriteRegisterAsync(Motor.Register.Warnings, ~(byte)Motor.Warnings.LowMotorVoltageHasOccurred);
                                     if (MotorHasError(motor, MotorError.PowerFailure))
                                     {
                                         RemoveMotorError(motor, MotorError.PowerFailure);

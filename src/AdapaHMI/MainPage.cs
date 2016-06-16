@@ -121,7 +121,7 @@ namespace AdapaHMI
 
         private void MotorMonitor_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (!monitor.IsConnected || !monitor.IsInitialized || monitor.HasErrors || !monitor.MovementControllerResponding || monitor.SafetyStopEngaged)
+            if (!monitor.IsConnected || !monitor.IsInitialized || monitor.HasErrors || !monitor.MovementControllerResponding || monitor.MotorDrivePowerOn)
             {
                 systemStatusButton.Image = Properties.Resources.status_error_icon;
             }
@@ -282,18 +282,29 @@ namespace AdapaHMI
                         }
                     }
                     break;
-                case "SafetyStopEngaged":
+                case "MotorDrivePowerOn":
                     if (monitor.IsConnected)
                     {
-                        if (monitor.SafetyStopEngaged)
+                        if (!monitor.MotorDrivePowerOn)
                         {
-                            Trace.TraceWarning("Motor safety stop has been engaged.");
+                            Trace.TraceWarning("Motor drive power has been switched off.");
                         }
                         else
                         {
-                            Trace.TraceInformation("Motor safety stop has been disengaged.");
+                            Trace.TraceInformation("Motor drive power has been switched on.");
                         }
                     }
+                    break;
+                case "EmergencyStopEngaged":
+                    if (monitor.IsConnected)
+                        if (!monitor.EmergencyStopEngaged)
+                        {
+                            Trace.TraceWarning("Emergency stop button has been pressed");
+                        }
+                        else
+                        {
+                            Trace.TraceWarning("Emergency stop button has been released");
+                        }
                     break;
                 case "HomeCalibrationNeeded":
                     if (monitor.IsConnected & monitor.IsInitialized)

@@ -68,7 +68,7 @@ namespace AdapaHMI.Pages
             UpdateStatusControls();
         }
 
-        private async void UpdateStatusControls()
+        private void UpdateStatusControls()
         {
             // Home calibration needed
             if (monitor.HomeCalibrationNeeded)
@@ -83,7 +83,7 @@ namespace AdapaHMI.Pages
             }
 
             bool makeCalibrationButtonVisible = !monitor.HasErrors &
-                !monitor.SafetyStopEngaged &
+                !monitor.MotorDrivePowerOn &
                 (monitor.AtHome || monitor.AtPosition);
             calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
             if (makeCalibrationButtonVisible)
@@ -103,21 +103,18 @@ namespace AdapaHMI.Pages
             {
                 drivePowerLabel.Visible = false;
                 drivePowerButton.Visible = false;
+            } else if (monitor.EmergencyStopEngaged)
+            {
+                drivePowerLabel.Text = "Drive Power Off";
+                drivePowerLabel.BackColor = errorColor;
+                drivePowerButton.Visible = false;
             }
             else
             {
                 drivePowerLabel.Visible = true;
+                drivePowerButton.Visible = true;
 
-                if (monitor.AtHome || monitor.AtPosition)
-                {
-                    drivePowerButton.Visible = true;
-                }
-                else
-                {
-                    drivePowerButton.Visible = false;
-                }
-
-                if (monitor.SafetyStopEngaged || (await mainForm.movementController.ReadRegisterAsync(MovementController.Register.MotorDrivePowerOn) == 0))
+                if (!monitor.MotorDrivePowerOn)
                 {
                     drivePowerLabel.Text = "Drive Power Off";
                     drivePowerLabel.BackColor = errorColor;
