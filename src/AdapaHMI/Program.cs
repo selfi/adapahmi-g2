@@ -8,9 +8,6 @@ using System.IO;
 using System.Diagnostics;
 using System.Globalization;
 
-using Adapa;
-using Adapa.Serial;
-
 namespace AdapaHMI
 {
     static class Program

@@ -49,3 +49,8 @@ src/AdapaHMI/obj/Release/AdapaHMI.csproj.GenerateResource.Cache
 src/AdapaHMI/obj/Release/AdapaHMI.exe
 src/AdapaHMI/obj/Release/AdapaHMI.pdb
 src/AdapaHMI/obj/Release/DesignTimeResolveAssemblyReferencesInput.cache
+src/AdapaHMI/AdapaHMI.csproj.user
+src/AdapaHMI/bin/Debug/Adapa.Mould.dll
+src/AdapaHMI/bin/Debug/Adapa.Mould.pdb
+src/AdapaHMI/bin/Debug/Adapa.dll
+src/AdapaHMI/bin/Debug/Adapa.pdb
