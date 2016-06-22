@@ -4,17 +4,17 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-using AdapaHMI.Motors;
 using System.IO;
 using System.Diagnostics;
 using System.Globalization;
+
+using Adapa;
+using Adapa.Serial;
 
 namespace AdapaHMI
 {
     static class Program
     {
-        public static MainForm MainForm { get; set; }
-
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -23,8 +23,8 @@ namespace AdapaHMI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            MainForm = new MainForm();
-            Application.Run(MainForm);
+            //Application.Run(new InitializationForm());
+            Application.Run(new MainForm());
         }
     }
 }

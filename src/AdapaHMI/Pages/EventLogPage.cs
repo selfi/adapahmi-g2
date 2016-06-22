@@ -14,6 +14,9 @@ namespace AdapaHMI.Pages
 {
     public partial class EventLogPage : UserControl
     {
+
+        public MainPage FormParent;
+
         public EventLogPage()
         {
             InitializeComponent();
@@ -55,14 +58,14 @@ namespace AdapaHMI.Pages
 
         private void eventLogTextBox_TextChanged(object sender, EventArgs e)
         {
-            Program.MainForm.EventLogButton.Image = Properties.Resources.info_highlighted_icon;
+            FormParent.EventLogButton.Image = Properties.Resources.info_highlighted_icon;
         }
 
         private void EventLogPage_VisibleChanged(object sender, EventArgs e)
         {
             if (this.Visible)
             {
-                Program.MainForm.EventLogButton.Image = Properties.Resources.info_icon;
+                FormParent.EventLogButton.Image = Properties.Resources.info_icon;
             }
         }
     }

@@ -9,8 +9,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>AdapaHMI</RootNamespace>
     <AssemblyName>AdapaHMI</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -54,7 +55,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MainPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MainPage.Designer.cs">
+      <DependentUpon>MainPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InitializationPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="InitializationPage.Designer.cs">
+      <DependentUpon>InitializationPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MotorMonitor.cs" />
     <Compile Include="OutputPins.cs" />
+    <Compile Include="Properties\MovControllerSettings.Designer.cs">
+      <DependentUpon>MovControllerSettings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Properties\MotorSettings.Designer.cs">
+      <DependentUpon>MotorSettings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
     <Compile Include="SUSI.cs" />
     <Compile Include="TemperatureSensorModule.cs" />
     <Compile Include="TouchConfirmDialog.cs">
@@ -69,23 +93,12 @@
     <Compile Include="MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="MainTestForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="MainTestForm.Designer.cs">
-      <DependentUpon>MainTestForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="MenuListBox.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="MenuListBox.Designer.cs">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Motors\Motor.cs" />
-    <Compile Include="Motors\MotorBus.cs" />
-    <Compile Include="Motors\MotorController.cs" />
-    <Compile Include="Motors\MovementController.cs" />
-    <Compile Include="Motors\ProgrammableNode.cs" />
     <Compile Include="NotifyPropertyChangedBase.cs" />
     <Compile Include="NumericComparer.cs" />
     <Compile Include="OnScreenKeyboard.cs" />
@@ -164,14 +177,17 @@
       <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
     </Compile>
     <Compile Include="Windows.cs" />
+    <EmbeddedResource Include="MainPage.resx">
+      <DependentUpon>MainPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InitializationPage.resx">
+      <DependentUpon>InitializationPage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="TouchConfirmDialog.resx">
       <DependentUpon>TouchConfirmDialog.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MainTestForm.resx">
-      <DependentUpon>MainTestForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MenuListBox.resx">
       <DependentUpon>MenuListBox.cs</DependentUpon>
@@ -219,6 +235,14 @@
     <EmbeddedResource Include="TouchNumericUpDown.resx">
       <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Properties\MovControllerSettings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>MovControllerSettings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\MotorSettings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>MotorSettings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -278,6 +302,12 @@
     <Content Include="Susi.dll">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ext\adapalib\src\Adapa\Adapa.csproj">
+      <Project>{e5f4edfb-0cf2-49e8-9869-1b7885b79b69}</Project>
+      <Name>Adapa</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
