@@ -24,18 +24,15 @@ namespace AdapaHMI
 
         MainForm mainForm;
 
-        public MotorMonitor monitor;
+        public mouldMonitor monitor;
         public CancellationToken ctIdleMonitor;
         Task idleMonitorTask;
-
-        public List<MotorMonitor.MotorError> MotorErrors { get; set; }
 
         public MainPage(MainForm mainForm)
         {
             InitializeComponent();
 
             this.mainForm = mainForm;
-            MotorErrors = new List<MotorMonitor.MotorError>();
         }
 
         public Button EventLogButton
@@ -119,244 +116,244 @@ namespace AdapaHMI
             selectedPageIndicatorLabel.Width = selectedPageButton.Width;
         }
 
-        private void MotorMonitor_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            if (!monitor.IsConnected || !monitor.IsInitialized || monitor.HasErrors || !monitor.MovementControllerResponding || monitor.MotorDrivePowerOn)
-            {
-                systemStatusButton.Image = Properties.Resources.status_error_icon;
-            }
-            else if (monitor.HomeCalibrationNeeded)
-            {
-                systemStatusButton.Image = Properties.Resources.status_warning_icon;
-            }
-            else
-            {
-                systemStatusButton.Image = Properties.Resources.status_ok_icon;
-            }
+        //private void MotorMonitor_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        //{
+        //    if (!monitor.IsConnected || !monitor.IsInitialized || monitor.HasErrors || !monitor.MovementControllerResponding || monitor.MotorDrivePowerOn)
+        //    {
+        //        systemStatusButton.Image = Properties.Resources.status_error_icon;
+        //    }
+        //    else if (monitor.HomeCalibrationNeeded)
+        //    {
+        //        systemStatusButton.Image = Properties.Resources.status_warning_icon;
+        //    }
+        //    else
+        //    {
+        //        systemStatusButton.Image = Properties.Resources.status_ok_icon;
+        //    }
 
-            TraceMotorControllerEvents(e);
-        }
+        //    TraceMotorControllerEvents(e);
+        //}
 
         private void TraceMotorControllerEvents(PropertyChangedEventArgs e)
         {
-            switch (e.PropertyName)
-            {
-                case "IsConnected":
-                    if (monitor.IsConnected)
-                    {
-                        Trace.TraceInformation("Connection to the motor bus was established.");
-                    }
-                    else
-                    {
-                        Trace.TraceInformation("Connection to the motor bus was closed.");
-                    }
-                    break;
-                case "IsInitialized":
-                    if (monitor.IsConnected & monitor.IsInitialized)
-                    {
-                        Trace.TraceInformation("Motor initialization finished.");
-                    }
-                    break;
-                case "MovementControllerResponding":
-                    if (monitor.IsConnected)
-                    {
-                        if (monitor.MovementControllerResponding)
-                        {
-                            Trace.TraceInformation("Movement controller started responding.");
-                        }
-                        else
-                        {
-                            Trace.TraceError("Movement controller stopped responding.");
-                        }
-                    }
-                    break;
-                case "MotorErrorsList":
-                    if (monitor.IsConnected)
-                    {
-                        // PowerFailure
-                        if (monitor.MotorsHaveError(MotorMonitor.MotorError.PowerFailure))
-                        {
-                            if (!MotorErrors.Contains(MotorMonitor.MotorError.PowerFailure))
-                            {
-                                MotorErrors.Add(MotorMonitor.MotorError.PowerFailure);
-                                Trace.TraceError("One or more motors have lost drive power.");
-                            }
-                        }
-                        else
-                        {
-                            if (MotorErrors.Contains(MotorMonitor.MotorError.PowerFailure))
-                            {
-                                MotorErrors.Remove(MotorMonitor.MotorError.PowerFailure);
-                                Trace.TraceInformation("Motor power restored.");
-                            }
-                        }
+            //switch (e.PropertyName)
+            //{
+            //    case "IsConnected":
+            //        if (monitor.IsConnected)
+            //        {
+            //            Trace.TraceInformation("Connection to the motor bus was established.");
+            //        }
+            //        else
+            //        {
+            //            Trace.TraceInformation("Connection to the motor bus was closed.");
+            //        }
+            //        break;
+            //    case "IsInitialized":
+            //        if (monitor.IsConnected & monitor.IsInitialized)
+            //        {
+            //            Trace.TraceInformation("Motor initialization finished.");
+            //        }
+            //        break;
+            //    case "MovementControllerResponding":
+            //        if (monitor.IsConnected)
+            //        {
+            //            if (monitor.MovementControllerResponding)
+            //            {
+            //                Trace.TraceInformation("Movement controller started responding.");
+            //            }
+            //            else
+            //            {
+            //                Trace.TraceError("Movement controller stopped responding.");
+            //            }
+            //        }
+            //        break;
+            //    case "MotorErrorsList":
+            //        if (monitor.IsConnected)
+            //        {
+            //            // PowerFailure
+            //            if (monitor.MotorsHaveError(mouldMonitor.MotorError.PowerFailure))
+            //            {
+            //                if (!MotorErrors.Contains(mouldMonitor.MotorError.PowerFailure))
+            //                {
+            //                    MotorErrors.Add(mouldMonitor.MotorError.PowerFailure);
+            //                    Trace.TraceError("One or more motors have lost drive power.");
+            //                }
+            //            }
+            //            else
+            //            {
+            //                if (MotorErrors.Contains(mouldMonitor.MotorError.PowerFailure))
+            //                {
+            //                    MotorErrors.Remove(mouldMonitor.MotorError.PowerFailure);
+            //                    Trace.TraceInformation("Motor power restored.");
+            //                }
+            //            }
 
-                        // OverTemperature
-                        if (monitor.MotorsHaveError(MotorMonitor.MotorError.OverTemperature))
-                        {
-                            if (!MotorErrors.Contains(MotorMonitor.MotorError.OverTemperature))
-                            {
-                                MotorErrors.Add(MotorMonitor.MotorError.OverTemperature);
-                                Trace.TraceError("Maximum motor temperature exceeded.");
-                            }
-                        }
-                        else
-                        {
-                            if (MotorErrors.Contains(MotorMonitor.MotorError.OverTemperature))
-                            {
-                                MotorErrors.Remove(MotorMonitor.MotorError.OverTemperature);
-                                Trace.TraceInformation("Motor over temperature error cleared.");
-                            }
-                        }
+            //            // OverTemperature
+            //            if (monitor.MotorsHaveError(mouldMonitor.MotorError.OverTemperature))
+            //            {
+            //                if (!MotorErrors.Contains(mouldMonitor.MotorError.OverTemperature))
+            //                {
+            //                    MotorErrors.Add(mouldMonitor.MotorError.OverTemperature);
+            //                    Trace.TraceError("Maximum motor temperature exceeded.");
+            //                }
+            //            }
+            //            else
+            //            {
+            //                if (MotorErrors.Contains(mouldMonitor.MotorError.OverTemperature))
+            //                {
+            //                    MotorErrors.Remove(mouldMonitor.MotorError.OverTemperature);
+            //                    Trace.TraceInformation("Motor over temperature error cleared.");
+            //                }
+            //            }
 
-                        // NotResponding
-                        if (monitor.MotorsHaveError(MotorMonitor.MotorError.NotResponding))
-                        {
-                            if (!MotorErrors.Contains(MotorMonitor.MotorError.NotResponding))
-                            {
-                                MotorErrors.Add(MotorMonitor.MotorError.NotResponding);
-                                Trace.TraceError("One or more motors have stopped responding.");
-                            }
-                        }
-                        else
-                        {
-                            if (MotorErrors.Contains(MotorMonitor.MotorError.NotResponding))
-                            {
-                                MotorErrors.Remove(MotorMonitor.MotorError.NotResponding);
-                                Trace.TraceInformation("Motors started responding.");
-                            }
-                        }
+            //            // NotResponding
+            //            if (monitor.MotorsHaveError(mouldMonitor.MotorError.NotResponding))
+            //            {
+            //                if (!MotorErrors.Contains(mouldMonitor.MotorError.NotResponding))
+            //                {
+            //                    MotorErrors.Add(mouldMonitor.MotorError.NotResponding);
+            //                    Trace.TraceError("One or more motors have stopped responding.");
+            //                }
+            //            }
+            //            else
+            //            {
+            //                if (MotorErrors.Contains(mouldMonitor.MotorError.NotResponding))
+            //                {
+            //                    MotorErrors.Remove(mouldMonitor.MotorError.NotResponding);
+            //                    Trace.TraceInformation("Motors started responding.");
+            //                }
+            //            }
 
-                        // Driver fault
-                        if (monitor.MotorsHaveError(MotorMonitor.MotorError.DriverFault))
-                        {
-                            if (!MotorErrors.Contains(MotorMonitor.MotorError.DriverFault))
-                            {
-                                MotorErrors.Add(MotorMonitor.MotorError.DriverFault);
-                                Trace.TraceError("One or more motors have experienced a driver fault.");
-                            }
-                        }
-                        else
-                        {
-                            if (MotorErrors.Contains(MotorMonitor.MotorError.DriverFault))
-                            {
-                                MotorErrors.Remove(MotorMonitor.MotorError.DriverFault);
-                                Trace.TraceInformation("Driver fault cleared.");
-                            }
-                        }
+            //            // Driver fault
+            //            if (monitor.MotorsHaveError(mouldMonitor.MotorError.DriverFault))
+            //            {
+            //                if (!MotorErrors.Contains(mouldMonitor.MotorError.DriverFault))
+            //                {
+            //                    MotorErrors.Add(mouldMonitor.MotorError.DriverFault);
+            //                    Trace.TraceError("One or more motors have experienced a driver fault.");
+            //                }
+            //            }
+            //            else
+            //            {
+            //                if (MotorErrors.Contains(mouldMonitor.MotorError.DriverFault))
+            //                {
+            //                    MotorErrors.Remove(mouldMonitor.MotorError.DriverFault);
+            //                    Trace.TraceInformation("Driver fault cleared.");
+            //                }
+            //            }
 
-                        // Driver overcurrent
-                        if (monitor.MotorsHaveError(MotorMonitor.MotorError.DriverOverCurrent))
-                        {
-                            if (!MotorErrors.Contains(MotorMonitor.MotorError.DriverOverCurrent))
-                            {
-                                MotorErrors.Add(MotorMonitor.MotorError.DriverOverCurrent);
-                                Trace.TraceError("One or more motor drivers present an overcurrent error.");
-                            }
-                        }
-                        else
-                        {
-                            if (MotorErrors.Contains(MotorMonitor.MotorError.DriverOverCurrent))
-                            {
-                                MotorErrors.Remove(MotorMonitor.MotorError.DriverOverCurrent);
-                                Trace.TraceInformation("Overcurrent error cleared.");
-                            }
-                        }
+            //            // Driver overcurrent
+            //            if (monitor.MotorsHaveError(mouldMonitor.MotorError.DriverOverCurrent))
+            //            {
+            //                if (!MotorErrors.Contains(mouldMonitor.MotorError.DriverOverCurrent))
+            //                {
+            //                    MotorErrors.Add(mouldMonitor.MotorError.DriverOverCurrent);
+            //                    Trace.TraceError("One or more motor drivers present an overcurrent error.");
+            //                }
+            //            }
+            //            else
+            //            {
+            //                if (MotorErrors.Contains(mouldMonitor.MotorError.DriverOverCurrent))
+            //                {
+            //                    MotorErrors.Remove(mouldMonitor.MotorError.DriverOverCurrent);
+            //                    Trace.TraceInformation("Overcurrent error cleared.");
+            //                }
+            //            }
 
-                        // Encoder misalignment
-                        if (monitor.MotorsHaveError(MotorMonitor.MotorError.EncoderMisalignment))
-                        {
-                            if (!MotorErrors.Contains(MotorMonitor.MotorError.EncoderMisalignment))
-                            {
-                                MotorErrors.Add(MotorMonitor.MotorError.EncoderMisalignment);
-                                Trace.TraceError("One or more motors have experienced an encoder misalignment error.");
-                            }
-                        }
-                        else
-                        {
-                            if (MotorErrors.Contains(MotorMonitor.MotorError.EncoderMisalignment))
-                            {
-                                MotorErrors.Remove(MotorMonitor.MotorError.EncoderMisalignment);
-                                Trace.TraceInformation("Encoder misalignment error cleared.");
-                            }
-                        }
-                    }
-                    break;
-                case "MotorDrivePowerOn":
-                    if (monitor.IsConnected)
-                    {
-                        if (!monitor.MotorDrivePowerOn)
-                        {
-                            Trace.TraceWarning("Motor drive power has been switched off.");
-                        }
-                        else
-                        {
-                            Trace.TraceInformation("Motor drive power has been switched on.");
-                        }
-                    }
-                    break;
-                case "EmergencyStopEngaged":
-                    if (monitor.IsConnected)
-                        if (!monitor.EmergencyStopEngaged)
-                        {
-                            Trace.TraceWarning("Emergency stop button has been pressed");
-                        }
-                        else
-                        {
-                            Trace.TraceWarning("Emergency stop button has been released");
-                        }
-                    break;
-                case "HomeCalibrationNeeded":
-                    if (monitor.IsConnected & monitor.IsInitialized)
-                    {
-                        if (monitor.HomeCalibrationNeeded)
-                        {
-                            Trace.TraceWarning("Motors need home calibration.");
-                        }
-                        else
-                        {
-                            Trace.TraceInformation("Motor home position calibrated.");
-                        }
-                    }
-                    break;
-                case "Moving":
-                    if (monitor.IsConnected & monitor.IsInitialized & monitor.Moving)
-                    {
-                        Trace.TraceInformation("Motors have started moving.");
-                    }
-                    break;
-                case "AtPosition":
-                    if (monitor.IsConnected & monitor.IsInitialized & monitor.AtPosition)
-                    {
-                        Trace.TraceInformation("Motors have stopped at position.");
+            //            // Encoder misalignment
+            //            if (monitor.MotorsHaveError(mouldMonitor.MotorError.EncoderMisalignment))
+            //            {
+            //                if (!MotorErrors.Contains(mouldMonitor.MotorError.EncoderMisalignment))
+            //                {
+            //                    MotorErrors.Add(mouldMonitor.MotorError.EncoderMisalignment);
+            //                    Trace.TraceError("One or more motors have experienced an encoder misalignment error.");
+            //                }
+            //            }
+            //            else
+            //            {
+            //                if (MotorErrors.Contains(mouldMonitor.MotorError.EncoderMisalignment))
+            //                {
+            //                    MotorErrors.Remove(mouldMonitor.MotorError.EncoderMisalignment);
+            //                    Trace.TraceInformation("Encoder misalignment error cleared.");
+            //                }
+            //            }
+            //        }
+            //        break;
+            //    case "MotorDrivePowerOn":
+            //        if (monitor.IsConnected)
+            //        {
+            //            if (!monitor.MotorDrivePowerOn)
+            //            {
+            //                Trace.TraceWarning("Motor drive power has been switched off.");
+            //            }
+            //            else
+            //            {
+            //                Trace.TraceInformation("Motor drive power has been switched on.");
+            //            }
+            //        }
+            //        break;
+            //    case "EmergencyStopEngaged":
+            //        if (monitor.IsConnected)
+            //            if (!monitor.EmergencyStopEngaged)
+            //            {
+            //                Trace.TraceWarning("Emergency stop button has been pressed");
+            //            }
+            //            else
+            //            {
+            //                Trace.TraceWarning("Emergency stop button has been released");
+            //            }
+            //        break;
+            //    case "HomeCalibrationNeeded":
+            //        if (monitor.IsConnected & monitor.IsInitialized)
+            //        {
+            //            if (monitor.HomeCalibrationNeeded)
+            //            {
+            //                Trace.TraceWarning("Motors need home calibration.");
+            //            }
+            //            else
+            //            {
+            //                Trace.TraceInformation("Motor home position calibrated.");
+            //            }
+            //        }
+            //        break;
+            //    case "Moving":
+            //        if (monitor.IsConnected & monitor.IsInitialized & monitor.Moving)
+            //        {
+            //            Trace.TraceInformation("Motors have started moving.");
+            //        }
+            //        break;
+            //    case "AtPosition":
+            //        if (monitor.IsConnected & monitor.IsInitialized & monitor.AtPosition)
+            //        {
+            //            Trace.TraceInformation("Motors have stopped at position.");
 
-                        if (!monitor.PositionReached)
-                        {
-                            Trace.TraceWarning("Motors did not reach the target position.");
-                        }
-                    }
-                    break;
-                case "AtHome":
-                    if (monitor.IsConnected & monitor.IsInitialized & monitor.AtHome)
-                    {
-                        Trace.TraceInformation("Motors have stopped at home.");
-                    }
-                    break;
+            //            if (!monitor.PositionReached)
+            //            {
+            //                Trace.TraceWarning("Motors did not reach the target position.");
+            //            }
+            //        }
+            //        break;
+            //    case "AtHome":
+            //        if (monitor.IsConnected & monitor.IsInitialized & monitor.AtHome)
+            //        {
+            //            Trace.TraceInformation("Motors have stopped at home.");
+            //        }
+            //        break;
 
-                case "Stalled":
-                    if (monitor.IsConnected & monitor.IsInitialized & monitor.Stalled)
-                    {
+            //    case "Stalled":
+            //        if (monitor.IsConnected & monitor.IsInitialized & monitor.Stalled)
+            //        {
                        
-                    }
-                    break;
-            }
+            //        }
+            //        break;
+            //}
         }
 
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Set up Motor Monitor
-            monitor = new MotorMonitor(mainForm);
-            monitor.PropertyChanged += MotorMonitor_PropertyChanged;
+            monitor = new mouldMonitor(mainForm);
+            //monitor.PropertyChanged += MotorMonitor_PropertyChanged;
 
             // Add Projects page
             projectsPage = new Pages.ProjectsPage(mainForm);
@@ -390,7 +387,7 @@ namespace AdapaHMI
             pagePanel.Controls.Add(settingsPage);
 
             // Kick-off idleMonitor
-            idleMonitorTask = monitor.idleMonitor(ctIdleMonitor);
+            //idleMonitorTask = monitor.idleMonitor(ctIdleMonitor);
         }
     }
 }

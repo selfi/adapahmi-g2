@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 using Adapa.Mould;
+using Adapa.Mould.Motor;
 
 namespace AdapaHMI
 {
@@ -44,12 +45,12 @@ namespace AdapaHMI
         private async void MainForm_Load(object sender, EventArgs e)
         {
             // Show initialization screen
-            initializationPage = new InitializationPage(this);
-            initializationPage.Visible = true;
-            this.Controls.Add(initializationPage);
-            initializationPage.Visible = false;
+            //initializationPage = new InitializationPage(this);
+            //initializationPage.Visible = true;
+            //this.Controls.Add(initializationPage);
+            //initializationPage.Visible = false;
 
-            await initializationPage.initializationTask;
+            //await initializationPage.initializationTask;
 
             // Start main interface                              
             mainPage = new MainPage(this);
