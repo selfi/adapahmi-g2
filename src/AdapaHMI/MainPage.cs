@@ -10,6 +10,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using AdapaHMI.Pages;
+using Adapa;
+using Adapa.Mould;
 
 namespace AdapaHMI
 {
@@ -352,7 +354,7 @@ namespace AdapaHMI
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Set up Motor Monitor
-            monitor = new MouldMonitor(mainForm);
+            monitor = new MouldMonitor(mainForm.movementController, mainForm.motors);
             //monitor.PropertyChanged += MotorMonitor_PropertyChanged;
 
             // Add Projects page

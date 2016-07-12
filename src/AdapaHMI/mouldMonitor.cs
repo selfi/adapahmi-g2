@@ -8,20 +8,17 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Adapa;
 using Adapa.Mould;
-using Adapa.Mould.Motor;
 
 namespace AdapaHMI
 {
     public class MouldMonitor: INotifyPropertyChanged
     {
-        MainForm mainForm;
 
-        public MouldMonitor(MainForm mainForm)
+        public MouldMonitor(MovementController movementController, List<Motor> motors)
         {
-            this.mainForm = mainForm;
-
+            motorsStateList = new List<MotorStateListItem>();
             // Subscribe to motor event
-            foreach (Motor motor in Motor.motorList)
+            foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += OnMotorPropertyChanged;
             }
@@ -35,24 +32,38 @@ namespace AdapaHMI
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public struct MotorErrorListItem
+        private struct MotorStateListItem
         {
-            public ushort address;
-            public string error;
+            public Motor motor;
+            public MotorErrors motorErrors;
+            public bool isNotResponding;
+            public bool hasStalled;
+            public bool calibrationNeeded;
+
+            public MotorStateListItem(Motor m, MotorErrors mE, bool iNR = false, bool iS = false, bool cN = false)
+            {
+                motor = m;
+                motorErrors = mE;
+                isNotResponding = iNR;
+                hasStalled = iS;
+                calibrationNeeded = cN;
+
+            }
         }
+
+        private List<MotorStateListItem> motorsStateList;
 
         #region Properties
 
         private volatile bool hasErrors = false;
         private volatile bool motorsResponding = false;
         private volatile bool movementControllerResponding = false;
-        private volatile bool motorDrivePowerOn = false;
+        // private volatile bool motorDrivePowerOn = false;
         private volatile bool emergencyStopEngaged = false;
         private volatile bool homeCalibrationNeeded = false;
         private volatile bool atHome = false;
         private volatile bool atTargetPosition = false;
-        private volatile bool moving = false;
-        private volatile List<MotorErrorListItem> motorErrorsList;
+        // private volatile bool moving = false;
 
         public bool HasErrors
         {
@@ -70,20 +81,20 @@ namespace AdapaHMI
             }
         }
 
-        public bool MotorDrivePowerOn
-        {
-            get
-            {
-                return motorDrivePowerOn;
-            }
-            private set
-            {
-                if (motorDrivePowerOn != value)
-                {
-                    motorDrivePowerOn = value;
-                }
-            }
-        }
+        //public bool MotorDrivePowerOn
+        //{
+        //    get
+        //    {
+        //        return motorDrivePowerOn;
+        //    }
+        //    private set
+        //    {
+        //        if (motorDrivePowerOn != value)
+        //        {
+        //            motorDrivePowerOn = value;
+        //        }
+        //    }
+        //}
 
         public bool EmergencyStopEngaged
         {
@@ -175,117 +186,136 @@ namespace AdapaHMI
             }
         }
 
-        public bool Moving
-        {
-            get
-            {
-                return moving;
-            }
-            private set
-            {
-                if( moving != value)
-                {
-                    moving = value;
-                }
-            }
-        }
-
-        public List<MotorErrorListItem> MotorErrorsList
-        {
-            get
-            {
-                return motorErrorsList;
-            }
-        }
-
-        private void AddMotorError(MotorErrorListItem motorErrorItem)
-        {
-            if (!motorErrorsList.Contains(motorErrorItem))
-            {
-                motorErrorsList.Add(motorErrorItem);
-                HasErrors = true;
-            }
-        }
-
-        private void RemoveMotorError(MotorErrorListItem motorErrorItem)
-        {
-            if (motorErrorsList.Contains(motorErrorItem))
-            {
-                motorErrorsList.Remove(motorErrorItem);
-            }
-            if (motorErrorsList.Count == 0)
-            {
-                HasErrors = false;
-            }
-        }
+        //public bool Moving
+        //{
+        //    get
+        //    {
+        //        return moving;
+        //    }
+        //    private set
+        //    {
+        //        if( moving != value)
+        //        {
+        //            moving = value;
+        //        }
+        //    }
+        //}
 
         #endregion
 
         public void OnMotorPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             Motor motor = (Motor)sender;
-            MotorErrorListItem motorError;
-            motorError.address = motor.Address;
-
             switch (e.PropertyName)
             {
-                case "MotorDriverPowerLoss":
+                case "IsReponding":
                     {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError   
+                        if (!motor.IsResponding)
+                        {
+                            if( motorsStateList.Exists(m => m.motor == motor))
+                            {
+                                MotorStateListItem item = retrieveMotorFromStateList(motor);
+                                item.isNotResponding = true;
+                            }
+                            else
+                            {
+                                motorsStateList.Add(new MotorStateListItem(motor, MotorErrors.None, true));
+                            }
+
+                            MotorsResponding = false;
+                        }
+                        else
+                        {
+                            if (motorsStateList.Exists(m => m.motor == motor))
+                            {
+                                MotorStateListItem item = retrieveMotorFromStateList(motor);
+                                item.isNotResponding = false;
+                                if (!item.hasStalled && item.motorErrors.HasFlag(MotorErrors.None))
+                                {
+                                    motorsStateList.Remove(item);
+                                }
+                            }
+                            if (!motorsStateList.Exists(m => m.isNotResponding == true))
+                            {
+                                MotorsResponding = true;
+                            }
+                        }
+                        
                     }
                     break;
-                case "MotorNotResponding":
+                case "Errors":
                     {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError   
+                        if (!motor.Errors.HasFlag(MotorErrors.None))
+                        {
+                            if (motorsStateList.Exists(m => m.motor == motor))
+                            {
+                                MotorStateListItem item = retrieveMotorFromStateList(motor);
+                                item.motorErrors = motor.Errors;
+                            }
+                            else
+                            {
+                                motorsStateList.Add(new MotorStateListItem(motor, motor.Errors, true));
+                            }
+                            HasErrors = true;
+                        }
+                        else
+                        {
+                            if (motorsStateList.Exists(m => m.motor == motor))
+                            {
+                                MotorStateListItem item = retrieveMotorFromStateList(motor);
+                                item.motorErrors = MotorErrors.None;
+                                if (!item.hasStalled && !item.isNotResponding)
+                                {
+                                    motorsStateList.Remove(item);
+                                }
+                            }
+                            // If there is no motor with at least one error
+                            if (!motorsStateList.Exists(m => m.motorErrors.HasFlag(MotorErrors.None) == false))
+                            {
+                                HasErrors = false;
+                            }
+                        }
                     }
                     break;
-                case "MovementControllerNotResponding":
+                case "Warnings":
                     {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError   
-                    }
-                    break;
-                case "MotorEncoderMisalignment":
-                    {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError   
-                    }
-                    break;
-                case "MotorDriverOverCurrent":
-                    {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError   
-                    }
-                    break;
-                case "MotorOverTemperature":
-                    {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError   
-                    }
-                    break;
-                case "MotorDriverFault":
-                    {
-                        // if motor property is true
-                        //     addMotorError
-                        // else
-                        //     removeMotorError
+                        if (motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded) ||
+                            motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred))
+                        {
+                            if(isMotorInStateList(motor))
+                            {
+                                MotorStateListItem item = retrieveMotorFromStateList(motor);
+                                item.hasStalled = motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred);
+                                item.calibrationNeeded = motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded);
+                            }
+                            else
+                            {
+                                motorsStateList.Add(new MotorStateListItem(motor, MotorErrors.None, false, motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred), motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred)));
+                            }
+                            HomeCalibrationNeeded = motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded);
+                        }
+                        else
+                        {
+                            if (isMotorInStateList(motor))
+                            {
+                                MotorStateListItem item = retrieveMotorFromStateList(motor);
+                                motorsStateList.Remove(item);
+                            }
+                            if (!motorsStateList.Exists(m => m.calibrationNeeded == true)) HomeCalibrationNeeded = false;
+                        }
                     }
                     break;
             }
+        }
+
+        private bool isMotorInStateList(Motor motor)
+        {
+            return motorsStateList.Exists(m => m.motor == motor);
+        }
+
+        private MotorStateListItem retrieveMotorFromStateList(Motor motor)
+        {
+            return motorsStateList[motorsStateList.FindIndex(m => m.motor == motor)];
         }
     }
 

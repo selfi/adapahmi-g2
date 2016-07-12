@@ -15,7 +15,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 using Adapa.Mould;
-using Adapa.Mould.Motor;
 
 namespace AdapaHMI
 {

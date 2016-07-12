@@ -82,22 +82,22 @@ namespace AdapaHMI.Pages
                 homeCalibrationNeededLabel.BackColor = okColor;
             }
 
-            bool makeCalibrationButtonVisible = !monitor.HasErrors &
-                !monitor.MotorDrivePowerOn & 
-                (monitor.AtHome || !monitor.Moving);
+            //bool makeCalibrationButtonVisible = !monitor.HasErrors &
+            //    !monitor.MotorDrivePowerOn & 
+            //    (monitor.AtHome || !monitor.Moving);
 
-            calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
-            if (makeCalibrationButtonVisible)
-            {
-                if (!monitor.AtHome)
-                {
-                    calibrateHomePositionButton.Text = "Home";
-                }
-                else
-                {
-                    calibrateHomePositionButton.Text = "Calibrate Home Position";
-                }
-            }
+            //calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
+            //if (makeCalibrationButtonVisible)
+            //{
+            //    if (!monitor.AtHome)
+            //    {
+            //        calibrateHomePositionButton.Text = "Home";
+            //    }
+            //    else
+            //    {
+            //        calibrateHomePositionButton.Text = "Calibrate Home Position";
+            //    }
+            //}
 
             // Drive power
             if (!monitor.MovementControllerResponding)
@@ -116,18 +116,18 @@ namespace AdapaHMI.Pages
                 drivePowerLabel.Visible = true;
                 drivePowerButton.Visible = true;
 
-                if (!monitor.MotorDrivePowerOn)
-                {
-                    drivePowerLabel.Text = "Drive Power Off";
-                    drivePowerLabel.BackColor = errorColor;
-                    drivePowerButton.Text = "Turn Drive Power On";
-                }
-                else
-                {
-                    drivePowerLabel.Text = "Drive Power On";
-                    drivePowerLabel.BackColor = okColor;
-                    drivePowerButton.Text = "Turn Drive Power Off";
-                }
+                //if (!monitor.MotorDrivePowerOn)
+                //{
+                //    drivePowerLabel.Text = "Drive Power Off";
+                //    drivePowerLabel.BackColor = errorColor;
+                //    drivePowerButton.Text = "Turn Drive Power On";
+                //}
+                //else
+                //{
+                //    drivePowerLabel.Text = "Drive Power On";
+                //    drivePowerLabel.BackColor = okColor;
+                //    drivePowerButton.Text = "Turn Drive Power Off";
+                //}
             }
 
             // Errors
