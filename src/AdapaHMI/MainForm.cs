@@ -14,6 +14,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+using Adapa;
 using Adapa.Mould;
 
 namespace AdapaHMI
@@ -25,6 +26,8 @@ namespace AdapaHMI
 
         public MovementController movementController;
         public List<Motor> motors;
+
+        public MouldMonitor mouldMonitor;
 
         public String StoredPositionsPath { get; set; }
 
@@ -43,13 +46,16 @@ namespace AdapaHMI
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
-            // Show initialization screen
-            //initializationPage = new InitializationPage(this);
-            //initializationPage.Visible = true;
-            //this.Controls.Add(initializationPage);
-            //initializationPage.Visible = false;
+            //Show initialization screen
+            initializationPage = new InitializationPage(this);
+            initializationPage.Visible = true;
+            this.Controls.Add(initializationPage);
+            initializationPage.Visible = false;
 
-            //await initializationPage.initializationTask;
+
+            await initializationPage.initializationTask;
+
+
 
             // Start main interface                              
             mainPage = new MainPage(this);

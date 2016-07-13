@@ -80,7 +80,7 @@ namespace AdapaHMI
             }
         }
 
-        private volatile bool motorsResponding = false;
+        private volatile bool motorsResponding = true;
         public bool MotorsResponding
         {
             get

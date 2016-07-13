@@ -38,13 +38,12 @@ namespace AdapaHMI.Pages
             this.monitor = monitor;
 
             monitor.PropertyChanged += statusPropertyChanged;
+            UpdateStatusControls();
         }
 
         private void calibrateHomePositionButton_Click(object sender, EventArgs e)
         {
-            // Calibration happens
-            // Cancel idleMonitor
-                //Launch calibrationMonitor?
+            // TODO
         }
 
         private async void drivePowerButton_Click(object sender, EventArgs e)
@@ -55,7 +54,6 @@ namespace AdapaHMI.Pages
         private void errorsInfoButton_Click(object sender, EventArgs e)
         {
             string errorString = "";
-            List<MouldMonitor.MotorStateListItem> errorList;
             List<ushort> addresses;
 
             // Drive power loss
@@ -77,7 +75,7 @@ namespace AdapaHMI.Pages
             }
 
             // Encoder missalignment
-            if (!monitor.EncoderMisalignment)
+            if (monitor.EncoderMisalignment)
             {
                 addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment)).Select(m => m.motor.Address).ToList();
                 errorString += "Encoder missalignment: ";
@@ -86,7 +84,7 @@ namespace AdapaHMI.Pages
             }
 
             // Driver over current
-            if (!monitor.EncoderMisalignment)
+            if (monitor.DriverOverCurrent)
             {
                 addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent)).Select(m => m.motor.Address).ToList();
                 errorString += "Driver over current: ";
@@ -95,7 +93,7 @@ namespace AdapaHMI.Pages
             }
 
             // Over temperature
-            if (!monitor.EncoderMisalignment)
+            if (monitor.DriverOverTemperature)
             {
                 addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature)).Select(m => m.motor.Address).ToList();
                 errorString += "Driver over current: ";
@@ -104,7 +102,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor driver fault
-            if (!monitor.EncoderMisalignment)
+            if (monitor.DriverFault)
             {
                 addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverFault)).Select(m => m.motor.Address).ToList();
                 errorString += "Driver fault: ";
@@ -234,8 +232,18 @@ namespace AdapaHMI.Pages
                 motorEncoderMisalignmentLabel.Visible = false;
             }
 
-            // Motor driver over current
-            if (monitor.DriverOverCurrent)
+            // Motor driver power loss
+            if (monitor.DrivePowerLoss)
+            {
+                motorDrivePowerLossLabel.Visible = true;
+            }
+            else
+            {
+                motorDrivePowerLossLabel.Visible = false;
+            }
+
+                // Motor driver over current
+                if (monitor.DriverOverCurrent)
             {
                 motorDriverOverCurrentLabel.Visible = true;
             }
