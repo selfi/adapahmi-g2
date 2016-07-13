@@ -42,7 +42,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning on projection. Please check the connection to the laser projector.", mainForm);
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning on projection. Please check the connection to the laser projector.");
                 messageBox.ShowDialog();
             }
         }
@@ -63,7 +63,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning off projection. Please check the connection to the laser projector.", mainForm);
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning off projection. Please check the connection to the laser projector.");
                 messageBox.ShowDialog();
             }
         }
@@ -108,7 +108,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while calibrating projector. Please check the connection to the laser projector.", mainForm);
+                TouchMessageBox messageBox = new TouchMessageBox("An error occured while calibrating projector. Please check the connection to the laser projector.");
                 messageBox.ShowDialog();
             }
         }

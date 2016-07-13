@@ -128,7 +128,7 @@ namespace AdapaHMI.Pages.Projects
                 }
                 catch
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("An error occured while starting the projection. Please check the connection to the laser projector.", mainForm);
+                    TouchMessageBox messageBox = new TouchMessageBox("An error occured while starting the projection. Please check the connection to the laser projector.");
                     messageBox.ShowDialog();
                 }
             }

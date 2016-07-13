@@ -21,6 +21,7 @@ namespace AdapaHMI
             foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += OnMotorPropertyChanged;
+                movementController.PropertyChanged += OnMovementControllerPropertyChanged;
             }
             
         }
@@ -32,7 +33,7 @@ namespace AdapaHMI
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        private struct MotorStateListItem
+        public struct MotorStateListItem
         {
             public Motor motor;
             public MotorErrors motorErrors;
@@ -51,20 +52,18 @@ namespace AdapaHMI
             }
         }
 
-        private List<MotorStateListItem> motorsStateList;
-
         #region Properties
 
-        private volatile bool hasErrors = false;
-        private volatile bool motorsResponding = false;
-        private volatile bool movementControllerResponding = false;
-        // private volatile bool motorDrivePowerOn = false;
-        private volatile bool emergencyStopEngaged = false;
-        private volatile bool homeCalibrationNeeded = false;
-        private volatile bool atHome = false;
-        private volatile bool atTargetPosition = false;
-        // private volatile bool moving = false;
+        private List<MotorStateListItem> motorsStateList;
+        public List<MotorStateListItem> MotorStateList
+        {
+            get
+            {
+                return motorsStateList;
+            }
+        }
 
+        private volatile bool hasErrors = false;
         public bool HasErrors
         {
             get
@@ -81,66 +80,7 @@ namespace AdapaHMI
             }
         }
 
-        //public bool MotorDrivePowerOn
-        //{
-        //    get
-        //    {
-        //        return motorDrivePowerOn;
-        //    }
-        //    private set
-        //    {
-        //        if (motorDrivePowerOn != value)
-        //        {
-        //            motorDrivePowerOn = value;
-        //        }
-        //    }
-        //}
-
-        public bool EmergencyStopEngaged
-        {
-            get
-            {
-                return emergencyStopEngaged;
-            }
-            private set
-            {
-                if (emergencyStopEngaged != value)
-                {
-                    emergencyStopEngaged = value;
-                }
-            }
-        }
-
-        public bool HomeCalibrationNeeded
-        {
-            get
-            {
-                return homeCalibrationNeeded;
-            }
-            private set
-            {
-                if (homeCalibrationNeeded != value)
-                {
-                    homeCalibrationNeeded = value;
-                }
-            }
-        }
-
-        public bool MovementControllerResponding
-        {
-            get
-            {
-                return movementControllerResponding;
-            }
-            private set
-            {
-                if (movementControllerResponding != value)
-                {
-                    movementControllerResponding = value;
-                }
-            }
-        }
-
+        private volatile bool motorsResponding = false;
         public bool MotorsResponding
         {
             get
@@ -152,10 +92,63 @@ namespace AdapaHMI
                 if (motorsResponding != value)
                 {
                     motorsResponding = value;
+                    OnPropertyChanged();
                 }
             }
         }
 
+        private volatile bool movementControllerResponding = false;
+        public bool MovementControllerResponding
+        {
+            get
+            {
+                return movementControllerResponding;
+            }
+            private set
+            {
+                if (movementControllerResponding != value)
+                {
+                    movementControllerResponding = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private volatile bool emergencyStopEngaged = false;
+        public bool EmergencyStopEngaged
+        {
+            get
+            {
+                return emergencyStopEngaged;
+            }
+            private set
+            {
+                if (emergencyStopEngaged != value)
+                {
+                    emergencyStopEngaged = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private volatile bool homeCalibrationNeeded = false;
+        public bool HomeCalibrationNeeded
+        {
+            get
+            {
+                return homeCalibrationNeeded;
+            }
+            private set
+            {
+                if (homeCalibrationNeeded != value)
+                {
+                    homeCalibrationNeeded = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private volatile bool atHome = false;
         public bool AtHome
         {
             get
@@ -164,13 +157,15 @@ namespace AdapaHMI
             }
             private set
             {
-                if( atHome != value)
+                if (atHome != value)
                 {
                     atHome = value;
+                    OnPropertyChanged();
                 }
             }
         }
 
+        private volatile bool atTargetPosition = false;
         public bool AtTargetPosition
         {
             get
@@ -179,27 +174,110 @@ namespace AdapaHMI
             }
             private set
             {
-                if( atTargetPosition != value)
+                if (atTargetPosition != value)
                 {
                     atTargetPosition = value;
+                    OnPropertyChanged();
                 }
             }
         }
 
-        //public bool Moving
-        //{
-        //    get
-        //    {
-        //        return moving;
-        //    }
-        //    private set
-        //    {
-        //        if( moving != value)
-        //        {
-        //            moving = value;
-        //        }
-        //    }
-        //}
+        private volatile bool driverPowerOn = false;
+        public bool DriverPowerOn
+        {
+            get
+            {
+                return driverPowerOn;
+            }
+            private set
+            {
+                if (driverPowerOn != value)
+                {
+                    driverPowerOn = value;
+                }
+            }
+        }
+
+        private volatile bool encoderMisalignment = false;
+        public bool EncoderMisalignment
+        {
+            get
+            {
+                return encoderMisalignment;
+            }
+            private set
+            {
+                if(encoderMisalignment != value)
+                {
+                    encoderMisalignment = value;
+                }
+            }
+        }
+
+        private volatile bool drivePowerLoss = false;
+        public bool DrivePowerLoss
+        {
+            get
+            {
+                return drivePowerLoss;
+            }
+            private set
+            {
+                if(drivePowerLoss != value)
+                {
+                    drivePowerLoss = value;
+                }
+            }
+        }
+
+        private volatile bool driverOverCurrent = false;
+        public bool DriverOverCurrent
+        {
+            get
+            {
+                return driverOverCurrent;
+            }
+            private set
+            {
+                if (driverOverCurrent != value)
+                {
+                    driverOverCurrent = value;
+                }
+            }
+        }
+
+        private volatile bool driverOverTemperature = false;
+        public bool DriverOverTemperature
+        {
+            get
+            {
+                return driverOverTemperature;
+            }
+            private set
+            {
+                if (driverOverTemperature != value)
+                {
+                    driverOverTemperature = value;
+                }
+            }
+        }
+
+        private volatile bool driverFault = false;
+        public bool DriverFault
+        {
+            get
+            {
+                return driverFault;
+            }
+            private set
+            {
+                if (driverFault != value)
+                {
+                    driverFault = value;
+                }
+            }
+        }
+
 
         #endregion
 
@@ -275,6 +353,11 @@ namespace AdapaHMI
                                 HasErrors = false;
                             }
                         }
+                        // Update existing errors
+                        DrivePowerLoss = motorsStateList.Exists(m => m.motorErrors.HasFlag(MotorErrors.LowMotorVoltage));
+                        EncoderMisalignment = motorsStateList.Exists(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment));
+                        DriverOverCurrent = motorsStateList.Exists(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent));
+                        DriverOverTemperature = motorsStateList.Exists(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature));
                     }
                     break;
                 case "Warnings":
@@ -308,6 +391,11 @@ namespace AdapaHMI
             }
         }
 
+        public void OnMovementControllerPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            //TODO
+        }
+
         private bool isMotorInStateList(Motor motor)
         {
             return motorsStateList.Exists(m => m.motor == motor);
@@ -315,8 +403,10 @@ namespace AdapaHMI
 
         private MotorStateListItem retrieveMotorFromStateList(Motor motor)
         {
-            return motorsStateList[motorsStateList.FindIndex(m => m.motor == motor)];
+            return motorsStateList.Find(m => m.motor == motor);
         }
+
+
     }
 
 

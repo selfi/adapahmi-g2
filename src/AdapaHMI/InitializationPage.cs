@@ -73,7 +73,7 @@ namespace AdapaHMI
             if (!(await motorInitializationTask))
             {
                 //Inialization failed
-                TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Application will exit.", mainForm);
+                TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Application will exit.");
 
                 messageBox.ShowDialog();
                 Application.Exit();
