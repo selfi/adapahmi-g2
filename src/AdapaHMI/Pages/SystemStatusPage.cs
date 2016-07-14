@@ -54,59 +54,59 @@ namespace AdapaHMI.Pages
         private void errorsInfoButton_Click(object sender, EventArgs e)
         {
             string errorString = "";
-            List<ushort> addresses;
+            List<int> addresses;
 
             // Drive power loss
             if (monitor.DrivePowerLoss)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.LowMotorVoltage)).Select(m => m.motor.Address).ToList();
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.LowMotorVoltage)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Motor Drive Power Loss: ";
-                errorString += numbersToRangesToString((List<int>)addresses.Cast<int>());
+                errorString += numbersToRangesToString(addresses);
                 errorString += Environment.NewLine;
             }
 
             // Motors not responding
             if (!monitor.MotorsResponding)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.isNotResponding).Select(m => m.motor.Address).ToList();
+                addresses = monitor.MotorStateList.FindAll(m => m.isNotResponding).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Motors not responding: ";
-                errorString += numbersToRangesToString((List<int>)addresses.Cast<int>());
+                errorString += numbersToRangesToString(addresses);
                 errorString += Environment.NewLine;
             }
 
             // Encoder missalignment
             if (monitor.EncoderMisalignment)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment)).Select(m => m.motor.Address).ToList();
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Encoder missalignment: ";
-                errorString += numbersToRangesToString((List<int>)addresses.Cast<int>());
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
             // Driver over current
             if (monitor.DriverOverCurrent)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent)).Select(m => m.motor.Address).ToList();
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Driver over current: ";
-                errorString += numbersToRangesToString((List<int>)addresses.Cast<int>());
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
             // Over temperature
             if (monitor.DriverOverTemperature)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature)).Select(m => m.motor.Address).ToList();
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Driver over current: ";
-                errorString += numbersToRangesToString((List<int>)addresses.Cast<int>());
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
             // Motor driver fault
             if (monitor.DriverFault)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverFault)).Select(m => m.motor.Address).ToList();
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverFault)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Driver fault: ";
-                errorString += numbersToRangesToString((List<int>)addresses.Cast<int>());
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
@@ -121,6 +121,7 @@ namespace AdapaHMI.Pages
             {
                 // Call delegate (in this case statusPropertyChanged(sender, e)) and execute in its class thread (Invoke)
                 BeginInvoke((Action)(() => statusPropertyChanged(sender, e)));
+                return;
             }
             UpdateStatusControls();
         }
@@ -187,7 +188,7 @@ namespace AdapaHMI.Pages
             }
 
             // Errors
-            if (!monitor.HasErrors)
+            if (!monitor.HasErrors && monitor.MotorsResponding && monitor.MovementControllerResponding)
             {
                 errorsLabel.Text = "No Errors";
                 errorsLabel.BackColor = okColor;

@@ -33,7 +33,6 @@
             this.errorsLabel = new System.Windows.Forms.Label();
             this.homeCalibrationNeededLabel = new System.Windows.Forms.Label();
             this.drivePowerLabel = new System.Windows.Forms.Label();
-            this.pageHeader = new AdapaHMI.TitleLabel();
             this.motorNotRespondingLabel = new System.Windows.Forms.Label();
             this.motorDrivePowerLossLabel = new System.Windows.Forms.Label();
             this.motorOverTemperatureLabel = new System.Windows.Forms.Label();
@@ -42,6 +41,7 @@
             this.motorEncoderMisalignmentLabel = new System.Windows.Forms.Label();
             this.movementControllerNotRespondingLabel = new System.Windows.Forms.Label();
             this.errorsInfoButton = new System.Windows.Forms.Button();
+            this.pageHeader = new AdapaHMI.TitleLabel();
             this.SuspendLayout();
             // 
             // calibrateHomePositionButton
@@ -109,16 +109,6 @@
             this.drivePowerLabel.TabIndex = 39;
             this.drivePowerLabel.Text = "Drive Power On";
             this.drivePowerLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pageHeader
-            // 
-            this.pageHeader.BackColor = System.Drawing.Color.White;
-            this.pageHeader.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pageHeader.Location = new System.Drawing.Point(0, 0);
-            this.pageHeader.Name = "pageHeader";
-            this.pageHeader.Size = new System.Drawing.Size(1024, 43);
-            this.pageHeader.TabIndex = 2;
-            this.pageHeader.Title = "System Status";
             // 
             // motorNotRespondingLabel
             // 
@@ -219,6 +209,16 @@
             this.errorsInfoButton.UseVisualStyleBackColor = false;
             this.errorsInfoButton.Click += new System.EventHandler(this.errorsInfoButton_Click);
             // 
+            // pageHeader
+            // 
+            this.pageHeader.BackColor = System.Drawing.Color.White;
+            this.pageHeader.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pageHeader.Location = new System.Drawing.Point(0, 0);
+            this.pageHeader.Name = "pageHeader";
+            this.pageHeader.Size = new System.Drawing.Size(1024, 43);
+            this.pageHeader.TabIndex = 2;
+            this.pageHeader.Title = "System Status";
+            //
             // SystemStatusPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);

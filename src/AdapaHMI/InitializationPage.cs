@@ -97,6 +97,8 @@ namespace AdapaHMI
             Task<bool> configureMovementControllerTask = configureMovementControllerAsync(mainForm.movementController);
             configurationTasks.Add(configureMovementControllerTask);
 
+            
+
             mainForm.motors = new List<Motor>();
 
             for (int i = 1; i <= Properties.Settings.Default.MotorCount; i++)
@@ -104,6 +106,8 @@ namespace AdapaHMI
                 mainForm.motors.Add(new Motor((ushort)i, motorBus));
                 configurationTasks.Add(configureMotorAsync(mainForm.motors[i - 1]));
             }
+
+            mainForm.motors[4].OnBackgroundUpdateTaskExceptionThrown += InitializationPage_OnBackgroundUpdateTaskExceptionThrown;
 
             int configuredMotors = 0;
 
@@ -149,6 +153,17 @@ namespace AdapaHMI
             #endregion MotorSetup
 
             return motorsInitalized;
+        }
+
+        private void InitializationPage_OnBackgroundUpdateTaskExceptionThrown(object sender, Exception taskException)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => InitializationPage_OnBackgroundUpdateTaskExceptionThrown(sender, taskException)));
+                return;
+            }
+
+            throw new NotImplementedException();
         }
 
         async Task<bool> configureMotorAsync(Motor motor)

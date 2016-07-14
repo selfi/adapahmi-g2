@@ -33,7 +33,7 @@ namespace AdapaHMI
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public struct MotorStateListItem
+        public class MotorStateListItem
         {
             public Motor motor;
             public MotorErrors motorErrors;
@@ -97,7 +97,7 @@ namespace AdapaHMI
             }
         }
 
-        private volatile bool movementControllerResponding = false;
+        private volatile bool movementControllerResponding = true;
         public bool MovementControllerResponding
         {
             get
@@ -286,14 +286,13 @@ namespace AdapaHMI
             Motor motor = (Motor)sender;
             switch (e.PropertyName)
             {
-                case "IsReponding":
+                case "IsResponding":
                     {
                         if (!motor.IsResponding)
                         {
                             if( motorsStateList.Exists(m => m.motor == motor))
                             {
-                                MotorStateListItem item = retrieveMotorFromStateList(motor);
-                                item.isNotResponding = true;
+                                motorsStateList.Find(i => i.motor == motor).isNotResponding = true;
                             }
                             else
                             {
@@ -308,7 +307,7 @@ namespace AdapaHMI
                             {
                                 MotorStateListItem item = retrieveMotorFromStateList(motor);
                                 item.isNotResponding = false;
-                                if (!item.hasStalled && item.motorErrors.HasFlag(MotorErrors.None))
+                                if (!item.hasStalled && (item.motorErrors == MotorErrors.None))
                                 {
                                     motorsStateList.Remove(item);
                                 }
@@ -323,12 +322,11 @@ namespace AdapaHMI
                     break;
                 case "Errors":
                     {
-                        if (!motor.Errors.HasFlag(MotorErrors.None))
+                        if (motor.Errors != MotorErrors.None)
                         {
                             if (motorsStateList.Exists(m => m.motor == motor))
                             {
-                                MotorStateListItem item = retrieveMotorFromStateList(motor);
-                                item.motorErrors = motor.Errors;
+                                motorsStateList.Find(i => i.motor == motor).motorErrors = motor.Errors;
                             }
                             else
                             {
@@ -348,7 +346,7 @@ namespace AdapaHMI
                                 }
                             }
                             // If there is no motor with at least one error
-                            if (!motorsStateList.Exists(m => m.motorErrors.HasFlag(MotorErrors.None) == false))
+                            if (!motorsStateList.Exists(m => m.motorErrors != MotorErrors.None))
                             {
                                 HasErrors = false;
                             }
@@ -381,8 +379,7 @@ namespace AdapaHMI
                         {
                             if (isMotorInStateList(motor))
                             {
-                                MotorStateListItem item = retrieveMotorFromStateList(motor);
-                                motorsStateList.Remove(item);
+                                motorsStateList.Remove(MotorStateList.Find(i => i.motor == motor));
                             }
                             if (!motorsStateList.Exists(m => m.calibrationNeeded == true)) HomeCalibrationNeeded = false;
                         }
@@ -393,7 +390,11 @@ namespace AdapaHMI
 
         public void OnMovementControllerPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            //TODO
+            MovementController movementController = (MovementController)sender;
+            if (e.PropertyName == "IsResponding")
+            {
+                MovementControllerResponding = movementController.IsResponding;
+            }
         }
 
         private bool isMotorInStateList(Motor motor)
