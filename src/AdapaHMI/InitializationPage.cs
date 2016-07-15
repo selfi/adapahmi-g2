@@ -53,8 +53,8 @@ namespace AdapaHMI
             motorBusPort.Open();
             controlBusPort.Open();
 
-            BusMaster motorBus = new BusMaster(motorBusPort);
-            BusMaster controlBus = new BusMaster(controlBusPort);
+            Bus motorBus = new Bus(motorBusPort);
+            Bus controlBus = new Bus(controlBusPort);
 
             motorBus.BusPropagationDelay = TimeSpan.FromMilliseconds(Properties.Settings.Default.BusPropagationDelay);
             controlBus.SlaveProcessingDelay = TimeSpan.FromMilliseconds(Properties.Settings.Default.SlaveProcessingDelay);
@@ -73,37 +73,41 @@ namespace AdapaHMI
             if (!(await motorInitializationTask))
             {
                 //Inialization failed
-                TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Application will exit.", mainForm);
+                TouchMessageBox messageBox = new TouchMessageBox("Failed to initialize motors. Application will exit.");
 
                 messageBox.ShowDialog();
                 Application.Exit();
             }
         }
 
-        async Task<bool> initializeMotorsAsync(MainForm mainForm, BusMaster controlBus, BusMaster motorBus)
+        async Task<bool> initializeMotorsAsync(MainForm mainForm, Bus controlBus, Bus motorBus)
         {
 
             bool motorsInitalized = true;
             List<Task<bool>> configurationTasks = new List<Task<bool>>();
 
             // Movement controller
-            mainForm.movementController = new MovementController(1, controlBus);
+            mainForm.movementController = new MovementController(1, controlBus, motorBus);
 
             // Set up motors
             #region MotorSetup
-            await mainForm.movementController.WriteRegisterAsync(MovementController.Register.MotorLogicPowerOn, (byte)1); //Don't start configuring the motors before the logic power has been turned on
-            await mainForm.movementController.WriteRegisterAsync(MovementController.Register.MotorDrivePowerOn, (byte)1); //Don't start configuring the motors before the drive power is on.
+            await mainForm.movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, (byte)1); //Don't start configuring the motors before the logic power has been turned on
+            await mainForm.movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, (byte)1); //Don't start configuring the motors before the drive power is on.
 
             Task<bool> configureMovementControllerTask = configureMovementControllerAsync(mainForm.movementController);
             configurationTasks.Add(configureMovementControllerTask);
+
+            
 
             mainForm.motors = new List<Motor>();
 
             for (int i = 1; i <= Properties.Settings.Default.MotorCount; i++)
             {
                 mainForm.motors.Add(new Motor((ushort)i, motorBus));
-                configurationTasks.Add(configureMotorAsync(mainForm.motors[i-1]));
+                configurationTasks.Add(configureMotorAsync(mainForm.motors[i - 1]));
             }
+
+            mainForm.motors[4].OnBackgroundUpdateTaskExceptionThrown += InitializationPage_OnBackgroundUpdateTaskExceptionThrown;
 
             int configuredMotors = 0;
 
@@ -151,48 +155,59 @@ namespace AdapaHMI
             return motorsInitalized;
         }
 
+        private void InitializationPage_OnBackgroundUpdateTaskExceptionThrown(object sender, Exception taskException)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => InitializationPage_OnBackgroundUpdateTaskExceptionThrown(sender, taskException)));
+                return;
+            }
+
+            throw new NotImplementedException();
+        }
+
         async Task<bool> configureMotorAsync(Motor motor)
         {
             try
             {
-                // CurrentScale
-                await motor.WriteRegisterAsync(Motor.Register.CurrentScale, Properties.MotorSettings.Default.MotorCurrentScale);
-                await motor.StoreRegisterAsync(Motor.Register.CurrentScale, Properties.MotorSettings.Default.MotorCurrentScale);
+                //CurrentScale
+                await motor.WriteRegisterAsync(MotorRegister.CurrentScale, Properties.MotorSettings.Default.MotorCurrentScale);
+                await motor.StoreRegisterAsync(MotorRegister.CurrentScale, Properties.MotorSettings.Default.MotorCurrentScale);
 
                 // StandbyCurrent
-                await motor.WriteRegisterAsync(Motor.Register.StandbyCurrent, Properties.MotorSettings.Default.MotorStandbyCurrent);
-                await motor.StoreRegisterAsync(Motor.Register.StandbyCurrent, Properties.MotorSettings.Default.MotorStandbyCurrent);
+                await motor.WriteRegisterAsync(MotorRegister.StandbyCurrent, Properties.MotorSettings.Default.MotorStandbyCurrent);
+                await motor.StoreRegisterAsync(MotorRegister.StandbyCurrent, Properties.MotorSettings.Default.MotorStandbyCurrent);
 
                 // RunCurrent
-                await motor.WriteRegisterAsync(Motor.Register.RunCurrent, Properties.MotorSettings.Default.ShapingCurrent);
-                await motor.StoreRegisterAsync(Motor.Register.RunCurrent, Properties.MotorSettings.Default.ShapingCurrent);
+                await motor.WriteRegisterAsync(MotorRegister.RunCurrent, Properties.MotorSettings.Default.ShapingCurrent);
+                await motor.StoreRegisterAsync(MotorRegister.RunCurrent, Properties.MotorSettings.Default.ShapingCurrent);
 
                 // Mode
-                await motor.WriteRegisterAsync(Motor.Register.Mode, (int)Motor.Mode.Passive);
-                await motor.StoreRegisterAsync(Motor.Register.Mode, (int)Motor.Mode.Positioning);
+                await motor.WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
+                await motor.StoreRegisterAsync(MotorRegister.Mode, (int)MotorMode.Positioning);
 
                 // Velocity
-                await motor.WriteRegisterAsync(Motor.Register.Velocity, Properties.MotorSettings.Default.ShapingMaxSpeed);
-                await motor.StoreRegisterAsync(Motor.Register.Velocity, Properties.MotorSettings.Default.ShapingMaxSpeed);
+                await motor.WriteRegisterAsync(MotorRegister.Velocity, Properties.MotorSettings.Default.ShapingMaxSpeed);
+                await motor.StoreRegisterAsync(MotorRegister.Velocity, Properties.MotorSettings.Default.ShapingMaxSpeed);
 
                 // Acceleration
-                await motor.WriteRegisterAsync(Motor.Register.Acceleration, (int)Properties.MotorSettings.Default.ShapingAcceleration);
-                await motor.StoreRegisterAsync(Motor.Register.Acceleration, (int)Properties.MotorSettings.Default.ShapingAcceleration);
+                await motor.WriteRegisterAsync(MotorRegister.Acceleration, (int)Properties.MotorSettings.Default.ShapingAcceleration);
+                await motor.StoreRegisterAsync(MotorRegister.Acceleration, (int)Properties.MotorSettings.Default.ShapingAcceleration);
 
                 // StandbyDelay
-                await motor.WriteRegisterAsync(Motor.Register.StandbyDelay, Properties.MotorSettings.Default.MotorStandbyDelay);
-                await motor.StoreRegisterAsync(Motor.Register.StandbyDelay, Properties.MotorSettings.Default.MotorStandbyDelay);
+                await motor.WriteRegisterAsync(MotorRegister.StandbyDelay, Properties.MotorSettings.Default.MotorStandbyDelay);
+                await motor.StoreRegisterAsync(MotorRegister.StandbyDelay, Properties.MotorSettings.Default.MotorStandbyDelay);
 
                 // MaxFollowError
-                await motor.WriteRegisterAsync(Motor.Register.MaxFollowError, (int)Properties.MotorSettings.Default.ShapingMaxFollowError);
-                await motor.StoreRegisterAsync(Motor.Register.MaxFollowError, (int)Properties.MotorSettings.Default.ShapingMaxFollowError);
+                await motor.WriteRegisterAsync(MotorRegister.MaxFollowError, (int)Properties.MotorSettings.Default.ShapingMaxFollowError);
+                await motor.StoreRegisterAsync(MotorRegister.MaxFollowError, (int)Properties.MotorSettings.Default.ShapingMaxFollowError);
 
                 // FreeWheelOnError
-                await motor.WriteRegisterAsync(Motor.Register.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
-                await motor.StoreRegisterAsync(Motor.Register.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
+                await motor.WriteRegisterAsync(MotorRegister.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
+                await motor.StoreRegisterAsync(MotorRegister.MaxFollowError, Properties.MotorSettings.Default.MotorFreeWheelModeOnError ? 1 : 0);
 
                 // Clear initialization needed bit
-                await motor.WriteRegisterAsync(Motor.Register.Warnings, ~(byte)Motor.Warnings.InitializationNeeded);
+                await motor.WriteRegisterAsync(MotorRegister.Warnings, ~(byte)MotorWarnings.InitializationNeeded);
 
             }
             catch (Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
@@ -209,15 +224,15 @@ namespace AdapaHMI
                 // Set AtPositionWindow ??
 
                 // Set PositioningAttemps
-                await movementController.WriteRegisterAsync(MovementController.Register.PositioningAttempts, Properties.MovControllerSettings.Default.PositioningAttempts);
+                await movementController.WriteRegisterAsync(MovementControllerRegister.PositioningAttempts, Properties.MovControllerSettings.Default.PositioningAttempts);
 
                 // Set StopOnStall ??
 
                 // Set MotorComAttempts.
-                await movementController.WriteRegisterAsync(MovementController.Register.MotorCommunicationAttempts, Properties.MovControllerSettings.Default.MotorBusCommunicationAttempts);
+                await movementController.WriteRegisterAsync(MovementControllerRegister.MotorCommunicationAttempts, Properties.MovControllerSettings.Default.MotorBusCommunicationAttempts);
 
-                // Clear initialization needed bit.
-                await movementController.WriteRegisterAsync(MovementController.Register.Warnings, ~(byte)MovementController.Warnings.InitializationNeeded);
+                //// Clear initialization needed bit.
+                //await movementController.WriteRegisterAsync(MovementControllerRegister.Warnings, ~(byte)MovementControllerWarnings.InitializationNeeded);
             }
             catch(Exception ex) when (ex is TimeoutException || ex is UnauthorizedAccessException)
             {

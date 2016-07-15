@@ -15,22 +15,19 @@ namespace AdapaHMI
         Form backgroundForm;
         MainForm FormParent;
 
-        public TouchMessageBox(string text, MainForm FormParent)
+        public TouchMessageBox(string text)
         {
             InitializeComponent();
 
             backgroundForm = new Form();
             backgroundForm.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             backgroundForm.BackColor = Color.Black;
-            backgroundForm.Owner = FormParent;
             backgroundForm.Opacity = 0.5;
             backgroundForm.WindowState = FormWindowState.Maximized;
             backgroundForm.Show();
 
             textLabel.Text = text;
             this.Height = textLabel.Height + okButton.Height + 24;
-
-            this.FormParent = FormParent;
         }
 
         private void TouchMessageBox_FormClosed(object sender, FormClosedEventArgs e)

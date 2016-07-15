@@ -28,44 +28,111 @@ namespace AdapaHMI.Pages
         private System.Timers.Timer readTemperatureTimer;
 
         private MainForm mainForm;
-        private MotorMonitor monitor;
+        private MouldStateManager monitor;
 
-        public SystemStatusPage(MainForm mainForm, MotorMonitor monitor)
+        public SystemStatusPage(MainForm mainForm, MouldStateManager monitor)
         {
             InitializeComponent();
 
             this.mainForm = mainForm;
             this.monitor = monitor;
 
-            monitor.PropertyChanged += MotorMonitor_PropertyChanged;
+            monitor.PropertyChanged += statusPropertyChanged;
+            UpdateStatusControls();
         }
 
         private void calibrateHomePositionButton_Click(object sender, EventArgs e)
         {
-            // Calibration happens
-            // Cancel idleMonitor
-                //Launch calibrationMonitor?
+            // TODO
         }
 
         private async void drivePowerButton_Click(object sender, EventArgs e)
         {
-            if (await mainForm.movementController.ReadRegisterAsync(MovementController.Register.MotorDrivePowerOn) == 0)
+            // Temporary method
+            if (monitor.DrivePowerOn)
             {
-                await mainForm.movementController.WriteRegisterAsync(MovementController.Register.MotorDrivePowerOn, 1);
+                monitor.TurnDrivePowerOff();
             }
             else
             {
-                await mainForm.movementController.WriteRegisterAsync(MovementController.Register.MotorDrivePowerOn, 0);
+                monitor.TurnDrivePowerOn();
             }
         }
 
         private void errorsInfoButton_Click(object sender, EventArgs e)
         {
+            string errorString = "";
+            List<int> addresses;
+
+            // Drive power loss
+            if (monitor.DrivePowerLoss)
+            {
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.LowMotorVoltage)).Select(m => (int)m.motor.Address).ToList();
+                errorString += "Motor Drive Power Loss: ";
+                errorString += numbersToRangesToString(addresses);
+                errorString += Environment.NewLine;
+            }
+
+            // Motors not responding
+            if (!monitor.MotorsResponding)
+            {
+                addresses = monitor.MotorStateList.FindAll(m => m.isNotResponding).Select(m => (int)m.motor.Address).ToList();
+                errorString += "Motors not responding: ";
+                errorString += numbersToRangesToString(addresses);
+                errorString += Environment.NewLine;
+            }
+
+            // Encoder missalignment
+            if (monitor.EncoderMisalignment)
+            {
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment)).Select(m => (int)m.motor.Address).ToList();
+                errorString += "Encoder missalignment: ";
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
+                errorString += Environment.NewLine;
+            }
+
+            // Driver over current
+            if (monitor.DriverOverCurrent)
+            {
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent)).Select(m => (int)m.motor.Address).ToList();
+                errorString += "Driver over current: ";
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
+                errorString += Environment.NewLine;
+            }
+
+            // Over temperature
+            if (monitor.DriverOverTemperature)
+            {
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature)).Select(m => (int)m.motor.Address).ToList();
+                errorString += "Driver over current: ";
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
+                errorString += Environment.NewLine;
+            }
+
+            // Motor driver fault
+            if (monitor.DriverFault)
+            {
+                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverFault)).Select(m => (int)m.motor.Address).ToList();
+                errorString += "Driver fault: ";
+                errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
+                errorString += Environment.NewLine;
+            }
+
+            // Show dialog
+            TouchMessageBox messageBox = new TouchMessageBox(errorString);
+            messageBox.ShowDialog();
         }
 
-        private void MotorMonitor_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void statusPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
+            if (InvokeRequired)
+            {
+                // Call delegate (in this case statusPropertyChanged(sender, e)) and execute in its class thread (Invoke)
+                BeginInvoke((Action)(() => statusPropertyChanged(sender, e)));
+                return;
+            }
             UpdateStatusControls();
+            UpdateDrivePowerControls();
         }
 
         private void UpdateStatusControls()
@@ -83,12 +150,13 @@ namespace AdapaHMI.Pages
             }
 
             bool makeCalibrationButtonVisible = !monitor.HasErrors &
-                !monitor.MotorDrivePowerOn &
-                (monitor.AtHome || monitor.AtPosition);
+                !monitor.DrivePowerOn &
+                (monitor.AtHome || monitor.AtTargetPosition);
+
             calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
             if (makeCalibrationButtonVisible)
             {
-                if (monitor.AtPosition)
+                if (!monitor.AtHome)
                 {
                     calibrateHomePositionButton.Text = "Home";
                 }
@@ -98,38 +166,8 @@ namespace AdapaHMI.Pages
                 }
             }
 
-            // Drive power
-            if (!monitor.MovementControllerResponding)
-            {
-                drivePowerLabel.Visible = false;
-                drivePowerButton.Visible = false;
-            } else if (monitor.EmergencyStopEngaged)
-            {
-                drivePowerLabel.Text = "Drive Power Off";
-                drivePowerLabel.BackColor = errorColor;
-                drivePowerButton.Visible = false;
-            }
-            else
-            {
-                drivePowerLabel.Visible = true;
-                drivePowerButton.Visible = true;
-
-                if (!monitor.MotorDrivePowerOn)
-                {
-                    drivePowerLabel.Text = "Drive Power Off";
-                    drivePowerLabel.BackColor = errorColor;
-                    drivePowerButton.Text = "Turn Drive Power On";
-                }
-                else
-                {
-                    drivePowerLabel.Text = "Drive Power On";
-                    drivePowerLabel.BackColor = okColor;
-                    drivePowerButton.Text = "Turn Drive Power Off";
-                }
-            }
-
             // Errors
-            if (!monitor.HasErrors)
+            if (!monitor.HasErrors && monitor.MotorsResponding && monitor.MovementControllerResponding)
             {
                 errorsLabel.Text = "No Errors";
                 errorsLabel.BackColor = okColor;
@@ -144,18 +182,8 @@ namespace AdapaHMI.Pages
                 errorsInfoButton.Visible = true;
             }
 
-            // Drive power loss
-            if (monitor.MotorsHaveError(MotorMonitor.MotorError.PowerFailure))
-            {
-                motorDrivePowerLossLabel.Visible = true;
-            }
-            else
-            {
-                motorDrivePowerLossLabel.Visible = false;
-            }
-
             // Motor not responding
-            if (monitor.MotorsHaveError(MotorMonitor.MotorError.NotResponding))
+            if (!monitor.MotorsResponding)
             {
                 motorNotRespondingLabel.Visible = true;
             }
@@ -175,7 +203,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor encoder misalignment
-            if (monitor.MotorsHaveError(MotorMonitor.MotorError.EncoderMisalignment))
+            if (monitor.EncoderMisalignment)
             {
                 motorEncoderMisalignmentLabel.Visible = true;
             }
@@ -184,8 +212,18 @@ namespace AdapaHMI.Pages
                 motorEncoderMisalignmentLabel.Visible = false;
             }
 
-            // Motor driver over current
-            if (monitor.MotorsHaveError(MotorMonitor.MotorError.DriverOverCurrent))
+            // Motor driver power loss
+            if (monitor.DrivePowerLoss)
+            {
+                motorDrivePowerLossLabel.Visible = true;
+            }
+            else
+            {
+                motorDrivePowerLossLabel.Visible = false;
+            }
+
+                // Motor driver over current
+                if (monitor.DriverOverCurrent)
             {
                 motorDriverOverCurrentLabel.Visible = true;
             }
@@ -195,7 +233,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor over temperature
-            if (monitor.MotorsHaveError(MotorMonitor.MotorError.OverTemperature))
+            if (monitor.DriverOverTemperature)
             {
                 motorOverTemperatureLabel.Visible = true;
             }
@@ -205,7 +243,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor driver fault
-            if (monitor.MotorsHaveError(MotorMonitor.MotorError.DriverFault))
+            if (monitor.DriverFault)
             {
                 motorDriverFault.Visible = true;
             }
@@ -213,6 +251,94 @@ namespace AdapaHMI.Pages
             {
                 motorDriverFault.Visible = false;
             }
+        }
+
+        private void UpdateDrivePowerControls()
+        {
+            // Drive power
+            if (!monitor.MovementControllerResponding)
+            {
+                drivePowerLabel.Visible = false;
+                drivePowerButton.Visible = false;
+            }
+            else if (monitor.EmergencyStopEngaged)
+            {
+                drivePowerLabel.Text = "Drive Power Off";
+                drivePowerLabel.BackColor = errorColor;
+                drivePowerButton.Visible = false;
+            }
+            else
+            {
+                drivePowerLabel.Visible = true;
+                drivePowerButton.Visible = true;
+                if (!monitor.DrivePowerOn)
+                {
+                    drivePowerLabel.Text = "Drive Power Off";
+                    drivePowerLabel.BackColor = errorColor;
+                    drivePowerButton.Text = "Turn Drive Power On";
+                }
+                else
+                {
+                    drivePowerLabel.Text = "Drive Power On";
+                    drivePowerLabel.BackColor = okColor;
+                    drivePowerButton.Text = "Turn Drive Power Off";
+                }
+            }
+        }
+
+        private static IEnumerable<Tuple<int, int>> RangeFromNumbers(IEnumerable<int> numberList)
+        {
+            Tuple<int, int> currentRange = null;
+            foreach (var num in numberList)
+            {
+                if (currentRange == null)
+                {
+                    currentRange = Tuple.Create(num, num);
+                }
+                else if (currentRange.Item2 == num - 1)
+                {
+                    currentRange = Tuple.Create(currentRange.Item1, num);
+                }
+                else
+                {
+                    yield return currentRange;
+                    currentRange = Tuple.Create(num, num);
+                }
+            }
+            if (currentRange != null)
+            {
+                yield return currentRange;
+            }
+        }
+
+        private string numbersToRangesToString(List<int> numbers)
+        {
+            numbers.Sort();
+            List<Tuple<int, int>> numberRanges = RangeFromNumbers(numbers).ToList();
+
+            string ranges = "";
+            foreach (Tuple<int, int> range in numberRanges)
+            {
+                if (range.Item1 == range.Item2)
+                {
+                    ranges += range.Item1.ToString();
+                }
+                else
+                {
+                    ranges += range.Item1.ToString() + "-" + range.Item2.ToString();
+                }
+
+                if (range == numberRanges.Last())
+                {
+                    ranges += ".";
+                }
+                else
+                {
+                    ranges += ", ";
+                }
+            }
+
+            return ranges;
         }
     }
 }
