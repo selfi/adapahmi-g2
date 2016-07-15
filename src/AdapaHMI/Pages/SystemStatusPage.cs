@@ -28,9 +28,9 @@ namespace AdapaHMI.Pages
         private System.Timers.Timer readTemperatureTimer;
 
         private MainForm mainForm;
-        private MouldMonitor monitor;
+        private MouldStateManager monitor;
 
-        public SystemStatusPage(MainForm mainForm, MouldMonitor monitor)
+        public SystemStatusPage(MainForm mainForm, MouldStateManager monitor)
         {
             InitializeComponent();
 
@@ -48,7 +48,15 @@ namespace AdapaHMI.Pages
 
         private async void drivePowerButton_Click(object sender, EventArgs e)
         {
-            // TODO
+            // Temporary method
+            if (monitor.DrivePowerOn)
+            {
+                monitor.TurnDrivePowerOff();
+            }
+            else
+            {
+                monitor.TurnDrivePowerOn();
+            }
         }
 
         private void errorsInfoButton_Click(object sender, EventArgs e)
@@ -124,6 +132,7 @@ namespace AdapaHMI.Pages
                 return;
             }
             UpdateStatusControls();
+            UpdateDrivePowerControls();
         }
 
         private void UpdateStatusControls()
@@ -141,7 +150,7 @@ namespace AdapaHMI.Pages
             }
 
             bool makeCalibrationButtonVisible = !monitor.HasErrors &
-                !monitor.DriverPowerOn &
+                !monitor.DrivePowerOn &
                 (monitor.AtHome || monitor.AtTargetPosition);
 
             calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
@@ -154,36 +163,6 @@ namespace AdapaHMI.Pages
                 else
                 {
                     calibrateHomePositionButton.Text = "Calibrate Home Position";
-                }
-            }
-
-            // Drive power
-            if (!monitor.MovementControllerResponding)
-            {
-                drivePowerLabel.Visible = false;
-                drivePowerButton.Visible = false;
-            }
-            else if (monitor.EmergencyStopEngaged)
-            {
-                drivePowerLabel.Text = "Drive Power Off";
-                drivePowerLabel.BackColor = errorColor;
-                drivePowerButton.Visible = false;
-            }
-            else
-            {
-                drivePowerLabel.Visible = true;
-                drivePowerButton.Visible = true;
-                if (!monitor.DriverPowerOn)
-                {
-                    drivePowerLabel.Text = "Drive Power Off";
-                    drivePowerLabel.BackColor = errorColor;
-                    drivePowerButton.Text = "Turn Drive Power On";
-                }
-                else
-                {
-                    drivePowerLabel.Text = "Drive Power On";
-                    drivePowerLabel.BackColor = okColor;
-                    drivePowerButton.Text = "Turn Drive Power Off";
                 }
             }
 
@@ -271,6 +250,39 @@ namespace AdapaHMI.Pages
             else
             {
                 motorDriverFault.Visible = false;
+            }
+        }
+
+        private void UpdateDrivePowerControls()
+        {
+            // Drive power
+            if (!monitor.MovementControllerResponding)
+            {
+                drivePowerLabel.Visible = false;
+                drivePowerButton.Visible = false;
+            }
+            else if (monitor.EmergencyStopEngaged)
+            {
+                drivePowerLabel.Text = "Drive Power Off";
+                drivePowerLabel.BackColor = errorColor;
+                drivePowerButton.Visible = false;
+            }
+            else
+            {
+                drivePowerLabel.Visible = true;
+                drivePowerButton.Visible = true;
+                if (!monitor.DrivePowerOn)
+                {
+                    drivePowerLabel.Text = "Drive Power Off";
+                    drivePowerLabel.BackColor = errorColor;
+                    drivePowerButton.Text = "Turn Drive Power On";
+                }
+                else
+                {
+                    drivePowerLabel.Text = "Drive Power On";
+                    drivePowerLabel.BackColor = okColor;
+                    drivePowerButton.Text = "Turn Drive Power Off";
+                }
             }
         }
 

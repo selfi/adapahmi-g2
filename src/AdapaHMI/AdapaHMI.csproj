@@ -82,7 +82,7 @@
     <Compile Include="InitializationPage.Designer.cs">
       <DependentUpon>InitializationPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="MouldMonitor.cs" />
+    <Compile Include="MouldStateManager.cs" />
     <Compile Include="OutputPins.cs" />
     <Compile Include="Properties\MovControllerSettings.Designer.cs">
       <DependentUpon>MovControllerSettings.settings</DependentUpon>

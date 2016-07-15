@@ -11,19 +11,21 @@ using Adapa.Mould;
 
 namespace AdapaHMI
 {
-    public class MouldMonitor: INotifyPropertyChanged
+    public class MouldStateManager: INotifyPropertyChanged
     {
 
-        public MouldMonitor(MovementController movementController, List<Motor> motors)
+        public MouldStateManager(MovementController movementController, List<Motor> motors)
         {
             motorsStateList = new List<MotorStateListItem>();
             // Subscribe to motor event
             foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += OnMotorPropertyChanged;
-                movementController.PropertyChanged += OnMovementControllerPropertyChanged;
             }
-            
+
+            movementController.PropertyChanged += OnMovementControllerPropertyChanged;
+
+            mvCtrl = movementController; //Remove when done testing
         }
         // INotifyPropertyChanged interface
         public event PropertyChangedEventHandler PropertyChanged;
@@ -131,6 +133,22 @@ namespace AdapaHMI
             }
         }
 
+        private volatile bool drivePowerOn = true;
+        public bool DrivePowerOn
+        {
+            get
+            {
+                return drivePowerOn;
+            }
+            private set
+            {
+                if (drivePowerOn != value)
+                {
+                    drivePowerOn = value;
+                }
+            }
+        }
+
         private volatile bool homeCalibrationNeeded = false;
         public bool HomeCalibrationNeeded
         {
@@ -178,22 +196,6 @@ namespace AdapaHMI
                 {
                     atTargetPosition = value;
                     OnPropertyChanged();
-                }
-            }
-        }
-
-        private volatile bool driverPowerOn = false;
-        public bool DriverPowerOn
-        {
-            get
-            {
-                return driverPowerOn;
-            }
-            private set
-            {
-                if (driverPowerOn != value)
-                {
-                    driverPowerOn = value;
                 }
             }
         }
@@ -391,9 +393,18 @@ namespace AdapaHMI
         public void OnMovementControllerPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             MovementController movementController = (MovementController)sender;
-            if (e.PropertyName == "IsResponding")
+            switch (e.PropertyName)
             {
-                MovementControllerResponding = movementController.IsResponding;
+                case "IsResponding":
+                    {
+                        MovementControllerResponding = movementController.IsResponding;
+                    }
+                    break;
+                case "MotorDrivePowerOn":
+                    {
+                        DrivePowerOn = movementController.MotorDrivePowerOn;
+                    }
+                    break;
             }
         }
 
@@ -406,6 +417,22 @@ namespace AdapaHMI
         {
             return motorsStateList.Find(m => m.motor == motor);
         }
+
+        #region members for test purposes
+
+        private MovementController mvCtrl;
+
+        public async void TurnDrivePowerOn()
+        {
+            await mvCtrl.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 1);
+        }
+
+        public async void TurnDrivePowerOff()
+        {
+            await mvCtrl.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 0);
+        }
+
+        #endregion
 
 
     }

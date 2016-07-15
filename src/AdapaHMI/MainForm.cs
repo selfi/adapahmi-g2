@@ -27,7 +27,7 @@ namespace AdapaHMI
         public MovementController movementController;
         public List<Motor> motors;
 
-        public MouldMonitor mouldMonitor;
+        public MouldStateManager mouldMonitor;
 
         public String StoredPositionsPath { get; set; }
 

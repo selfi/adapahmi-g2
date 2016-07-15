@@ -26,7 +26,7 @@ namespace AdapaHMI
 
         MainForm mainForm;
 
-        public MouldMonitor monitor;
+        public MouldStateManager monitor;
         public CancellationToken ctIdleMonitor;
         Task idleMonitorTask;
 
@@ -354,7 +354,7 @@ namespace AdapaHMI
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Set up Motor Monitor
-            monitor = new MouldMonitor(mainForm.movementController, mainForm.motors);
+            monitor = new MouldStateManager(mainForm.movementController, mainForm.motors);
             //monitor.PropertyChanged += MotorMonitor_PropertyChanged;
 
             // Add Projects page
