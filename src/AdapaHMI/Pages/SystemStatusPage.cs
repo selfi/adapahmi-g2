@@ -132,7 +132,6 @@ namespace AdapaHMI.Pages
                 return;
             }
             UpdateStatusControls();
-            UpdateDrivePowerControls();
         }
 
         private void UpdateStatusControls()
@@ -149,9 +148,7 @@ namespace AdapaHMI.Pages
                 homeCalibrationNeededLabel.BackColor = okColor;
             }
 
-            bool makeCalibrationButtonVisible = !monitor.HasErrors &
-                !monitor.DrivePowerOn &
-                (monitor.AtHome || monitor.AtTargetPosition);
+            bool makeCalibrationButtonVisible = !monitor.HasErrors & monitor.DrivePowerOn;
 
             calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
             if (makeCalibrationButtonVisible)
@@ -163,6 +160,36 @@ namespace AdapaHMI.Pages
                 else
                 {
                     calibrateHomePositionButton.Text = "Calibrate Home Position";
+                }
+            }
+
+            // Drive power
+            if (!monitor.MovementControllerResponding)
+            {
+                drivePowerLabel.Visible = false;
+                drivePowerButton.Visible = false;
+            }
+            else if (monitor.EmergencyStopEngaged)
+            {
+                drivePowerLabel.Text = "Drive Power Off";
+                drivePowerLabel.BackColor = errorColor;
+                drivePowerButton.Visible = false;
+            }
+            else
+            {
+                drivePowerLabel.Visible = true;
+                drivePowerButton.Visible = true;
+                if (!monitor.DrivePowerOn)
+                {
+                    drivePowerLabel.Text = "Drive Power Off";
+                    drivePowerLabel.BackColor = errorColor;
+                    drivePowerButton.Text = "Turn Drive Power On";
+                }
+                else
+                {
+                    drivePowerLabel.Text = "Drive Power On";
+                    drivePowerLabel.BackColor = okColor;
+                    drivePowerButton.Text = "Turn Drive Power Off";
                 }
             }
 
@@ -250,39 +277,6 @@ namespace AdapaHMI.Pages
             else
             {
                 motorDriverFault.Visible = false;
-            }
-        }
-
-        private void UpdateDrivePowerControls()
-        {
-            // Drive power
-            if (!monitor.MovementControllerResponding)
-            {
-                drivePowerLabel.Visible = false;
-                drivePowerButton.Visible = false;
-            }
-            else if (monitor.EmergencyStopEngaged)
-            {
-                drivePowerLabel.Text = "Drive Power Off";
-                drivePowerLabel.BackColor = errorColor;
-                drivePowerButton.Visible = false;
-            }
-            else
-            {
-                drivePowerLabel.Visible = true;
-                drivePowerButton.Visible = true;
-                if (!monitor.DrivePowerOn)
-                {
-                    drivePowerLabel.Text = "Drive Power Off";
-                    drivePowerLabel.BackColor = errorColor;
-                    drivePowerButton.Text = "Turn Drive Power On";
-                }
-                else
-                {
-                    drivePowerLabel.Text = "Drive Power On";
-                    drivePowerLabel.BackColor = okColor;
-                    drivePowerButton.Text = "Turn Drive Power Off";
-                }
             }
         }
 

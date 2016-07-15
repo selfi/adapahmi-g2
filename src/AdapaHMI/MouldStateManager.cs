@@ -43,13 +43,13 @@ namespace AdapaHMI
             public bool hasStalled;
             public bool calibrationNeeded;
 
-            public MotorStateListItem(Motor m, MotorErrors mE, bool iNR = false, bool iS = false, bool cN = false)
+            public MotorStateListItem(Motor motor, MotorErrors motorErrors, bool isNotResponding = false, bool hasStalled = false, bool calibrationNeeded = false)
             {
-                motor = m;
-                motorErrors = mE;
-                isNotResponding = iNR;
-                hasStalled = iS;
-                calibrationNeeded = cN;
+                this.motor = motor;
+                this.motorErrors = motorErrors;
+                this.isNotResponding = isNotResponding;
+                this.hasStalled = hasStalled;
+                this.calibrationNeeded = calibrationNeeded;
 
             }
         }
@@ -145,6 +145,7 @@ namespace AdapaHMI
                 if (drivePowerOn != value)
                 {
                     drivePowerOn = value;
+                    OnPropertyChanged();
                 }
             }
         }
@@ -332,7 +333,7 @@ namespace AdapaHMI
                             }
                             else
                             {
-                                motorsStateList.Add(new MotorStateListItem(motor, motor.Errors, true));
+                                motorsStateList.Add(new MotorStateListItem(motor, motor.Errors, !motor.IsResponding));
                             }
                             HasErrors = true;
                         }
@@ -373,7 +374,7 @@ namespace AdapaHMI
                             }
                             else
                             {
-                                motorsStateList.Add(new MotorStateListItem(motor, MotorErrors.None, false, motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred), motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred)));
+                                motorsStateList.Add(new MotorStateListItem(motor, MotorErrors.None, !motor.IsResponding, motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred), motor.Warnings.HasFlag(MotorWarnings.MaxFollowErrorExceededHasOccurred)));
                             }
                             HomeCalibrationNeeded = motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded);
                         }
