@@ -94,8 +94,9 @@
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="SUSI.cs" />
+    <Compile Include="Resources\SUSI.cs" />
     <Compile Include="TemperatureSensorModule.cs" />
+    <Compile Include="thermocoupleModule.cs" />
     <Compile Include="TouchConfirmDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -272,49 +273,49 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\adapalogo.png" />
+    <None Include="Resources\Images\adapalogo.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\empty-icon.png" />
+    <None Include="Resources\Images\empty-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\laserprojector-icon.png" />
+    <None Include="Resources\Images\laserprojector-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\projects-icon.png" />
+    <None Include="Resources\Images\projects-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\settings-icon.png" />
+    <None Include="Resources\Images\settings-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\status-error-icon.png" />
+    <None Include="Resources\Images\status-error-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\status-ok-icon.png" />
+    <None Include="Resources\Images\status-ok-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\status-warning-icon.png" />
+    <None Include="Resources\Images\status-warning-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\info-highlighted-icon.png" />
+    <None Include="Resources\Images\info-highlighted-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\info-icon.png" />
+    <None Include="Resources\Images\info-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\arrow-down-icon.png" />
+    <None Include="Resources\Images\arrow-down-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\arrow-left-icon.png" />
+    <None Include="Resources\Images\arrow-left-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\arrow-right-icon.png" />
+    <None Include="Resources\Images\arrow-right-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\arrow-up-icon.png" />
+    <None Include="Resources\Images\arrow-up-icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Susi.dll">
+    <Content Include="Resources\Susi.dll">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
