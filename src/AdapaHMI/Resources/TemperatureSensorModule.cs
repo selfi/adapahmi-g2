@@ -3,11 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Advantech.Common;
-using Advantech.Adam;
-using System.Threading;
 
-namespace AdapaHMI
+using SUSI;
+using SUSI.Library;
+
+using Advantech;
+using Advantech.Adam;
+using Advantech.Common;
+
+namespace AdapaHMI.Resources
 {
     class TemperatureSensorModule
     {
@@ -39,7 +43,7 @@ namespace AdapaHMI
             }
         }
 
-        public bool Connect()
+        public async Task<bool> Connect()
         {
             if (!adamCom.OpenComPort()) return false;
             if (!adamCom.SetComPortState(Baudrate.Baud_9600, Databits.Eight, Parity.None, Stopbits.One))
@@ -66,16 +70,16 @@ namespace AdapaHMI
                     return false;
                 }
             }
-            for (int i = 0; i < sensorCount; i++)
-			{
-			    if (!adamCom.AnalogInput(address).SetInputRange(i, Properties.Settings.Default.TemperatureSensorRangeCode))
-                {
-                    adamCom.CloseComPort();
-                    return false;
-                }
+            //for (int i = 0; i < sensorCount; i++)
+            //{
+            //    if (!adamCom.AnalogInput(address).SetInputRange(i, Properties.Settings.Default.TemperatureSensorRangeCode))
+            //    {
+            //        adamCom.CloseComPort();
+            //        return false;
+            //    }
 
-                Thread.Sleep(500);
-			}
+            //    await Task.Delay(500);
+            //}
             return true;
         }
 

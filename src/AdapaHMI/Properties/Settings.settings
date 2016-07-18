@@ -61,13 +61,13 @@
       <Value Profile="(Default)">3</Value>
     </Setting>
     <Setting Name="TemperatureSensorCount" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">0</Value>
+      <Value Profile="(Default)">6</Value>
     </Setting>
     <Setting Name="TemperatureSensorModuleComPortNumber" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">3</Value>
+      <Value Profile="(Default)">10</Value>
     </Setting>
     <Setting Name="TemperatureSensorRangeCode" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">17</Value>
+      <Value Profile="(Default)">15</Value>
     </Setting>
     <Setting Name="TemperatureSensorModuleAvailable" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>

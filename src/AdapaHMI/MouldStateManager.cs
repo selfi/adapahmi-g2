@@ -13,20 +13,24 @@ namespace AdapaHMI
 {
     public class MouldStateManager: INotifyPropertyChanged
     {
+        TemperatureSensorManager sensorManager;
 
         public MouldStateManager(MovementController movementController, List<Motor> motors)
         {
             motorsStateList = new List<MotorStateListItem>();
+            this.sensorManager = new TemperatureSensorManager();
+
             // Subscribe to motor event
             foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += OnMotorPropertyChanged;
             }
-
             movementController.PropertyChanged += OnMovementControllerPropertyChanged;
+            sensorManager.PropertyChanged += OnTemperaturePropertyChanged;
 
             mvCtrl = movementController; //Remove when done testing
         }
+
         // INotifyPropertyChanged interface
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
@@ -55,6 +59,22 @@ namespace AdapaHMI
         }
 
         #region Properties
+
+        private bool membraneOverTemperature = false;
+        public bool MembraneOVerTemperature
+        {
+            get
+            {
+                return membraneOverTemperature;
+            }
+            private set
+            {
+                if(value != membraneOverTemperature)
+                {
+                    membraneOverTemperature = value;
+                }
+            }
+        }
 
         private List<MotorStateListItem> motorsStateList;
         public List<MotorStateListItem> MotorStateList
@@ -281,6 +301,33 @@ namespace AdapaHMI
             }
         }
 
+        private bool mouldOverTemperature = false;
+        public bool MouldTemperatureExceeded
+        {
+            get
+            {
+                return mouldOverTemperature;
+            }
+            private set
+            {
+                if(mouldOverTemperature != value)
+                {
+                    mouldOverTemperature = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private float[] temperatureArray;
+        public float[] TemperatureArray
+        {
+            get
+            {
+                return temperatureArray;
+            }
+        }
+
+
 
         #endregion
 
@@ -404,6 +451,26 @@ namespace AdapaHMI
                 case "MotorDrivePowerOn":
                     {
                         DrivePowerOn = movementController.MotorDrivePowerOn;
+                    }
+                    break;
+            }
+        }
+
+        private void OnTemperaturePropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            TemperatureSensorManager temperatureSensorManager = (TemperatureSensorManager)sender;
+
+            switch (e.PropertyName)
+            {
+                case "MaxTemperatureExceeded":
+                    {
+                        MouldTemperatureExceeded = true;
+                    }
+                    break;
+                case "TemperatureChanged":
+                    {
+                        temperatureArray = temperatureSensorManager.TemperatureList.ToArray();
+                        OnPropertyChanged("NewTemperaturesAvailable");
                     }
                     break;
             }

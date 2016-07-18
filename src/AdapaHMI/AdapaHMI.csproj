@@ -94,9 +94,9 @@
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="Resources\TemperatureSensorModule.cs" />
     <Compile Include="Resources\SUSI.cs" />
-    <Compile Include="TemperatureSensorModule.cs" />
-    <Compile Include="thermocoupleModule.cs" />
+    <Compile Include="TemperatureSensorManager.cs" />
     <Compile Include="TouchConfirmDialog.cs">
       <SubType>Form</SubType>
     </Compile>

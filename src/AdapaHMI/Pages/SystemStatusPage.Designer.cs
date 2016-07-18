@@ -218,7 +218,7 @@
             this.pageHeader.Size = new System.Drawing.Size(1024, 43);
             this.pageHeader.TabIndex = 2;
             this.pageHeader.Title = "System Status";
-            //
+            // 
             // SystemStatusPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
