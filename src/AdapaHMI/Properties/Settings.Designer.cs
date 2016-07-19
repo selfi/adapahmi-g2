@@ -247,18 +247,6 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("6")]
-        public int TemperatureSensorCount {
-            get {
-                return ((int)(this["TemperatureSensorCount"]));
-            }
-            set {
-                this["TemperatureSensorCount"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("10")]
         public int TemperatureSensorModuleComPortNumber {
             get {
@@ -422,6 +410,38 @@ namespace AdapaHMI.Properties {
             }
             set {
                 this["SlaveProcessingDelay"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0.1")]
+        public float TemperatureChangeThreshold {
+            get {
+                return ((float)(this["TemperatureChangeThreshold"]));
+            }
+            set {
+                this["TemperatureChangeThreshold"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute(@"<?xml version=""1.0"" encoding=""utf-16""?>
+<ArrayOfString xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
+  <string>Channel 1</string>
+  <string>Channel 2</string>
+  <string>Channel 3</string>
+  <string>Channel 4</string>
+  <string>Channel 5</string>
+  <string>Channel 6</string>
+</ArrayOfString>")]
+        public global::System.Collections.Specialized.StringCollection TemperatureChannels {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["TemperatureChannels"]));
+            }
+            set {
+                this["TemperatureChannels"] = value;
             }
         }
     }

@@ -9,16 +9,15 @@ using System.Runtime.CompilerServices;
 using Adapa;
 using Adapa.Mould;
 
+using AdapaHMI;
+
 namespace AdapaHMI
 {
     public class MouldStateManager: INotifyPropertyChanged
     {
-        TemperatureSensorManager sensorManager;
-
-        public MouldStateManager(MovementController movementController, List<Motor> motors)
+        public MouldStateManager(MovementController movementController, List<Motor> motors, ThermocoupleModule adam4018)
         {
             motorsStateList = new List<MotorStateListItem>();
-            sensorManager = new TemperatureSensorManager();
 
             // Subscribe to motor event
             foreach (Motor motor in motors)
@@ -26,7 +25,11 @@ namespace AdapaHMI
                 motor.PropertyChanged += OnMotorPropertyChanged;
             }
             movementController.PropertyChanged += OnMovementControllerPropertyChanged;
-            sensorManager.PropertyChanged += OnTemperaturePropertyChanged;
+            if (adam4018 != null)
+            {
+                adam4018.PropertyChanged += OnTemperaturePropertyChanged;
+            }
+            
 
             mvCtrl = movementController; //Remove when done testing
         }
@@ -458,19 +461,24 @@ namespace AdapaHMI
 
         private void OnTemperaturePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            TemperatureSensorManager temperatureSensorManager = (TemperatureSensorManager)sender;
+            ThermocoupleModule temperatureSensorModule = (ThermocoupleModule)sender;
 
             switch (e.PropertyName)
             {
                 case "MaxTemperatureExceeded":
                     {
-                        MouldTemperatureExceeded = temperatureSensorManager.MaximumTemperatureExceeded;
+                        MouldTemperatureExceeded = temperatureSensorModule.MaximumTemperatureExceeded;
                     }
                     break;
                 case "TemperatureChanged":
                     {
-                        temperatureArray = temperatureSensorManager.TemperatureList.ToArray();
+                        temperatureArray = temperatureSensorModule.TemperatureList.ToArray();
                         OnPropertyChanged("NewTemperaturesAvailable");
+                    }
+                    break;
+                case "ChannelsNotResponding":
+                    {
+                        //TODO
                     }
                     break;
             }

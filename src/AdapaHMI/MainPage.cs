@@ -353,7 +353,7 @@ namespace AdapaHMI
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Set up Motor Monitor
-            monitor = new MouldStateManager(mainForm.movementController, mainForm.motors);
+            monitor = new MouldStateManager(mainForm.movementController, mainForm.motors, new ThermocoupleModule(Properties.Settings.Default.TemperatureSensorModuleComPortNumber,Properties.Settings.Default.TemperatureChannels.Count, 1));
             //monitor.PropertyChanged += MotorMonitor_PropertyChanged;
 
             // Add Projects page

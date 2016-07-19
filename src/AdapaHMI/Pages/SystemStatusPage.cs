@@ -24,6 +24,7 @@ namespace AdapaHMI.Pages
         private Color okColor = Color.FromArgb(122, 201, 67);
 
         private Label[] temperatureLabels;
+        private System.Collections.Specialized.StringCollection temperatureChannelNames = Properties.Settings.Default.TemperatureChannels;
 
         private MainForm mainForm;
         private MouldStateManager stateManager;
@@ -36,9 +37,9 @@ namespace AdapaHMI.Pages
             this.stateManager = stateManager;
 
             // Temperature measurement controls
-            temperatureLabels = new Label[Properties.Settings.Default.TemperatureSensorCount];
+            temperatureLabels = new Label[Properties.Settings.Default.TemperatureChannels.Count];
 
-            for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
+            for (int i = 0; i < Properties.Settings.Default.TemperatureChannels.Count; i++)
             {
                 temperatureLabels[i] = new Label();
                 temperatureLabels[i].Size = new Size(200, 44);
@@ -48,7 +49,7 @@ namespace AdapaHMI.Pages
                 temperatureLabels[i].ForeColor = Color.White;
 
                 temperatureLabels[i].BackColor = errorColor;
-                temperatureLabels[i].Text = "-";
+                temperatureLabels[i].Text = temperatureChannelNames[i] + ": -";
 
                 this.Controls.Add(temperatureLabels[i]);
             }
@@ -62,7 +63,7 @@ namespace AdapaHMI.Pages
             // TODO
         }
 
-        private async void drivePowerButton_Click(object sender, EventArgs e)
+        private void drivePowerButton_Click(object sender, EventArgs e)
         {
             // Temporary method
             if (stateManager.DrivePowerOn)
@@ -153,7 +154,7 @@ namespace AdapaHMI.Pages
 
             if (e.PropertyName == "NewTemperaturesAvailable")
             {
-                for (int i = 0; i < Properties.Settings.Default.TemperatureSensorCount; i++)
+                for (int i = 0; i < Properties.Settings.Default.TemperatureChannels.Count; i++)
                 {
                     UpdateTemperatureLabel(i, stateManager.TemperatureArray[i]);
                 }
@@ -370,7 +371,8 @@ namespace AdapaHMI.Pages
         {
             if (float.IsNaN(temperature))
             {
-                temperatureLabels[index].Text = "-";
+                temperatureLabels[index].Text = temperatureChannelNames[index] + ": -";
+                temperatureLabels[index].BackColor = errorColor;
             }
             else
             {
@@ -386,7 +388,7 @@ namespace AdapaHMI.Pages
                 {
                     temperatureLabels[index].BackColor = okColor;
                 }
-                temperatureLabels[index].Text = temperature.ToString("F1") + " °C";
+                temperatureLabels[index].Text = temperatureChannelNames[index] + ": " + temperature.ToString("F1") + " °C";
             }
         }
     }
