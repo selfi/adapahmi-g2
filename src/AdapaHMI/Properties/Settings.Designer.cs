@@ -444,5 +444,14 @@ namespace AdapaHMI.Properties {
                 this["TemperatureChannels"] = value;
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("220")]
+        public float MaximumMouldOperatingTemperature {
+            get {
+                return ((float)(this["MaximumMouldOperatingTemperature"]));
+            }
+        }
     }
 }

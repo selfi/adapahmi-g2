@@ -32,6 +32,10 @@ namespace AdapaHMI
             }
         }
 
+        private float maximumTemperature = Properties.Settings.Default.MaximumMouldOperatingTemperature;
+        private float changeThreshold = Properties.Settings.Default.TemperatureChangeThreshold;
+
+        #region Properties
         private bool channelsResponding = true;
         public bool ChannelsResponding
         {
@@ -65,9 +69,7 @@ namespace AdapaHMI
                 }
             }
         }
-        protected const float maximumTemperature = 220;
-
-        private float changeThreshold = Properties.Settings.Default.TemperatureChangeThreshold;
+        #endregion
 
         public ThermocoupleModule(int portNumber, int sensorCount, int address = 0, int measurementInterval = 500) 
         {

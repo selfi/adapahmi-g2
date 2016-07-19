@@ -330,6 +330,22 @@ namespace AdapaHMI
             }
         }
 
+        private bool temperatureModuleResponding = true;
+        public bool TemperatureModuleResponding
+        {
+            get
+            {
+                return temperatureModuleResponding;
+            }
+            private set
+            {
+                if (TemperatureModuleResponding != value)
+                {
+                    temperatureModuleResponding = true;
+                }
+            }
+        }
+
 
 
         #endregion
@@ -478,7 +494,7 @@ namespace AdapaHMI
                     break;
                 case "ChannelsNotResponding":
                     {
-                        //TODO
+                        TemperatureModuleResponding = temperatureSensorModule.ChannelsResponding;
                     }
                     break;
             }

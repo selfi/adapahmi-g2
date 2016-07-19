@@ -116,5 +116,8 @@
   &lt;string&gt;Channel 6&lt;/string&gt;
 &lt;/ArrayOfString&gt;</Value>
     </Setting>
+    <Setting Name="MaximumMouldOperatingTemperature" Type="System.Single" Scope="Application">
+      <Value Profile="(Default)">220</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
