@@ -18,7 +18,7 @@ namespace AdapaHMI
         public MouldStateManager(MovementController movementController, List<Motor> motors)
         {
             motorsStateList = new List<MotorStateListItem>();
-            this.sensorManager = new TemperatureSensorManager();
+            sensorManager = new TemperatureSensorManager();
 
             // Subscribe to motor event
             foreach (Motor motor in motors)
@@ -301,18 +301,18 @@ namespace AdapaHMI
             }
         }
 
-        private bool mouldOverTemperature = false;
+        private bool mouldTemperatureExceeded = false;
         public bool MouldTemperatureExceeded
         {
             get
             {
-                return mouldOverTemperature;
+                return mouldTemperatureExceeded;
             }
             private set
             {
-                if(mouldOverTemperature != value)
+                if(mouldTemperatureExceeded != value)
                 {
-                    mouldOverTemperature = value;
+                    mouldTemperatureExceeded = value;
                     OnPropertyChanged();
                 }
             }
@@ -464,7 +464,7 @@ namespace AdapaHMI
             {
                 case "MaxTemperatureExceeded":
                     {
-                        MouldTemperatureExceeded = true;
+                        MouldTemperatureExceeded = temperatureSensorManager.MaximumTemperatureExceeded;
                     }
                     break;
                 case "TemperatureChanged":

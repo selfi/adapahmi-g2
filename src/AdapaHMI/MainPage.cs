@@ -28,7 +28,6 @@ namespace AdapaHMI
 
         public MouldStateManager monitor;
         public CancellationToken ctIdleMonitor;
-        Task idleMonitorTask;
 
         public MainPage(MainForm mainForm)
         {

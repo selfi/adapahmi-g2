@@ -70,6 +70,7 @@ namespace AdapaHMI.Resources
                     return false;
                 }
             }
+            // Set the input range of individual channels, but I can't make this work. Module does not respond to this command 
             //for (int i = 0; i < sensorCount; i++)
             //{
             //    if (!adamCom.AnalogInput(address).SetInputRange(i, Properties.Settings.Default.TemperatureSensorRangeCode))

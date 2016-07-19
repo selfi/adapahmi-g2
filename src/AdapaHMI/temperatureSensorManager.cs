@@ -21,8 +21,6 @@ namespace AdapaHMI
         System.Timers.Timer readTemperatureTimer;
         const double measurementInterval = 500;
 
-        internal bool isRunning;
-
         private List<float> temperatureList;
         public List<float> TemperatureList
         {
@@ -31,7 +29,24 @@ namespace AdapaHMI
                 return temperatureList;
             }
         }
-        const float changeThreshold = 0F;
+        const float changeThreshold = 0.25F;
+
+        private bool maximumTemperatureExceeded = false;
+        public bool MaximumTemperatureExceeded
+        {
+            get
+            {
+                return maximumTemperatureExceeded;
+            }
+            private set
+            {
+                if (maximumTemperatureExceeded != value)
+                {
+                    maximumTemperatureExceeded = value;
+                    OnPropertyChanged("MaxTemperatureExceeded");
+                }
+            }
+        }
         const float maximumTemperature = 220;
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -57,9 +72,7 @@ namespace AdapaHMI
             readTemperatureTimer.Enabled = true;
             readTemperatureTimer.Start();
         }
-
-
-
+        
         public void IninitalizeTemperatureSensorModule()
         {
             if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
@@ -71,7 +84,10 @@ namespace AdapaHMI
 
         void OnTimedEvent(object source, System.Timers.ElapsedEventArgs e)
         {
+            readTemperatureTimer.Stop(); // Stop the timer to avoid the even from triggering before the measurements are taken. 
+                                         // This might happen specially if one of the channels is faulty, due to timeouts.
             readTemperatures();
+            readTemperatureTimer.Start(); // Restart the timer
         }
 
         public void readTemperatures ()
@@ -83,28 +99,23 @@ namespace AdapaHMI
                 float temperature;
                 if (temperatureSensorModule.GetTemperature(i, out temperature))
                 {
-                    //if ((temperature > (temperatureList[i] + changeThreshold)) || (temperature < (temperatureList[i] - changeThreshold)) || float.IsNaN(TemperatureList[i]))
-                    //{
-                    temperatureList[i] = temperature;
-                    //updateNeeded = true;
-                    //}
+                    if ((temperature > (temperatureList[i] + changeThreshold)) || (temperature < (temperatureList[i] - changeThreshold)) || float.IsNaN(TemperatureList[i]))
+                    {
+                        temperatureList[i] = temperature;
+                        updateNeeded = true;
+                    }
                 }
                 else
                 {
                     temperatureList[i] = float.NaN;
                 }
             }
-            OnPropertyChanged("TemperatureChanged");
+            // Trigger events
             if (updateNeeded)
             {
                 OnPropertyChanged("TemperatureChanged");
+                MaximumTemperatureExceeded = temperatureList.Exists(t => t > maximumTemperature);
             }
-            if (temperatureList.Exists(t => t > maximumTemperature))
-            {
-                OnPropertyChanged("MaxTemperatureExceeded");
-            }
-
-            readTemperatureTimer.Start();
         }
     }
 }
