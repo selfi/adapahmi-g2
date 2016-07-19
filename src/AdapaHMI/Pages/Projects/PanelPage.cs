@@ -15,6 +15,10 @@ using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Net;
 
+using Adapa;
+
+using AdapaHMI.Controls;
+
 namespace AdapaHMI.Pages.Projects
 {
     public partial class PanelPage : UserControl
@@ -94,7 +98,7 @@ namespace AdapaHMI.Pages.Projects
                 {
                     files[i] = projectionFiles[i].Name;
                 }
-                NumericComparer comparer = new NumericComparer();
+                NaturalOrderComparer comparer = new NaturalOrderComparer();
                 Array.Sort(files, comparer);
 
                 projectionsListBox.ListBox.BeginUpdate();
@@ -123,13 +127,12 @@ namespace AdapaHMI.Pages.Projects
                     using (WebClient client = new WebClient())
                     {
                         client.Credentials = new NetworkCredential("plot", "");
-                        client.UploadFile("ftp://" + Properties.Settings.Default.ZLaserProjectorIP + "/" + SelectedProjection, "STOR", lasFilePath);
+                        client.UploadFile("ftp://" + Properties.Settings.Default.LaserProjectorIP + "/" + SelectedProjection, "STOR", lasFilePath);
                     }
                 }
                 catch
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("An error occured while starting the projection. Please check the connection to the laser projector.");
-                    messageBox.ShowDialog();
+                    TouchMessageBox.Show("An error occured while starting the projection. Please check the connection to the laser projector.");
                 }
             }
         }

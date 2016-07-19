@@ -15,7 +15,7 @@ namespace AdapaHMI.Pages
     public partial class EventLogPage : UserControl
     {
 
-        public MainPage FormParent;
+        public NavigationPage FormParent;
 
         public EventLogPage()
         {

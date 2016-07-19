@@ -31,7 +31,7 @@
             this.eventLogTextBox = new System.Windows.Forms.TextBox();
             this.scrollDownButton = new System.Windows.Forms.Button();
             this.scrollUpButton = new System.Windows.Forms.Button();
-            this.pageHeader = new AdapaHMI.TitleLabel();
+            this.pageHeader = new AdapaHMI.Controls.TitleLabel();
             this.SuspendLayout();
             // 
             // eventLogTextBox
@@ -106,7 +106,7 @@
 
         #endregion
 
-        private TitleLabel pageHeader;
+        private Controls.TitleLabel pageHeader;
         private System.Windows.Forms.TextBox eventLogTextBox;
         private System.Windows.Forms.Button scrollDownButton;
         private System.Windows.Forms.Button scrollUpButton;

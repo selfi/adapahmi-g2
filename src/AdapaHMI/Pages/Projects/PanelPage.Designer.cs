@@ -44,8 +44,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.projectionsListBox = new AdapaHMI.MenuListBox();
-            this.panelHeader = new AdapaHMI.TitleLabel();
+            this.projectionsListBox = new AdapaHMI.Controls.MenuListBox();
+            this.panelHeader = new AdapaHMI.Controls.TitleLabel();
             this.contentPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -287,9 +287,9 @@
 
         #endregion
 
-        private TitleLabel panelHeader;
+        private Controls.TitleLabel panelHeader;
         private System.Windows.Forms.Button backButton;
-        private MenuListBox projectionsListBox;
+        private Controls.MenuListBox projectionsListBox;
         private System.Windows.Forms.Button shapeButton;
         private System.Windows.Forms.Button homeButton;
         private System.Windows.Forms.Button stopButton;

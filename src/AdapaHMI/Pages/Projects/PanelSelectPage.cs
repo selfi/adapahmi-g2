@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 
+using Adapa;
+
 using AdapaHMI;
 
 namespace AdapaHMI.Pages.Projects
@@ -142,7 +144,7 @@ namespace AdapaHMI.Pages.Projects
                 {
                     directories[i] = projectDirs[i].Name;
                 }
-                NumericComparer comparer = new NumericComparer();
+                NaturalOrderComparer comparer = new NaturalOrderComparer();
                 Array.Sort(directories, comparer);
 
                 projectsListBox.ListBox.BeginUpdate();
@@ -217,7 +219,7 @@ namespace AdapaHMI.Pages.Projects
                 {
                     directories[i] = panelDirs[i].Name;
                 }
-                NumericComparer comparer = new NumericComparer();
+                NaturalOrderComparer comparer = new NaturalOrderComparer();
                 Array.Sort(directories, comparer);
 
                 panelsListBox.ListBox.BeginUpdate();

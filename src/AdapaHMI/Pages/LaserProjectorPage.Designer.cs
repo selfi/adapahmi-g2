@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pageHeader = new AdapaHMI.TitleLabel();
+            this.pageHeader = new AdapaHMI.Controls.TitleLabel();
             this.projectorOnButton = new System.Windows.Forms.Button();
             this.projectorOffButton = new System.Windows.Forms.Button();
             this.openLPMButton = new System.Windows.Forms.Button();
@@ -171,7 +171,7 @@
 
         #endregion
 
-        private TitleLabel pageHeader;
+        private Controls.TitleLabel pageHeader;
         private System.Windows.Forms.Button projectorOnButton;
         private System.Windows.Forms.Button projectorOffButton;
         private System.Windows.Forms.Button openLPMButton;

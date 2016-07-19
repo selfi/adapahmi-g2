@@ -41,7 +41,7 @@
             this.motorEncoderMisalignmentLabel = new System.Windows.Forms.Label();
             this.movementControllerNotRespondingLabel = new System.Windows.Forms.Label();
             this.errorsInfoButton = new System.Windows.Forms.Button();
-            this.pageHeader = new AdapaHMI.TitleLabel();
+            this.pageHeader = new AdapaHMI.Controls.TitleLabel();
             this.SuspendLayout();
             // 
             // calibrateHomePositionButton
@@ -246,7 +246,7 @@
 
         #endregion
 
-        private TitleLabel pageHeader;
+        private Controls.TitleLabel pageHeader;
         private System.Windows.Forms.Button calibrateHomePositionButton;
         private System.Windows.Forms.Button drivePowerButton;
         private System.Windows.Forms.Label errorsLabel;

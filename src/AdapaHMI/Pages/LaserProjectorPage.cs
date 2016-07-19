@@ -13,6 +13,8 @@ using System.Net.Sockets;
 using System.Net;
 using System.Threading;
 
+using AdapaHMI.Controls;
+
 namespace AdapaHMI.Pages
 {
     public partial class LaserProjectorPage : UserControl
@@ -32,7 +34,7 @@ namespace AdapaHMI.Pages
             {
                 using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
                 {
-                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.ZLaserProjectorIP), 23);
+                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.LaserProjectorIP), 23);
                     socket.Connect(iep);
                     ASCIIEncoding enc = new ASCIIEncoding();
                     byte[] content = enc.GetBytes("ZN;");
@@ -42,8 +44,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning on projection. Please check the connection to the laser projector.");
-                messageBox.ShowDialog();
+                TouchMessageBox.Show("An error occured while turning on projection. Please check the connection to the laser projector.");
             }
         }
 
@@ -53,7 +54,7 @@ namespace AdapaHMI.Pages
             {
                 using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
                 {
-                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.ZLaserProjectorIP), 23);
+                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.LaserProjectorIP), 23);
                     socket.Connect(iep);
                     ASCIIEncoding enc = new ASCIIEncoding();
                     byte[] content = enc.GetBytes("ZF;");
@@ -63,15 +64,14 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while turning off projection. Please check the connection to the laser projector.");
-                messageBox.ShowDialog();
+                TouchMessageBox.Show("An error occured while turning off projection. Please check the connection to the laser projector.");
             }
         }
 
         private void openLPMButton_Click(object sender, EventArgs e)
         {
             Process lpmProcess;
-            string lpmFileName = Path.GetFileNameWithoutExtension(Properties.Settings.Default.ZLaserLPMPath);
+            string lpmFileName = Path.GetFileNameWithoutExtension(Properties.Settings.Default.LaserLPMPath);
             if (Windows.FindProcess(lpmFileName, out lpmProcess))
             {
                 try
@@ -83,7 +83,7 @@ namespace AdapaHMI.Pages
             }
             else
             {
-                lpmProcess = Process.Start(Properties.Settings.Default.ZLaserLPMPath);
+                lpmProcess = Process.Start(Properties.Settings.Default.LaserLPMPath);
                 try
                 {
                     Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
@@ -98,7 +98,7 @@ namespace AdapaHMI.Pages
             {
                 using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
                 {
-                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.ZLaserProjectorIP), 23);
+                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.LaserProjectorIP), 23);
                     socket.Connect(iep);
                     ASCIIEncoding enc = new ASCIIEncoding();
                     byte[] content = enc.GetBytes("ZD;");
@@ -108,8 +108,7 @@ namespace AdapaHMI.Pages
             }
             catch
             {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while calibrating projector. Please check the connection to the laser projector.");
-                messageBox.ShowDialog();
+                TouchMessageBox.Show("An error occured while calibrating projector. Please check the connection to the laser projector.");
             }
         }
     }

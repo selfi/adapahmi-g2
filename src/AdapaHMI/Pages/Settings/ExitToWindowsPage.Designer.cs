@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.titleLabel1 = new AdapaHMI.TitleLabel();
+            this.titleLabel1 = new AdapaHMI.Controls.TitleLabel();
             this.exitButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
@@ -73,7 +73,7 @@
 
         #endregion
 
-        private TitleLabel titleLabel1;
+        private Controls.TitleLabel titleLabel1;
         private System.Windows.Forms.Button exitButton;
     }
 }

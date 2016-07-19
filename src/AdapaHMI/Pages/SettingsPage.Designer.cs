@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.contentPanel = new System.Windows.Forms.Panel();
-            this.categoryListBox = new AdapaHMI.MenuListBox();
+            this.categoryListBox = new AdapaHMI.Controls.MenuListBox();
             this.SuspendLayout();
             // 
             // contentPanel
@@ -63,7 +63,7 @@
 
         #endregion
 
-        private MenuListBox categoryListBox;
+        private Controls.MenuListBox categoryListBox;
         private System.Windows.Forms.Panel contentPanel;
     }
 }

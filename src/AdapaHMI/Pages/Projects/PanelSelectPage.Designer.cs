@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panelsListBox = new AdapaHMI.MenuListBox();
-            this.projectsListBox = new AdapaHMI.MenuListBox();
+            this.panelsListBox = new AdapaHMI.Controls.MenuListBox();
+            this.projectsListBox = new AdapaHMI.Controls.MenuListBox();
             this.SuspendLayout();
             // 
             // panelsListBox
@@ -67,7 +67,7 @@
 
         #endregion
 
-        private MenuListBox projectsListBox;
-        private MenuListBox panelsListBox;
+        private Controls.MenuListBox projectsListBox;
+        private Controls.MenuListBox panelsListBox;
     }
 }

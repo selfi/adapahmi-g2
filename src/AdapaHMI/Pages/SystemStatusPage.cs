@@ -15,6 +15,9 @@ using System.Diagnostics;
 using Adapa;
 using Adapa.Mould;
 
+using AdapaHMI.Controls;
+using AdapaHMI.Managers;
+
 namespace AdapaHMI.Pages
 {
     public partial class SystemStatusPage : UserControl
@@ -23,7 +26,6 @@ namespace AdapaHMI.Pages
         private Color warningColor = Color.Gold;
         private Color okColor = Color.FromArgb(122, 201, 67);
 
-        private TemperatureSensorModule temperatureSensorModule;
         private Label[] temperatureLabels;
         private System.Timers.Timer readTemperatureTimer;
 
@@ -119,8 +121,7 @@ namespace AdapaHMI.Pages
             }
 
             // Show dialog
-            TouchMessageBox messageBox = new TouchMessageBox(errorString);
-            messageBox.ShowDialog();
+            TouchMessageBox.Show(errorString);
         }
 
         private void statusPropertyChanged(object sender, PropertyChangedEventArgs e)
