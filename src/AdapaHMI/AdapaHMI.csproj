@@ -70,6 +70,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controls\MessagePopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\MessagePopup.Designer.cs">
+      <DependentUpon>MessagePopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\NavigationPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -167,6 +173,9 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Windows.cs" />
+    <EmbeddedResource Include="Controls\MessagePopup.resx">
+      <DependentUpon>MessagePopup.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Pages\NavigationPage.resx">
       <DependentUpon>NavigationPage.cs</DependentUpon>
     </EmbeddedResource>

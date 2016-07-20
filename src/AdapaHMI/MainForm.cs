@@ -62,7 +62,7 @@ namespace AdapaHMI
 
             try
             {
-                #region Bus ports and buses
+                #region Open Bus ports and create buses
 
                 // Open BusPorts and create Bus objects
                 initializationPage.SetProgressText("Opening bus ports...");
@@ -120,14 +120,14 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Device
+                #region Device communication attempts and trace listener
 
                 // TODO: Device.TraceSource.Listeners.Add(?);
                 Device.CommunicationAttempts = Properties.Settings.Default.DeviceCommunicationAttempts;
 
                 #endregion
 
-                #region Movement Controller
+                #region Movement Controller configuration
 
                 // Initialize Movement Controller
                 initializationPage.SetProgressText("Initializing Movement Controller...");
@@ -175,17 +175,24 @@ namespace AdapaHMI
                 }
                 catch (TimeoutException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller connection failed during initialization.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
                     Application.Exit();
                     return false;
                 }
 
-                MovementControllerConfiguration configuration;
+                MovementControllerConfiguration movementControllerConfiguration;
                 try
                 {
                     // Load configuration
-                    configuration = MovementControllerConfiguration.FromFile(Properties.Settings.Default.MovementControllerConfigurationFilePath);
+                    movementControllerConfiguration = MovementControllerConfiguration.FromFile(Properties.Settings.Default.MovementControllerConfigurationFilePath);
+                }
+                catch (InvalidOperationException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration file is not valid.");
+                    TouchMessageBox.Show("Error", "Movement Controller configuration file is not valid. Application will exit.");
+                    Application.Exit();
+                    return false;
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
@@ -198,17 +205,23 @@ namespace AdapaHMI
                 try
                 {
                     // Upload configuration to Movement Controller
-                    await movementController.UploadConfigurationAsync(configuration);
+                    await movementController.UploadConfigurationAsync(movementControllerConfiguration);
 
-                    // Enable drive power on Movement Controller
-                    await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 1); // TODO: Wait until we are ramping up motor current?
+                    // Make sure motor logic power is enabled on Movement Controller
+                    await movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, 1);
 
-                    // Update properties
-                    await movementController.UpdateAsync();
+                    // Disable motor drive power on Movement Controller if needed
+                    if (1 == await movementController.ReadRegisterAsync(MovementControllerRegister.MotorDrivePowerOn))
+                    {
+                        await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 0);
+
+                        // Wait to make sure drive power is off
+                        await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime));
+                    }
                 }
                 catch (TimeoutException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller connection failed during initialization.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
                     Application.Exit();
                     return false;
@@ -216,16 +229,141 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Motor
+                #region Motor configuration
 
-                // TODO
-                /*Motor.ProcessingDelay = TimeSpan.FromMilliseconds(1);
-                if (Motor.IsBackgroundUpdateStarted) await Motor.PauseBackgroundUpdateAsync();
-                motors = new List<Motor>(motorsCount);
-                for (int i = 0; i < motorsCount; i++)
+                // Initialize Motors
+                initializationPage.SetProgressText("Initializing Motors...");
+                Application.DoEvents();
+
+                Motor.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorProcessingDelay);
+                Motor.MinimumEncoderPositionChange = Properties.Settings.Default.MotorMinimumEncoderPositionChange;
+                Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown; // TODO
+
+                await Motor.PauseBackgroundUpdateAsync();
+                motors = new List<Motor>(Properties.Settings.Default.MotorsCount);
+                int i;
+                for (i = 0; i < Properties.Settings.Default.MotorsCount; i++)
                 {
-                    motors.Add(new Motor((ushort)(i + 1), motorBus));
-                }*/
+                    motors.Add(new Motor((ushort)(Properties.Settings.Default.MotorsStartAddress + i), motorBus));
+                }
+
+                MotorConfiguration motorConfiguration;
+                try
+                {
+                    // Load configuration
+                    motorConfiguration = MotorConfiguration.FromFile(Properties.Settings.Default.MotorConfigurationFilePath);
+                }
+                catch (InvalidOperationException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration file is not valid.");
+                    TouchMessageBox.Show("Error", "Motor configuration file is not valid. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+                catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration not found in path " + Properties.Settings.Default.MotorConfigurationFilePath + ".");
+                    TouchMessageBox.Show("Error", "Could not find Motor configuration file. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
+                try
+                {
+                    for (i = 0; i < motors.Count; i++)
+                    {
+                        // Upload configuration without writing mode register.
+                        bool resetNeeded = await motors[i].UploadConfigurationAsync(motorConfiguration, false);
+
+                        // Reset motor if needed
+                        if (resetNeeded)
+                        {
+                            await motors[i].ResetAsync();
+                            await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorResetTime));
+                        }
+
+                        // Write smallest possible standby current to motor
+                        await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, 1);
+                    }
+                }
+                catch (TimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
+                #endregion
+
+                #region Enable motor drive power
+
+                try
+                {
+                    // Enable motor drive power on Movement Controller
+                    await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 1);
+
+                    // Tell user to disengage emergency stop if it is engaged
+                    MovementControllerWarnings warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
+                    if (warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated))
+                    {
+                        MessagePopup popup = new MessagePopup("Disengage emergency stop button to continue.");
+                        popup.Show();
+                        try
+                        {
+                            do
+                            {
+                                warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
+                            }
+                            while (warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated));
+                        }
+                        finally
+                        {
+                            popup.Close();
+                        }
+                    }
+                }
+                catch (TimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
+                // Wait until drive power has come on
+                await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOnTime));
+
+                // Put motors into passive mode
+                try
+                {
+                    for (i = 0; i < motors.Count; i++)
+                    {
+                        await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
+                    }
+                }
+                catch (CommandUnavailableException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Going to passive mode with Motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Failed to turn on power for Motor " + motors[i].Address + ". Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+                catch (TimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
+                #endregion
+
+                #region Ramp up standby current
+
+                #endregion
+
+                #region Synchronize positions
 
                 #endregion
 
@@ -253,8 +391,29 @@ namespace AdapaHMI
 
                 #endregion
 
+                #region Update properties and add event handlers
+
+                // TODO: Update properties for all motors
+
+                try
+                {
+                    // Update properties
+                    await movementController.UpdateAsync();
+                }
+                catch (TimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
                 // TODO: Add property changed event handlers to movementController
                 // TODO: Add property changed event handlers to motors
+
+                #endregion
+
+                // TODO: Clear warnings from movement controller and motors at some point? Before synchronization at least, but not encoder misalignment error.
 
                 MovementController.StartBackgroundUpdate();
                 // TEMP: Motor.StartBackgroundUpdate();
@@ -271,6 +430,12 @@ namespace AdapaHMI
                 this.Controls.Remove(initializationPage);
             }
             return true;
+        }
+
+        private void Motor_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
+        {
+            // TODO
+            throw new NotImplementedException();
         }
 
         private void MovementController_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)

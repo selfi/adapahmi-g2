@@ -211,5 +211,59 @@ namespace AdapaHMI.Properties {
                 return ((string)(this["MovementControllerConfigurationFilePath"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0.5")]
+        public double MotorProcessingDelay {
+            get {
+                return ((double)(this["MotorProcessingDelay"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        public int MotorMinimumEncoderPositionChange {
+            get {
+                return ((int)(this["MotorMinimumEncoderPositionChange"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("MotorConfiguration.xml")]
+        public string MotorConfigurationFilePath {
+            get {
+                return ((string)(this["MotorConfigurationFilePath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        public double MotorResetTime {
+            get {
+                return ((double)(this["MotorResetTime"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4000")]
+        public double DrivePowerTurnOffTime {
+            get {
+                return ((double)(this["DrivePowerTurnOffTime"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        public double DrivePowerTurnOnTime {
+            get {
+                return ((double)(this["DrivePowerTurnOnTime"]));
+            }
+        }
     }
 }

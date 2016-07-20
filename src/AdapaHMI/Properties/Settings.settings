@@ -65,5 +65,23 @@
     <Setting Name="MovementControllerConfigurationFilePath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">MovementControllerConfiguration.xml</Value>
     </Setting>
+    <Setting Name="MotorProcessingDelay" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">0.5</Value>
+    </Setting>
+    <Setting Name="MotorMinimumEncoderPositionChange" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">3</Value>
+    </Setting>
+    <Setting Name="MotorConfigurationFilePath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">MotorConfiguration.xml</Value>
+    </Setting>
+    <Setting Name="MotorResetTime" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="DrivePowerTurnOffTime" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">4000</Value>
+    </Setting>
+    <Setting Name="DrivePowerTurnOnTime" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">1000</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

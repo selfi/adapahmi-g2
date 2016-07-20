@@ -65,9 +65,10 @@ namespace AdapaHMI.Controls
             backgroundForm.Opacity = 0.5;
             backgroundForm.WindowState = FormWindowState.Maximized;
             backgroundForm.Show();
+
         }
 
-        private void ConfirmDialog_FormClosing(object sender, FormClosingEventArgs e)
+        private void TouchMessageBox_FormClosing(object sender, FormClosingEventArgs e)
         {
             e.Cancel = true;
         }
@@ -86,8 +87,8 @@ namespace AdapaHMI.Controls
 
         private void CloseDialog()
         {
-            this.FormClosing -= new FormClosingEventHandler(this.ConfirmDialog_FormClosing);
-            backgroundForm.Visible = false;
+            this.FormClosing -= new FormClosingEventHandler(this.TouchMessageBox_FormClosing);
+            backgroundForm.Hide();
             this.Close();
         }
     }

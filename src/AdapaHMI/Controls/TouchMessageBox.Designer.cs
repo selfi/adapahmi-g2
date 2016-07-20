@@ -96,8 +96,8 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "TouchMessageBox";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "ConfirmDialog";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ConfirmDialog_FormClosing);
+            this.Text = "MessageBox";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.TouchMessageBox_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
 
