@@ -15,7 +15,7 @@ namespace AdapaHMI
 {
     public class MouldStateManager: INotifyPropertyChanged
     {
-        public MouldStateManager(MovementController movementController, List<Motor> motors, ThermocoupleModule adam4018)
+        public MouldStateManager(MovementController movementController, List<Motor> motors, ThermocoupleModule thermocoupleModuke)
         {
             motorsStateList = new List<MotorStateListItem>();
 
@@ -25,9 +25,9 @@ namespace AdapaHMI
                 motor.PropertyChanged += OnMotorPropertyChanged;
             }
             movementController.PropertyChanged += OnMovementControllerPropertyChanged;
-            if (adam4018 != null)
+            if (thermocoupleModuke != null)
             {
-                adam4018.PropertyChanged += OnTemperaturePropertyChanged;
+                thermocoupleModuke.PropertyChanged += OnTemperaturePropertyChanged;
             }
             
 
