@@ -61,7 +61,9 @@ namespace AdapaHMI
 
             Task<bool> motorInitializationTask = initializeMotorsAsync(mainForm, controlBus, motorBus);
 
-            if (Properties.Settings.Default.TemperatureSensorCount > 0)
+            System.Collections.Specialized.StringCollection temperatureChannels = Properties.Settings.Default.TemperatureChannels;
+
+            if (temperatureChannels.Count> 0)
             {
                 //TODO: Initialize temperature sensors
             }

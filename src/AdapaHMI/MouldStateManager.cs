@@ -9,24 +9,31 @@ using System.Runtime.CompilerServices;
 using Adapa;
 using Adapa.Mould;
 
+using AdapaHMI;
+
 namespace AdapaHMI
 {
     public class MouldStateManager: INotifyPropertyChanged
     {
-
-        public MouldStateManager(MovementController movementController, List<Motor> motors)
+        public MouldStateManager(MovementController movementController, List<Motor> motors, ThermocoupleModule thermocoupleModuke)
         {
             motorsStateList = new List<MotorStateListItem>();
+
             // Subscribe to motor event
             foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += OnMotorPropertyChanged;
             }
-
             movementController.PropertyChanged += OnMovementControllerPropertyChanged;
+            if (thermocoupleModuke != null)
+            {
+                thermocoupleModuke.PropertyChanged += OnTemperaturePropertyChanged;
+            }
+            
 
             mvCtrl = movementController; //Remove when done testing
         }
+
         // INotifyPropertyChanged interface
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string propertyName = "")
@@ -55,6 +62,22 @@ namespace AdapaHMI
         }
 
         #region Properties
+
+        private bool membraneOverTemperature = false;
+        public bool MembraneOVerTemperature
+        {
+            get
+            {
+                return membraneOverTemperature;
+            }
+            private set
+            {
+                if(value != membraneOverTemperature)
+                {
+                    membraneOverTemperature = value;
+                }
+            }
+        }
 
         private List<MotorStateListItem> motorsStateList;
         public List<MotorStateListItem> MotorStateList
@@ -281,6 +304,49 @@ namespace AdapaHMI
             }
         }
 
+        private bool mouldTemperatureExceeded = false;
+        public bool MouldTemperatureExceeded
+        {
+            get
+            {
+                return mouldTemperatureExceeded;
+            }
+            private set
+            {
+                if(mouldTemperatureExceeded != value)
+                {
+                    mouldTemperatureExceeded = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private float[] temperatureArray;
+        public float[] TemperatureArray
+        {
+            get
+            {
+                return temperatureArray;
+            }
+        }
+
+        private bool temperatureModuleResponding = true;
+        public bool TemperatureModuleResponding
+        {
+            get
+            {
+                return temperatureModuleResponding;
+            }
+            private set
+            {
+                if (TemperatureModuleResponding != value)
+                {
+                    temperatureModuleResponding = true;
+                }
+            }
+        }
+
+
 
         #endregion
 
@@ -404,6 +470,31 @@ namespace AdapaHMI
                 case "MotorDrivePowerOn":
                     {
                         DrivePowerOn = movementController.MotorDrivePowerOn;
+                    }
+                    break;
+            }
+        }
+
+        private void OnTemperaturePropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            ThermocoupleModule temperatureSensorModule = (ThermocoupleModule)sender;
+
+            switch (e.PropertyName)
+            {
+                case "MaxTemperatureExceeded":
+                    {
+                        MouldTemperatureExceeded = temperatureSensorModule.MaximumTemperatureExceeded;
+                    }
+                    break;
+                case "TemperatureChanged":
+                    {
+                        temperatureArray = temperatureSensorModule.TemperatureList.ToArray();
+                        OnPropertyChanged("NewTemperaturesAvailable");
+                    }
+                    break;
+                case "ChannelsNotResponding":
+                    {
+                        TemperatureModuleResponding = temperatureSensorModule.ChannelsResponding;
                     }
                     break;
             }

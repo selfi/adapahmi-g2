@@ -23,21 +23,38 @@ namespace AdapaHMI.Pages
         private Color warningColor = Color.Gold;
         private Color okColor = Color.FromArgb(122, 201, 67);
 
-        private TemperatureSensorModule temperatureSensorModule;
         private Label[] temperatureLabels;
-        private System.Timers.Timer readTemperatureTimer;
+        private System.Collections.Specialized.StringCollection temperatureChannelNames = Properties.Settings.Default.TemperatureChannels;
 
         private MainForm mainForm;
-        private MouldStateManager monitor;
+        private MouldStateManager stateManager;
 
-        public SystemStatusPage(MainForm mainForm, MouldStateManager monitor)
+        public SystemStatusPage(MainForm mainForm, MouldStateManager stateManager)
         {
             InitializeComponent();
 
             this.mainForm = mainForm;
-            this.monitor = monitor;
+            this.stateManager = stateManager;
 
-            monitor.PropertyChanged += statusPropertyChanged;
+            // Temperature measurement controls
+            temperatureLabels = new Label[Properties.Settings.Default.TemperatureChannels.Count];
+
+            for (int i = 0; i < Properties.Settings.Default.TemperatureChannels.Count; i++)
+            {
+                temperatureLabels[i] = new Label();
+                temperatureLabels[i].Size = new Size(200, 44);
+                temperatureLabels[i].Location = new Point(812, 55 + i * 56);
+                temperatureLabels[i].TextAlign = ContentAlignment.MiddleCenter;
+                temperatureLabels[i].Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+                temperatureLabels[i].ForeColor = Color.White;
+
+                temperatureLabels[i].BackColor = errorColor;
+                temperatureLabels[i].Text = temperatureChannelNames[i] + ": -";
+
+                this.Controls.Add(temperatureLabels[i]);
+            }
+
+            stateManager.PropertyChanged += statusPropertyChanged;
             UpdateStatusControls();
         }
 
@@ -46,17 +63,18 @@ namespace AdapaHMI.Pages
             // TODO
         }
 
-        private async void drivePowerButton_Click(object sender, EventArgs e)
+        private void drivePowerButton_Click(object sender, EventArgs e)
         {
             // Temporary method
-            if (monitor.DrivePowerOn)
-            {
-                monitor.TurnDrivePowerOff();
-            }
-            else
-            {
-                monitor.TurnDrivePowerOn();
-            }
+            if (stateManager.DrivePowerOn)
+                {
+                    stateManager.TurnDrivePowerOff();
+                }
+                else
+                {
+                    stateManager.TurnDrivePowerOn();
+                }
+
         }
 
         private void errorsInfoButton_Click(object sender, EventArgs e)
@@ -65,54 +83,54 @@ namespace AdapaHMI.Pages
             List<int> addresses;
 
             // Drive power loss
-            if (monitor.DrivePowerLoss)
+            if (stateManager.DrivePowerLoss)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.LowMotorVoltage)).Select(m => (int)m.motor.Address).ToList();
+                addresses = stateManager.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.LowMotorVoltage)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Motor Drive Power Loss: ";
                 errorString += numbersToRangesToString(addresses);
                 errorString += Environment.NewLine;
             }
 
             // Motors not responding
-            if (!monitor.MotorsResponding)
+            if (!stateManager.MotorsResponding)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.isNotResponding).Select(m => (int)m.motor.Address).ToList();
+                addresses = stateManager.MotorStateList.FindAll(m => m.isNotResponding).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Motors not responding: ";
                 errorString += numbersToRangesToString(addresses);
                 errorString += Environment.NewLine;
             }
 
             // Encoder missalignment
-            if (monitor.EncoderMisalignment)
+            if (stateManager.EncoderMisalignment)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment)).Select(m => (int)m.motor.Address).ToList();
+                addresses = stateManager.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.EncoderMisalignment)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Encoder missalignment: ";
                 errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
             // Driver over current
-            if (monitor.DriverOverCurrent)
+            if (stateManager.DriverOverCurrent)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent)).Select(m => (int)m.motor.Address).ToList();
+                addresses = stateManager.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverCurrent)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Driver over current: ";
                 errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
             // Over temperature
-            if (monitor.DriverOverTemperature)
+            if (stateManager.DriverOverTemperature)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature)).Select(m => (int)m.motor.Address).ToList();
+                addresses = stateManager.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverOverTemperature)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Driver over current: ";
                 errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
             }
 
             // Motor driver fault
-            if (monitor.DriverFault)
+            if (stateManager.DriverFault)
             {
-                addresses = monitor.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverFault)).Select(m => (int)m.motor.Address).ToList();
+                addresses = stateManager.MotorStateList.FindAll(m => m.motorErrors.HasFlag(MotorErrors.DriverFault)).Select(m => (int)m.motor.Address).ToList();
                 errorString += "Driver fault: ";
                 errorString += numbersToRangesToString(addresses.Cast<int>().ToList());
                 errorString += Environment.NewLine;
@@ -131,13 +149,27 @@ namespace AdapaHMI.Pages
                 BeginInvoke((Action)(() => statusPropertyChanged(sender, e)));
                 return;
             }
-            UpdateStatusControls();
+
+            MouldStateManager stateManager = (MouldStateManager)sender;
+
+            if (e.PropertyName == "NewTemperaturesAvailable")
+            {
+                for (int i = 0; i < Properties.Settings.Default.TemperatureChannels.Count; i++)
+                {
+                    UpdateTemperatureLabel(i, stateManager.TemperatureArray[i]);
+                }
+            }
+            else
+            {
+                UpdateStatusControls();
+            }
+
         }
 
         private void UpdateStatusControls()
         {
             // Home calibration needed
-            if (monitor.HomeCalibrationNeeded)
+            if (stateManager.HomeCalibrationNeeded)
             {
                 homeCalibrationNeededLabel.Text = "Home Calibration Needed";
                 homeCalibrationNeededLabel.BackColor = warningColor;
@@ -148,12 +180,12 @@ namespace AdapaHMI.Pages
                 homeCalibrationNeededLabel.BackColor = okColor;
             }
 
-            bool makeCalibrationButtonVisible = !monitor.HasErrors & monitor.DrivePowerOn;
+            bool makeCalibrationButtonVisible = !stateManager.HasErrors & stateManager.DrivePowerOn;
 
             calibrateHomePositionButton.Visible = makeCalibrationButtonVisible;
             if (makeCalibrationButtonVisible)
             {
-                if (!monitor.AtHome)
+                if (!stateManager.AtHome)
                 {
                     calibrateHomePositionButton.Text = "Home";
                 }
@@ -164,12 +196,12 @@ namespace AdapaHMI.Pages
             }
 
             // Drive power
-            if (!monitor.MovementControllerResponding)
+            if (!stateManager.MovementControllerResponding)
             {
                 drivePowerLabel.Visible = false;
                 drivePowerButton.Visible = false;
             }
-            else if (monitor.EmergencyStopEngaged)
+            else if (stateManager.EmergencyStopEngaged)
             {
                 drivePowerLabel.Text = "Drive Power Off";
                 drivePowerLabel.BackColor = errorColor;
@@ -179,7 +211,7 @@ namespace AdapaHMI.Pages
             {
                 drivePowerLabel.Visible = true;
                 drivePowerButton.Visible = true;
-                if (!monitor.DrivePowerOn)
+                if (!stateManager.DrivePowerOn)
                 {
                     drivePowerLabel.Text = "Drive Power Off";
                     drivePowerLabel.BackColor = errorColor;
@@ -194,7 +226,7 @@ namespace AdapaHMI.Pages
             }
 
             // Errors
-            if (!monitor.HasErrors && monitor.MotorsResponding && monitor.MovementControllerResponding)
+            if (!stateManager.HasErrors && stateManager.MotorsResponding && stateManager.MovementControllerResponding)
             {
                 errorsLabel.Text = "No Errors";
                 errorsLabel.BackColor = okColor;
@@ -210,7 +242,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor not responding
-            if (!monitor.MotorsResponding)
+            if (!stateManager.MotorsResponding)
             {
                 motorNotRespondingLabel.Visible = true;
             }
@@ -220,7 +252,7 @@ namespace AdapaHMI.Pages
             }
 
             // Movement controller not responding
-            if (!monitor.MovementControllerResponding)
+            if (!stateManager.MovementControllerResponding)
             {
                 movementControllerNotRespondingLabel.Visible = true;
             }
@@ -230,7 +262,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor encoder misalignment
-            if (monitor.EncoderMisalignment)
+            if (stateManager.EncoderMisalignment)
             {
                 motorEncoderMisalignmentLabel.Visible = true;
             }
@@ -240,7 +272,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor driver power loss
-            if (monitor.DrivePowerLoss)
+            if (stateManager.DrivePowerLoss)
             {
                 motorDrivePowerLossLabel.Visible = true;
             }
@@ -250,7 +282,7 @@ namespace AdapaHMI.Pages
             }
 
                 // Motor driver over current
-                if (monitor.DriverOverCurrent)
+                if (stateManager.DriverOverCurrent)
             {
                 motorDriverOverCurrentLabel.Visible = true;
             }
@@ -260,7 +292,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor over temperature
-            if (monitor.DriverOverTemperature)
+            if (stateManager.DriverOverTemperature)
             {
                 motorOverTemperatureLabel.Visible = true;
             }
@@ -270,7 +302,7 @@ namespace AdapaHMI.Pages
             }
 
             // Motor driver fault
-            if (monitor.DriverFault)
+            if (stateManager.DriverFault)
             {
                 motorDriverFault.Visible = true;
             }
@@ -333,6 +365,31 @@ namespace AdapaHMI.Pages
             }
 
             return ranges;
+        }
+
+        void UpdateTemperatureLabel(int index, float temperature)
+        {
+            if (float.IsNaN(temperature))
+            {
+                temperatureLabels[index].Text = temperatureChannelNames[index] + ": -";
+                temperatureLabels[index].BackColor = errorColor;
+            }
+            else
+            {
+                if (temperature > Properties.Settings.Default.TemperatureSensorErrorLevel)
+                {
+                    temperatureLabels[index].BackColor = errorColor;
+                }
+                else if (temperature > Properties.Settings.Default.TemperatureSensorWarningLevel)
+                {
+                    temperatureLabels[index].BackColor = warningColor;
+                }
+                else
+                {
+                    temperatureLabels[index].BackColor = okColor;
+                }
+                temperatureLabels[index].Text = temperatureChannelNames[index] + ": " + temperature.ToString("F1") + " °C";
+            }
         }
     }
 }
