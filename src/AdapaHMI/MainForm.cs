@@ -298,6 +298,10 @@ namespace AdapaHMI
 
                 #region Enable motor drive power
 
+                // Power up motors
+                initializationPage.SetProgressText("Powering Motors...");
+                Application.DoEvents();
+
                 try
                 {
                     // Enable motor drive power on Movement Controller
@@ -357,13 +361,98 @@ namespace AdapaHMI
                     return false;
                 }
 
+                // Ramp up current
+                try
+                {
+                    TimeSpan stepPeriod = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod);
+                    Stopwatch stepTimer = new Stopwatch();
+                    for (int stepIterator = 0; stepIterator < Properties.Settings.Default.MotorStandbyCurrentRampUpSteps; stepIterator++)
+                    {
+                        byte stepCurrent = (byte)Math.Round(((stepIterator + 1) * ((double)motorConfiguration.StandbyCurrent - 1)) / Properties.Settings.Default.MotorStandbyCurrentRampUpSteps + 1);
+                        stepTimer.Restart();
+                        await Motor.BroadcastWriteRegisterAsync(motorBus, Device.BroadcastAddress, MotorRegister.StandbyCurrent, stepCurrent);
+                        TimeSpan elapsed = stepTimer.Elapsed;
+                        if (elapsed < stepPeriod)
+                        {
+                            await Task.Delay(stepPeriod - elapsed);
+                        }
+                    }
+                }
+                catch (TransmissionTimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Transmission failed during current ramp up in initialization.");
+                    TouchMessageBox.Show("Error", "A communication error occured while powering motors. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
+                // Make sure correct standby current is set on all motors
+                try
+                {
+                    for (i = 0; i < motors.Count; i++)
+                    {
+                        await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, motorConfiguration.StandbyCurrent);
+                    }
+                }
+                catch (TimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }
+
                 #endregion
 
-                #region Ramp up standby current
+                #region Load stored motor positions
+
+                // TODO
+                    MotorPositionsFile
 
                 #endregion
 
-                #region Synchronize positions
+                #region Clear warnings, synchronize positions, update properties
+
+                // TODO: Clear warnings from movement controller and motors at some point? Before synchronization at least, but not encoder misalignment error.
+
+                /*
+                Motor warnings:
+                Bit 0: Initialization needed (Set at startup). Clear by calling the Initialize command.
+                Bit 1: Position calibration needed (Set at startup, on encoder misalignment error, and on encoder position limit exceeded warning). Set or clear by calling the Initialize command.
+                Bit 2: Low motor voltage has been present (Write binary 0 to this bit to clear)
+                Bit 3: Max follow error has been exceeded (Write binary 0 to this bit to clear)
+                Bit 4: Encoder misalignment has been present (Write binary 0 to this bit to clear)
+                Bit 5: Driver over temperature has been present (Write binary 0 to this bit to clear)
+                Bit 6: Encoder position limit has been exceeded (Write binary 0 to this bit to clear)
+                Bit 7: Encoder accuracy reduced (Bring magnetic encoder to better alignment to clear)
+                Bit 8: Encoder accuracy reduced has been present (Write binary 0 to this bit to clear)
+                */
+
+                /*
+                Movement Controller warnings (Write binary 0 to clear individual bits):
+                Bit 0: Initialization needed (Set at startup).
+                Bit 1: Movement or calibration stopped prematurely due to wrong initial motor state (Automatically cleared at the start of a new movement or calibration).
+                Bit 2: Movement or calibration stopped prematurely due to communication error (Automatically cleared at the start of a new movement or calibration).
+                Bit 3: Movement or calibration stopped prematurely due to motor error (Automatically cleared at the start of a new movement or calibration).
+                Bit 4: Movement or calibration stopped prematurely due to motor restart (Automatically cleared at the start of a new movement or calibration).
+                Bit 5: Calibration failed as one or more motors did not reach the mechanical end-stop (Automatically cleared at the start of a new movement or calibration).
+                Bit 6: Emergency stop is activated. (Can only be cleared by deactivating emergency stop).
+                Bit 7: Emergency stop has been activated.
+                */
+
+                // TODO: Update properties for all motors
+                /*try
+                {
+                    // Update properties
+                    await movementController.UpdateAsync();
+                }
+                catch (TimeoutException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    Application.Exit();
+                    return false;
+                }*/
 
                 #endregion
 
@@ -379,44 +468,17 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Stored positions
-
-                // TODO
-
-                #endregion
-
                 #region Managers
 
                 // TODO
 
                 #endregion
 
-                #region Update properties and add event handlers
-
-                // TODO: Update properties for all motors
-
-                try
-                {
-                    // Update properties
-                    await movementController.UpdateAsync();
-                }
-                catch (TimeoutException)
-                {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                    Application.Exit();
-                    return false;
-                }
-
                 // TODO: Add property changed event handlers to movementController
                 // TODO: Add property changed event handlers to motors
 
-                #endregion
-
-                // TODO: Clear warnings from movement controller and motors at some point? Before synchronization at least, but not encoder misalignment error.
-
-                MovementController.StartBackgroundUpdate();
-                // TEMP: Motor.StartBackgroundUpdate();
+                // TODO: MovementController.StartBackgroundUpdate();
+                // TODO: Motor.StartBackgroundUpdate();
             }
             catch (Exception ex)
             {

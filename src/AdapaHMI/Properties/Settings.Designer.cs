@@ -265,5 +265,23 @@ namespace AdapaHMI.Properties {
                 return ((double)(this["DrivePowerTurnOnTime"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("250")]
+        public int MotorStandbyCurrentRampUpSteps {
+            get {
+                return ((int)(this["MotorStandbyCurrentRampUpSteps"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("8")]
+        public double MotorStandbyCurrentRampUpStepPeriod {
+            get {
+                return ((double)(this["MotorStandbyCurrentRampUpStepPeriod"]));
+            }
+        }
     }
 }
