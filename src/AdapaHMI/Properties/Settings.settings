@@ -89,5 +89,8 @@
     <Setting Name="MotorStandbyCurrentRampUpStepPeriod" Type="System.Double" Scope="Application">
       <Value Profile="(Default)">8</Value>
     </Setting>
+    <Setting Name="MotorPositionsFileDirectory" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">MotorPositions</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

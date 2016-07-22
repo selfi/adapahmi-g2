@@ -283,5 +283,14 @@ namespace AdapaHMI.Properties {
                 return ((double)(this["MotorStandbyCurrentRampUpStepPeriod"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("MotorPositions")]
+        public string MotorPositionsFileDirectory {
+            get {
+                return ((string)(this["MotorPositionsFileDirectory"]));
+            }
+        }
     }
 }

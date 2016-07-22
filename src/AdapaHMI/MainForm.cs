@@ -25,7 +25,7 @@ namespace AdapaHMI
         private Bus motorBus;
 
         private MovementController movementController;
-        private List<Motor> motors;
+        private Motor[] motors;
 
         private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
 
@@ -48,6 +48,10 @@ namespace AdapaHMI
             {
                 navigationPage = new NavigationPage(this);
                 this.Controls.Add(navigationPage);
+            }
+            else
+            {
+                Application.Exit();
             }
         }
 
@@ -80,14 +84,12 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening control bus port with port name " + Properties.Settings.Default.ControlBusComPort + " and baud rate " + Properties.Settings.Default.ControlBusBaudRate.ToString() + ".");
                     TouchMessageBox.Show("Error", "Failed to open control bus port. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 catch (UnauthorizedAccessException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening control bus port with port name " + Properties.Settings.Default.ControlBusComPort + " and baud rate " + Properties.Settings.Default.ControlBusBaudRate.ToString() + ".");
                     TouchMessageBox.Show("Error", "Failed to access control bus port. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 controlBus = new Bus(controlBusPort);
@@ -105,14 +107,12 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening motor bus port with port name " + Properties.Settings.Default.MotorBusComPort + " and baud rate " + Properties.Settings.Default.MotorBusBaudRate.ToString() + ".");
                     TouchMessageBox.Show("Error", "Failed to open motor bus port. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 catch (UnauthorizedAccessException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening motor bus port with port name " + Properties.Settings.Default.MotorBusComPort + " and baud rate " + Properties.Settings.Default.MotorBusBaudRate.ToString() + ".");
                     TouchMessageBox.Show("Error", "Failed to access motor bus port. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 motorBus = new Bus(motorBusPort);
@@ -159,7 +159,6 @@ namespace AdapaHMI
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors start address on Movement Controller (" + motorsStartAddress + ") is not equal to value from settings file (" + Properties.Settings.Default.MotorsStartAddress + ")");
                         TouchMessageBox.Show("Error", "Movement Controller is not configured correctly. Application will exit.");
-                        Application.Exit();
                         return false;
                     }
 
@@ -169,7 +168,6 @@ namespace AdapaHMI
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors count on Movement Controller (" + motorsCount + ") is not equal to value from settings file (" + Properties.Settings.Default.MotorsCount + ")");
                         TouchMessageBox.Show("Error", "Movement Controller is not configured correctly. Application will exit.");
-                        Application.Exit();
                         return false;
                     }
                 }
@@ -177,7 +175,6 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
@@ -185,20 +182,18 @@ namespace AdapaHMI
                 try
                 {
                     // Load configuration
-                    movementControllerConfiguration = MovementControllerConfiguration.FromFile(Properties.Settings.Default.MovementControllerConfigurationFilePath);
+                    movementControllerConfiguration = MovementControllerConfiguration.Load(Properties.Settings.Default.MovementControllerConfigurationFilePath);
                 }
                 catch (InvalidOperationException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration file is not valid.");
                     TouchMessageBox.Show("Error", "Movement Controller configuration file is not valid. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration not found in path " + Properties.Settings.Default.MovementControllerConfigurationFilePath + ".");
                     TouchMessageBox.Show("Error", "Could not find Movement Controller configuration file. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 
@@ -223,7 +218,6 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
@@ -240,37 +234,35 @@ namespace AdapaHMI
                 Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown; // TODO
 
                 await Motor.PauseBackgroundUpdateAsync();
-                motors = new List<Motor>(Properties.Settings.Default.MotorsCount);
+                motors = new Motor[Properties.Settings.Default.MotorsCount];
                 int i;
                 for (i = 0; i < Properties.Settings.Default.MotorsCount; i++)
                 {
-                    motors.Add(new Motor((ushort)(Properties.Settings.Default.MotorsStartAddress + i), motorBus));
+                    motors[i] = new Motor((ushort)(Properties.Settings.Default.MotorsStartAddress + i), motorBus);
                 }
 
                 MotorConfiguration motorConfiguration;
                 try
                 {
                     // Load configuration
-                    motorConfiguration = MotorConfiguration.FromFile(Properties.Settings.Default.MotorConfigurationFilePath);
+                    motorConfiguration = MotorConfiguration.Load(Properties.Settings.Default.MotorConfigurationFilePath);
                 }
                 catch (InvalidOperationException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration file is not valid.");
                     TouchMessageBox.Show("Error", "Motor configuration file is not valid. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration not found in path " + Properties.Settings.Default.MotorConfigurationFilePath + ".");
                     TouchMessageBox.Show("Error", "Could not find Motor configuration file. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
                 try
                 {
-                    for (i = 0; i < motors.Count; i++)
+                    for (i = 0; i < motors.Length; i++)
                     {
                         // Upload configuration without writing mode register.
                         bool resetNeeded = await motors[i].UploadConfigurationAsync(motorConfiguration, false);
@@ -290,7 +282,6 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
@@ -331,7 +322,6 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
@@ -341,7 +331,7 @@ namespace AdapaHMI
                 // Put motors into passive mode
                 try
                 {
-                    for (i = 0; i < motors.Count; i++)
+                    for (i = 0; i < motors.Length; i++)
                     {
                         await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
                     }
@@ -350,14 +340,12 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Going to passive mode with Motor " + motors[i].Address + " failed during initialization.");
                     TouchMessageBox.Show("Error", "Failed to turn on power for Motor " + motors[i].Address + ". Application will exit.");
-                    Application.Exit();
                     return false;
                 }
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
@@ -382,14 +370,13 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Transmission failed during current ramp up in initialization.");
                     TouchMessageBox.Show("Error", "A communication error occured while powering motors. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
                 // Make sure correct standby current is set on all motors
                 try
                 {
-                    for (i = 0; i < motors.Count; i++)
+                    for (i = 0; i < motors.Length; i++)
                     {
                         await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, motorConfiguration.StandbyCurrent);
                     }
@@ -398,7 +385,6 @@ namespace AdapaHMI
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
                     TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
-                    Application.Exit();
                     return false;
                 }
 
@@ -407,7 +393,6 @@ namespace AdapaHMI
                 #region Load stored motor positions
 
                 // TODO
-                    MotorPositionsFile
 
                 #endregion
 
@@ -456,35 +441,17 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Laser projector
-
-                // TODO
-
-                #endregion
-
-                #region Temperature Sensors
-
-                // TODO
-
-                #endregion
-
-                #region Managers
-
-                // TODO
-
-                #endregion
-
-                // TODO: Add property changed event handlers to movementController
-                // TODO: Add property changed event handlers to motors
+                #region Start background update
 
                 // TODO: MovementController.StartBackgroundUpdate();
                 // TODO: Motor.StartBackgroundUpdate();
+
+                #endregion
             }
             catch (Exception ex)
             {
                 TraceSource.TraceEvent(TraceEventType.Error, 0, "Unknown exception occured while initializing:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "Unknown error occured. Application will exit.");
-                Application.Exit();
                 return false;
             }
             finally
