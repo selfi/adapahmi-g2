@@ -292,5 +292,14 @@ namespace AdapaHMI.Properties {
                 return ((string)(this["MotorPositionsFileDirectory"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("800")]
+        public int MotorPositionsMaxDeviation {
+            get {
+                return ((int)(this["MotorPositionsMaxDeviation"]));
+            }
+        }
     }
 }

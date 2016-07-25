@@ -34,13 +34,20 @@ namespace AdapaHMI
         private static extern bool FlushFileBuffers(SafeFileHandle hFile);
 
         /// <summary>
-        /// // TODO
+        /// Creates a new motor positions file manager.
         /// </summary>
-        /// <param name="positionsDirectoryPath"></param>
+        /// <exception cref="ArgumentNullException">positionsDirectoryPath is null.</exception>
+        /// <exception cref="IOException">The directory specified by positionsDirectoryPath is a file.</exception>
+        /// <exception cref="IOException">The network name is not known.</exception>
+        /// <exception cref="UnauthorizedAccessException">The caller does not have the required permission.</exception>
+        /// <exception cref="ArgumentException">positionsDirectoryPath is a zero-length string, contains only white space, or contains one or more invalid characters. You can query for invalid characters by using the System.IO.Path.GetInvalidPathChars method.</exception>
+        /// <exception cref="ArgumentException">positionsDirectoryPath is prefixed with, or contains, only a colon character (:).</exception>
+        /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. For example, on Windows-based platforms, paths must be less than 248 characters and file names must be less than 260 characters.</exception>
+        /// <exception cref="DirectoryNotFoundException">The specified path is invalid (for example, it is on an unmapped drive).</exception>
+        /// <exception cref="NotSupportedException">positionsDirectoryPath contains a colon character (:) that is not part of a drive label ("C:\").</exception>
+        /// <param name="positionsDirectoryPath">Path to the directory where motor positions are stored.</param>
         public MotorPositionsFileManager(string positionsDirectoryPath)
         {
-            if (positionsDirectoryPath == null) throw new ArgumentNullException();
-
             if (!Directory.Exists(positionsDirectoryPath))
             {
                 Directory.CreateDirectory(positionsDirectoryPath);
@@ -53,8 +60,9 @@ namespace AdapaHMI
             TargetPositions = new List<int>();
         }
         /// <summary>
-        /// // TODO
+        /// Saves the Positions, EncoderPositions, and TargetPositions to a file.
         /// </summary>
+        /// // TODO: Exceptions
         public void Save()
         {
             // Get highest index
@@ -116,9 +124,10 @@ namespace AdapaHMI
             }
         }
         /// <summary>
-        /// // TODO
+        /// Load newest motor positions file.
         /// </summary>
-        /// <returns></returns>
+        /// // TODO: Exceptions
+        /// <returns>Value indicating whether new positions were loaded.</returns>
         public bool Load()
         {
             List<KeyValuePair<int, string>> positionsIndexFilenamePairs = GetSortedIndexFilenamePairs();
@@ -186,9 +195,18 @@ namespace AdapaHMI
         }
 
         /// <summary>
-        /// // TODO
+        /// Gets position files sorted after their index.
         /// </summary>
-        /// <returns></returns>
+        /// <exception cref="ArgumentException">path is a zero-length string, contains only white space, or contains one or more invalid characters. You can query for invalid characters with the System.IO.Path.GetInvalidPathChars method.</exception>
+        /// <exception cref="ArgumentException">searchPattern does not contain a valid pattern.</exception>
+        /// <exception cref="ArgumentNullException">path or searchpattern is null.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">searchOption is not a valid System.IO.SearchOption value.</exception>
+        /// <exception cref="UnauthorizedAccessException">The caller does not have the required permission.</exception>
+        /// <exception cref="DirectoryNotFoundException">The specified path is not found or is invalid (for example, it is on an unmapped drive).</exception>
+        /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. For example, on Windows-based platforms, paths must be less than 248 characters and file names must be less than 260 characters.</exception>
+        /// <exception cref="IOException">path is a file name.</exception>
+        /// <exception cref="IOException">A network error has occurred.</exception>
+        /// <returns>Key value pair of the index of the file and the file name.</returns>
         private List<KeyValuePair<int, string>> GetSortedIndexFilenamePairs()
         {
             // Get file names of all .xml files that starts with "MotorPositions"
