@@ -47,16 +47,15 @@ namespace AdapaHMI
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
-            // TEMP
-            //if (await InitializeAsync())
+            if (await InitializeAsync())
             {
                 navigationPage = new NavigationPage();
                 this.Controls.Add(navigationPage);
             }
-            /*else // TEMP
+            else
             {
                 Application.Exit();
-            }*/
+            }
         }
 
         private async Task<bool> InitializeAsync()
