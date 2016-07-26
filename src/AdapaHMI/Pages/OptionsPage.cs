@@ -10,43 +10,43 @@ using System.Windows.Forms;
 
 namespace AdapaHMI.Pages
 {
-    public partial class SettingsPage : UserControl
+    public partial class OptionsPage : UserControl
     {
-        List<UserControl> settingsPageList = new List<UserControl>();
+        /*List<UserControl> optionsPagelist = new List<UserControl>();*/
 
-        public SettingsPage()
+        public OptionsPage()
         {
             InitializeComponent();
 
-            settingsPageList.Add(new Settings.ExitToWindowsPage());
-            settingsPageList[0].Dock = DockStyle.Fill;
-            settingsPageList[0].Visible = false;
-            contentPanel.Controls.Add(settingsPageList[0]);
+            /*optionsPagelist.Add(new Options.ExitToWindowsPage());
+            optionsPagelist[0].Dock = DockStyle.Fill;
+            optionsPagelist[0].Visible = false;
+            contentPanel.Controls.Add(optionsPagelist[0]);
 
-            categoryListBox.TitleLabel.Title = "Settings";
+            categoryListBox.TitleLabel.Title = "Options";
 
             categoryListBox.ListBox.SelectedIndexChanged += categoryListBox_SelectedIndexChanged;
 
             //categoryListBox.ListBox.Items.Add("Folders");
             //categoryListBox.ListBox.Items.Add("Motors");
             //categoryListBox.ListBox.Items.Add("Shaping");
-            categoryListBox.ListBox.Items.Add("Exit to Windows");
+            categoryListBox.ListBox.Items.Add("Exit to Windows");*/
         }
 
-        private void categoryListBox_SelectedIndexChanged(object sender, EventArgs e)
+        /*private void categoryListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            for (int i = 0; i < settingsPageList.Count; i++)
+            for (int i = 0; i < optionsPagelist.Count; i++)
             {
                 if (i == categoryListBox.ListBox.SelectedIndex)
                 {
-                    settingsPageList[i].Visible = true;
+                    optionsPagelist[i].Visible = true;
                 }
                 else
                 {
-                    settingsPageList[i].Visible = false;
+                    optionsPagelist[i].Visible = false;
                 }
                 
             }
-        }
+        }*/
     }
 }

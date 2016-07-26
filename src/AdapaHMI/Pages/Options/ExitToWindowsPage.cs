@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace AdapaHMI.Pages.Settings
+namespace AdapaHMI.Pages.Options
 {
     public partial class ExitToWindowsPage : UserControl
     {
@@ -17,9 +17,9 @@ namespace AdapaHMI.Pages.Settings
             InitializeComponent();
         }
 
-        private void exitButton_Click(object sender, EventArgs e)
+        /*private void exitButton_Click(object sender, EventArgs e)
         {
             Application.Exit();
-        }
+        }*/
     }
 }

@@ -57,7 +57,6 @@
             this.calibrateHomePositionButton.TabIndex = 24;
             this.calibrateHomePositionButton.Text = "Calibrate Home Position";
             this.calibrateHomePositionButton.UseVisualStyleBackColor = false;
-            this.calibrateHomePositionButton.Click += new System.EventHandler(this.calibrateHomePositionButton_Click);
             // 
             // drivePowerButton
             // 
@@ -72,7 +71,6 @@
             this.drivePowerButton.TabIndex = 33;
             this.drivePowerButton.Text = "Turn Drive Power Off";
             this.drivePowerButton.UseVisualStyleBackColor = false;
-            this.drivePowerButton.Click += new System.EventHandler(this.drivePowerButton_Click);
             // 
             // errorsLabel
             // 
@@ -207,7 +205,6 @@
             this.errorsInfoButton.TabIndex = 47;
             this.errorsInfoButton.Text = "Errors Info";
             this.errorsInfoButton.UseVisualStyleBackColor = false;
-            this.errorsInfoButton.Click += new System.EventHandler(this.errorsInfoButton_Click);
             // 
             // pageHeader
             // 

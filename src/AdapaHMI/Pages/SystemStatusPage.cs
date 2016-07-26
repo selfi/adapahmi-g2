@@ -22,7 +22,7 @@ namespace AdapaHMI.Pages
 {
     public partial class SystemStatusPage : UserControl
     {
-        private Color errorColor = Color.Red;
+        /*private Color errorColor = Color.Red;
         private Color warningColor = Color.Gold;
         private Color okColor = Color.FromArgb(122, 201, 67);
 
@@ -30,20 +30,20 @@ namespace AdapaHMI.Pages
         private System.Timers.Timer readTemperatureTimer;
 
         private MainForm mainForm;
-        private MouldStateManager monitor;
+        private MouldStateManager monitor;*/
 
-        public SystemStatusPage(MainForm mainForm, MouldStateManager monitor)
+        public SystemStatusPage()
         {
             InitializeComponent();
 
-            this.mainForm = mainForm;
+            /*this.mainForm = mainForm;
             this.monitor = monitor;
 
             monitor.PropertyChanged += statusPropertyChanged;
-            UpdateStatusControls();
+            UpdateStatusControls();*/
         }
 
-        private void calibrateHomePositionButton_Click(object sender, EventArgs e)
+        /*private void calibrateHomePositionButton_Click(object sender, EventArgs e)
         {
             // TODO
         }
@@ -334,6 +334,6 @@ namespace AdapaHMI.Pages
             }
 
             return ranges;
-        }
+        }*/
     }
 }

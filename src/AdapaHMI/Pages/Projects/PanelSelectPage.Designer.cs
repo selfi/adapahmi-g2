@@ -59,8 +59,6 @@
             this.Controls.Add(this.projectsListBox);
             this.Name = "PanelSelectPage";
             this.Size = new System.Drawing.Size(1024, 648);
-            this.Load += new System.EventHandler(this.PanelSelectPage_Load);
-            this.VisibleChanged += new System.EventHandler(this.PanelSelectPage_VisibleChanged);
             this.ResumeLayout(false);
 
         }

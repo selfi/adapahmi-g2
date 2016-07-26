@@ -63,7 +63,6 @@
             this.shapeButton.Text = "Shape";
             this.shapeButton.UseVisualStyleBackColor = false;
             this.shapeButton.Visible = false;
-            this.shapeButton.Click += new System.EventHandler(this.shapeButton_Click);
             // 
             // homeButton
             // 
@@ -79,7 +78,6 @@
             this.homeButton.Text = "Home";
             this.homeButton.UseVisualStyleBackColor = false;
             this.homeButton.Visible = false;
-            this.homeButton.Click += new System.EventHandler(this.homeButton_Click);
             // 
             // stopButton
             // 
@@ -95,7 +93,6 @@
             this.stopButton.Text = "Stop";
             this.stopButton.UseVisualStyleBackColor = false;
             this.stopButton.Visible = false;
-            this.stopButton.Click += new System.EventHandler(this.stopButton_Click);
             // 
             // shapingTimeLabel
             // 
@@ -119,7 +116,6 @@
             this.backButton.Size = new System.Drawing.Size(85, 85);
             this.backButton.TabIndex = 18;
             this.backButton.UseVisualStyleBackColor = true;
-            this.backButton.Click += new System.EventHandler(this.backButton_Click);
             // 
             // minutesInputTextBox
             // 
@@ -131,8 +127,6 @@
             this.minutesInputTextBox.TabIndex = 31;
             this.minutesInputTextBox.Text = "0";
             this.minutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.minutesInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.minutesInputTextBox_KeyPress);
-            this.minutesInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.minutesInputTextBox_Validating);
             // 
             // minutesLabel
             // 
@@ -164,8 +158,6 @@
             this.secondsInputTextBox.TabIndex = 34;
             this.secondsInputTextBox.Text = "0";
             this.secondsInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.secondsInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.secondsInputTextBox_KeyPress);
-            this.secondsInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.secondsInputTextBox_Validating);
             // 
             // contentPanel
             // 
@@ -278,7 +270,6 @@
             this.Controls.Add(this.panelHeader);
             this.Name = "PanelPage";
             this.Size = new System.Drawing.Size(1024, 648);
-            this.VisibleChanged += new System.EventHandler(this.PanelPage_VisibleChanged);
             this.contentPanel.ResumeLayout(false);
             this.contentPanel.PerformLayout();
             this.ResumeLayout(false);

@@ -1,4 +1,4 @@
-﻿namespace AdapaHMI.Pages.Settings
+﻿namespace AdapaHMI.Pages.Options
 {
     partial class ExitToWindowsPage
     {
@@ -55,7 +55,6 @@
             this.exitButton.TabIndex = 24;
             this.exitButton.Text = "Exit";
             this.exitButton.UseVisualStyleBackColor = false;
-            this.exitButton.Click += new System.EventHandler(this.exitButton_Click);
             // 
             // ExitToWindowsPage
             // 

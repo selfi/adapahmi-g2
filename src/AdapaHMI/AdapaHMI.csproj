@@ -91,6 +91,12 @@
       <DependentUpon>InitializationPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Managers\MouldStateManager.cs" />
+    <Compile Include="Pages\PowerPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\PowerPage.Designer.cs">
+      <DependentUpon>PowerPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -144,16 +150,16 @@
     <Compile Include="Pages\Projects\PanelSelectPage.Designer.cs">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\SettingsPage.cs">
+    <Compile Include="Pages\OptionsPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Pages\SettingsPage.Designer.cs">
-      <DependentUpon>SettingsPage.cs</DependentUpon>
+    <Compile Include="Pages\OptionsPage.Designer.cs">
+      <DependentUpon>OptionsPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Settings\ExitToWindowsPage.cs">
+    <Compile Include="Pages\Options\ExitToWindowsPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Pages\Settings\ExitToWindowsPage.Designer.cs">
+    <Compile Include="Pages\Options\ExitToWindowsPage.Designer.cs">
       <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\SystemStatusPage.cs">
@@ -199,6 +205,9 @@
     <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Pages\PowerPage.resx">
+      <DependentUpon>PowerPage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Pages\ProjectsPage.resx">
       <DependentUpon>ProjectsPage.cs</DependentUpon>
     </EmbeddedResource>
@@ -208,10 +217,10 @@
     <EmbeddedResource Include="Pages\Projects\PanelSelectPage.resx">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\SettingsPage.resx">
-      <DependentUpon>SettingsPage.cs</DependentUpon>
+    <EmbeddedResource Include="Pages\OptionsPage.resx">
+      <DependentUpon>OptionsPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\Settings\ExitToWindowsPage.resx">
+    <EmbeddedResource Include="Pages\Options\ExitToWindowsPage.resx">
       <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatusPage.resx">

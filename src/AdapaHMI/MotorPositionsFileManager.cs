@@ -17,10 +17,6 @@ namespace AdapaHMI
         /// </summary>
         public List<int> Positions { get; private set; }
         /// <summary>
-        /// Encoder positions.
-        /// </summary>
-        public List<int> EncoderPositions { get; private set; }
-        /// <summary>
         /// Target position.
         /// </summary>
         public List<int> TargetPositions { get; private set; }
@@ -56,7 +52,6 @@ namespace AdapaHMI
             this.positionsDirectoryPath = positionsDirectoryPath;
 
             Positions = new List<int>();
-            EncoderPositions = new List<int>();
             TargetPositions = new List<int>();
         }
         /// <summary>
@@ -76,7 +71,6 @@ namespace AdapaHMI
             // Write file with highest index + 1
             MotorPositionsFile positionsFile = new MotorPositionsFile();
             positionsFile.Positions = Positions.ToArray();
-            positionsFile.EncoderPositions = EncoderPositions.ToArray();
             positionsFile.TargetPositions = TargetPositions.ToArray();
 
             string writePath = Path.Combine(positionsDirectoryPath, filenamePrefix + indexToWrite.ToString() + filenamePostfix);
@@ -148,11 +142,9 @@ namespace AdapaHMI
             if (positionsFile != null)
             {
                 Positions.Clear();
-                EncoderPositions.Clear();
                 TargetPositions.Clear();
 
                 Positions.AddRange(positionsFile.Positions);
-                EncoderPositions.AddRange(positionsFile.EncoderPositions);
                 TargetPositions.AddRange(positionsFile.TargetPositions);
             }
 

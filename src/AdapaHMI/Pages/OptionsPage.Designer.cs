@@ -1,6 +1,6 @@
 ﻿namespace AdapaHMI.Pages
 {
-    partial class SettingsPage
+    partial class OptionsPage
     {
         /// <summary> 
         /// Required designer variable.

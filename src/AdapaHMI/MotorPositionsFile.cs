@@ -11,7 +11,6 @@ namespace AdapaHMI
     public class MotorPositionsFile : XmlSerializable<MotorPositionsFile>
     {
         public int[] Positions { get; set; }
-        public int[] EncoderPositions { get; set; }
         public int[] TargetPositions { get; set; }
     }
 }

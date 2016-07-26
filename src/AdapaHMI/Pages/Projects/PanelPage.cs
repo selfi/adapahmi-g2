@@ -23,7 +23,7 @@ namespace AdapaHMI.Pages.Projects
 {
     public partial class PanelPage : UserControl
     {
-        private PanelSelectPage panelSelectPage;
+        /*private PanelSelectPage panelSelectPage;
 
         MainForm mainForm;
         //private OnScreenKeyboard osk;
@@ -39,17 +39,17 @@ namespace AdapaHMI.Pages.Projects
             {
                 selectedProjection = value;
             }
-        }
+        }*/
 
-        public PanelPage(PanelSelectPage panelSelectPage, MainForm mainForm)
+        public PanelPage()
         {
             InitializeComponent();
-            this.panelSelectPage = panelSelectPage;
+            /*this.panelSelectPage = panelSelectPage;
 
-            this.mainForm = mainForm;
+            this.mainForm = mainForm;*/
         }
 
-        private void backButton_Click(object sender, EventArgs e)
+        /*private void backButton_Click(object sender, EventArgs e)
         {
             panelSelectPage.SelectedPanel = "";
         }
@@ -206,6 +206,6 @@ namespace AdapaHMI.Pages.Projects
 
         private void stopButton_Click(object sender, EventArgs e)
         {
-        }
+        }*/
     }
 }

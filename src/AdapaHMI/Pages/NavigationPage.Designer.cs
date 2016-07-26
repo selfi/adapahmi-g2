@@ -29,24 +29,16 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NavigationPage));
-            this.selectedPageIndicatorLabel = new System.Windows.Forms.Label();
             this.laserProjectorButton = new System.Windows.Forms.Button();
             this.projectsButton = new System.Windows.Forms.Button();
-            this.settingsButton = new System.Windows.Forms.Button();
+            this.optionsButton = new System.Windows.Forms.Button();
             this.systemStatusButton = new System.Windows.Forms.Button();
             this.eventLogButton = new System.Windows.Forms.Button();
             this.horizontalRuleLabel = new System.Windows.Forms.Label();
             this.pagePanel = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
+            this.powerButton = new System.Windows.Forms.Button();
+            this.selectedPageIndicatorLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
-            // 
-            // selectedPageIndicatorLabel
-            // 
-            this.selectedPageIndicatorLabel.BackColor = System.Drawing.SystemColors.Highlight;
-            this.selectedPageIndicatorLabel.Location = new System.Drawing.Point(0, 92);
-            this.selectedPageIndicatorLabel.Name = "selectedPageIndicatorLabel";
-            this.selectedPageIndicatorLabel.Size = new System.Drawing.Size(87, 8);
-            this.selectedPageIndicatorLabel.TabIndex = 10;
             // 
             // laserProjectorButton
             // 
@@ -92,27 +84,27 @@
             this.projectsButton.UseVisualStyleBackColor = false;
             this.projectsButton.Click += new System.EventHandler(this.projectsButton_Click);
             // 
-            // settingsButton
+            // optionsButton
             // 
-            this.settingsButton.FlatAppearance.BorderSize = 0;
-            this.settingsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
-            this.settingsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
-            this.settingsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.settingsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.settingsButton.ForeColor = System.Drawing.Color.Black;
-            this.settingsButton.Image = global::AdapaHMI.Properties.Resources.sliders_icon;
-            this.settingsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.settingsButton.Location = new System.Drawing.Point(865, 0);
-            this.settingsButton.Margin = new System.Windows.Forms.Padding(0);
-            this.settingsButton.Name = "settingsButton";
-            this.settingsButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.settingsButton.Size = new System.Drawing.Size(86, 100);
-            this.settingsButton.TabIndex = 14;
-            this.settingsButton.TabStop = false;
-            this.settingsButton.Text = "Options";
-            this.settingsButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.settingsButton.UseVisualStyleBackColor = false;
-            this.settingsButton.Click += new System.EventHandler(this.settingsButton_Click);
+            this.optionsButton.FlatAppearance.BorderSize = 0;
+            this.optionsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
+            this.optionsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
+            this.optionsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.optionsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.optionsButton.ForeColor = System.Drawing.Color.Black;
+            this.optionsButton.Image = global::AdapaHMI.Properties.Resources.sliders_icon;
+            this.optionsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.optionsButton.Location = new System.Drawing.Point(865, 0);
+            this.optionsButton.Margin = new System.Windows.Forms.Padding(0);
+            this.optionsButton.Name = "optionsButton";
+            this.optionsButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
+            this.optionsButton.Size = new System.Drawing.Size(86, 100);
+            this.optionsButton.TabIndex = 14;
+            this.optionsButton.TabStop = false;
+            this.optionsButton.Text = "Options";
+            this.optionsButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.optionsButton.UseVisualStyleBackColor = false;
+            this.optionsButton.Click += new System.EventHandler(this.optionsButton_Click);
             // 
             // systemStatusButton
             // 
@@ -175,26 +167,35 @@
             this.pagePanel.Size = new System.Drawing.Size(1024, 648);
             this.pagePanel.TabIndex = 1;
             // 
-            // button1
+            // powerButton
             // 
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
-            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.Color.Black;
-            this.button1.Image = global::AdapaHMI.Properties.Resources.power_icon;
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.button1.Location = new System.Drawing.Point(951, 0);
-            this.button1.Margin = new System.Windows.Forms.Padding(0);
-            this.button1.Name = "button1";
-            this.button1.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.button1.Size = new System.Drawing.Size(73, 100);
-            this.button1.TabIndex = 16;
-            this.button1.TabStop = false;
-            this.button1.Text = "Power";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.button1.UseVisualStyleBackColor = false;
+            this.powerButton.FlatAppearance.BorderSize = 0;
+            this.powerButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
+            this.powerButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
+            this.powerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.powerButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.powerButton.ForeColor = System.Drawing.Color.Black;
+            this.powerButton.Image = global::AdapaHMI.Properties.Resources.power_icon;
+            this.powerButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.powerButton.Location = new System.Drawing.Point(951, 0);
+            this.powerButton.Margin = new System.Windows.Forms.Padding(0);
+            this.powerButton.Name = "powerButton";
+            this.powerButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
+            this.powerButton.Size = new System.Drawing.Size(73, 100);
+            this.powerButton.TabIndex = 16;
+            this.powerButton.TabStop = false;
+            this.powerButton.Text = "Power";
+            this.powerButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.powerButton.UseVisualStyleBackColor = false;
+            this.powerButton.Click += new System.EventHandler(this.powerButton_Click);
+            // 
+            // selectedPageIndicatorLabel
+            // 
+            this.selectedPageIndicatorLabel.BackColor = System.Drawing.SystemColors.Highlight;
+            this.selectedPageIndicatorLabel.Location = new System.Drawing.Point(0, 92);
+            this.selectedPageIndicatorLabel.Name = "selectedPageIndicatorLabel";
+            this.selectedPageIndicatorLabel.Size = new System.Drawing.Size(87, 8);
+            this.selectedPageIndicatorLabel.TabIndex = 17;
             // 
             // NavigationPage
             // 
@@ -202,13 +203,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.selectedPageIndicatorLabel);
+            this.Controls.Add(this.powerButton);
             this.Controls.Add(this.pagePanel);
             this.Controls.Add(this.horizontalRuleLabel);
-            this.Controls.Add(this.selectedPageIndicatorLabel);
             this.Controls.Add(this.laserProjectorButton);
             this.Controls.Add(this.projectsButton);
-            this.Controls.Add(this.settingsButton);
+            this.Controls.Add(this.optionsButton);
             this.Controls.Add(this.systemStatusButton);
             this.Controls.Add(this.eventLogButton);
             this.Margin = new System.Windows.Forms.Padding(0);
@@ -220,15 +221,14 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Label selectedPageIndicatorLabel;
         private System.Windows.Forms.Button laserProjectorButton;
         private System.Windows.Forms.Button projectsButton;
-        private System.Windows.Forms.Button settingsButton;
+        private System.Windows.Forms.Button optionsButton;
         private System.Windows.Forms.Button systemStatusButton;
         private System.Windows.Forms.Button eventLogButton;
         private System.Windows.Forms.Label horizontalRuleLabel;
         private System.Windows.Forms.Panel pagePanel;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button powerButton;
+        private System.Windows.Forms.Label selectedPageIndicatorLabel;
     }
 }

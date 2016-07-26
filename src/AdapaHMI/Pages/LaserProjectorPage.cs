@@ -19,16 +19,12 @@ namespace AdapaHMI.Pages
 {
     public partial class LaserProjectorPage : UserControl
     {
-        MainForm mainForm;
-
-        public LaserProjectorPage(MainForm mainForm)
+        public LaserProjectorPage()
         {
             InitializeComponent();
-
-            this.mainForm = mainForm;
         }
 
-        private void projectorOnButton_Click(object sender, EventArgs e)
+        /*private void projectorOnButton_Click(object sender, EventArgs e)
         {
             try
             {
@@ -110,6 +106,6 @@ namespace AdapaHMI.Pages
             {
                 TouchMessageBox.Show("An error occured while calibrating projector. Please check the connection to the laser projector.");
             }
-        }
+        }*/
     }
 }

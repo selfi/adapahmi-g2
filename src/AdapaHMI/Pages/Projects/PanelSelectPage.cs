@@ -15,20 +15,20 @@ using AdapaHMI;
 
 namespace AdapaHMI.Pages.Projects
 {
-    public partial class PanelSelectPage : UserControl, INotifyPropertyChanged
+    public partial class PanelSelectPage : UserControl
     {
         public PanelSelectPage()
         {
             InitializeComponent();
 
-            projectsListBox.TitleLabel.Title = "Projects";
+            /*projectsListBox.TitleLabel.Title = "Projects";
             panelsListBox.TitleLabel.Title = "Panels";
 
             projectsListBox.ListBox.SelectedIndexChanged += projectsListBox_SelectedIndexChanged;
-            panelsListBox.ListBox.SelectedIndexChanged += ListBox_SelectedIndexChanged;
+            panelsListBox.ListBox.SelectedIndexChanged += ListBox_SelectedIndexChanged;*/
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        /*public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -236,6 +236,6 @@ namespace AdapaHMI.Pages.Projects
         private void PanelSelectPage_Load(object sender, EventArgs e)
         {
             RefreshProjects();
-        }
+        }*/
     }
 }
