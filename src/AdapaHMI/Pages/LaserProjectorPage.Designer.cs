@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pageHeader = new AdapaHMI.TitleLabel();
+            this.pageHeader = new AdapaHMI.Controls.TitleLabel();
             this.projectorOnButton = new System.Windows.Forms.Button();
             this.projectorOffButton = new System.Windows.Forms.Button();
             this.openLPMButton = new System.Windows.Forms.Button();
@@ -62,7 +62,6 @@
             this.projectorOnButton.TabIndex = 21;
             this.projectorOnButton.Text = "On";
             this.projectorOnButton.UseVisualStyleBackColor = false;
-            this.projectorOnButton.Click += new System.EventHandler(this.projectorOnButton_Click);
             // 
             // projectorOffButton
             // 
@@ -77,7 +76,6 @@
             this.projectorOffButton.TabIndex = 22;
             this.projectorOffButton.Text = "Off";
             this.projectorOffButton.UseVisualStyleBackColor = false;
-            this.projectorOffButton.Click += new System.EventHandler(this.projectorOffButton_Click);
             // 
             // openLPMButton
             // 
@@ -92,7 +90,6 @@
             this.openLPMButton.TabIndex = 23;
             this.openLPMButton.Text = "Open LPM";
             this.openLPMButton.UseVisualStyleBackColor = false;
-            this.openLPMButton.Click += new System.EventHandler(this.openLPMButton_Click);
             // 
             // calibrateProjectorLabel
             // 
@@ -137,7 +134,6 @@
             this.calibrateButton.TabIndex = 27;
             this.calibrateButton.Text = "Calibrate";
             this.calibrateButton.UseVisualStyleBackColor = false;
-            this.calibrateButton.Click += new System.EventHandler(this.calibrateButton_Click);
             // 
             // openLPMLabel
             // 
@@ -171,7 +167,7 @@
 
         #endregion
 
-        private TitleLabel pageHeader;
+        private Controls.TitleLabel pageHeader;
         private System.Windows.Forms.Button projectorOnButton;
         private System.Windows.Forms.Button projectorOffButton;
         private System.Windows.Forms.Button openLPMButton;

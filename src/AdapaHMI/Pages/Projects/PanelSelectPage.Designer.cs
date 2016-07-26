@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panelsListBox = new AdapaHMI.MenuListBox();
-            this.projectsListBox = new AdapaHMI.MenuListBox();
+            this.panelsListBox = new AdapaHMI.Controls.MenuListBox();
+            this.projectsListBox = new AdapaHMI.Controls.MenuListBox();
             this.SuspendLayout();
             // 
             // panelsListBox
@@ -59,15 +59,13 @@
             this.Controls.Add(this.projectsListBox);
             this.Name = "PanelSelectPage";
             this.Size = new System.Drawing.Size(1024, 648);
-            this.Load += new System.EventHandler(this.PanelSelectPage_Load);
-            this.VisibleChanged += new System.EventHandler(this.PanelSelectPage_VisibleChanged);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private MenuListBox projectsListBox;
-        private MenuListBox panelsListBox;
+        private Controls.MenuListBox projectsListBox;
+        private Controls.MenuListBox panelsListBox;
     }
 }

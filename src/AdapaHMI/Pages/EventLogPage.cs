@@ -15,16 +15,16 @@ namespace AdapaHMI.Pages
     public partial class EventLogPage : UserControl
     {
 
-        public MainPage FormParent;
+        //public NavigationPage FormParent;
 
         public EventLogPage()
         {
             InitializeComponent();
 
-            Trace.Listeners.Add(new TextBoxLogTraceListener(eventLogTextBox, 300));
+            //Trace.Listeners.Add(new TextBoxLogTraceListener(eventLogTextBox, 300));
         }
 
-        private void scrollUpButton_Click(object sender, EventArgs e)
+        /*private void scrollUpButton_Click(object sender, EventArgs e)
         {
             int firstVisibleCharIndex = eventLogTextBox.GetCharIndexFromPosition(new Point(0,0));
             int topLine = eventLogTextBox.GetLineFromCharIndex(firstVisibleCharIndex);
@@ -67,6 +67,6 @@ namespace AdapaHMI.Pages
             {
                 FormParent.EventLogButton.Image = Properties.Resources.info_icon;
             }
-        }
+        }*/
     }
 }

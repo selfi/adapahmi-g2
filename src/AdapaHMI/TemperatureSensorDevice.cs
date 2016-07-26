@@ -14,7 +14,7 @@ using System.ComponentModel;
 
 namespace AdapaHMI
 {
-    /// <summary>
+    /*/// <summary>
     /// This clase serves a base clase for temperature sensors.
     /// The readTemperatures() must be implemented in the derived class.
     /// The class implements a timer that executes readTemperatures after a given measurement interval.
@@ -55,5 +55,5 @@ namespace AdapaHMI
         }
 
         protected abstract void readTemperatures();
-    }
+    }*/
 }

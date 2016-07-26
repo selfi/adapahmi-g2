@@ -31,7 +31,7 @@
             this.eventLogTextBox = new System.Windows.Forms.TextBox();
             this.scrollDownButton = new System.Windows.Forms.Button();
             this.scrollUpButton = new System.Windows.Forms.Button();
-            this.pageHeader = new AdapaHMI.TitleLabel();
+            this.pageHeader = new AdapaHMI.Controls.TitleLabel();
             this.SuspendLayout();
             // 
             // eventLogTextBox
@@ -46,7 +46,6 @@
             this.eventLogTextBox.ReadOnly = true;
             this.eventLogTextBox.Size = new System.Drawing.Size(912, 593);
             this.eventLogTextBox.TabIndex = 2;
-            this.eventLogTextBox.TextChanged += new System.EventHandler(this.eventLogTextBox_TextChanged);
             // 
             // scrollDownButton
             // 
@@ -60,7 +59,6 @@
             this.scrollDownButton.Size = new System.Drawing.Size(100, 100);
             this.scrollDownButton.TabIndex = 20;
             this.scrollDownButton.UseVisualStyleBackColor = true;
-            this.scrollDownButton.Click += new System.EventHandler(this.scrollDownButton_Click);
             // 
             // scrollUpButton
             // 
@@ -74,7 +72,6 @@
             this.scrollUpButton.Size = new System.Drawing.Size(100, 100);
             this.scrollUpButton.TabIndex = 21;
             this.scrollUpButton.UseVisualStyleBackColor = true;
-            this.scrollUpButton.Click += new System.EventHandler(this.scrollUpButton_Click);
             // 
             // pageHeader
             // 
@@ -98,7 +95,6 @@
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "EventLogPage";
             this.Size = new System.Drawing.Size(1024, 648);
-            this.VisibleChanged += new System.EventHandler(this.EventLogPage_VisibleChanged);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -106,7 +102,7 @@
 
         #endregion
 
-        private TitleLabel pageHeader;
+        private Controls.TitleLabel pageHeader;
         private System.Windows.Forms.TextBox eventLogTextBox;
         private System.Windows.Forms.Button scrollDownButton;
         private System.Windows.Forms.Button scrollUpButton;

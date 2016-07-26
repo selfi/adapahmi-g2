@@ -70,38 +70,43 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="MainPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="MainPage.Designer.cs">
-      <DependentUpon>MainPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="InitializationPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="InitializationPage.Designer.cs">
-      <DependentUpon>InitializationPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="MouldStateManager.cs" />
-    <Compile Include="OutputPins.cs" />
-    <Compile Include="Properties\MovControllerSettings.Designer.cs">
-      <DependentUpon>MovControllerSettings.settings</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
-    <Compile Include="Properties\MotorSettings.Designer.cs">
-      <DependentUpon>MotorSettings.settings</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
-    <Compile Include="ThermocoupleModule.cs" />
-    <Compile Include="Resources\SUSI.cs" />
-    <Compile Include="TemperatureSensorDevice.cs" />
-    <Compile Include="TouchConfirmDialog.cs">
+    <Compile Include="Controls\MessagePopup.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="TouchConfirmDialog.Designer.cs">
-      <DependentUpon>TouchConfirmDialog.cs</DependentUpon>
+    <Compile Include="Controls\MessagePopup.Designer.cs">
+      <DependentUpon>MessagePopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MotorPositionsFile.cs" />
+    <Compile Include="MotorPositionsFileManager.cs" />
+    <Compile Include="Pages\NavigationPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\NavigationPage.Designer.cs">
+      <DependentUpon>NavigationPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\InitializationPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\InitializationPage.Designer.cs">
+      <DependentUpon>InitializationPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Managers\MouldStateManager.cs" />
+    <Compile Include="Pages\PowerPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\PowerPage.Designer.cs">
+      <DependentUpon>PowerPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TouchMessageBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchMessageBox.Designer.cs">
+      <DependentUpon>TouchMessageBox.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -109,15 +114,12 @@
     <Compile Include="MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="MenuListBox.cs">
+    <Compile Include="Controls\MenuListBox.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="MenuListBox.Designer.cs">
+    <Compile Include="Controls\MenuListBox.Designer.cs">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="NotifyPropertyChangedBase.cs" />
-    <Compile Include="NumericComparer.cs" />
-    <Compile Include="OnScreenKeyboard.cs" />
     <Compile Include="Pages\EventLogPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -148,16 +150,16 @@
     <Compile Include="Pages\Projects\PanelSelectPage.Designer.cs">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\SettingsPage.cs">
+    <Compile Include="Pages\OptionsPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Pages\SettingsPage.Designer.cs">
-      <DependentUpon>SettingsPage.cs</DependentUpon>
+    <Compile Include="Pages\OptionsPage.Designer.cs">
+      <DependentUpon>OptionsPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Settings\ExitToWindowsPage.cs">
+    <Compile Include="Pages\Options\ExitToWindowsPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Pages\Settings\ExitToWindowsPage.Designer.cs">
+    <Compile Include="Pages\Options\ExitToWindowsPage.Designer.cs">
       <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\SystemStatusPage.cs">
@@ -168,44 +170,35 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Settings.cs" />
-    <Compile Include="StringLogicalComparer.cs" />
+    <Compile Include="TemperatureSensorDevice.cs" />
     <Compile Include="TextBoxLogTraceListener.cs" />
-    <Compile Include="TitleLabel.cs">
+    <Compile Include="Controls\TitleLabel.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="TitleLabel.Designer.cs">
+    <Compile Include="Controls\TitleLabel.Designer.cs">
       <DependentUpon>TitleLabel.cs</DependentUpon>
     </Compile>
-    <Compile Include="TouchListBox.cs">
+    <Compile Include="Controls\TouchListBox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="TouchMessageBox.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="TouchMessageBox.Designer.cs">
-      <DependentUpon>TouchMessageBox.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TouchNumericUpDown.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="TouchNumericUpDown.Designer.cs">
-      <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
-    </Compile>
+    <Compile Include="ThermocoupleModule.cs" />
     <Compile Include="Windows.cs" />
-    <EmbeddedResource Include="MainPage.resx">
-      <DependentUpon>MainPage.cs</DependentUpon>
+    <EmbeddedResource Include="Controls\MessagePopup.resx">
+      <DependentUpon>MessagePopup.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="InitializationPage.resx">
+    <EmbeddedResource Include="Pages\NavigationPage.resx">
+      <DependentUpon>NavigationPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\InitializationPage.resx">
       <DependentUpon>InitializationPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="TouchConfirmDialog.resx">
-      <DependentUpon>TouchConfirmDialog.cs</DependentUpon>
+    <EmbeddedResource Include="Controls\TouchMessageBox.resx">
+      <DependentUpon>TouchMessageBox.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="MenuListBox.resx">
+    <EmbeddedResource Include="Controls\MenuListBox.resx">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\EventLogPage.resx">
@@ -213,6 +206,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\PowerPage.resx">
+      <DependentUpon>PowerPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\ProjectsPage.resx">
       <DependentUpon>ProjectsPage.cs</DependentUpon>
@@ -223,10 +219,10 @@
     <EmbeddedResource Include="Pages\Projects\PanelSelectPage.resx">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\SettingsPage.resx">
-      <DependentUpon>SettingsPage.cs</DependentUpon>
+    <EmbeddedResource Include="Pages\OptionsPage.resx">
+      <DependentUpon>OptionsPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\Settings\ExitToWindowsPage.resx">
+    <EmbeddedResource Include="Pages\Options\ExitToWindowsPage.resx">
       <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatusPage.resx">
@@ -234,31 +230,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <EmbeddedResource Include="TitleLabel.resx">
+    <EmbeddedResource Include="Controls\TitleLabel.resx">
       <DependentUpon>TitleLabel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="TouchMessageBox.resx">
-      <DependentUpon>TouchMessageBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="TouchNumericUpDown.resx">
-      <DependentUpon>TouchNumericUpDown.cs</DependentUpon>
-    </EmbeddedResource>
-    <None Include="Properties\MovControllerSettings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>MovControllerSettings.Designer.cs</LastGenOutput>
-    </None>
-    <None Include="Properties\MotorSettings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>MotorSettings.Designer.cs</LastGenOutput>
-    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -270,54 +247,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\adapalogo.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\empty-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\laserprojector-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\projects-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\settings-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\status-error-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\status-ok-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\status-warning-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\info-highlighted-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\info-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\arrow-down-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\arrow-left-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\arrow-right-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Images\arrow-up-icon.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Resources\Susi.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\ext\adapalib\src\Adapa.Mould\Adapa.Mould.csproj">
@@ -340,6 +272,161 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow_down_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow_left_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow_right_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow_up_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\green_check_mark_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\info_highlighted_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\laserprojector_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\options-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\projects_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\adapa_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\adapa_adaptive_moulds_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check_mark_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\copy_file_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\down_arrow_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eight_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eject_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\empty_circle_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\five_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\four_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gear_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\gears_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\info_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\layers_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\left_arrow_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\lock_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\minus_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\new_file_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\nine_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\one_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\plot_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\plus_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\power_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\question_mark_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\red_cross_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\red_light_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\right_arrow_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\seven_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\six_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sliders_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\three_curves_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\three_dots_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\three_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\three_lines_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\two_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\up_arrow_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\upload_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\yellow_exclamation_mark_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\zero_icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="MotorConfiguration.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="MovementControllerConfiguration.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

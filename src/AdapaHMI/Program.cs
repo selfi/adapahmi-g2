@@ -20,7 +20,6 @@ namespace AdapaHMI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new InitializationForm());
             Application.Run(new MainForm());
         }
     }

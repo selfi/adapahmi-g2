@@ -23,181 +23,18 @@ namespace AdapaHMI.Properties {
             }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Projects")]
-        public string ProjectsPath {
-            get {
-                return ((string)(this["ProjectsPath"]));
-            }
-            set {
-                this["ProjectsPath"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\HomeOffsets\\homeoffsets.csv")]
-        public string HomeOffsetsPath {
-            get {
-                return ((string)(this["HomeOffsetsPath"]));
-            }
-            set {
-                this["HomeOffsetsPath"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.101")]
-        public string ZLaserProjectorIP {
-            get {
-                return ((string)(this["ZLaserProjectorIP"]));
-            }
-            set {
-                this["ZLaserProjectorIP"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// bits / s
-        /// </summary>
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("bits / s")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("115200")]
-        public int MotorBusBaudRate {
-            get {
-                return ((int)(this["MotorBusBaudRate"]));
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
-        public int MotorBusCommunicationAttempts {
-            get {
-                return ((int)(this["MotorBusCommunicationAttempts"]));
-            }
-            set {
-                this["MotorBusCommunicationAttempts"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
-        public ushort MotorCount {
-            get {
-                return ((ushort)(this["MotorCount"]));
-            }
-            set {
-                this["MotorCount"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// microsteps / rev
-        /// </summary>
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps / rev")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1600")]
-        public int MotorStepsPerRevolution {
-            get {
-                return ((int)(this["MotorStepsPerRevolution"]));
-            }
-        }
-        
-        /// <summary>
-        /// mm
-        /// </summary>
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("mm")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("700")]
-        public double ActuatorTravel {
-            get {
-                return ((double)(this["ActuatorTravel"]));
-            }
-        }
-        
-        /// <summary>
-        /// mm / rev
-        /// </summary>
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("mm / rev")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("4")]
-        public double ActuatorLead {
-            get {
-                return ((double)(this["ActuatorLead"]));
-            }
-        }
-        
-        /// <summary>
-        /// microsteps / s^2
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps / s^2")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("200")]
-        public uint ShapingAcceleration {
-            get {
-                return ((uint)(this["ShapingAcceleration"]));
-            }
-            set {
-                this["ShapingAcceleration"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// (microsteps/s)/mm
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("(microsteps/s)/mm")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0.2")]
-        public double ShapingMinSpeedResolution {
-            get {
-                return ((double)(this["ShapingMinSpeedResolution"]));
-            }
-            set {
-                this["ShapingMinSpeedResolution"] = value;
-            }
-        }
-        
-        /// <summary>
-        /// microsteps / s
-        /// </summary>
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsDescriptionAttribute("microsteps / s")]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
-        public ushort ShapingMaxSpeed {
-            get {
-                return ((ushort)(this["ShapingMaxSpeed"]));
-            }
-            set {
-                this["ShapingMaxSpeed"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\LPM 9.0\\LPM.exe")]
-        public string ZLaserLPMPath {
-            get {
-                return ((string)(this["ZLaserLPMPath"]));
-            }
-            set {
-                this["ZLaserLPMPath"] = value;
-            }
-        }
-        
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("COM7")]
+        public string ControlBusComPort {
+            get {
+                return ((string)(this["ControlBusComPort"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM4")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -206,251 +43,262 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("StoredPositions")]
-        public string StoredPositionsFolder {
+        [global::System.Configuration.DefaultSettingValueAttribute("Baud115200")]
+        public global::Adapa.Mould.Serial.BaudRate ControlBusBaudRate {
             get {
-                return ((string)(this["StoredPositionsFolder"]));
+                return ((global::Adapa.Mould.Serial.BaudRate)(this["ControlBusBaudRate"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool GPIOAvailable {
+        [global::System.Configuration.DefaultSettingValueAttribute("Baud115200")]
+        public global::Adapa.Mould.Serial.BaudRate MotorBusBaudRate {
             get {
-                return ((bool)(this["GPIOAvailable"]));
+                return ((global::Adapa.Mould.Serial.BaudRate)(this["MotorBusBaudRate"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<ArrayOfString xmlns:xsi=\"http://www.w3." +
-            "org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\r\n  <s" +
-            "tring>SystemPower</string>\r\n  <string>Alarm</string>\r\n</ArrayOfString>")]
-        public global::System.Collections.Specialized.StringCollection GPIOPins {
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double ControlBusReceiveInterCharacterTimeoutConstant {
             get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["GPIOPins"]));
+                return ((double)(this["ControlBusReceiveInterCharacterTimeoutConstant"]));
             }
         }
         
-        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double ControlBusReceiveTimeoutConstant {
+            get {
+                return ((double)(this["ControlBusReceiveTimeoutConstant"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double ControlBusTransmitTimeoutConstant {
+            get {
+                return ((double)(this["ControlBusTransmitTimeoutConstant"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Projects\\")]
+        public string ProjectsPath {
+            get {
+                return ((string)(this["ProjectsPath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.101")]
+        public string LaserProjectorIP {
+            get {
+                return ((string)(this["LaserProjectorIP"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\LPM 9.0\\LPM.exe")]
+        public string LaserLPMPath {
+            get {
+                return ((string)(this["LaserLPMPath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double ControlBusPropagationDelay {
+            get {
+                return ((double)(this["ControlBusPropagationDelay"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double MotorBusReceiveInterCharacterTimeoutConstant {
+            get {
+                return ((double)(this["MotorBusReceiveInterCharacterTimeoutConstant"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double MotorBusReceiveTimeoutConstant {
+            get {
+                return ((double)(this["MotorBusReceiveTimeoutConstant"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double MotorBusTransmitTimeoutConstant {
+            get {
+                return ((double)(this["MotorBusTransmitTimeoutConstant"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public double MotorBusPropagationDelay {
+            get {
+                return ((double)(this["MotorBusPropagationDelay"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        public int DeviceCommunicationAttempts {
+            get {
+                return ((int)(this["DeviceCommunicationAttempts"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0.5")]
+        public double MovementControllerProcessingDelay {
+            get {
+                return ((double)(this["MovementControllerProcessingDelay"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public ushort MovementControllerAddress {
+            get {
+                return ((ushort)(this["MovementControllerAddress"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public ushort MotorsStartAddress {
+            get {
+                return ((ushort)(this["MotorsStartAddress"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public ushort MotorsCount {
+            get {
+                return ((ushort)(this["MotorsCount"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("MovementControllerConfiguration.xml")]
+        public string MovementControllerConfigurationFilePath {
+            get {
+                return ((string)(this["MovementControllerConfigurationFilePath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0.5")]
+        public double MotorProcessingDelay {
+            get {
+                return ((double)(this["MotorProcessingDelay"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("3")]
-        public int AlarmDuration {
+        public int MotorMinimumEncoderPositionChange {
             get {
-                return ((int)(this["AlarmDuration"]));
-            }
-            set {
-                this["AlarmDuration"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("10")]
-        public int TemperatureSensorModuleComPortNumber {
-            get {
-                return ((int)(this["TemperatureSensorModuleComPortNumber"]));
-            }
-            set {
-                this["TemperatureSensorModuleComPortNumber"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("15")]
-        public byte TemperatureSensorRangeCode {
-            get {
-                return ((byte)(this["TemperatureSensorRangeCode"]));
-            }
-            set {
-                this["TemperatureSensorRangeCode"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool TemperatureSensorModuleAvailable {
-            get {
-                return ((bool)(this["TemperatureSensorModuleAvailable"]));
-            }
-            set {
-                this["TemperatureSensorModuleAvailable"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("40")]
-        public float TemperatureSensorWarningLevel {
-            get {
-                return ((float)(this["TemperatureSensorWarningLevel"]));
-            }
-            set {
-                this["TemperatureSensorWarningLevel"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("50")]
-        public float TemperatureSensorErrorLevel {
-            get {
-                return ((float)(this["TemperatureSensorErrorLevel"]));
-            }
-            set {
-                this["TemperatureSensorErrorLevel"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("15")]
-        public int ReadTimeout {
-            get {
-                return ((int)(this["ReadTimeout"]));
-            }
-            set {
-                this["ReadTimeout"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("15")]
-        public int WriteTimeout {
-            get {
-                return ((int)(this["WriteTimeout"]));
-            }
-            set {
-                this["WriteTimeout"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM16")]
-        public string ControlBusComPort {
-            get {
-                return ((string)(this["ControlBusComPort"]));
-            }
-            set {
-                this["ControlBusComPort"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("115200")]
-        public int ControlBusBaudRate {
-            get {
-                return ((int)(this["ControlBusBaudRate"]));
-            }
-            set {
-                this["ControlBusBaudRate"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
-        public int ReceiveTimeoutConstant {
-            get {
-                return ((int)(this["ReceiveTimeoutConstant"]));
-            }
-            set {
-                this["ReceiveTimeoutConstant"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
-        public int ReceiveInterCharacterTimeoutConstant {
-            get {
-                return ((int)(this["ReceiveInterCharacterTimeoutConstant"]));
-            }
-            set {
-                this["ReceiveInterCharacterTimeoutConstant"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
-        public int TransmitTimeoutConstant {
-            get {
-                return ((int)(this["TransmitTimeoutConstant"]));
-            }
-            set {
-                this["TransmitTimeoutConstant"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("48")]
-        public int BusPropagationDelay {
-            get {
-                return ((int)(this["BusPropagationDelay"]));
-            }
-            set {
-                this["BusPropagationDelay"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("4")]
-        public int SlaveProcessingDelay {
-            get {
-                return ((int)(this["SlaveProcessingDelay"]));
-            }
-            set {
-                this["SlaveProcessingDelay"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0.1")]
-        public float TemperatureChangeThreshold {
-            get {
-                return ((float)(this["TemperatureChangeThreshold"]));
-            }
-            set {
-                this["TemperatureChangeThreshold"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute(@"<?xml version=""1.0"" encoding=""utf-16""?>
-<ArrayOfString xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
-  <string>Channel 1</string>
-  <string>Channel 2</string>
-  <string>Channel 3</string>
-  <string>Channel 4</string>
-  <string>Channel 5</string>
-  <string>Channel 6</string>
-</ArrayOfString>")]
-        public global::System.Collections.Specialized.StringCollection TemperatureChannels {
-            get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["TemperatureChannels"]));
-            }
-            set {
-                this["TemperatureChannels"] = value;
+                return ((int)(this["MotorMinimumEncoderPositionChange"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("220")]
-        public float MaximumMouldOperatingTemperature {
+        [global::System.Configuration.DefaultSettingValueAttribute("MotorConfiguration.xml")]
+        public string MotorConfigurationFilePath {
             get {
-                return ((float)(this["MaximumMouldOperatingTemperature"]));
+                return ((string)(this["MotorConfigurationFilePath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        public double MotorResetTime {
+            get {
+                return ((double)(this["MotorResetTime"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("4000")]
+        public double DrivePowerTurnOffTime {
+            get {
+                return ((double)(this["DrivePowerTurnOffTime"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        public double DrivePowerTurnOnTime {
+            get {
+                return ((double)(this["DrivePowerTurnOnTime"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("250")]
+        public int MotorStandbyCurrentRampUpSteps {
+            get {
+                return ((int)(this["MotorStandbyCurrentRampUpSteps"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("8")]
+        public double MotorStandbyCurrentRampUpStepPeriod {
+            get {
+                return ((double)(this["MotorStandbyCurrentRampUpStepPeriod"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("MotorPositions")]
+        public string MotorPositionsFileDirectory {
+            get {
+                return ((string)(this["MotorPositionsFileDirectory"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("800")]
+        public int MotorPositionsMaxDeviation {
+            get {
+                return ((int)(this["MotorPositionsMaxDeviation"]));
             }
         }
     }

@@ -19,7 +19,7 @@ namespace AdapaHMI.Pages
 {
     public partial class SystemStatusPage : UserControl
     {
-        private Color errorColor = Color.Red;
+        /*private Color errorColor = Color.Red;
         private Color warningColor = Color.Gold;
         private Color okColor = Color.FromArgb(122, 201, 67);
 
@@ -27,13 +27,13 @@ namespace AdapaHMI.Pages
         private System.Collections.Specialized.StringCollection temperatureChannelNames = Properties.Settings.Default.TemperatureChannels;
 
         private MainForm mainForm;
-        private MouldStateManager stateManager;
+        private MouldStateManager stateManager;*/
 
-        public SystemStatusPage(MainForm mainForm, MouldStateManager stateManager)
+        public SystemStatusPage()
         {
             InitializeComponent();
 
-            this.mainForm = mainForm;
+            /*this.mainForm = mainForm;
             this.stateManager = stateManager;
 
             // Temperature measurement controls
@@ -55,10 +55,10 @@ namespace AdapaHMI.Pages
             }
 
             stateManager.PropertyChanged += statusPropertyChanged;
-            UpdateStatusControls();
+            UpdateStatusControls();*/
         }
 
-        private void calibrateHomePositionButton_Click(object sender, EventArgs e)
+        /*private void calibrateHomePositionButton_Click(object sender, EventArgs e)
         {
             // TODO
         }
@@ -390,6 +390,6 @@ namespace AdapaHMI.Pages
                 }
                 temperatureLabels[index].Text = temperatureChannelNames[index] + ": " + temperature.ToString("F1") + " °C";
             }
-        }
+        }*/
     }
 }

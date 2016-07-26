@@ -5,9 +5,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-using SUSI;
-using SUSI.Library;
-
 using Advantech;
 using Advantech.Adam;
 using Advantech.Common;
@@ -15,7 +12,7 @@ using System.Collections.ObjectModel;
 
 namespace AdapaHMI
 {
-    public class ThermocoupleModule: TemperatureSensorDevice
+    /*public class ThermocoupleModule : TemperatureSensorDevice
     {
         private int address;
         private int portNumber;
@@ -195,5 +192,5 @@ namespace AdapaHMI
                 MaximumTemperatureExceeded = temperatureList.Exists(t => t > maximumTemperature);
             }
         }
-    }
+    }*/
 }
