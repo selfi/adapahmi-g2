@@ -43,10 +43,10 @@
             // title
             // 
             this.title.AutoSize = true;
-            this.title.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.title.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.title.Location = new System.Drawing.Point(12, 0);
             this.title.Name = "title";
-            this.title.Size = new System.Drawing.Size(54, 30);
+            this.title.Size = new System.Drawing.Size(52, 30);
             this.title.TabIndex = 21;
             this.title.Text = "Title";
             // 

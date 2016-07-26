@@ -56,7 +56,7 @@ namespace AdapaHMI
             {
                 Application.Exit();
             }
-}
+        }
 
         private async Task<bool> InitializeAsync()
         {

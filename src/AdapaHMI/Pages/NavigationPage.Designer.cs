@@ -46,7 +46,7 @@
             this.laserProjectorButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.laserProjectorButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.laserProjectorButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.laserProjectorButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laserProjectorButton.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.laserProjectorButton.ForeColor = System.Drawing.Color.Black;
             this.laserProjectorButton.Image = ((System.Drawing.Image)(resources.GetObject("laserProjectorButton.Image")));
             this.laserProjectorButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -68,7 +68,7 @@
             this.projectsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.projectsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.projectsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.projectsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F);
+            this.projectsButton.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.projectsButton.ForeColor = System.Drawing.Color.Black;
             this.projectsButton.Image = global::AdapaHMI.Properties.Resources.layers_icon;
             this.projectsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -90,7 +90,7 @@
             this.optionsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.optionsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.optionsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.optionsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.optionsButton.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.optionsButton.ForeColor = System.Drawing.Color.Black;
             this.optionsButton.Image = global::AdapaHMI.Properties.Resources.sliders_icon;
             this.optionsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -112,7 +112,7 @@
             this.systemStatusButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.systemStatusButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.systemStatusButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.systemStatusButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.systemStatusButton.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.systemStatusButton.ForeColor = System.Drawing.Color.Black;
             this.systemStatusButton.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
             this.systemStatusButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -134,7 +134,7 @@
             this.eventLogButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.eventLogButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.eventLogButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.eventLogButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.eventLogButton.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.eventLogButton.ForeColor = System.Drawing.Color.Black;
             this.eventLogButton.Image = ((System.Drawing.Image)(resources.GetObject("eventLogButton.Image")));
             this.eventLogButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -173,7 +173,7 @@
             this.powerButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.powerButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.powerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.powerButton.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.powerButton.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.powerButton.ForeColor = System.Drawing.Color.Black;
             this.powerButton.Image = global::AdapaHMI.Properties.Resources.power_icon;
             this.powerButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
