@@ -36,7 +36,7 @@
             // 
             this.contentPanel.Location = new System.Drawing.Point(260, 0);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(764, 648);
+            this.contentPanel.Size = new System.Drawing.Size(764, 650);
             this.contentPanel.TabIndex = 4;
             // 
             // categoryListBox
@@ -45,18 +45,18 @@
             this.categoryListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.categoryListBox.Location = new System.Drawing.Point(0, 0);
             this.categoryListBox.Name = "categoryListBox";
-            this.categoryListBox.Size = new System.Drawing.Size(230, 648);
+            this.categoryListBox.Size = new System.Drawing.Size(230, 650);
             this.categoryListBox.TabIndex = 3;
             // 
-            // SettingsPage
+            // OptionsPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.contentPanel);
             this.Controls.Add(this.categoryListBox);
-            this.Name = "SettingsPage";
-            this.Size = new System.Drawing.Size(1024, 648);
+            this.Name = "OptionsPage";
+            this.Size = new System.Drawing.Size(1024, 650);
             this.ResumeLayout(false);
 
         }

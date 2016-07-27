@@ -161,10 +161,10 @@
             // 
             // pagePanel
             // 
-            this.pagePanel.Location = new System.Drawing.Point(0, 120);
+            this.pagePanel.Location = new System.Drawing.Point(0, 118);
             this.pagePanel.Margin = new System.Windows.Forms.Padding(0);
             this.pagePanel.Name = "pagePanel";
-            this.pagePanel.Size = new System.Drawing.Size(1024, 648);
+            this.pagePanel.Size = new System.Drawing.Size(1024, 650);
             this.pagePanel.TabIndex = 1;
             // 
             // powerButton

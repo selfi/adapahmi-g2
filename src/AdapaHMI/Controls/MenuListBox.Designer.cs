@@ -35,7 +35,6 @@
             this.scrollUpButton = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
-            this.titleLabel = new AdapaHMI.Controls.TitleLabel();
             this.SuspendLayout();
             // 
             // Projects
@@ -64,7 +63,7 @@
             this.touchListBox.ForeColor = System.Drawing.Color.Black;
             this.touchListBox.FormattingEnabled = true;
             this.touchListBox.ItemHeight = 50;
-            this.touchListBox.Location = new System.Drawing.Point(0, 55);
+            this.touchListBox.Location = new System.Drawing.Point(0, 0);
             this.touchListBox.Margin = new System.Windows.Forms.Padding(12);
             this.touchListBox.Name = "touchListBox";
             this.touchListBox.ShowScrollbar = false;
@@ -79,7 +78,7 @@
             this.scrollDownButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.scrollDownButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.scrollDownButton.Image = global::AdapaHMI.Properties.Resources.arrow_down_icon;
-            this.scrollDownButton.Location = new System.Drawing.Point(100, 105);
+            this.scrollDownButton.Location = new System.Drawing.Point(100, 50);
             this.scrollDownButton.Name = "scrollDownButton";
             this.scrollDownButton.Size = new System.Drawing.Size(100, 100);
             this.scrollDownButton.TabIndex = 18;
@@ -94,7 +93,7 @@
             this.scrollUpButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.scrollUpButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.scrollUpButton.Image = global::AdapaHMI.Properties.Resources.arrow_up_icon;
-            this.scrollUpButton.Location = new System.Drawing.Point(0, 105);
+            this.scrollUpButton.Location = new System.Drawing.Point(0, 50);
             this.scrollUpButton.Name = "scrollUpButton";
             this.scrollUpButton.Size = new System.Drawing.Size(100, 100);
             this.scrollUpButton.TabIndex = 17;
@@ -127,22 +126,11 @@
             this.button1.TabIndex = 13;
             this.button1.UseVisualStyleBackColor = true;
             // 
-            // titleLabel
-            // 
-            this.titleLabel.BackColor = System.Drawing.Color.White;
-            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.titleLabel.Location = new System.Drawing.Point(0, 0);
-            this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(200, 43);
-            this.titleLabel.TabIndex = 22;
-            this.titleLabel.Title = "Title";
-            // 
             // MenuListBox
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.titleLabel);
             this.Controls.Add(this.touchListBox);
             this.Controls.Add(this.scrollDownButton);
             this.Controls.Add(this.scrollUpButton);
@@ -152,7 +140,7 @@
             this.Controls.Add(this.button1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "MenuListBox";
-            this.Size = new System.Drawing.Size(200, 205);
+            this.Size = new System.Drawing.Size(200, 150);
             this.SizeChanged += new System.EventHandler(this.MenuListBox_SizeChanged);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -168,6 +156,5 @@
         private System.Windows.Forms.Button scrollUpButton;
         private System.Windows.Forms.Button scrollDownButton;
         private TouchListBox touchListBox;
-        private TitleLabel titleLabel;
     }
 }

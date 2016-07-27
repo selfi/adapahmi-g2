@@ -28,19 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.titleLabel1 = new AdapaHMI.Controls.TitleLabel();
             this.exitButton = new System.Windows.Forms.Button();
+            this.titleLabel1 = new AdapaHMI.Controls.TitleLabel();
             this.SuspendLayout();
-            // 
-            // titleLabel1
-            // 
-            this.titleLabel1.BackColor = System.Drawing.Color.White;
-            this.titleLabel1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.titleLabel1.Location = new System.Drawing.Point(0, 0);
-            this.titleLabel1.Name = "titleLabel1";
-            this.titleLabel1.Size = new System.Drawing.Size(764, 43);
-            this.titleLabel1.TabIndex = 0;
-            this.titleLabel1.Title = "Exit to Windows";
             // 
             // exitButton
             // 
@@ -56,6 +46,16 @@
             this.exitButton.Text = "Exit";
             this.exitButton.UseVisualStyleBackColor = false;
             // 
+            // titleLabel1
+            // 
+            this.titleLabel1.BackColor = System.Drawing.Color.White;
+            this.titleLabel1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.titleLabel1.Location = new System.Drawing.Point(0, 0);
+            this.titleLabel1.Name = "titleLabel1";
+            this.titleLabel1.Size = new System.Drawing.Size(764, 43);
+            this.titleLabel1.TabIndex = 0;
+            this.titleLabel1.Title = "Exit to Windows";
+            // 
             // ExitToWindowsPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -65,7 +65,7 @@
             this.Controls.Add(this.titleLabel1);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "ExitToWindowsPage";
-            this.Size = new System.Drawing.Size(764, 648);
+            this.Size = new System.Drawing.Size(764, 650);
             this.ResumeLayout(false);
 
         }
