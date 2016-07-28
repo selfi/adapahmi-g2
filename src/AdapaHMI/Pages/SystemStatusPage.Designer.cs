@@ -34,19 +34,19 @@
             // 
             // contentPanel
             // 
-            this.contentPanel.Location = new System.Drawing.Point(260, 0);
+            this.contentPanel.Location = new System.Drawing.Point(324, 24);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(764, 650);
+            this.contentPanel.Size = new System.Drawing.Size(700, 644);
             this.contentPanel.TabIndex = 5;
             // 
             // categoryListBox
             // 
             this.categoryListBox.BackColor = System.Drawing.Color.White;
             this.categoryListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.categoryListBox.Location = new System.Drawing.Point(0, 0);
+            this.categoryListBox.Location = new System.Drawing.Point(0, 24);
             this.categoryListBox.Name = "categoryListBox";
             this.categoryListBox.ScrollButtonsVisible = false;
-            this.categoryListBox.Size = new System.Drawing.Size(230, 650);
+            this.categoryListBox.Size = new System.Drawing.Size(300, 644);
             this.categoryListBox.TabIndex = 0;
             // 
             // SystemStatusPage
@@ -57,7 +57,7 @@
             this.Controls.Add(this.contentPanel);
             this.Controls.Add(this.categoryListBox);
             this.Name = "SystemStatusPage";
-            this.Size = new System.Drawing.Size(1024, 650);
+            this.Size = new System.Drawing.Size(1024, 668);
             this.ResumeLayout(false);
 
         }

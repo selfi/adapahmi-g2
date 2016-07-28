@@ -81,13 +81,13 @@ namespace AdapaHMI.Pages
 
         private void categoryListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (categoryListBox.ListBox.SelectedIndex >= 0 && categoryListBox.ListBox.SelectedIndex < systemStatusPages.Count)
+            {
+                systemStatusPages[categoryListBox.ListBox.SelectedIndex].Visible = true;
+            }
             for (int i = 0; i < systemStatusPages.Count; i++)
             {
-                if (i == categoryListBox.ListBox.SelectedIndex)
-                {
-                    systemStatusPages[i].Visible = true;
-                }
-                else
+                if (i != categoryListBox.ListBox.SelectedIndex)
                 {
                     systemStatusPages[i].Visible = false;
                 }

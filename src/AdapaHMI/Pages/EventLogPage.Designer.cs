@@ -31,20 +31,19 @@
             this.eventLogTextBox = new System.Windows.Forms.TextBox();
             this.scrollDownButton = new System.Windows.Forms.Button();
             this.scrollUpButton = new System.Windows.Forms.Button();
-            this.pageHeader = new AdapaHMI.Controls.TitleLabel();
             this.SuspendLayout();
             // 
             // eventLogTextBox
             // 
             this.eventLogTextBox.BackColor = System.Drawing.Color.White;
             this.eventLogTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.eventLogTextBox.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.eventLogTextBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.eventLogTextBox.ForeColor = System.Drawing.Color.Black;
-            this.eventLogTextBox.Location = new System.Drawing.Point(12, 55);
+            this.eventLogTextBox.Location = new System.Drawing.Point(24, 24);
             this.eventLogTextBox.Multiline = true;
             this.eventLogTextBox.Name = "eventLogTextBox";
             this.eventLogTextBox.ReadOnly = true;
-            this.eventLogTextBox.Size = new System.Drawing.Size(912, 593);
+            this.eventLogTextBox.Size = new System.Drawing.Size(876, 643);
             this.eventLogTextBox.TabIndex = 2;
             // 
             // scrollDownButton
@@ -54,7 +53,7 @@
             this.scrollDownButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.scrollDownButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.scrollDownButton.Image = global::AdapaHMI.Properties.Resources.arrow_down_icon;
-            this.scrollDownButton.Location = new System.Drawing.Point(924, 548);
+            this.scrollDownButton.Location = new System.Drawing.Point(924, 567);
             this.scrollDownButton.Name = "scrollDownButton";
             this.scrollDownButton.Size = new System.Drawing.Size(100, 100);
             this.scrollDownButton.TabIndex = 20;
@@ -67,21 +66,11 @@
             this.scrollUpButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.scrollUpButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.scrollUpButton.Image = global::AdapaHMI.Properties.Resources.arrow_up_icon;
-            this.scrollUpButton.Location = new System.Drawing.Point(924, 55);
+            this.scrollUpButton.Location = new System.Drawing.Point(924, 24);
             this.scrollUpButton.Name = "scrollUpButton";
             this.scrollUpButton.Size = new System.Drawing.Size(100, 100);
             this.scrollUpButton.TabIndex = 21;
             this.scrollUpButton.UseVisualStyleBackColor = true;
-            // 
-            // pageHeader
-            // 
-            this.pageHeader.BackColor = System.Drawing.Color.White;
-            this.pageHeader.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pageHeader.Location = new System.Drawing.Point(0, 0);
-            this.pageHeader.Name = "pageHeader";
-            this.pageHeader.Size = new System.Drawing.Size(1024, 43);
-            this.pageHeader.TabIndex = 1;
-            this.pageHeader.Title = "Event Log";
             // 
             // EventLogPage
             // 
@@ -91,18 +80,15 @@
             this.Controls.Add(this.scrollUpButton);
             this.Controls.Add(this.scrollDownButton);
             this.Controls.Add(this.eventLogTextBox);
-            this.Controls.Add(this.pageHeader);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "EventLogPage";
-            this.Size = new System.Drawing.Size(1024, 648);
+            this.Size = new System.Drawing.Size(1024, 668);
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private Controls.TitleLabel pageHeader;
         private System.Windows.Forms.TextBox eventLogTextBox;
         private System.Windows.Forms.Button scrollDownButton;
         private System.Windows.Forms.Button scrollUpButton;

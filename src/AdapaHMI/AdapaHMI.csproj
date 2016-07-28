@@ -174,18 +174,6 @@
     <Compile Include="Pages\Projects\PanelSelectPage.Designer.cs">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\OptionsPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\OptionsPage.Designer.cs">
-      <DependentUpon>OptionsPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\Options\ExitToWindowsPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\Options\ExitToWindowsPage.Designer.cs">
-      <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
-    </Compile>
     <Compile Include="Pages\SystemStatusPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -242,12 +230,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\Projects\PanelSelectPage.resx">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\OptionsPage.resx">
-      <DependentUpon>OptionsPage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\Options\ExitToWindowsPage.resx">
-      <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatusPage.resx">
       <DependentUpon>SystemStatusPage.cs</DependentUpon>

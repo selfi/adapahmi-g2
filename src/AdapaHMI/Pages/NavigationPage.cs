@@ -12,7 +12,6 @@ namespace AdapaHMI.Pages
         private EventLogPage eventLogPage;
         private SystemStatusPage systemStatusPage;
 
-        private OptionsPage optionsPage;
         private PowerPage powerPage;
 
         public NavigationPage()
@@ -45,12 +44,6 @@ namespace AdapaHMI.Pages
             setVisiblePage(systemStatusPage);
         }
 
-        private void optionsButton_Click(object sender, EventArgs e)
-        {
-            UpdateSelectedPageIndicator(optionsButton);
-            // Make optionsPage visible
-            setVisiblePage(optionsPage);
-        }
         private void powerButton_Click(object sender, EventArgs e)
         {
             UpdateSelectedPageIndicator(powerButton);
@@ -65,7 +58,6 @@ namespace AdapaHMI.Pages
             eventLogPage.Visible = page is EventLogPage;
             systemStatusPage.Visible = page is SystemStatusPage;
 
-            optionsPage.Visible = page is OptionsPage;
             powerPage.Visible = page is PowerPage;
         }
 
@@ -100,12 +92,6 @@ namespace AdapaHMI.Pages
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);
-
-            // Add Options page
-            optionsPage = new OptionsPage();
-            optionsPage.Dock = DockStyle.Fill;
-            optionsPage.Visible = false;
-            pagePanel.Controls.Add(optionsPage);
 
             // Add Power page
             powerPage = new PowerPage();

@@ -59,7 +59,7 @@
             // 
             this.touchListBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.touchListBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.touchListBox.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.touchListBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.touchListBox.ForeColor = System.Drawing.Color.Black;
             this.touchListBox.FormattingEnabled = true;
             this.touchListBox.ItemHeight = 50;
