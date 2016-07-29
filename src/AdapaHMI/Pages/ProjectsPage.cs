@@ -13,14 +13,17 @@ namespace AdapaHMI.Pages
 {
     public partial class ProjectsPage : UserControl
     {
-        /*Projects.PanelSelectPage panelSelectPage;
-        Projects.PanelPage panelPage;*/
+        Projects.PanelSelectPage panelSelectPage;
+        Projects.PanelPage panelPage;
 
         public ProjectsPage()
         {
             InitializeComponent();
+        }
 
-            /*panelSelectPage = new Projects.PanelSelectPage();
+        private void ProjectsPage_Load(object sender, EventArgs e)
+        {
+            panelSelectPage = new Projects.PanelSelectPage();
             panelSelectPage.Dock = DockStyle.Fill;
             panelSelectPage.Visible = true;
             panelSelectPage.PropertyChanged += panelSelectPage_PropertyChanged;
@@ -29,10 +32,10 @@ namespace AdapaHMI.Pages
             panelPage = new Projects.PanelPage();
             panelPage.Dock = DockStyle.Fill;
             panelPage.Visible = false;
-            contentPanel.Controls.Add(panelPage);*/
+            contentPanel.Controls.Add(panelPage);
         }
 
-        /*void panelSelectPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        void panelSelectPage_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "SelectedPanel")
             {
@@ -47,6 +50,6 @@ namespace AdapaHMI.Pages
                     panelPage.Visible = false;
                 }
             }
-        }*/
+        }
     }
 }

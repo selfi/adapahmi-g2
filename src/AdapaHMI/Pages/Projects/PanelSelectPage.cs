@@ -15,26 +15,8 @@ using AdapaHMI;
 
 namespace AdapaHMI.Pages.Projects
 {
-    public partial class PanelSelectPage : UserControl
+    public partial class PanelSelectPage : UserControl, INotifyPropertyChanged
     {
-        public PanelSelectPage()
-        {
-            InitializeComponent();
-
-            /*projectsListBox.TitleLabel.Title = "Projects";
-            panelsListBox.TitleLabel.Title = "Panels";
-
-            projectsListBox.ListBox.SelectedIndexChanged += projectsListBox_SelectedIndexChanged;
-            panelsListBox.ListBox.SelectedIndexChanged += ListBox_SelectedIndexChanged;*/
-        }
-
-        /*public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChangedEventHandler handler = PropertyChanged;
-            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-
         private string selectedProject = "";
         public string SelectedProject
         {
@@ -69,6 +51,21 @@ namespace AdapaHMI.Pages.Projects
                     OnPropertyChanged("SelectedPanel");
                 }
             }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        public PanelSelectPage()
+        {
+            InitializeComponent();
+
+            projectsListBox.ListBox.SelectedIndexChanged += projectsListBox_SelectedIndexChanged;
+            panelsListBox.ListBox.SelectedIndexChanged += ListBox_SelectedIndexChanged;
         }
 
         void projectsListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -236,6 +233,6 @@ namespace AdapaHMI.Pages.Projects
         private void PanelSelectPage_Load(object sender, EventArgs e)
         {
             RefreshProjects();
-        }*/
+        }
     }
 }

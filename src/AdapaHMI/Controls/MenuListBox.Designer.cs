@@ -30,11 +30,11 @@
         {
             this.Projects = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.touchListBox = new AdapaHMI.Controls.TouchListBox();
             this.scrollDownButton = new System.Windows.Forms.Button();
             this.scrollUpButton = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
+            this.touchListBox = new AdapaHMI.Controls.TouchListBox();
             this.SuspendLayout();
             // 
             // Projects
@@ -54,21 +54,6 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(1024, 1);
             this.label1.TabIndex = 15;
-            // 
-            // touchListBox
-            // 
-            this.touchListBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.touchListBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.touchListBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.touchListBox.ForeColor = System.Drawing.Color.Black;
-            this.touchListBox.FormattingEnabled = true;
-            this.touchListBox.ItemHeight = 50;
-            this.touchListBox.Location = new System.Drawing.Point(0, 0);
-            this.touchListBox.Margin = new System.Windows.Forms.Padding(12);
-            this.touchListBox.Name = "touchListBox";
-            this.touchListBox.ShowScrollbar = false;
-            this.touchListBox.Size = new System.Drawing.Size(200, 50);
-            this.touchListBox.TabIndex = 21;
             // 
             // scrollDownButton
             // 
@@ -125,6 +110,21 @@
             this.button1.Size = new System.Drawing.Size(115, 100);
             this.button1.TabIndex = 13;
             this.button1.UseVisualStyleBackColor = true;
+            // 
+            // touchListBox
+            // 
+            this.touchListBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.touchListBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.touchListBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.touchListBox.ForeColor = System.Drawing.Color.Black;
+            this.touchListBox.FormattingEnabled = true;
+            this.touchListBox.ItemHeight = 50;
+            this.touchListBox.Location = new System.Drawing.Point(0, 0);
+            this.touchListBox.Margin = new System.Windows.Forms.Padding(12);
+            this.touchListBox.Name = "touchListBox";
+            this.touchListBox.ShowScrollbar = false;
+            this.touchListBox.Size = new System.Drawing.Size(200, 50);
+            this.touchListBox.TabIndex = 21;
             // 
             // MenuListBox
             // 

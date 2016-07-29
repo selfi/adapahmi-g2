@@ -61,6 +61,21 @@ namespace AdapaHMI.Controls
             }
         }
 
+        private AnchorStyles scrollButtonsAnchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        public AnchorStyles ScrollButtonsAnchor
+        {
+            get
+            {
+                return scrollButtonsAnchor;
+            }
+            set
+            {
+                scrollButtonsAnchor = value;
+                scrollUpButton.Anchor = value;
+                scrollDownButton.Anchor = value;
+            }
+        }
+
         public MenuListBox()
         {
             InitializeComponent();

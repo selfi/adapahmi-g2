@@ -35,7 +35,7 @@
             // titleRule
             // 
             this.titleRule.BackColor = System.Drawing.Color.Silver;
-            this.titleRule.Location = new System.Drawing.Point(0, 42);
+            this.titleRule.Location = new System.Drawing.Point(0, 37);
             this.titleRule.Name = "titleRule";
             this.titleRule.Size = new System.Drawing.Size(100, 1);
             this.titleRule.TabIndex = 22;
@@ -43,10 +43,10 @@
             // title
             // 
             this.title.AutoSize = true;
-            this.title.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.title.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.title.Location = new System.Drawing.Point(12, 0);
             this.title.Name = "title";
-            this.title.Size = new System.Drawing.Size(52, 30);
+            this.title.Size = new System.Drawing.Size(48, 25);
             this.title.TabIndex = 21;
             this.title.Text = "Title";
             // 
@@ -59,7 +59,7 @@
             this.Controls.Add(this.title);
             this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "TitleLabel";
-            this.Size = new System.Drawing.Size(100, 43);
+            this.Size = new System.Drawing.Size(100, 38);
             this.SizeChanged += new System.EventHandler(this.TitleLabel_SizeChanged);
             this.ResumeLayout(false);
             this.PerformLayout();
