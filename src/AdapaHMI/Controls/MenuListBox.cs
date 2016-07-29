@@ -12,14 +12,6 @@ namespace AdapaHMI.Controls
 {
     public partial class MenuListBox : UserControl
     {
-        public TitleLabel TitleLabel
-        {
-            get
-            {
-                return titleLabel;
-            }
-        }
-
         public ListBox ListBox
         {
             get
@@ -44,6 +36,31 @@ namespace AdapaHMI.Controls
             }
         }
 
+        private bool scrollButtonsVisible = true;
+        public bool ScrollButtonsVisible
+        {
+            get
+            {
+                return scrollButtonsVisible;
+            }
+            set
+            {
+                scrollButtonsVisible = value;
+                if (value)
+                {
+                    scrollDownButton.Visible = true;
+                    scrollUpButton.Visible = true;
+                    touchListBox.Height = this.Height - scrollUpButton.Height;
+                }
+                else
+                {
+                    scrollDownButton.Visible = false;
+                    scrollUpButton.Visible = false;
+                    touchListBox.Height = this.Height;
+                }
+            }
+        }
+
         public MenuListBox()
         {
             InitializeComponent();
@@ -51,9 +68,15 @@ namespace AdapaHMI.Controls
 
         private void MenuListBox_SizeChanged(object sender, EventArgs e)
         {
-            titleLabel.Width = this.Width;
             touchListBox.Width = this.Width;
-            touchListBox.Height = this.Height - scrollUpButton.Height - touchListBox.Location.Y;
+            if (scrollButtonsVisible)
+            {
+                touchListBox.Height = this.Height - scrollUpButton.Height;
+            }
+            else
+            {
+                touchListBox.Height = this.Height;
+            }
         }
 
         private void scrollUpButton_Click(object sender, EventArgs e)

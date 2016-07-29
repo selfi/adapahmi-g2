@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NavigationPage));
             this.laserProjectorButton = new System.Windows.Forms.Button();
             this.projectsButton = new System.Windows.Forms.Button();
-            this.optionsButton = new System.Windows.Forms.Button();
             this.systemStatusButton = new System.Windows.Forms.Button();
             this.eventLogButton = new System.Windows.Forms.Button();
             this.horizontalRuleLabel = new System.Windows.Forms.Label();
@@ -83,28 +82,6 @@
             this.projectsButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.projectsButton.UseVisualStyleBackColor = false;
             this.projectsButton.Click += new System.EventHandler(this.projectsButton_Click);
-            // 
-            // optionsButton
-            // 
-            this.optionsButton.FlatAppearance.BorderSize = 0;
-            this.optionsButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
-            this.optionsButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
-            this.optionsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.optionsButton.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.optionsButton.ForeColor = System.Drawing.Color.Black;
-            this.optionsButton.Image = global::AdapaHMI.Properties.Resources.sliders_icon;
-            this.optionsButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.optionsButton.Location = new System.Drawing.Point(865, 0);
-            this.optionsButton.Margin = new System.Windows.Forms.Padding(0);
-            this.optionsButton.Name = "optionsButton";
-            this.optionsButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.optionsButton.Size = new System.Drawing.Size(86, 100);
-            this.optionsButton.TabIndex = 14;
-            this.optionsButton.TabStop = false;
-            this.optionsButton.Text = "Options";
-            this.optionsButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.optionsButton.UseVisualStyleBackColor = false;
-            this.optionsButton.Click += new System.EventHandler(this.optionsButton_Click);
             // 
             // systemStatusButton
             // 
@@ -161,10 +138,10 @@
             // 
             // pagePanel
             // 
-            this.pagePanel.Location = new System.Drawing.Point(0, 120);
+            this.pagePanel.Location = new System.Drawing.Point(0, 101);
             this.pagePanel.Margin = new System.Windows.Forms.Padding(0);
             this.pagePanel.Name = "pagePanel";
-            this.pagePanel.Size = new System.Drawing.Size(1024, 648);
+            this.pagePanel.Size = new System.Drawing.Size(1024, 668);
             this.pagePanel.TabIndex = 1;
             // 
             // powerButton
@@ -177,11 +154,11 @@
             this.powerButton.ForeColor = System.Drawing.Color.Black;
             this.powerButton.Image = global::AdapaHMI.Properties.Resources.power_icon;
             this.powerButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.powerButton.Location = new System.Drawing.Point(951, 0);
+            this.powerButton.Location = new System.Drawing.Point(944, 0);
             this.powerButton.Margin = new System.Windows.Forms.Padding(0);
             this.powerButton.Name = "powerButton";
             this.powerButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.powerButton.Size = new System.Drawing.Size(73, 100);
+            this.powerButton.Size = new System.Drawing.Size(80, 100);
             this.powerButton.TabIndex = 16;
             this.powerButton.TabStop = false;
             this.powerButton.Text = "Power";
@@ -209,12 +186,11 @@
             this.Controls.Add(this.horizontalRuleLabel);
             this.Controls.Add(this.laserProjectorButton);
             this.Controls.Add(this.projectsButton);
-            this.Controls.Add(this.optionsButton);
             this.Controls.Add(this.systemStatusButton);
             this.Controls.Add(this.eventLogButton);
             this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "NavigationPage";
-            this.Size = new System.Drawing.Size(1024, 768);
+            this.Size = new System.Drawing.Size(1024, 769);
             this.Load += new System.EventHandler(this.MainPage_Load);
             this.ResumeLayout(false);
 
@@ -223,7 +199,6 @@
         #endregion
         private System.Windows.Forms.Button laserProjectorButton;
         private System.Windows.Forms.Button projectsButton;
-        private System.Windows.Forms.Button optionsButton;
         private System.Windows.Forms.Button systemStatusButton;
         private System.Windows.Forms.Button eventLogButton;
         private System.Windows.Forms.Label horizontalRuleLabel;

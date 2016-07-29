@@ -1,20 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
-using System.Diagnostics;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-
-using Adapa;
-using Adapa.Mould;
-
-using AdapaHMI.Pages;
-using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages
 {
@@ -26,7 +12,6 @@ namespace AdapaHMI.Pages
         private EventLogPage eventLogPage;
         private SystemStatusPage systemStatusPage;
 
-        private OptionsPage optionsPage;
         private PowerPage powerPage;
 
         public NavigationPage()
@@ -59,12 +44,6 @@ namespace AdapaHMI.Pages
             setVisiblePage(systemStatusPage);
         }
 
-        private void optionsButton_Click(object sender, EventArgs e)
-        {
-            UpdateSelectedPageIndicator(optionsButton);
-            // Make optionsPage visible
-            setVisiblePage(optionsPage);
-        }
         private void powerButton_Click(object sender, EventArgs e)
         {
             UpdateSelectedPageIndicator(powerButton);
@@ -79,14 +58,13 @@ namespace AdapaHMI.Pages
             eventLogPage.Visible = page is EventLogPage;
             systemStatusPage.Visible = page is SystemStatusPage;
 
-            optionsPage.Visible = page is OptionsPage;
             powerPage.Visible = page is PowerPage;
         }
 
         private void UpdateSelectedPageIndicator(Button selectedPageButton)
         {
-            selectedPageIndicatorLabel.Location = new Point(selectedPageButton.Location.X, selectedPageIndicatorLabel.Location.Y);
             selectedPageIndicatorLabel.Width = selectedPageButton.Width;
+            selectedPageIndicatorLabel.Location = new Point(selectedPageButton.Location.X, selectedPageIndicatorLabel.Location.Y);
         }
 
         private void MainPage_Load(object sender, EventArgs e)
@@ -114,12 +92,6 @@ namespace AdapaHMI.Pages
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);
-
-            // Add Options page
-            optionsPage = new OptionsPage();
-            optionsPage.Dock = DockStyle.Fill;
-            optionsPage.Visible = false;
-            pagePanel.Controls.Add(optionsPage);
 
             // Add Power page
             powerPage = new PowerPage();

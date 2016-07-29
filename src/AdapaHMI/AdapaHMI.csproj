@@ -97,6 +97,30 @@
     <Compile Include="Pages\PowerPage.Designer.cs">
       <DependentUpon>PowerPage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Pages\SystemStatus\GeneralPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\GeneralPage.Designer.cs">
+      <DependentUpon>GeneralPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\MotorsPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\MotorsPage.Designer.cs">
+      <DependentUpon>MotorsPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\PowerPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\PowerPage.Designer.cs">
+      <DependentUpon>PowerPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\TemperaturePage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\TemperaturePage.Designer.cs">
+      <DependentUpon>TemperaturePage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -149,18 +173,6 @@
     </Compile>
     <Compile Include="Pages\Projects\PanelSelectPage.Designer.cs">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\OptionsPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\OptionsPage.Designer.cs">
-      <DependentUpon>OptionsPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\Options\ExitToWindowsPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\Options\ExitToWindowsPage.Designer.cs">
-      <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\SystemStatusPage.cs">
       <SubType>UserControl</SubType>
@@ -219,14 +231,20 @@
     <EmbeddedResource Include="Pages\Projects\PanelSelectPage.resx">
       <DependentUpon>PanelSelectPage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\OptionsPage.resx">
-      <DependentUpon>OptionsPage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\Options\ExitToWindowsPage.resx">
-      <DependentUpon>ExitToWindowsPage.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatusPage.resx">
       <DependentUpon>SystemStatusPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SystemStatus\GeneralPage.resx">
+      <DependentUpon>GeneralPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SystemStatus\MotorsPage.resx">
+      <DependentUpon>MotorsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SystemStatus\PowerPage.resx">
+      <DependentUpon>PowerPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SystemStatus\TemperaturePage.resx">
+      <DependentUpon>TemperaturePage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

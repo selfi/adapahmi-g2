@@ -8,18 +8,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace AdapaHMI.Pages.Options
+namespace AdapaHMI.Pages.SystemStatus
 {
-    public partial class ExitToWindowsPage : UserControl
+    public partial class GeneralPage : UserControl
     {
-        public ExitToWindowsPage()
+        public GeneralPage()
         {
             InitializeComponent();
         }
-
-        /*private void exitButton_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }*/
     }
 }

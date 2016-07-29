@@ -29,9 +29,30 @@ namespace AdapaHMI.Pages
         private MainForm mainForm;
         private MouldStateManager stateManager;*/
 
+        List<UserControl> systemStatusPages = new List<UserControl>();
+
         public SystemStatusPage()
         {
             InitializeComponent();
+
+            systemStatusPages.Add(new SystemStatus.GeneralPage());
+            systemStatusPages.Add(new SystemStatus.PowerPage());
+            systemStatusPages.Add(new SystemStatus.MotorsPage());
+            systemStatusPages.Add(new SystemStatus.TemperaturePage());
+            for (int i = 0; i < systemStatusPages.Count; i++)
+            {
+                systemStatusPages[i].Dock = DockStyle.Fill;
+                systemStatusPages[i].Visible = false;
+                contentPanel.Controls.Add(systemStatusPages[i]);
+            }
+
+            categoryListBox.ListBox.SelectedIndexChanged += categoryListBox_SelectedIndexChanged;
+            categoryListBox.ListBox.Items.Add("General");
+            categoryListBox.ListBox.Items.Add("Power");
+            categoryListBox.ListBox.Items.Add("Motors");
+            categoryListBox.ListBox.Items.Add("Temperature");
+
+            categoryListBox.ListBox.SelectedIndex = 0;
 
             /*this.mainForm = mainForm;
             this.stateManager = stateManager;
@@ -56,6 +77,21 @@ namespace AdapaHMI.Pages
 
             stateManager.PropertyChanged += statusPropertyChanged;
             UpdateStatusControls();*/
+        }
+
+        private void categoryListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (categoryListBox.ListBox.SelectedIndex >= 0 && categoryListBox.ListBox.SelectedIndex < systemStatusPages.Count)
+            {
+                systemStatusPages[categoryListBox.ListBox.SelectedIndex].Visible = true;
+            }
+            for (int i = 0; i < systemStatusPages.Count; i++)
+            {
+                if (i != categoryListBox.ListBox.SelectedIndex)
+                {
+                    systemStatusPages[i].Visible = false;
+                }
+            }
         }
 
         /*private void calibrateHomePositionButton_Click(object sender, EventArgs e)

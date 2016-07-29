@@ -15,6 +15,7 @@ using System.Linq;
 
 namespace AdapaHMI
 {
+    // TODO: Disallow closing application with ALT + F4
     public partial class MainForm : Form
     {
         private NavigationPage navigationPage;
@@ -47,15 +48,15 @@ namespace AdapaHMI
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
-            if (await InitializeAsync())
-            {
+            //if (await InitializeAsync())
+            //{
                 navigationPage = new NavigationPage();
                 this.Controls.Add(navigationPage);
-            }
-            else
-            {
-                Application.Exit();
-            }
+            //}
+            //else
+            //{
+            //    Application.Exit();
+            //}
         }
 
         private async Task<bool> InitializeAsync()
