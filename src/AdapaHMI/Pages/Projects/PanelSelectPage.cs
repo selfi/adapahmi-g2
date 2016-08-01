@@ -7,80 +7,111 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.IO;
 
-using Adapa;
-
-using AdapaHMI;
+using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages.Projects
 {
-    public partial class PanelSelectPage : UserControl, INotifyPropertyChanged
+    public partial class PanelSelectPage : UserControl
     {
-        private string selectedProject = "";
-        public string SelectedProject
-        {
-            get
-            {
-                return selectedProject;
-            }
-            set
-            {
-                if (value != selectedProject)
-                {
-                    selectedProject = value;
-                    OnPropertyChanged("SelectedProject");
-                    SelectedPanel = "";
-                    RefreshPanels();
-                }
-            }
-        }
+        ProjectsManager projectsManager;
 
-        private string selectedPanel = "";
-        public string SelectedPanel
-        {
-            get
-            {
-                return selectedPanel;
-            }
-            set
-            {
-                if (value != selectedPanel)
-                {
-                    selectedPanel = value;
-                    OnPropertyChanged("SelectedPanel");
-                }
-            }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChangedEventHandler handler = PropertyChanged;
-            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public PanelSelectPage()
+        public PanelSelectPage(ProjectsManager projectsManager)
         {
             InitializeComponent();
 
-            projectsListBox.ListBox.SelectedIndexChanged += projectsListBox_SelectedIndexChanged;
-            panelsListBox.ListBox.SelectedIndexChanged += ListBox_SelectedIndexChanged;
+            this.projectsManager = projectsManager;
         }
 
-        void projectsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void PanelSelectPage_Load(object sender, EventArgs e)
         {
-            if (projectsListBox.ListBox.SelectedItem != null)
+            projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
+
+            projectsListBox.ListBox.SelectedIndexChanged += projectsListBox_SelectedIndexChanged;
+            panelsListBox.ListBox.SelectedIndexChanged += panelsListBox_SelectedIndexChanged;
+
+            projectsManager.RefreshProjects();
+        }
+
+        private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
             {
-                SelectedProject = (string)projectsListBox.ListBox.SelectedItem;
+                BeginInvoke((Action)(() => ProjectsManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "Projects":
+                    projectsListBox.ListBox.Enabled = false;
+                    projectsListBox.ListBox.BeginUpdate();
+                    projectsListBox.ListBox.Items.Clear();
+                    if (projectsManager.Projects.Length == 0)
+                    {
+                        projectsListBox.ListBox.Items.Add("No projects found");
+                    }
+                    else
+                    {
+                        projectsListBox.ListBox.Items.AddRange(projectsManager.Projects);
+                        projectsListBox.ListBox.Enabled = true;
+                    }
+                    projectsListBox.ListBox.EndUpdate();
+
+                    int newIndex = Array.IndexOf(projectsManager.Projects, projectsManager.SelectedProject);
+                    if (newIndex >= 0)
+                    {
+                        projectsListBox.ListBox.SelectedIndex = newIndex;
+                    }
+                    break;
+                case "Panels":
+                    panelsListBox.ListBox.Enabled = false;
+                    panelsListBox.ListBox.BeginUpdate();
+                    panelsListBox.ListBox.Items.Clear();
+                    if (projectsManager.Panels.Length == 0)
+                    {
+                        if (projectsManager.SelectedProject != "")
+                        {
+                            panelsListBox.ListBox.Items.Add("No panels found");
+                        }
+                    }
+                    else
+                    {
+                        panelsListBox.ListBox.Items.AddRange(projectsManager.Panels);
+                        panelsListBox.ListBox.Enabled = true;
+                    }
+                    panelsListBox.ListBox.EndUpdate();
+                    break;
             }
         }
 
-        void ListBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void projectsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (projectsListBox.ListBox.SelectedItem != null)
+            {
+                try
+                {
+                    projectsManager.SelectProject((string)projectsListBox.ListBox.SelectedItem);
+                }
+                catch
+                {
+                    projectsManager.RefreshProjects();
+                }
+            }
+        }
+
+        private void panelsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (panelsListBox.ListBox.SelectedItem != null)
             {
-                SelectedPanel = (string)panelsListBox.ListBox.SelectedItem;
+                try
+                {
+                    projectsManager.SelectPanel((string)panelsListBox.ListBox.SelectedItem);
+                }
+                catch
+                {
+                    projectsManager.RefreshPanels();
+                }
             }
         }
 
@@ -88,151 +119,8 @@ namespace AdapaHMI.Pages.Projects
         {
             if (this.Visible)
             {
-                if (SelectedPanel == "")
-                {
-                    RefreshProjects();
-                }
+                projectsManager.RefreshProjects();
             }
-        }
-
-        private void RefreshProjects()
-        {
-            // Show to user that we are refreshing
-            projectsListBox.ListBox.BeginUpdate();
-            projectsListBox.ListBox.Enabled = false;
-            projectsListBox.ListBox.Items.Clear();
-            projectsListBox.ListBox.Items.Add("Refreshing...");
-            projectsListBox.ListBox.EndUpdate();
-            Application.DoEvents();
-
-            // Get directory info
-            DirectoryInfo projectsDirInfo;
-            DirectoryInfo[] projectDirs;
-            try
-            {
-                projectsDirInfo = new DirectoryInfo(Properties.Settings.Default.ProjectsPath);
-                projectDirs = projectsDirInfo.GetDirectories();
-            }
-            catch
-            {
-                projectsListBox.ListBox.BeginUpdate();
-                projectsListBox.ListBox.Enabled = false;
-                projectsListBox.ListBox.Items.Clear();
-                projectsListBox.ListBox.Items.Add("No projects found");
-                projectsListBox.ListBox.EndUpdate();
-                SelectedProject = "";
-                return;
-            }
-
-            // Update listbox
-            if (projectDirs.Length == 0)
-            {
-                projectsListBox.ListBox.BeginUpdate();
-                projectsListBox.ListBox.Enabled = false;
-                projectsListBox.ListBox.Items.Clear();
-                projectsListBox.ListBox.Items.Add("No projects found");
-                projectsListBox.ListBox.EndUpdate();
-                SelectedProject = "";
-            }
-            else
-            {
-                string[] directories = new string[projectDirs.Length];
-                for (int i = 0; i < directories.Length; i++)
-                {
-                    directories[i] = projectDirs[i].Name;
-                }
-                NaturalOrderComparer comparer = new NaturalOrderComparer();
-                Array.Sort(directories, comparer);
-
-                projectsListBox.ListBox.BeginUpdate();
-                projectsListBox.ListBox.Enabled = true;
-                projectsListBox.ListBox.Items.Clear();
-                for (int i = 0; i < directories.Length; i++)
-                {
-                    projectsListBox.ListBox.Items.Add(directories[i]);
-                }
-                int newIndex = Array.IndexOf(directories, SelectedProject);
-                if (newIndex >= 0)
-                {
-                    projectsListBox.ListBox.SelectedIndex = newIndex;
-                }
-                else
-                {
-                    SelectedProject = "";
-                }
-                projectsListBox.ListBox.EndUpdate();
-            }
-        }
-
-        private void RefreshPanels()
-        {
-            if (SelectedProject == "")
-            {
-                panelsListBox.ListBox.Items.Clear();
-                return;
-            }
-
-            // Show to user that we are refreshing
-            panelsListBox.ListBox.BeginUpdate();
-            panelsListBox.ListBox.Items.Clear();
-            panelsListBox.ListBox.Items.Add("Refreshing...");
-            panelsListBox.ListBox.EndUpdate();
-            Application.DoEvents();
-
-            // Get directory info
-            string panelsPath = Path.Combine(Properties.Settings.Default.ProjectsPath, SelectedProject);
-            DirectoryInfo panelsDirInfo;
-            DirectoryInfo[] panelDirs;
-            try
-            {
-                panelsDirInfo = new DirectoryInfo(panelsPath);
-                panelDirs = panelsDirInfo.GetDirectories();
-            }
-            catch
-            {
-                panelsListBox.ListBox.BeginUpdate();
-                panelsListBox.ListBox.Enabled = false;
-                panelsListBox.ListBox.Items.Clear();
-                panelsListBox.ListBox.Items.Add("No panels found");
-                panelsListBox.ListBox.EndUpdate();
-                SelectedPanel = "";
-                return;
-            }
-
-            // Update listbox
-            if (panelDirs.Length == 0)
-            {
-                panelsListBox.ListBox.BeginUpdate();
-                panelsListBox.ListBox.Enabled = false;
-                panelsListBox.ListBox.Items.Clear();
-                panelsListBox.ListBox.Items.Add("No panels found");
-                panelsListBox.ListBox.EndUpdate();
-                SelectedPanel = "";
-            }
-            else
-            {
-                string[] directories = new string[panelDirs.Length];
-                for (int i = 0; i < directories.Length; i++)
-                {
-                    directories[i] = panelDirs[i].Name;
-                }
-                NaturalOrderComparer comparer = new NaturalOrderComparer();
-                Array.Sort(directories, comparer);
-
-                panelsListBox.ListBox.BeginUpdate();
-                panelsListBox.ListBox.Enabled = true;
-                panelsListBox.ListBox.Items.Clear();
-                for (int i = 0; i < directories.Length; i++)
-                {
-                    panelsListBox.ListBox.Items.Add(directories[i]);
-                }
-                panelsListBox.ListBox.EndUpdate();
-            }
-        }
-
-        private void PanelSelectPage_Load(object sender, EventArgs e)
-        {
-            RefreshProjects();
         }
     }
 }

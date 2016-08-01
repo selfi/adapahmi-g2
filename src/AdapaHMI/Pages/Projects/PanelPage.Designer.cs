@@ -28,9 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.shapeButton = new System.Windows.Forms.Button();
-            this.homeButton = new System.Windows.Forms.Button();
-            this.stopButton = new System.Windows.Forms.Button();
             this.shapingTimeLabel = new System.Windows.Forms.Label();
             this.backButton = new System.Windows.Forms.Button();
             this.minutesInputTextBox = new System.Windows.Forms.TextBox();
@@ -44,61 +41,20 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.button2 = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.button3 = new System.Windows.Forms.Button();
+            this.titleLabel1 = new AdapaHMI.Controls.TitleLabel();
             this.projectionsListBox = new AdapaHMI.Controls.MenuListBox();
             this.panelHeader = new AdapaHMI.Controls.TitleLabel();
             this.contentPanel.SuspendLayout();
             this.SuspendLayout();
             // 
-            // shapeButton
-            // 
-            this.shapeButton.BackColor = System.Drawing.SystemColors.Highlight;
-            this.shapeButton.FlatAppearance.BorderSize = 0;
-            this.shapeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.shapeButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.shapeButton.ForeColor = System.Drawing.Color.White;
-            this.shapeButton.Location = new System.Drawing.Point(12, 287);
-            this.shapeButton.Name = "shapeButton";
-            this.shapeButton.Size = new System.Drawing.Size(554, 70);
-            this.shapeButton.TabIndex = 20;
-            this.shapeButton.Text = "Shape";
-            this.shapeButton.UseVisualStyleBackColor = false;
-            this.shapeButton.Visible = false;
-            // 
-            // homeButton
-            // 
-            this.homeButton.BackColor = System.Drawing.SystemColors.Highlight;
-            this.homeButton.FlatAppearance.BorderSize = 0;
-            this.homeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.homeButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.homeButton.ForeColor = System.Drawing.Color.White;
-            this.homeButton.Location = new System.Drawing.Point(12, 369);
-            this.homeButton.Name = "homeButton";
-            this.homeButton.Size = new System.Drawing.Size(554, 70);
-            this.homeButton.TabIndex = 21;
-            this.homeButton.Text = "Home";
-            this.homeButton.UseVisualStyleBackColor = false;
-            this.homeButton.Visible = false;
-            // 
-            // stopButton
-            // 
-            this.stopButton.BackColor = System.Drawing.Color.Red;
-            this.stopButton.FlatAppearance.BorderSize = 0;
-            this.stopButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.stopButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stopButton.ForeColor = System.Drawing.Color.White;
-            this.stopButton.Location = new System.Drawing.Point(12, 451);
-            this.stopButton.Name = "stopButton";
-            this.stopButton.Size = new System.Drawing.Size(554, 70);
-            this.stopButton.TabIndex = 22;
-            this.stopButton.Text = "Stop";
-            this.stopButton.UseVisualStyleBackColor = false;
-            this.stopButton.Visible = false;
-            // 
             // shapingTimeLabel
             // 
             this.shapingTimeLabel.AutoSize = true;
             this.shapingTimeLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.shapingTimeLabel.Location = new System.Drawing.Point(12, 0);
+            this.shapingTimeLabel.Location = new System.Drawing.Point(18, 305);
             this.shapingTimeLabel.Name = "shapingTimeLabel";
             this.shapingTimeLabel.Size = new System.Drawing.Size(139, 30);
             this.shapingTimeLabel.TabIndex = 23;
@@ -111,17 +67,18 @@
             this.backButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
             this.backButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.backButton.Image = global::AdapaHMI.Properties.Resources.arrow_left_icon;
-            this.backButton.Location = new System.Drawing.Point(0, 0);
+            this.backButton.Location = new System.Drawing.Point(0, 74);
             this.backButton.Name = "backButton";
-            this.backButton.Size = new System.Drawing.Size(85, 85);
+            this.backButton.Size = new System.Drawing.Size(83, 83);
             this.backButton.TabIndex = 18;
             this.backButton.UseVisualStyleBackColor = true;
+            this.backButton.Click += new System.EventHandler(this.backButton_Click);
             // 
             // minutesInputTextBox
             // 
             this.minutesInputTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.minutesInputTextBox.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minutesInputTextBox.Location = new System.Drawing.Point(12, 54);
+            this.minutesInputTextBox.Location = new System.Drawing.Point(18, 355);
             this.minutesInputTextBox.Name = "minutesInputTextBox";
             this.minutesInputTextBox.Size = new System.Drawing.Size(100, 35);
             this.minutesInputTextBox.TabIndex = 31;
@@ -132,7 +89,7 @@
             // 
             this.minutesLabel.AutoSize = true;
             this.minutesLabel.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minutesLabel.Location = new System.Drawing.Point(118, 56);
+            this.minutesLabel.Location = new System.Drawing.Point(124, 357);
             this.minutesLabel.Name = "minutesLabel";
             this.minutesLabel.Size = new System.Drawing.Size(88, 30);
             this.minutesLabel.TabIndex = 32;
@@ -142,7 +99,7 @@
             // 
             this.secondsLabel.AutoSize = true;
             this.secondsLabel.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.secondsLabel.Location = new System.Drawing.Point(318, 56);
+            this.secondsLabel.Location = new System.Drawing.Point(324, 357);
             this.secondsLabel.Name = "secondsLabel";
             this.secondsLabel.Size = new System.Drawing.Size(90, 30);
             this.secondsLabel.TabIndex = 33;
@@ -152,7 +109,7 @@
             // 
             this.secondsInputTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.secondsInputTextBox.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.secondsInputTextBox.Location = new System.Drawing.Point(212, 54);
+            this.secondsInputTextBox.Location = new System.Drawing.Point(218, 355);
             this.secondsInputTextBox.Name = "secondsInputTextBox";
             this.secondsInputTextBox.Size = new System.Drawing.Size(100, 35);
             this.secondsInputTextBox.TabIndex = 34;
@@ -161,30 +118,30 @@
             // 
             // contentPanel
             // 
+            this.contentPanel.Controls.Add(this.button3);
             this.contentPanel.Controls.Add(this.membraneTravelLabel);
             this.contentPanel.Controls.Add(this.maxShapingTimeLabel);
+            this.contentPanel.Controls.Add(this.button1);
             this.contentPanel.Controls.Add(this.minShapingTimeLabel);
             this.contentPanel.Controls.Add(this.label3);
+            this.contentPanel.Controls.Add(this.button2);
             this.contentPanel.Controls.Add(this.label2);
             this.contentPanel.Controls.Add(this.label1);
             this.contentPanel.Controls.Add(this.shapingTimeLabel);
             this.contentPanel.Controls.Add(this.secondsInputTextBox);
-            this.contentPanel.Controls.Add(this.shapeButton);
             this.contentPanel.Controls.Add(this.secondsLabel);
-            this.contentPanel.Controls.Add(this.homeButton);
             this.contentPanel.Controls.Add(this.minutesLabel);
-            this.contentPanel.Controls.Add(this.stopButton);
             this.contentPanel.Controls.Add(this.minutesInputTextBox);
-            this.contentPanel.Location = new System.Drawing.Point(85, 55);
+            this.contentPanel.Location = new System.Drawing.Point(83, 74);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(578, 593);
+            this.contentPanel.Size = new System.Drawing.Size(617, 594);
             this.contentPanel.TabIndex = 35;
             // 
             // membraneTravelLabel
             // 
             this.membraneTravelLabel.AutoSize = true;
             this.membraneTravelLabel.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.membraneTravelLabel.Location = new System.Drawing.Point(200, 197);
+            this.membraneTravelLabel.Location = new System.Drawing.Point(206, 498);
             this.membraneTravelLabel.Name = "membraneTravelLabel";
             this.membraneTravelLabel.Size = new System.Drawing.Size(66, 30);
             this.membraneTravelLabel.TabIndex = 41;
@@ -194,7 +151,7 @@
             // 
             this.maxShapingTimeLabel.AutoSize = true;
             this.maxShapingTimeLabel.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxShapingTimeLabel.Location = new System.Drawing.Point(200, 155);
+            this.maxShapingTimeLabel.Location = new System.Drawing.Point(206, 456);
             this.maxShapingTimeLabel.Name = "maxShapingTimeLabel";
             this.maxShapingTimeLabel.Size = new System.Drawing.Size(210, 30);
             this.maxShapingTimeLabel.TabIndex = 40;
@@ -204,7 +161,7 @@
             // 
             this.minShapingTimeLabel.AutoSize = true;
             this.minShapingTimeLabel.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minShapingTimeLabel.Location = new System.Drawing.Point(200, 113);
+            this.minShapingTimeLabel.Location = new System.Drawing.Point(206, 414);
             this.minShapingTimeLabel.Name = "minShapingTimeLabel";
             this.minShapingTimeLabel.Size = new System.Drawing.Size(210, 30);
             this.minShapingTimeLabel.TabIndex = 39;
@@ -214,7 +171,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 197);
+            this.label3.Location = new System.Drawing.Point(18, 498);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(176, 30);
             this.label3.TabIndex = 38;
@@ -224,7 +181,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(12, 155);
+            this.label2.Location = new System.Drawing.Point(18, 456);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(189, 30);
             this.label2.TabIndex = 37;
@@ -234,42 +191,103 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 113);
+            this.label1.Location = new System.Drawing.Point(18, 414);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(185, 30);
             this.label1.TabIndex = 36;
             this.label1.Text = "Min. shaping time:";
             // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.White;
+            this.button2.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.button2.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.button2.Location = new System.Drawing.Point(70, 120);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(396, 92);
+            this.button2.TabIndex = 51;
+            this.button2.Text = "Shape";
+            this.button2.UseVisualStyleBackColor = false;
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.White;
+            this.button1.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.button1.Location = new System.Drawing.Point(443, 218);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(119, 86);
+            this.button1.TabIndex = 52;
+            this.button1.Text = "Home";
+            this.button1.UseVisualStyleBackColor = false;
+            // 
+            // button3
+            // 
+            this.button3.BackColor = System.Drawing.Color.White;
+            this.button3.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.button3.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.button3.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button3.ForeColor = System.Drawing.Color.Red;
+            this.button3.Location = new System.Drawing.Point(482, 327);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(119, 92);
+            this.button3.TabIndex = 53;
+            this.button3.Text = "Stop";
+            this.button3.UseVisualStyleBackColor = false;
+            // 
+            // titleLabel1
+            // 
+            this.titleLabel1.BackColor = System.Drawing.Color.White;
+            this.titleLabel1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.titleLabel1.Location = new System.Drawing.Point(724, 24);
+            this.titleLabel1.Name = "titleLabel1";
+            this.titleLabel1.Size = new System.Drawing.Size(300, 38);
+            this.titleLabel1.TabIndex = 36;
+            this.titleLabel1.Title = "Projections";
+            // 
             // projectionsListBox
             // 
             this.projectionsListBox.BackColor = System.Drawing.Color.White;
             this.projectionsListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.projectionsListBox.Location = new System.Drawing.Point(704, 0);
+            this.projectionsListBox.Location = new System.Drawing.Point(724, 74);
             this.projectionsListBox.Name = "projectionsListBox";
-            this.projectionsListBox.Size = new System.Drawing.Size(320, 648);
+            this.projectionsListBox.ScrollButtonsAnchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.projectionsListBox.ScrollButtonsVisible = true;
+            this.projectionsListBox.Size = new System.Drawing.Size(300, 594);
             this.projectionsListBox.TabIndex = 19;
             // 
             // panelHeader
             // 
             this.panelHeader.BackColor = System.Drawing.Color.White;
             this.panelHeader.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panelHeader.Location = new System.Drawing.Point(85, 0);
+            this.panelHeader.Location = new System.Drawing.Point(0, 24);
             this.panelHeader.Name = "panelHeader";
-            this.panelHeader.Size = new System.Drawing.Size(578, 43);
+            this.panelHeader.Size = new System.Drawing.Size(724, 38);
             this.panelHeader.TabIndex = 0;
-            this.panelHeader.Title = "panelHeader";
+            this.panelHeader.Title = "Panel X | Kuwait Intl Airport";
             // 
             // PanelPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.titleLabel1);
             this.Controls.Add(this.contentPanel);
             this.Controls.Add(this.projectionsListBox);
             this.Controls.Add(this.backButton);
             this.Controls.Add(this.panelHeader);
             this.Name = "PanelPage";
-            this.Size = new System.Drawing.Size(1024, 648);
+            this.Size = new System.Drawing.Size(1024, 668);
             this.contentPanel.ResumeLayout(false);
             this.contentPanel.PerformLayout();
             this.ResumeLayout(false);
@@ -281,9 +299,6 @@
         private Controls.TitleLabel panelHeader;
         private System.Windows.Forms.Button backButton;
         private Controls.MenuListBox projectionsListBox;
-        private System.Windows.Forms.Button shapeButton;
-        private System.Windows.Forms.Button homeButton;
-        private System.Windows.Forms.Button stopButton;
         private System.Windows.Forms.Label shapingTimeLabel;
         private System.Windows.Forms.TextBox minutesInputTextBox;
         private System.Windows.Forms.Label minutesLabel;
@@ -296,6 +311,9 @@
         private System.Windows.Forms.Label minShapingTimeLabel;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-
+        private Controls.TitleLabel titleLabel1;
+        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button3;
     }
 }

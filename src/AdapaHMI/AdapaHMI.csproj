@@ -76,8 +76,10 @@
     <Compile Include="Controls\MessagePopup.Designer.cs">
       <DependentUpon>MessagePopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Managers\ProjectsManager.cs" />
+    <Compile Include="ProjectsFolder.cs" />
     <Compile Include="MotorPositionsFile.cs" />
-    <Compile Include="MotorPositionsFileManager.cs" />
+    <Compile Include="Managers\MotorPositionsFileManager.cs" />
     <Compile Include="Pages\NavigationPage.cs">
       <SubType>UserControl</SubType>
     </Compile>

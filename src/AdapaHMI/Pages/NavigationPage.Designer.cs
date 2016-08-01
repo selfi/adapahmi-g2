@@ -49,7 +49,7 @@
             this.laserProjectorButton.ForeColor = System.Drawing.Color.Black;
             this.laserProjectorButton.Image = ((System.Drawing.Image)(resources.GetObject("laserProjectorButton.Image")));
             this.laserProjectorButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.laserProjectorButton.Location = new System.Drawing.Point(100, 0);
+            this.laserProjectorButton.Location = new System.Drawing.Point(83, 0);
             this.laserProjectorButton.Margin = new System.Windows.Forms.Padding(0);
             this.laserProjectorButton.Name = "laserProjectorButton";
             this.laserProjectorButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
@@ -75,7 +75,7 @@
             this.projectsButton.Margin = new System.Windows.Forms.Padding(0);
             this.projectsButton.Name = "projectsButton";
             this.projectsButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.projectsButton.Size = new System.Drawing.Size(100, 100);
+            this.projectsButton.Size = new System.Drawing.Size(83, 100);
             this.projectsButton.TabIndex = 9;
             this.projectsButton.TabStop = false;
             this.projectsButton.Text = "Projects";
@@ -93,7 +93,7 @@
             this.systemStatusButton.ForeColor = System.Drawing.Color.Black;
             this.systemStatusButton.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
             this.systemStatusButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.systemStatusButton.Location = new System.Drawing.Point(332, 0);
+            this.systemStatusButton.Location = new System.Drawing.Point(315, 0);
             this.systemStatusButton.Margin = new System.Windows.Forms.Padding(0);
             this.systemStatusButton.Name = "systemStatusButton";
             this.systemStatusButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
@@ -115,7 +115,7 @@
             this.eventLogButton.ForeColor = System.Drawing.Color.Black;
             this.eventLogButton.Image = ((System.Drawing.Image)(resources.GetObject("eventLogButton.Image")));
             this.eventLogButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.eventLogButton.Location = new System.Drawing.Point(232, 0);
+            this.eventLogButton.Location = new System.Drawing.Point(215, 0);
             this.eventLogButton.Margin = new System.Windows.Forms.Padding(0);
             this.eventLogButton.Name = "eventLogButton";
             this.eventLogButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
@@ -171,7 +171,7 @@
             this.selectedPageIndicatorLabel.BackColor = System.Drawing.SystemColors.Highlight;
             this.selectedPageIndicatorLabel.Location = new System.Drawing.Point(0, 92);
             this.selectedPageIndicatorLabel.Name = "selectedPageIndicatorLabel";
-            this.selectedPageIndicatorLabel.Size = new System.Drawing.Size(100, 8);
+            this.selectedPageIndicatorLabel.Size = new System.Drawing.Size(83, 8);
             this.selectedPageIndicatorLabel.TabIndex = 17;
             // 
             // NavigationPage

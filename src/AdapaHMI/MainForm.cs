@@ -3,15 +3,16 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Threading.Tasks;
 using System.IO;
+using System.Diagnostics;
+using System.Threading;
+using System.Linq;
 
 using Adapa.Mould;
 using Adapa.Mould.Serial;
 
 using AdapaHMI.Pages;
 using AdapaHMI.Controls;
-using System.Diagnostics;
-using System.Threading;
-using System.Linq;
+using AdapaHMI.Managers;
 
 namespace AdapaHMI
 {
@@ -21,6 +22,7 @@ namespace AdapaHMI
         private NavigationPage navigationPage;
 
         private MotorPositionsFileManager motorPositionsFileManager;
+        private ProjectsManager projectsManager;
 
         private BusPort controlBusPort;
         private BusPort motorBusPort;
@@ -48,15 +50,15 @@ namespace AdapaHMI
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
-            //if (await InitializeAsync())
-            //{
-                navigationPage = new NavigationPage();
+            if (await InitializeAsync())
+            {
+                navigationPage = new NavigationPage(projectsManager);
                 this.Controls.Add(navigationPage);
-            //}
-            //else
-            //{
-            //    Application.Exit();
-            //}
+            }
+            else
+            {
+                Application.Exit();
+            }
         }
 
         private async Task<bool> InitializeAsync()
@@ -70,6 +72,29 @@ namespace AdapaHMI
 
             try
             {
+                #region Open projects folder and create ProjectsManager
+
+                initializationPage.SetProgressText("Opening projects folder...");
+                Application.DoEvents();
+
+                ProjectsFolder projectsFolder;
+                try
+                {
+                    projectsFolder = new ProjectsFolder(Properties.Settings.Default.ProjectsPath);
+                }
+                catch (DirectoryNotFoundException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Projects directory does not exist.");
+                    TouchMessageBox.Show("Error", "Could not find Projects directory. Application will exit.");
+                    return false;
+                }
+                projectsManager = new ProjectsManager(projectsFolder);
+
+                #endregion
+
+                // TEMP
+                return true;
+
                 #region Open Bus ports and create buses
 
                 // Open BusPorts and create Bus objects
