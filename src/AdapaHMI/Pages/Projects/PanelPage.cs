@@ -18,6 +18,7 @@ using System.Net;
 using Adapa;
 
 using AdapaHMI.Controls;
+using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -41,12 +42,22 @@ namespace AdapaHMI.Pages.Projects
             }
         }*/
 
-        public PanelPage()
+        ProjectsManager projectsManager;
+
+        public PanelPage(ProjectsManager projectsManager)
         {
             InitializeComponent();
+
+            this.projectsManager = projectsManager;
+
             /*this.panelSelectPage = panelSelectPage;
 
             this.mainForm = mainForm;*/
+        }
+
+        private void backButton_Click(object sender, EventArgs e)
+        {
+            projectsManager.ClearSelectedPanel();
         }
 
         /*private void backButton_Click(object sender, EventArgs e)

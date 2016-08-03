@@ -47,6 +47,7 @@
             this.Controls.Add(this.contentPanel);
             this.Name = "ProjectsPage";
             this.Size = new System.Drawing.Size(1024, 668);
+            this.Load += new System.EventHandler(this.ProjectsPage_Load);
             this.ResumeLayout(false);
 
         }

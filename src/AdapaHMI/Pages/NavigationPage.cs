@@ -2,6 +2,8 @@
 using System.Drawing;
 using System.Windows.Forms;
 
+using AdapaHMI.Managers;
+
 namespace AdapaHMI.Pages
 {
     // TODO: Update eventLogButton image on event and systemStatusButton image when mould state changes.
@@ -14,9 +16,15 @@ namespace AdapaHMI.Pages
 
         private PowerPage powerPage;
 
-        public NavigationPage()
+        private ProjectsManager projectsManager;
+        private TemperatureStateManager temperatureStateManager;
+
+        public NavigationPage(ProjectsManager projectsManager, TemperatureStateManager temperatureStateManager)
         {
             InitializeComponent();
+
+            this.projectsManager = projectsManager;
+            this.temperatureStateManager = temperatureStateManager;
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -70,7 +78,7 @@ namespace AdapaHMI.Pages
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new ProjectsPage();
+            projectsPage = new ProjectsPage(projectsManager);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);
@@ -88,7 +96,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage();
+            systemStatusPage = new SystemStatusPage(temperatureStateManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);
