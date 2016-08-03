@@ -23,15 +23,17 @@ namespace AdapaHMI
 
         private MotorPositionsFileManager motorPositionsFileManager;
         private ProjectsManager projectsManager;
+        private TemperatureStateManager temperatureStateManager = null;
 
         private BusPort controlBusPort;
         private BusPort motorBusPort;
-
         private Bus controlBus;
         private Bus motorBus;
-
         private MovementController movementController;
         private Motor[] motors;
+
+        private TemperatureSensorModulePort temperatureSensorModulePort = null;
+        private TemperatureSensorModule temperatureSensorModule = null;
 
         private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
 
@@ -52,7 +54,7 @@ namespace AdapaHMI
         {
             if (await InitializeAsync())
             {
-                navigationPage = new NavigationPage(projectsManager);
+                navigationPage = new NavigationPage(projectsManager, temperatureStateManager);
                 this.Controls.Add(navigationPage);
             }
             else
@@ -72,10 +74,10 @@ namespace AdapaHMI
 
             try
             {
-                #region Open projects folder and create ProjectsManager
-
                 initializationPage.SetProgressText("Opening projects folder...");
                 Application.DoEvents();
+
+                #region Open projects folder and create ProjectsManager
 
                 ProjectsFolder projectsFolder;
                 try
@@ -95,11 +97,84 @@ namespace AdapaHMI
                 // TEMP
                 return true;
 
-                #region Open Bus ports and create buses
+                if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
+                {
+                    initializationPage.SetProgressText("Initializing temperature sensor module...");
+                    Application.DoEvents();
+                }
 
-                // Open BusPorts and create Bus objects
+                #region Initialize TemperatureSensorModule
+
+                TemperatureSensorModuleConfiguration temperatureSensorModuleConfiguration = null;
+                if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
+                {
+                    try
+                    {
+                        // Load configuration
+                        temperatureSensorModuleConfiguration = TemperatureSensorModuleConfiguration.Load(Properties.Settings.Default.TemperatureSensorModuleConfigurationFilePath);
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration file is not valid.");
+                        TouchMessageBox.Show("Error", "Temperature sensor module configuration file is not valid. Application will exit.");
+                        return false;
+                    }
+                    catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration not found in path " + Properties.Settings.Default.TemperatureSensorModuleConfigurationFilePath + ".");
+                        TouchMessageBox.Show("Error", "Could not find temperature sensor module configuration file. Application will exit.");
+                        return false;
+                    }
+
+                    if (temperatureSensorModuleConfiguration.PortName.Length < 4 ||
+                        temperatureSensorModuleConfiguration.Address < 0 ||
+                        temperatureSensorModuleConfiguration.UpdatePeriod <= 0 ||
+                        temperatureSensorModuleConfiguration.TemperatureSensors.Length == 0 ||
+                        temperatureSensorModuleConfiguration.TemperatureSensors.Length != temperatureSensorModuleConfiguration.TemperatureSensorNames.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureSensors.Length != temperatureSensorModuleConfiguration.TemperatureWarningLevels.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureSensors.Length != temperatureSensorModuleConfiguration.TemperatureErrorLevels.Length)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration file is not valid.");
+                        TouchMessageBox.Show("Error", "Temperature sensor module configuration file is not valid. Application will exit.");
+                        return false;
+                    }
+
+                    temperatureSensorModulePort = new TemperatureSensorModulePort(temperatureSensorModuleConfiguration.PortName,
+                        temperatureSensorModuleConfiguration.Address);
+
+                    try
+                    {
+                        temperatureSensorModulePort.Open();
+                    }
+                    catch (IOException)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening temperature sensor module port with port name " + temperatureSensorModuleConfiguration.PortName + " and address " + temperatureSensorModuleConfiguration.Address + ".");
+                        TouchMessageBox.Show("Error", "Failed to connect to temperature sensor module. Application will exit.");
+                        return false;
+                    }
+
+                    temperatureSensorModule = new TemperatureSensorModule(temperatureSensorModulePort,
+                        temperatureSensorModuleConfiguration.TemperatureSensors,
+                        false,
+                        temperatureSensorModuleConfiguration.UpdatePeriod);
+                    try
+                    {
+                        await temperatureSensorModule.Initialize();
+                    }
+                    catch (IOException)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Initialization of temperature module failed.");
+                        TouchMessageBox.Show("Error", "Failed to initialize temperature sensor module. Application will exit.");
+                        return false;
+                    }
+                }
+
+                #endregion
+                
                 initializationPage.SetProgressText("Opening bus ports...");
                 Application.DoEvents();
+
+                #region Open Bus ports and create buses
 
                 controlBusPort = new BusPort(Properties.Settings.Default.ControlBusComPort, Properties.Settings.Default.ControlBusBaudRate);
                 controlBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.ControlBusReceiveInterCharacterTimeoutConstant);
@@ -155,12 +230,11 @@ namespace AdapaHMI
                 Device.CommunicationAttempts = Properties.Settings.Default.DeviceCommunicationAttempts;
 
                 #endregion
-
-                #region Movement Controller configuration
-
-                // Initialize Movement Controller
+                
                 initializationPage.SetProgressText("Initializing Movement Controller...");
                 Application.DoEvents();
+
+                #region Movement Controller configuration
 
                 MovementController.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MovementControllerProcessingDelay);
                 MovementController.OnBackgroundUpdateTaskExceptionThrown += MovementController_OnBackgroundUpdateTaskExceptionThrown; // TODO
@@ -258,12 +332,11 @@ namespace AdapaHMI
                 }
 
                 #endregion
-
-                #region Motor configuration
-
-                // Initialize Motors
+                
                 initializationPage.SetProgressText("Initializing Motors...");
                 Application.DoEvents();
+
+                #region Motor configuration
 
                 Motor.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorProcessingDelay);
                 Motor.MinimumEncoderPositionChange = Properties.Settings.Default.MotorMinimumEncoderPositionChange;
@@ -323,11 +396,10 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Enable motor drive power
-
-                // Power up motors
                 initializationPage.SetProgressText("Powering Motors...");
                 Application.DoEvents();
+
+                #region Enable motor drive power
 
                 try
                 {
@@ -441,12 +513,10 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Load stored motor positions
-
-                // Load motor positions
                 initializationPage.SetProgressText("Loading motor positions...");
                 Application.DoEvents();
 
+                #region Load stored motor positions
 
                 bool storedMotorPositionsLoaded;
                 try
@@ -474,11 +544,10 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Check movement controller positions
-
-                // Checking motor positions
                 initializationPage.SetProgressText("Checking motor positions...");
                 Application.DoEvents();
+
+                #region Check movement controller positions
 
                 int[] movementControllerMotorPositions;
                 try
@@ -566,11 +635,10 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Synchronize positions
-
-                // Synchronize motor positions
                 initializationPage.SetProgressText("Synchronizing motor positions...");
                 Application.DoEvents();
+
+                #region Synchronize positions
 
                 if (movementControllerMotorPositions.Any(position => position != 0))
                 {
@@ -717,11 +785,10 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Save motor positions
-
-                // Save motor positions
                 initializationPage.SetProgressText("Saving motor positions...");
                 Application.DoEvents();
+
+                #region Save motor positions
 
                 // Save new positions
                 motorPositionsFileManager.TargetPositions.Clear();
@@ -738,7 +805,10 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Update properties
+                initializationPage.SetProgressText("Updating state...");
+                Application.DoEvents();
+
+                #region Update properties for movement controller, motors, and temperature sensor module
 
                 try
                 {
@@ -766,12 +836,33 @@ namespace AdapaHMI
                     return false;
                 }
 
+                try
+                {
+                    temperatureSensorModule?.UpdateTemperatures();
+                }
+                catch (IOException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to temperature sensor module failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to temperature sensor module failed. Application will exit.");
+                    return false;
+                }
+
+                #endregion
+
+                #region Create temperature state manager
+
+                if (temperatureSensorModule != null)
+                {
+                    temperatureStateManager = new TemperatureStateManager(temperatureSensorModule, temperatureSensorModuleConfiguration);
+                }
+
                 #endregion
 
                 #region Start background update
 
                 MovementController.StartBackgroundUpdate();
                 Motor.StartBackgroundUpdate();
+                temperatureSensorModule?.EnableBackgroundUpdate();
 
                 #endregion
             }

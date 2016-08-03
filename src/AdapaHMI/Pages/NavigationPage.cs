@@ -17,12 +17,14 @@ namespace AdapaHMI.Pages
         private PowerPage powerPage;
 
         private ProjectsManager projectsManager;
+        private TemperatureStateManager temperatureStateManager;
 
-        public NavigationPage(ProjectsManager projectsManager)
+        public NavigationPage(ProjectsManager projectsManager, TemperatureStateManager temperatureStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+            this.temperatureStateManager = temperatureStateManager;
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -94,7 +96,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage();
+            systemStatusPage = new SystemStatusPage(temperatureStateManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);

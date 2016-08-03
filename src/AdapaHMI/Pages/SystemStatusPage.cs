@@ -14,6 +14,7 @@ using System.Diagnostics;
 
 using Adapa;
 using Adapa.Mould;
+using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages
 {
@@ -31,14 +32,17 @@ namespace AdapaHMI.Pages
 
         List<UserControl> systemStatusPages = new List<UserControl>();
 
-        public SystemStatusPage()
+        public SystemStatusPage(TemperatureStateManager temperatureStateManager)
         {
             InitializeComponent();
 
-            systemStatusPages.Add(new SystemStatus.GeneralPage());
+            systemStatusPages.Add(new SystemStatus.GeneralPage(temperatureStateManager));
             systemStatusPages.Add(new SystemStatus.PowerPage());
             systemStatusPages.Add(new SystemStatus.MotorsPage());
-            systemStatusPages.Add(new SystemStatus.TemperaturePage());
+            if (temperatureStateManager != null)
+            {
+                systemStatusPages.Add(new SystemStatus.TemperaturePage(temperatureStateManager));
+            }
             for (int i = 0; i < systemStatusPages.Count; i++)
             {
                 systemStatusPages[i].Dock = DockStyle.Fill;
@@ -50,7 +54,10 @@ namespace AdapaHMI.Pages
             categoryListBox.ListBox.Items.Add("General");
             categoryListBox.ListBox.Items.Add("Power");
             categoryListBox.ListBox.Items.Add("Motors");
-            categoryListBox.ListBox.Items.Add("Temperature");
+            if (temperatureStateManager != null)
+            {
+                categoryListBox.ListBox.Items.Add("Temperature");
+            }
 
             categoryListBox.ListBox.SelectedIndex = 0;
 
@@ -91,6 +98,40 @@ namespace AdapaHMI.Pages
                 {
                     systemStatusPages[i].Visible = false;
                 }
+            }
+        }
+
+        public static Color GetStateColor(SystemState state)
+        {
+            switch (state)
+            {
+                case SystemState.OK:
+                    return Color.FromArgb(122, 201, 67);
+                case SystemState.Warning:
+                    return Color.Gold;
+                case SystemState.Error:
+                    return Color.Red;
+                case SystemState.Unknown:
+                    return Color.Black;
+                default:
+                    return Color.Black;
+            }
+        }
+
+        public static Image GetStateImage(SystemState state)
+        {
+            switch (state)
+            {
+                case SystemState.OK:
+                    return Properties.Resources.green_check_mark_icon;
+                case SystemState.Warning:
+                    return Properties.Resources.yellow_exclamation_mark_icon;
+                case SystemState.Error:
+                    return Properties.Resources.red_cross_icon;
+                case SystemState.Unknown:
+                    return Properties.Resources.question_mark_icon;
+                default:
+                    return Properties.Resources.question_mark_icon;
             }
         }
 

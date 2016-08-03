@@ -50,14 +50,6 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Advantech.Adam, Version=8.2.8.0, Culture=neutral, PublicKeyToken=c24039c75946be9c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>.\Advantech.Adam.dll</HintPath>
-    </Reference>
-    <Reference Include="Advantech.Common, Version=8.2.8.0, Culture=neutral, PublicKeyToken=c24039c75946be9c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>.\Advantech.Common.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -76,7 +68,14 @@
     <Compile Include="Controls\MessagePopup.Designer.cs">
       <DependentUpon>MessagePopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\TemperatureDisplayItem.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TemperatureDisplayItem.Designer.cs">
+      <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Managers\ProjectsManager.cs" />
+    <Compile Include="Managers\TemperatureStateManager.cs" />
     <Compile Include="ProjectsFolder.cs" />
     <Compile Include="MotorPositionsFile.cs" />
     <Compile Include="Managers\MotorPositionsFileManager.cs" />
@@ -184,7 +183,8 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="TemperatureSensorDevice.cs" />
+    <Compile Include="ISystemState.cs" />
+    <Compile Include="TemperatureSensorModuleConfiguration.cs" />
     <Compile Include="TextBoxLogTraceListener.cs" />
     <Compile Include="Controls\TitleLabel.cs">
       <SubType>UserControl</SubType>
@@ -195,10 +195,12 @@
     <Compile Include="Controls\TouchListBox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="ThermocoupleModule.cs" />
     <Compile Include="Windows.cs" />
     <EmbeddedResource Include="Controls\MessagePopup.resx">
       <DependentUpon>MessagePopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\TemperatureDisplayItem.resx">
+      <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\NavigationPage.resx">
       <DependentUpon>NavigationPage.cs</DependentUpon>
@@ -445,6 +447,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="MovementControllerConfiguration.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TemperatureSensorModuleConfiguration.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

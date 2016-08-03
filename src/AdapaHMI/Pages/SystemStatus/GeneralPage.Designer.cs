@@ -37,26 +37,26 @@
             this.label7 = new System.Windows.Forms.Label();
             this.pictureBox8 = new System.Windows.Forms.PictureBox();
             this.label8 = new System.Windows.Forms.Label();
-            this.pictureBox10 = new System.Windows.Forms.PictureBox();
+            this.temperatureStatePictureBox = new System.Windows.Forms.PictureBox();
             this.label9 = new System.Windows.Forms.Label();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.pictureBox9 = new System.Windows.Forms.PictureBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.panel4 = new System.Windows.Forms.Panel();
             this.button4 = new System.Windows.Forms.Button();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.temperaturePanel = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.temperatureStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
-            this.panel4.SuspendLayout();
+            this.temperaturePanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // title
@@ -147,14 +147,14 @@
             this.label8.TabIndex = 33;
             this.label8.Text = "Movement Controller";
             // 
-            // pictureBox10
+            // temperatureStatePictureBox
             // 
-            this.pictureBox10.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.pictureBox10.Location = new System.Drawing.Point(644, 9);
-            this.pictureBox10.Name = "pictureBox10";
-            this.pictureBox10.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox10.TabIndex = 36;
-            this.pictureBox10.TabStop = false;
+            this.temperatureStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.temperatureStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.temperatureStatePictureBox.Name = "temperatureStatePictureBox";
+            this.temperatureStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.temperatureStatePictureBox.TabIndex = 36;
+            this.temperatureStatePictureBox.TabStop = false;
             // 
             // label9
             // 
@@ -214,26 +214,6 @@
             this.panel2.Size = new System.Drawing.Size(700, 50);
             this.panel2.TabIndex = 41;
             // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel3.Controls.Add(this.label7);
-            this.panel3.Controls.Add(this.pictureBox8);
-            this.panel3.Location = new System.Drawing.Point(0, 200);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(700, 50);
-            this.panel3.TabIndex = 42;
-            // 
-            // panel4
-            // 
-            this.panel4.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel4.Controls.Add(this.label9);
-            this.panel4.Controls.Add(this.pictureBox10);
-            this.panel4.Location = new System.Drawing.Point(0, 300);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(700, 50);
-            this.panel4.TabIndex = 43;
-            // 
             // button4
             // 
             this.button4.BackColor = System.Drawing.Color.White;
@@ -250,12 +230,32 @@
             this.button4.Text = "Calibrate";
             this.button4.UseVisualStyleBackColor = false;
             // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panel3.Controls.Add(this.label7);
+            this.panel3.Controls.Add(this.pictureBox8);
+            this.panel3.Location = new System.Drawing.Point(0, 200);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(700, 50);
+            this.panel3.TabIndex = 42;
+            // 
+            // temperaturePanel
+            // 
+            this.temperaturePanel.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.temperaturePanel.Controls.Add(this.label9);
+            this.temperaturePanel.Controls.Add(this.temperatureStatePictureBox);
+            this.temperaturePanel.Location = new System.Drawing.Point(0, 300);
+            this.temperaturePanel.Name = "temperaturePanel";
+            this.temperaturePanel.Size = new System.Drawing.Size(700, 50);
+            this.temperaturePanel.TabIndex = 43;
+            // 
             // GeneralPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.panel4);
+            this.Controls.Add(this.temperaturePanel);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.label4);
@@ -267,9 +267,10 @@
             this.Controls.Add(this.label6);
             this.Name = "GeneralPage";
             this.Size = new System.Drawing.Size(700, 668);
+            this.Load += new System.EventHandler(this.GeneralPage_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.temperatureStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
@@ -279,8 +280,8 @@
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
+            this.temperaturePanel.ResumeLayout(false);
+            this.temperaturePanel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -296,7 +297,7 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.PictureBox pictureBox8;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.PictureBox pictureBox10;
+        private System.Windows.Forms.PictureBox temperatureStatePictureBox;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.PictureBox pictureBox9;
@@ -304,7 +305,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel temperaturePanel;
         private System.Windows.Forms.Button button4;
     }
 }

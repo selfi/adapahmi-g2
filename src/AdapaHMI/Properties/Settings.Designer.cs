@@ -301,5 +301,23 @@ namespace AdapaHMI.Properties {
                 return ((int)(this["MotorPositionsMaxDeviation"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("TemperatureSensorModuleConfiguration.xml")]
+        public string TemperatureSensorModuleConfigurationFilePath {
+            get {
+                return ((string)(this["TemperatureSensorModuleConfigurationFilePath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool TemperatureSensorModuleAvailable {
+            get {
+                return ((bool)(this["TemperatureSensorModuleAvailable"]));
+            }
+        }
     }
 }
