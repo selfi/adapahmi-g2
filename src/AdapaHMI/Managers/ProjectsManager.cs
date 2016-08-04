@@ -143,6 +143,7 @@ namespace AdapaHMI.Managers
                     throw new InvalidOperationException();
                 }
                 SelectedPanel = panelName;
+                // TODO: Get panel info
             }
         }
 

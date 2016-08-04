@@ -47,6 +47,10 @@
             this.button4 = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.temperaturePanel = new System.Windows.Forms.Panel();
+            this.laserProjectorPanel = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.laserProjectorStatePictureBox = new System.Windows.Forms.PictureBox();
+            this.laserProjectorCheckButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.temperatureStatePictureBox)).BeginInit();
@@ -57,6 +61,8 @@
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.temperaturePanel.SuspendLayout();
+            this.laserProjectorPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // title
@@ -242,19 +248,67 @@
             // 
             // temperaturePanel
             // 
-            this.temperaturePanel.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.temperaturePanel.BackColor = System.Drawing.Color.White;
             this.temperaturePanel.Controls.Add(this.label9);
             this.temperaturePanel.Controls.Add(this.temperatureStatePictureBox);
-            this.temperaturePanel.Location = new System.Drawing.Point(0, 300);
+            this.temperaturePanel.Location = new System.Drawing.Point(0, 350);
             this.temperaturePanel.Name = "temperaturePanel";
             this.temperaturePanel.Size = new System.Drawing.Size(700, 50);
             this.temperaturePanel.TabIndex = 43;
+            // 
+            // laserProjectorPanel
+            // 
+            this.laserProjectorPanel.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.laserProjectorPanel.Controls.Add(this.laserProjectorCheckButton);
+            this.laserProjectorPanel.Controls.Add(this.label1);
+            this.laserProjectorPanel.Controls.Add(this.laserProjectorStatePictureBox);
+            this.laserProjectorPanel.Location = new System.Drawing.Point(0, 300);
+            this.laserProjectorPanel.Name = "laserProjectorPanel";
+            this.laserProjectorPanel.Size = new System.Drawing.Size(700, 50);
+            this.laserProjectorPanel.TabIndex = 44;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(12, 12);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(138, 25);
+            this.label1.TabIndex = 35;
+            this.label1.Text = "Laser Projector";
+            // 
+            // laserProjectorStatePictureBox
+            // 
+            this.laserProjectorStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.laserProjectorStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.laserProjectorStatePictureBox.Name = "laserProjectorStatePictureBox";
+            this.laserProjectorStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.laserProjectorStatePictureBox.TabIndex = 36;
+            this.laserProjectorStatePictureBox.TabStop = false;
+            // 
+            // laserProjectorCheckButton
+            // 
+            this.laserProjectorCheckButton.BackColor = System.Drawing.Color.White;
+            this.laserProjectorCheckButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorCheckButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.laserProjectorCheckButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.laserProjectorCheckButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.laserProjectorCheckButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laserProjectorCheckButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorCheckButton.Location = new System.Drawing.Point(532, 5);
+            this.laserProjectorCheckButton.Name = "laserProjectorCheckButton";
+            this.laserProjectorCheckButton.Size = new System.Drawing.Size(100, 40);
+            this.laserProjectorCheckButton.TabIndex = 50;
+            this.laserProjectorCheckButton.Text = "Check";
+            this.laserProjectorCheckButton.UseVisualStyleBackColor = false;
+            this.laserProjectorCheckButton.Click += new System.EventHandler(this.laserProjectorCheckButton_Click);
             // 
             // GeneralPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.laserProjectorPanel);
             this.Controls.Add(this.temperaturePanel);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
@@ -282,6 +336,9 @@
             this.panel3.PerformLayout();
             this.temperaturePanel.ResumeLayout(false);
             this.temperaturePanel.PerformLayout();
+            this.laserProjectorPanel.ResumeLayout(false);
+            this.laserProjectorPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -307,5 +364,9 @@
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel temperaturePanel;
         private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Panel laserProjectorPanel;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.PictureBox laserProjectorStatePictureBox;
+        private System.Windows.Forms.Button laserProjectorCheckButton;
     }
 }

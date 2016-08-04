@@ -24,35 +24,95 @@ namespace AdapaHMI.Pages.Projects
 {
     public partial class PanelPage : UserControl
     {
-        /*private PanelSelectPage panelSelectPage;
-
-        MainForm mainForm;
-        //private OnScreenKeyboard osk;
-
-        private string selectedProjection = "";
-        private string SelectedProjection
-        {
-            get
-            {
-                return selectedProjection;
-            }
-            set
-            {
-                selectedProjection = value;
-            }
-        }*/
-
         ProjectsManager projectsManager;
+        LaserProjectorStateManager laserProjectorStateManager;
 
-        public PanelPage(ProjectsManager projectsManager)
+        public PanelPage(ProjectsManager projectsManager, LaserProjectorStateManager laserProjectorStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+            this.laserProjectorStateManager = laserProjectorStateManager;
 
-            /*this.panelSelectPage = panelSelectPage;
+            if (laserProjectorStateManager == null)
+            {
+                projectionsListBox.Visible = false;
+                projectionsTitleLabel.Title = "";
+                contentPanel.Width = this.Width - backButton.Width;
+                actionButton.Width = contentPanel.Width;
+                shapingTimePanel.Width = contentPanel.Width;
+                minShapingTimePanel.Width = contentPanel.Width;
+                maxShapingTimePanel.Width = contentPanel.Width;
+                mouldTravelPanel.Width = contentPanel.Width;
+            }
+            else
+            {
+                UpdateProjectionsListBoxState();
+            }
+        }
 
-            this.mainForm = mainForm;*/
+        private void PanelPage_Load(object sender, EventArgs e)
+        {
+            if (laserProjectorStateManager != null)
+            {
+                laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
+            }
+            projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
+        }
+
+        private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (projectionsListBox.ListBox.SelectedItem != null) // TODO: Make sure there is a SelectedProjection?
+            {
+                string projectionFilePath = ""; // TODO: Get filepath from some manager (projectsManager?)
+
+                MessagePopup popup = new MessagePopup("Starting projection...");
+                popup.Show();
+                try
+                {
+                    await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                }
+                catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Failed to access projection file from storage.");
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    // TODO: Log
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
+            }
+        }
+
+        private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => LaserProjectorStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+            if (e.PropertyName == "PowerState")
+            {
+                UpdateProjectionsListBoxState();
+            }
+        }
+        private void UpdateProjectionsListBoxState()
+        {
+            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK);
         }
 
         private void backButton_Click(object sender, EventArgs e)
@@ -60,11 +120,7 @@ namespace AdapaHMI.Pages.Projects
             projectsManager.ClearSelectedPanel();
         }
 
-        /*private void backButton_Click(object sender, EventArgs e)
-        {
-            panelSelectPage.SelectedPanel = "";
-        }
-
+        /*
         private void LoadProjections()
         {
             // Show to user that we are loading projections
@@ -120,31 +176,6 @@ namespace AdapaHMI.Pages.Projects
                     projectionsListBox.ListBox.Items.Add(files[i]);
                 }
                 projectionsListBox.ListBox.EndUpdate();
-            }
-        }
-
-        void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (projectionsListBox.ListBox.SelectedItem != null && (string)projectionsListBox.ListBox.SelectedItem != SelectedProjection)
-            {
-                SelectedProjection = (string)projectionsListBox.ListBox.SelectedItem;
-
-                try
-                {
-                    string lasFilePath = Path.Combine(Properties.Settings.Default.ProjectsPath, panelSelectPage.SelectedProject);
-                    lasFilePath = Path.Combine(lasFilePath, panelSelectPage.SelectedPanel);
-                    lasFilePath = Path.Combine(lasFilePath, SelectedProjection);
-
-                    using (WebClient client = new WebClient())
-                    {
-                        client.Credentials = new NetworkCredential("plot", "");
-                        client.UploadFile("ftp://" + Properties.Settings.Default.LaserProjectorIP + "/" + SelectedProjection, "STOR", lasFilePath);
-                    }
-                }
-                catch
-                {
-                    TouchMessageBox.Show("An error occured while starting the projection. Please check the connection to the laser projector.");
-                }
             }
         }
 

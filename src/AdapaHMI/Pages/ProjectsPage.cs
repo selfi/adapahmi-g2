@@ -19,12 +19,14 @@ namespace AdapaHMI.Pages
         Projects.PanelPage panelPage;
 
         ProjectsManager projectsManager;
+        LaserProjectorStateManager laserProjectorStateManager;
 
-        public ProjectsPage(ProjectsManager projectsManager)
+        public ProjectsPage(ProjectsManager projectsManager, LaserProjectorStateManager laserProjectorStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+            this.laserProjectorStateManager = laserProjectorStateManager;
         }
 
         private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -59,7 +61,7 @@ namespace AdapaHMI.Pages
             panelSelectPage.Visible = true;
             contentPanel.Controls.Add(panelSelectPage);
 
-            panelPage = new Projects.PanelPage(projectsManager);
+            panelPage = new Projects.PanelPage(projectsManager, laserProjectorStateManager);
             panelPage.Dock = DockStyle.Fill;
             panelPage.Visible = false;
             contentPanel.Controls.Add(panelPage);

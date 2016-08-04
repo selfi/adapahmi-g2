@@ -14,98 +14,167 @@ using System.Net;
 using System.Threading;
 
 using AdapaHMI.Controls;
+using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages
 {
     public partial class LaserProjectorPage : UserControl
     {
-        public LaserProjectorPage()
+        private LaserProjectorStateManager laserProjectorStateManager;
+
+        public LaserProjectorPage(LaserProjectorStateManager laserProejctorStateManager)
         {
             InitializeComponent();
+
+            this.laserProjectorStateManager = laserProejctorStateManager;
         }
 
-        /*private void projectorOnButton_Click(object sender, EventArgs e)
+        private void LaserProjectorPage_Load(object sender, EventArgs e)
         {
-            try
-            {
-                using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
-                {
-                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.LaserProjectorIP), 23);
-                    socket.Connect(iep);
-                    ASCIIEncoding enc = new ASCIIEncoding();
-                    byte[] content = enc.GetBytes("ZN;");
-                    socket.LingerState = new LingerOption(true, 1);
-                    socket.Send(content);
-                }
-            }
-            catch
-            {
-                TouchMessageBox.Show("An error occured while turning on projection. Please check the connection to the laser projector.");
-            }
+            laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
         }
 
-        private void projectorOffButton_Click(object sender, EventArgs e)
+        private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            try
+            if (InvokeRequired)
             {
-                using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
-                {
-                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.LaserProjectorIP), 23);
-                    socket.Connect(iep);
-                    ASCIIEncoding enc = new ASCIIEncoding();
-                    byte[] content = enc.GetBytes("ZF;");
-                    socket.LingerState = new LingerOption(true, 1);
-                    socket.Send(content);
-                }
+                BeginInvoke((Action)(() => LaserProjectorStateManager_PropertyChanged(sender, e)));
+                return;
             }
-            catch
+            if (e.PropertyName == "PowerState")
             {
-                TouchMessageBox.Show("An error occured while turning off projection. Please check the connection to the laser projector.");
+                UpdateButtonStates();
             }
         }
 
-        private void openLPMButton_Click(object sender, EventArgs e)
+        private void UpdateButtonStates()
         {
-            Process lpmProcess;
-            string lpmFileName = Path.GetFileNameWithoutExtension(Properties.Settings.Default.LaserLPMPath);
-            if (Windows.FindProcess(lpmFileName, out lpmProcess))
+            if (laserProjectorStateManager.PowerState != SystemState.OK)
             {
-                try
-                {
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.Restore);
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
-                }
-                catch { }
+                DisableButton(laserProjectorOnButton);
+                DisableButton(laserProjectorOffButton);
+                DisableButton(laserProjectorCalibrateButton);
             }
             else
             {
-                lpmProcess = Process.Start(Properties.Settings.Default.LaserLPMPath);
-                try
-                {
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
-                }
-                catch { }
+                EnableButton(laserProjectorOnButton);
+                EnableButton(laserProjectorOffButton);
+                EnableButton(laserProjectorCalibrateButton);
             }
         }
 
-        private void calibrateButton_Click(object sender, EventArgs e)
+        private void DisableButton(Button button)
+        {
+            button.FlatAppearance.BorderColor = Color.Silver;
+            button.Enabled = false;
+        }
+
+        private void EnableButton(Button button)
+        {
+            button.FlatAppearance.BorderColor = SystemColors.Highlight;
+            button.Enabled = true;
+        }
+
+        private void laserProjectorOnButton_Click(object sender, EventArgs e)
+        {
+            MessagePopup popup = new MessagePopup("Turning on projection...");
+            popup.Show();
+            try
+            {
+                laserProjectorStateManager.EnableProjection();
+                popup.Close();
+            }
+            catch (TimeoutException)
+            {
+                popup.Close();
+                TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything
+                popup.Close();
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                popup.Close();
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+        }
+
+        private void laserProjectorOffButton_Click(object sender, EventArgs e)
+        {
+            MessagePopup popup = new MessagePopup("Turning off projection...");
+            popup.Show();
+            try
+            {
+                laserProjectorStateManager.DisableProjection();
+                popup.Close();
+            }
+            catch (TimeoutException)
+            {
+                popup.Close();
+                TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything
+                popup.Close();
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                popup.Close();
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+        }
+
+        private void laserProjectorCalibrateButton_Click(object sender, EventArgs e)
+        {
+            MessagePopup popup = new MessagePopup("Starting laser projector calibration...");
+            popup.Show();
+            try
+            {
+                laserProjectorStateManager.Calibrate();
+                popup.Close();
+            }
+            catch (TimeoutException)
+            {
+                popup.Close();
+                TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything
+                popup.Close();
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                popup.Close();
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+        }
+
+        private void laserProjectorOpenLpmButton_Click(object sender, EventArgs e)
         {
             try
             {
-                using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
-                {
-                    IPEndPoint iep = new IPEndPoint(IPAddress.Parse(Properties.Settings.Default.LaserProjectorIP), 23);
-                    socket.Connect(iep);
-                    ASCIIEncoding enc = new ASCIIEncoding();
-                    byte[] content = enc.GetBytes("ZD;");
-                    socket.LingerState = new LingerOption(true, 1);
-                    socket.Send(content);
-                }
+                laserProjectorStateManager.OpenLPM();
             }
-            catch
+            catch (FileNotFoundException)
             {
-                TouchMessageBox.Show("An error occured while calibrating projector. Please check the connection to the laser projector.");
+                TouchMessageBox.Show("Error", "Could not find LPM.");
             }
-        }*/
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+        }     
     }
 }

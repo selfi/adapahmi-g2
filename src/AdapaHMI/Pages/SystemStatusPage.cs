@@ -32,11 +32,11 @@ namespace AdapaHMI.Pages
 
         List<UserControl> systemStatusPages = new List<UserControl>();
 
-        public SystemStatusPage(TemperatureStateManager temperatureStateManager)
+        public SystemStatusPage(TemperatureStateManager temperatureStateManager, LaserProjectorStateManager laserProjectorStateManager)
         {
             InitializeComponent();
 
-            systemStatusPages.Add(new SystemStatus.GeneralPage(temperatureStateManager));
+            systemStatusPages.Add(new SystemStatus.GeneralPage(temperatureStateManager, laserProjectorStateManager));
             systemStatusPages.Add(new SystemStatus.PowerPage());
             systemStatusPages.Add(new SystemStatus.MotorsPage());
             if (temperatureStateManager != null)

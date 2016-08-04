@@ -36,6 +36,14 @@ namespace AdapaHMI.Managers
         }
         private SystemState state;
 
+        public bool IsResponding
+        {
+            get
+            {
+                return temperatureSensorModule.IsResponding;
+            }
+        }
+
         public ReadOnlyCollection<SystemState> TemperatureStates
         {
             get
@@ -75,8 +83,17 @@ namespace AdapaHMI.Managers
 
         private void TemperatureSensorModule_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            OnPropertyChanged("Temperatures");
-            UpdateState();
+            switch (e.PropertyName)
+            {
+                case "Temperatures":
+                    OnPropertyChanged("Temperatures");
+                    UpdateState();
+                    break;
+                case "IsResponding":
+                    OnPropertyChanged("IsResponding");
+                    UpdateState();
+                    break;
+            }
         }
 
         private void UpdateState()
@@ -89,35 +106,34 @@ namespace AdapaHMI.Managers
                 }
                 OnPropertyChanged("TemperatureStates");
                 State = SystemState.Unknown;
+                return;
             }
-            else
+
+            SystemState worstState = SystemState.OK;
+            for (int i = 0; i < temperatureStates.Length; i++)
             {
-                SystemState worstState = SystemState.OK;
-                for (int i = 0; i < temperatureStates.Length; i++)
+                if (temperatureSensorModule.Temperatures[i] == double.NaN)
                 {
-                    if (temperatureSensorModule.Temperatures[i] == double.NaN)
-                    {
-                        temperatureStates[i] = SystemState.Error;
-                        if (worstState < SystemState.Error) worstState = SystemState.Error;
-                    }
-                    else if (temperatureSensorModule.Temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureErrorLevels[i])
-                    {
-                        temperatureStates[i] = SystemState.Error;
-                        if (worstState < SystemState.Error) worstState = SystemState.Error;
-                    }
-                    else if (temperatureSensorModule.Temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureWarningLevels[i])
-                    {
-                        temperatureStates[i] = SystemState.Warning;
-                        if (worstState < SystemState.Warning) worstState = SystemState.Warning;
-                    }
-                    else
-                    {
-                        temperatureStates[i] = SystemState.OK;
-                    }
+                    temperatureStates[i] = SystemState.Error;
+                    if (worstState < SystemState.Error) worstState = SystemState.Error;
                 }
-                OnPropertyChanged("TemperatureStates");
-                State = worstState;
+                else if (temperatureSensorModule.Temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureErrorLevels[i])
+                {
+                    temperatureStates[i] = SystemState.Error;
+                    if (worstState < SystemState.Error) worstState = SystemState.Error;
+                }
+                else if (temperatureSensorModule.Temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureWarningLevels[i])
+                {
+                    temperatureStates[i] = SystemState.Warning;
+                    if (worstState < SystemState.Warning) worstState = SystemState.Warning;
+                }
+                else
+                {
+                    temperatureStates[i] = SystemState.OK;
+                }
             }
+            OnPropertyChanged("TemperatureStates");
+            State = worstState;
         }
     }
 }

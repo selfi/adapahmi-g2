@@ -10,7 +10,7 @@ namespace AdapaHMI.Pages
     public partial class NavigationPage : UserControl
     {
         private ProjectsPage projectsPage;
-        private LaserProjectorPage laserProjectorPage;
+        private LaserProjectorPage laserProjectorPage = null;
         private EventLogPage eventLogPage;
         private SystemStatusPage systemStatusPage;
 
@@ -18,13 +18,22 @@ namespace AdapaHMI.Pages
 
         private ProjectsManager projectsManager;
         private TemperatureStateManager temperatureStateManager;
+        private LaserProjectorStateManager laserProjectorStateManager;
 
-        public NavigationPage(ProjectsManager projectsManager, TemperatureStateManager temperatureStateManager)
+        public NavigationPage(ProjectsManager projectsManager, TemperatureStateManager temperatureStateManager, LaserProjectorStateManager laserProjectorStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
             this.temperatureStateManager = temperatureStateManager;
+            this.laserProjectorStateManager = laserProjectorStateManager;
+
+            if (laserProjectorStateManager == null)
+            {
+                laserProjectorButton.Visible = false;
+                eventLogButton.Location = new Point(eventLogButton.Location.X - laserProjectorButton.Width, eventLogButton.Location.Y);
+                systemStatusButton.Location = new Point(systemStatusButton.Location.X - laserProjectorButton.Width, systemStatusButton.Location.Y);
+            }
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -62,7 +71,7 @@ namespace AdapaHMI.Pages
         private void setVisiblePage(UserControl page)
         {
             projectsPage.Visible = page is ProjectsPage;
-            laserProjectorPage.Visible = page is LaserProjectorPage;
+            if (laserProjectorPage != null) laserProjectorPage.Visible = page is LaserProjectorPage;
             eventLogPage.Visible = page is EventLogPage;
             systemStatusPage.Visible = page is SystemStatusPage;
 
@@ -78,16 +87,19 @@ namespace AdapaHMI.Pages
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new ProjectsPage(projectsManager);
+            projectsPage = new ProjectsPage(projectsManager, laserProjectorStateManager);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);
 
-            // Add LaserProjector page
-            laserProjectorPage = new LaserProjectorPage();
-            laserProjectorPage.Dock = DockStyle.Fill;
-            laserProjectorPage.Visible = false;
-            pagePanel.Controls.Add(laserProjectorPage);
+            if (laserProjectorStateManager != null)
+            {
+                // Add LaserProjector page
+                laserProjectorPage = new LaserProjectorPage(laserProjectorStateManager);
+                laserProjectorPage.Dock = DockStyle.Fill;
+                laserProjectorPage.Visible = false;
+                pagePanel.Controls.Add(laserProjectorPage);
+            }
 
             // Add EventLog page
             eventLogPage = new EventLogPage();
@@ -96,7 +108,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage(temperatureStateManager);
+            systemStatusPage = new SystemStatusPage(temperatureStateManager, laserProjectorStateManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);

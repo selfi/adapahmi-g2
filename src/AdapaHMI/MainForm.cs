@@ -24,6 +24,7 @@ namespace AdapaHMI
         private MotorPositionsFileManager motorPositionsFileManager;
         private ProjectsManager projectsManager;
         private TemperatureStateManager temperatureStateManager = null;
+        private LaserProjectorStateManager laserProjectorStateManager = null;
 
         private BusPort controlBusPort;
         private BusPort motorBusPort;
@@ -34,6 +35,8 @@ namespace AdapaHMI
 
         private TemperatureSensorModulePort temperatureSensorModulePort = null;
         private TemperatureSensorModule temperatureSensorModule = null;
+
+        private LaserProjector laserProjector = null;
 
         private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
 
@@ -54,7 +57,7 @@ namespace AdapaHMI
         {
             if (await InitializeAsync())
             {
-                navigationPage = new NavigationPage(projectsManager, temperatureStateManager);
+                navigationPage = new NavigationPage(projectsManager, temperatureStateManager, laserProjectorStateManager);
                 this.Controls.Add(navigationPage);
             }
             else
@@ -91,6 +94,33 @@ namespace AdapaHMI
                     return false;
                 }
                 projectsManager = new ProjectsManager(projectsFolder);
+
+                #endregion
+
+                if (Properties.Settings.Default.LaserProjectorAvailable)
+                {
+                    initializationPage.SetProgressText("Initializing laser projector...");
+                    Application.DoEvents();
+                }
+
+                #region Initialize LaserProjector
+
+                if (Properties.Settings.Default.LaserProjectorAvailable)
+                {
+                    System.Net.IPAddress lpIpAddress;
+                    if (!System.Net.IPAddress.TryParse(Properties.Settings.Default.LaserProjectorIP, out lpIpAddress))
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Laser projector IP address is not valid.");
+                        TouchMessageBox.Show("Error", "Laser projector IP address is not valid. Application will exit.");
+                        return false;
+                    }
+
+                    laserProjector = new LaserProjector(lpIpAddress,
+                        Properties.Settings.Default.LaserProjectorFtpUserName,
+                        Properties.Settings.Default.LaserProjectorFtpPassword,
+                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorConnectionTimeout),
+                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorSocketLingerTime));
+                }
 
                 #endregion
 
@@ -333,7 +363,7 @@ namespace AdapaHMI
 
                 #endregion
                 
-                initializationPage.SetProgressText("Initializing Motors...");
+                initializationPage.SetProgressText("Initializing motors...");
                 Application.DoEvents();
 
                 #region Motor configuration
@@ -365,7 +395,7 @@ namespace AdapaHMI
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration not found in path " + Properties.Settings.Default.MotorConfigurationFilePath + ".");
-                    TouchMessageBox.Show("Error", "Could not find Motor configuration file. Application will exit.");
+                    TouchMessageBox.Show("Error", "Could not find motor configuration file. Application will exit.");
                     return false;
                 }
 
@@ -396,7 +426,7 @@ namespace AdapaHMI
 
                 #endregion
 
-                initializationPage.SetProgressText("Powering Motors...");
+                initializationPage.SetProgressText("Powering motors...");
                 Application.DoEvents();
 
                 #region Enable motor drive power
@@ -446,14 +476,14 @@ namespace AdapaHMI
                 }
                 catch (CommandUnavailableException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Going to passive mode with Motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Failed to turn on power for Motor " + motors[i].Address + ". Application will exit.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Going to passive mode with motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Failed to turn on power for motor " + motors[i].Address + ". Application will exit.");
                     return false;
                 }
                 catch (TimeoutException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -491,8 +521,8 @@ namespace AdapaHMI
                 }
                 catch (TimeoutException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -506,8 +536,8 @@ namespace AdapaHMI
                 }
                 catch (TimeoutException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -653,8 +683,8 @@ namespace AdapaHMI
                         }
                         catch (TimeoutException)
                         {
-                            TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                            TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                            TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                            TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                             return false;
                         }
                         // Initialize motor from movement controller if InitializationNeeded warning or EncoderMisalignment warning
@@ -667,8 +697,8 @@ namespace AdapaHMI
                             }
                             catch (TimeoutException)
                             {
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                                TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                                TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                                 return false;
                             }
                             // Update stored position as well
@@ -684,8 +714,8 @@ namespace AdapaHMI
                             }
                             catch (TimeoutException)
                             {
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                                TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                                TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                                 return false;
                             }
                             if (motorPosition != movementControllerMotorPositions[i])
@@ -831,8 +861,8 @@ namespace AdapaHMI
                 }
                 catch (TimeoutException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -858,6 +888,17 @@ namespace AdapaHMI
 
                 #endregion
 
+                #region Create laser projector state manager
+
+                if (laserProjector != null)
+                {
+                    laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
+                        Properties.Settings.Default.LaserProjectorLPMPath,
+                        movementController);
+                }
+
+                #endregion
+
                 #region Start background update
 
                 MovementController.StartBackgroundUpdate();
@@ -869,7 +910,7 @@ namespace AdapaHMI
             catch (Exception ex)
             {
                 TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occured while initializing: " + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "Unknown error occured. Application will exit.");
+                TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
                 return false;
             }
             finally
