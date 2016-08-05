@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AdapaHMI
 {
-    public enum SystemState
+    public enum SystemState : int
     {
         OK,
         Warning,

@@ -74,15 +74,13 @@ namespace AdapaHMI.Managers
 
         private LaserProjector laserProjector;
         private string lpmPath;
-        private MovementController movementController;
 
         public LaserProjectorStateManager(LaserProjector laserProjector, string lpmPath, MovementController movementController)
         {
             this.laserProjector = laserProjector;
             this.lpmPath = lpmPath;
-            this.movementController = movementController;
 
-            UpdatePowerState();
+            UpdatePowerState(movementController);
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
         }
@@ -94,12 +92,12 @@ namespace AdapaHMI.Managers
                 case "IsResponding":
                 case "Warnings":
                 case "MotorLogicPowerOn":
-                    UpdatePowerState();
+                    UpdatePowerState(sender as MovementController);
                     break;
             }
         }
 
-        private void UpdatePowerState()
+        private void UpdatePowerState(MovementController movementController)
         {
             if (!movementController.IsResponding)
             {

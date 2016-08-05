@@ -75,6 +75,7 @@
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
     </Compile>
     <Compile Include="Managers\LaserProjectorStateManager.cs" />
+    <Compile Include="Managers\MotorsStateManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
     <Compile Include="ProjectsFolder.cs" />
