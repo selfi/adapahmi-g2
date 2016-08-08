@@ -17,14 +17,16 @@ namespace AdapaHMI.Pages
         private PowerPage powerPage;
 
         private ProjectsManager projectsManager;
+        private MotorsStateManager motorsStateManager;
         private TemperatureStateManager temperatureStateManager;
         private LaserProjectorStateManager laserProjectorStateManager;
 
-        public NavigationPage(ProjectsManager projectsManager, TemperatureStateManager temperatureStateManager, LaserProjectorStateManager laserProjectorStateManager)
+        public NavigationPage(ProjectsManager projectsManager, MotorsStateManager motorsStateManager, TemperatureStateManager temperatureStateManager, LaserProjectorStateManager laserProjectorStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+            this.motorsStateManager = motorsStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
 
@@ -108,7 +110,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage(temperatureStateManager, laserProjectorStateManager);
+            systemStatusPage = new SystemStatusPage(motorsStateManager, temperatureStateManager, laserProjectorStateManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);

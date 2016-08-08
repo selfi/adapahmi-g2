@@ -10,15 +10,15 @@ using Adapa.Mould;
 
 namespace AdapaHMI.Managers
 {    
+    // TEMP: Change?
+    public enum MotorsPosition
+    {
+        AtZero = 0,
+        AtPosition
+    }
+
     public class MotorsStateManager : ISystemState, INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChangedEventHandler handler = PropertyChanged;
-            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-
         public SystemState State
         {
             get
@@ -36,25 +36,7 @@ namespace AdapaHMI.Managers
         }
         private SystemState state = SystemState.OK;
 
-        // TODO: public MouldPosition PositionState
-
-        public SystemState MotorPositionsCalibratedState
-        {
-            get
-            {
-                return motorPositionsCalibratedState;
-            }
-            private set
-            {
-                if (value != motorPositionsCalibratedState)
-                {
-                    motorPositionsCalibratedState = value;
-                    OnPropertyChanged("MotorsCalibratedState");
-                    UpdateState();
-                }
-            }
-        }
-        private SystemState motorPositionsCalibratedState;
+        #region Responding state
 
         public SystemState MotorsRespondingState
         {
@@ -68,8 +50,7 @@ namespace AdapaHMI.Managers
                 {
                     motorsRespondingState = value;
                     OnPropertyChanged("MotorsRespondingState");
-                    // TODO: Update state of everything else
-                    UpdateState();
+                    UpdateAllStateProperties();
                 }
             }
         }
@@ -85,8 +66,81 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private List<ushort> motorsNotResponding = new List<ushort>();
+        private SortedSet<ushort> motorsNotResponding = new SortedSet<ushort>();
         private object motorsNotRespondingLock = new object();
+
+        #endregion
+
+        #region Positions
+
+        public MotorsPosition MotorsPosition
+        {
+            get
+            {
+                return motorsPosition;
+            }
+            private set
+            {
+                if (value != motorsPosition)
+                {
+                    motorsPosition = value;
+                    OnPropertyChanged("MotorsPosition");
+                }
+            }
+        }
+        private MotorsPosition motorsPosition;
+
+        public ReadOnlyCollection<int> MotorsPositions
+        {
+            get
+            {
+                lock (motorsPositionsLock)
+                {
+                    return Array.AsReadOnly(motorsPositions.ToArray());
+                }
+            }
+        }
+        private List<int> motorsPositions = new List<int>();
+        private object motorsPositionsLock = new object();
+
+        #endregion
+
+        #region Positions calibration state
+
+        public SystemState MotorsPositionCalibrationState
+        {
+            get
+            {
+                return motorsPositionCalibrationState;
+            }
+            private set
+            {
+                if (value != motorsPositionCalibrationState)
+                {
+                    motorsPositionCalibrationState = value;
+                    OnPropertyChanged("MotorsPositionCalibrationState");
+                    UpdateStateProperty();
+                }
+            }
+        }
+        private SystemState motorsPositionCalibrationState;
+
+        public ReadOnlyCollection<ushort> MotorsPositionCalibrationNeeded
+        {
+            get
+            {
+                lock (motorsPositionCalibrationNeededLock)
+                {
+                    return Array.AsReadOnly(motorsPositionCalibrationNeeded.ToArray());
+                }
+            }
+        }
+        private SortedSet<ushort> motorsPositionCalibrationNeeded = new SortedSet<ushort>();
+        private object motorsPositionCalibrationNeededLock = new object();
+
+        #endregion
+
+        #region Encoder alignment state
 
         public SystemState MotorsEncoderAlignmentState
         {
@@ -100,7 +154,7 @@ namespace AdapaHMI.Managers
                 {
                     motorsEncoderAlignmentState = value;
                     OnPropertyChanged("MotorsEncoderAlignmentState");
-                    UpdateState();
+                    UpdateStateProperty();
                 }
             }
         }
@@ -116,7 +170,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private List<ushort> motorsEncoderAccuracyReduced = new List<ushort>();
+        private SortedSet<ushort> motorsEncoderAccuracyReduced = new SortedSet<ushort>();
         private object motorsEncoderAccuracyReducedLock = new object();
 
         public ReadOnlyCollection<ushort> MotorsEncoderMisaligned
@@ -129,8 +183,12 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private List<ushort> motorsEncoderMisaligned = new List<ushort>();
+        private SortedSet<ushort> motorsEncoderMisaligned = new SortedSet<ushort>();
         private object motorsEncoderMisalignedLock = new object();
+
+        #endregion
+
+        #region Drive voltage state
 
         public SystemState MotorsDriveVoltageState
         {
@@ -144,11 +202,28 @@ namespace AdapaHMI.Managers
                 {
                     motorsDriveVoltageState = value;
                     OnPropertyChanged("MotorsDriveVoltageState");
-                    UpdateState();
+                    UpdateStateProperty();
                 }
             }
         }
         private SystemState motorsDriveVoltageState;
+
+        public ReadOnlyCollection<ushort> MotorsLowDriveVoltage
+        {
+            get
+            {
+                lock (motorsLowDriveVoltageLock)
+                {
+                    return Array.AsReadOnly(motorsLowDriveVoltage.ToArray());
+                }
+            }
+        }
+        private SortedSet<ushort> motorsLowDriveVoltage = new SortedSet<ushort>();
+        private object motorsLowDriveVoltageLock = new object();
+
+        #endregion
+
+        #region Driver temperature state
 
         public SystemState MotorsDriverTemperatureState
         {
@@ -162,11 +237,28 @@ namespace AdapaHMI.Managers
                 {
                     motorsDriverTemperatureState = value;
                     OnPropertyChanged("MotorsDriverTemperatureState");
-                    UpdateState();
+                    UpdateStateProperty();
                 }
             }
         }
         private SystemState motorsDriverTemperatureState;
+
+        public ReadOnlyCollection<ushort> MotorsDriverOverTemperature
+        {
+            get
+            {
+                lock (motorsDriverOverTemperatureLock)
+                {
+                    return Array.AsReadOnly(motorsDriverOverTemperature.ToArray());
+                }
+            }
+        }
+        private SortedSet<ushort> motorsDriverOverTemperature = new SortedSet<ushort>();
+        private object motorsDriverOverTemperatureLock = new object();
+
+        #endregion
+
+        #region Driver current state
 
         public SystemState MotorsDriverCurrentState
         {
@@ -180,11 +272,28 @@ namespace AdapaHMI.Managers
                 {
                     motorsDriverCurrentState = value;
                     OnPropertyChanged("MotorsDriverCurrentState");
-                    UpdateState();
+                    UpdateStateProperty();
                 }
             }
         }
         private SystemState motorsDriverCurrentState;
+
+        public ReadOnlyCollection<ushort> MotorsDriverOverCurrent
+        {
+            get
+            {
+                lock (motorsDriverOverCurrentLock)
+                {
+                    return Array.AsReadOnly(motorsDriverOverCurrent.ToArray());
+                }
+            }
+        }
+        private SortedSet<ushort> motorsDriverOverCurrent = new SortedSet<ushort>();
+        private object motorsDriverOverCurrentLock = new object();
+
+        #endregion
+
+        #region Pre-driver state
 
         public SystemState MotorsPreDriverState
         {
@@ -198,15 +307,40 @@ namespace AdapaHMI.Managers
                 {
                     motorsPreDriverState = value;
                     OnPropertyChanged("MotorsPreDriverState");
-                    UpdateState();
+                    UpdateStateProperty();
                 }
             }
         }
         private SystemState motorsPreDriverState;
 
+        public ReadOnlyCollection<ushort> MotorsPreDriverFault
+        {
+            get
+            {
+                lock (motorsPreDriverFaultLock)
+                {
+                    return Array.AsReadOnly(motorsPreDriverFault.ToArray());
+                }
+            }
+        }
+        private SortedSet<ushort> motorsPreDriverFault = new SortedSet<ushort>();
+        private object motorsPreDriverFaultLock = new object();
+
+        #endregion
+
+        Motor[] motors;
+
         public MotorsStateManager(Motor[] motors)
         {
-            // TODO: Update all state
+            this.motors = motors;
+
+            foreach(Motor motor in motors)
+            {
+                motorsPositions.Add(motor.Position);
+                UpdateNotRespondingList(motor);
+                UpdatePositionCalibrationNeededList(motor);
+                UpdateErrorLists(motor);
+            }
 
             foreach (Motor motor in motors)
             {
@@ -216,74 +350,180 @@ namespace AdapaHMI.Managers
 
         private void Motor_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
+            Motor motor = sender as Motor;
+
             switch (e.PropertyName)
             {
                 case "IsResponding":
-                    UpdateRespondingState(sender as Motor);
+                    UpdateNotRespondingList(motor);
                     break;
-                /*case "Position": // TODO: Do anything with these?
+                case "Position":
+                    UpdatePosition(motor);
                     break;
-                case "EncoderPosition":
-                    break;
-                case "TargetPosition":
-                    break;
-                case "Mode":
-                    break;
-                case "Status":
-                    break;*/
                 case "Errors":
-                    UpdateErrorState(sender as Motor);
+                    UpdateErrorLists(motor);
                     break;
                 case "Warnings":
-                    UpdateErrorState(sender as Motor);
+                    UpdatePositionCalibrationNeededList(motor);
+                    UpdateErrorLists(motor);
                     break;
             }
         }
 
-        private void UpdateState()
+        private void UpdateStateProperty()
         {
-            // TODO:
-        }
-
-        private void UpdateErrorState(Motor motor)
-        {
-            UpdateEncoderAlignmentState(motor);
-            UpdateDriveVoltageState(motor);
-            UpdateDriverTemperatureState(motor);
-            UpdateDriverCurrentState(motor);
-            UpdatePreDriverState(motor);
-        }
-
-        private void UpdateRespondingState(Motor motor)
-        {
-            if (motor.IsResponding)
+            if (MotorsRespondingState == SystemState.Error ||
+                MotorsEncoderAlignmentState == SystemState.Error ||
+                MotorsDriveVoltageState == SystemState.Error ||
+                MotorsDriverTemperatureState == SystemState.Error ||
+                MotorsDriverCurrentState == SystemState.Error ||
+                MotorsPreDriverState == SystemState.Error)
             {
-                bool removed;
-                lock (motorsNotRespondingLock)
-                {
-                    removed = motorsNotResponding.Remove(motor.Address);
-                }
-                if (removed)
-                {
-                    OnPropertyChanged("NotRespondingMotors");
-                }
+                State = SystemState.Error;
+            }
+            else if (MotorsPositionCalibrationState == SystemState.Warning) // Reduced encoder accuracy is not affecting for the overall state
+            {
+                State = SystemState.Warning;
             }
             else
             {
-                bool added = false;
-                lock (motorsNotRespondingLock)
+                State = SystemState.OK;
+            }
+        }
+        private void UpdateAllStateProperties()
+        {
+            UpdatePositionCalibrationState();
+            UpdateEncoderAlignmentState();
+            UpdateDriveVoltageState();
+            UpdateDriverTemperatureState();
+            UpdateDriverCurrentState();
+            UpdatePreDriverState();
+        }
+
+        private void UpdatePosition(Motor motor)
+        {
+            int index = Array.FindIndex(motors, (m) => m.Address == motor.Address);
+            if (index != -1)
+            {
+                if (motorsPositions[index] != motor.Position)
                 {
-                    if (!motorsNotResponding.Contains(motor.Address))
+                    motorsPositions[index] = motor.Position;
+                    OnPropertyChanged("MotorsPositions");
+
+                    if (MotorsPosition == MotorsPosition.AtZero)
                     {
-                        motorsNotResponding.Add(motor.Address);
-                        added = true;
+                        if (motor.Position != 0)
+                        {
+                            MotorsPosition = MotorsPosition.AtPosition;
+                        }
+                    }
+                    else
+                    {
+                        if (motor.Position == 0)
+                        {
+                            if (motorsPositions.All((position) => position == 0))
+                            {
+                                MotorsPosition = MotorsPosition.AtZero;
+                            }
+                        }
                     }
                 }
-                if (added)
-                {
-                    OnPropertyChanged("NotRespondingMotors");
-                }
             }
+        }
+        
+        private void UpdateErrorLists(Motor motor)
+        {
+            UpdateEncoderAlignmentLists(motor);
+            UpdateLowDriveVoltageList(motor);
+            UpdateDriverOverTemperatureList(motor);
+            UpdateDriverOverCurrentList(motor);
+            UpdatePreDriverFaultList(motor);
+        }
+
+        private void UpdateNotRespondingList(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsNotResponding, motorsNotRespondingLock, !motor.IsResponding, motor.Address))
+            {
+                OnPropertyChanged("MotorsNotResponding");
+            }
+            UpdateRespondingState();
+        }
+        private void UpdatePositionCalibrationNeededList(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsPositionCalibrationNeeded,
+                motorsPositionCalibrationNeededLock,
+                motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded),
+                motor.Address))
+            {
+                OnPropertyChanged("MotorsPositionCalibrationNeeded");
+            }
+            UpdatePositionCalibrationState();
+        }
+        private void UpdateEncoderAlignmentLists(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsEncoderAccuracyReduced, 
+                motorsEncoderAccuracyReducedLock, 
+                motor.Warnings.HasFlag(MotorWarnings.EncoderAccuracyReducedHasOccurred), 
+                motor.Address))
+            {
+                OnPropertyChanged("MotorsEncoderAccuracyReduced");
+            }
+            if (UpdateMotorAddressList(motorsEncoderMisaligned,
+                 motorsEncoderMisalignedLock,
+                 motor.Warnings.HasFlag(MotorWarnings.EncoderMisalignmentHasOccurred),
+                 motor.Address))
+            {
+                OnPropertyChanged("MotorsEncoderMisaligned");
+            }
+            UpdateEncoderAlignmentState();
+        }
+        private void UpdateLowDriveVoltageList(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsLowDriveVoltage,
+                motorsLowDriveVoltageLock,
+                motor.Warnings.HasFlag(MotorWarnings.LowMotorVoltageHasOccurred),
+                motor.Address))
+            {
+                OnPropertyChanged("MotorsLowDriveVoltage");
+            }
+            UpdateDriveVoltageState();
+        }
+        private void UpdateDriverOverTemperatureList(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsDriverOverTemperature,
+                motorsDriverOverTemperatureLock,
+                motor.Warnings.HasFlag(MotorWarnings.DriverOverTemperatureHasOccurred),
+                motor.Address))
+            {
+                OnPropertyChanged("MotorsDriverOverTemperature");
+            }
+            UpdateDriverTemperatureState();
+        }
+        private void UpdateDriverOverCurrentList(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsDriverOverCurrent,
+                motorsDriverOverCurrentLock,
+                motor.Warnings.HasFlag(MotorErrors.DriverOverCurrent),
+                motor.Address))
+            {
+                OnPropertyChanged("MotorsDriverOverCurrent");
+            }
+            UpdateDriverCurrentState();
+        }
+        private void UpdatePreDriverFaultList(Motor motor)
+        {
+            if (UpdateMotorAddressList(motorsPreDriverFault,
+                motorsPreDriverFaultLock,
+                motor.Errors.HasFlag(MotorErrors.DriverFault),
+                motor.Address))
+            {
+                OnPropertyChanged("MotorsPreDriverFault");
+            }
+            UpdatePreDriverState();
+        }
+
+        private void UpdateRespondingState()
+        {
             int notRespondingCount;
             lock (motorsNotRespondingLock)
             {
@@ -298,62 +538,187 @@ namespace AdapaHMI.Managers
                 MotorsRespondingState = SystemState.OK;
             }
         }
-        private void UpdateEncoderAlignmentState(Motor motor)
+        private void UpdatePositionCalibrationState()
         {
-            // TODO
-
-            // Add or remove accuracy reduced
-            if (motor.Warnings.HasFlag(MotorWarnings.EncoderAccuracyReducedHasOccurred))
+            if (MotorsRespondingState != SystemState.OK)
             {
-                /*
-                bool added = false;
-                lock (motorsNotRespondingLock)
-                {
-                    if (!motorsNotResponding.Contains(motor.Address))
-                    {
-                        motorsNotResponding.Add(motor.Address);
-                        added = true;
-                    }
-                }
-                if (added)
-                {
-                    OnPropertyChanged("NotRespondingMotors");
-                }
-                */
+                MotorsPositionCalibrationState = SystemState.Unknown;
             }
             else
             {
-                /*
-                bool removed;
-                lock (motorsNotRespondingLock)
+                int calibrationNeededCount;
+                lock (motorsPositionCalibrationNeededLock)
                 {
-                    removed = motorsNotResponding.Remove(motor.Address);
+                    calibrationNeededCount = motorsPositionCalibrationNeeded.Count;
                 }
-                if (removed)
+
+                if (calibrationNeededCount > 0)
                 {
-                    OnPropertyChanged("NotRespondingMotors");
+                    MotorsPositionCalibrationState = SystemState.Warning;
                 }
-                */
+                else
+                {
+                    MotorsPositionCalibrationState = SystemState.OK;
+                }
             }
+        }
+        private void UpdateEncoderAlignmentState()
+        {
+            if (MotorsRespondingState != SystemState.OK)
+            {
+                MotorsEncoderAlignmentState = SystemState.Unknown;
+            }
+            else
+            {
+                int encoderAccuracyReducedCount;
+                lock (motorsEncoderAccuracyReducedLock)
+                {
+                    encoderAccuracyReducedCount = motorsEncoderAccuracyReduced.Count;
+                }
+                int encoderMisalignedCount;
+                lock (motorsEncoderMisalignedLock)
+                {
+                    encoderMisalignedCount = motorsEncoderMisaligned.Count;
+                }
 
-            // Add or remove misalignment
+                if (encoderMisalignedCount > 0)
+                {
+                    MotorsEncoderAlignmentState = SystemState.Error;
+                }
+                else if (encoderAccuracyReducedCount > 0)
+                {
+                    MotorsEncoderAlignmentState = SystemState.Warning;
+                }
+                else
+                {
+                    MotorsEncoderAlignmentState = SystemState.OK;
+                }
+            }
+        }
+        private void UpdateDriveVoltageState()
+        {
+            if (MotorsRespondingState != SystemState.OK)
+            {
+                MotorsDriveVoltageState = SystemState.Unknown;
+            }
+            else
+            {
+                int lowDriveVoltageCount;
+                lock (motorsLowDriveVoltageLock)
+                {
+                    lowDriveVoltageCount = motorsLowDriveVoltage.Count;
+                }
 
+                if (lowDriveVoltageCount > 0)
+                {
+                    MotorsDriveVoltageState = SystemState.Error;
+                }
+                else
+                {
+                    MotorsDriveVoltageState = SystemState.OK;
+                }
+            }
         }
-        private void UpdateDriveVoltageState(Motor motor)
+        private void UpdateDriverTemperatureState()
         {
-            // TODO
+            if (MotorsRespondingState != SystemState.OK)
+            {
+                MotorsDriverTemperatureState = SystemState.Unknown;
+            }
+            else
+            {
+                int driverOverTemperatureCount;
+                lock (motorsDriverOverTemperatureLock)
+                {
+                    driverOverTemperatureCount = motorsDriverOverTemperature.Count;
+                }
+
+                if (driverOverTemperatureCount > 0)
+                {
+                    MotorsDriverTemperatureState = SystemState.Error;
+                }
+                else
+                {
+                    MotorsDriverTemperatureState = SystemState.OK;
+                }
+            }
         }
-        private void UpdateDriverTemperatureState(Motor motor)
+        private void UpdateDriverCurrentState()
         {
-            // TODO
+            if (MotorsRespondingState != SystemState.OK)
+            {
+                MotorsDriverCurrentState = SystemState.Unknown;
+            }
+            else
+            {
+                int driverOverCurrentCount;
+                lock (motorsDriverOverCurrentLock)
+                {
+                    driverOverCurrentCount = motorsDriverOverCurrent.Count;
+                }
+
+                if (driverOverCurrentCount > 0)
+                {
+                    MotorsDriverCurrentState = SystemState.Error;
+                }
+                else
+                {
+                    MotorsDriverCurrentState = SystemState.OK;
+                }
+            }
         }
-        private void UpdateDriverCurrentState(Motor motor)
+        private void UpdatePreDriverState()
         {
-            // TODO
+            if (MotorsRespondingState != SystemState.OK)
+            {
+                MotorsPreDriverState = SystemState.Unknown;
+            }
+            else
+            {
+                int preDriverFaultCount;
+                lock (motorsPreDriverFaultLock)
+                {
+                    preDriverFaultCount = motorsPreDriverFault.Count;
+                }
+
+                if (preDriverFaultCount > 0)
+                {
+                    MotorsPreDriverState = SystemState.Error;
+                }
+                else
+                {
+                    MotorsPreDriverState = SystemState.OK;
+                }
+            }
         }
-        private void UpdatePreDriverState(Motor motor)
+
+        private bool UpdateMotorAddressList(SortedSet<ushort> addressList, object listLock, bool add, ushort address)
         {
-            // TODO
+            if (add)
+            {
+                bool added = false;
+                lock (listLock)
+                {
+                    added = addressList.Add(address);
+                }
+                return added;
+            }
+            else
+            {
+                bool removed;
+                lock (listLock)
+                {
+                    removed = addressList.Remove(address);
+                }
+                return removed;
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

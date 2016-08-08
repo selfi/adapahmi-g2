@@ -41,9 +41,9 @@
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.motorsNotRespondingLabel = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
+            this.motorsRespondingStatePictureBox = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -63,7 +63,7 @@
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsRespondingStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
@@ -101,7 +101,7 @@
             // label14
             // 
             this.label14.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(150, 12);
+            this.label14.Location = new System.Drawing.Point(150, 13);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(356, 25);
             this.label14.TabIndex = 58;
@@ -199,23 +199,23 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Controls.Add(this.pictureBox9);
+            this.panel2.Controls.Add(this.label5);
+            this.panel2.Controls.Add(this.pictureBox6);
+            this.panel2.Controls.Add(this.button2);
             this.panel2.Location = new System.Drawing.Point(0, 100);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(700, 50);
             this.panel2.TabIndex = 51;
             // 
-            // label1
+            // motorsNotRespondingLabel
             // 
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(129, 12);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(509, 25);
-            this.label1.TabIndex = 46;
-            this.label1.Text = "(1-4, 25, 52, 64-56, 202-242)";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.motorsNotRespondingLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.motorsNotRespondingLabel.Location = new System.Drawing.Point(129, 12);
+            this.motorsNotRespondingLabel.Name = "motorsNotRespondingLabel";
+            this.motorsNotRespondingLabel.Size = new System.Drawing.Size(509, 25);
+            this.motorsNotRespondingLabel.TabIndex = 46;
+            this.motorsNotRespondingLabel.Text = "(1-4, 25, 52, 64-56, 202-242)";
+            this.motorsNotRespondingLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // label6
             // 
@@ -227,20 +227,20 @@
             this.label6.TabIndex = 46;
             this.label6.Text = "Responding";
             // 
-            // pictureBox9
+            // motorsRespondingStatePictureBox
             // 
-            this.pictureBox9.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
-            this.pictureBox9.Location = new System.Drawing.Point(644, 9);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox9.TabIndex = 49;
-            this.pictureBox9.TabStop = false;
+            this.motorsRespondingStatePictureBox.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
+            this.motorsRespondingStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.motorsRespondingStatePictureBox.Name = "motorsRespondingStatePictureBox";
+            this.motorsRespondingStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsRespondingStatePictureBox.TabIndex = 49;
+            this.motorsRespondingStatePictureBox.TabStop = false;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(12, 62);
+            this.label5.Location = new System.Drawing.Point(12, 12);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(176, 25);
             this.label5.TabIndex = 26;
@@ -249,7 +249,7 @@
             // pictureBox6
             // 
             this.pictureBox6.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
-            this.pictureBox6.Location = new System.Drawing.Point(644, 59);
+            this.pictureBox6.Location = new System.Drawing.Point(644, 9);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(32, 32);
             this.pictureBox6.TabIndex = 39;
@@ -258,9 +258,9 @@
             // label4
             // 
             this.label4.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(226, 12);
+            this.label4.Location = new System.Drawing.Point(105, 63);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(450, 25);
+            this.label4.Size = new System.Drawing.Size(571, 25);
             this.label4.TabIndex = 45;
             this.label4.Text = "AtZero";
             this.label4.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -269,7 +269,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 12);
+            this.label3.Location = new System.Drawing.Point(12, 63);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(87, 25);
             this.label3.TabIndex = 44;
@@ -278,8 +278,9 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.label4);
+            this.panel1.Controls.Add(this.label6);
+            this.panel1.Controls.Add(this.motorsNotRespondingLabel);
+            this.panel1.Controls.Add(this.motorsRespondingStatePictureBox);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(700, 50);
@@ -368,7 +369,7 @@
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.button2.Location = new System.Drawing.Point(532, 55);
+            this.button2.Location = new System.Drawing.Point(532, 5);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(100, 40);
             this.button2.TabIndex = 61;
@@ -380,7 +381,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.label15);
             this.Controls.Add(this.label13);
@@ -389,9 +391,7 @@
             this.Controls.Add(this.label10);
             this.Controls.Add(this.pictureBox10);
             this.Controls.Add(this.label9);
-            this.Controls.Add(this.pictureBox6);
             this.Controls.Add(this.label7);
-            this.Controls.Add(this.label5);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
@@ -399,6 +399,7 @@
             this.Controls.Add(this.pictureBox7);
             this.Name = "MotorsPage";
             this.Size = new System.Drawing.Size(700, 668);
+            this.Load += new System.EventHandler(this.MotorsPage_Load);
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -408,7 +409,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsRespondingStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
@@ -433,7 +434,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.PictureBox pictureBox9;
+        private System.Windows.Forms.PictureBox motorsRespondingStatePictureBox;
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label6;
@@ -443,7 +444,7 @@
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label motorsNotRespondingLabel;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label15;

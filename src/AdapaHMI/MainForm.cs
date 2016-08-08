@@ -23,6 +23,7 @@ namespace AdapaHMI
 
         private MotorPositionsFileManager motorPositionsFileManager;
         private ProjectsManager projectsManager;
+        private MotorsStateManager motorsStateManager;
         private TemperatureStateManager temperatureStateManager = null;
         private LaserProjectorStateManager laserProjectorStateManager = null;
 
@@ -57,7 +58,7 @@ namespace AdapaHMI
         {
             if (await InitializeAsync())
             {
-                navigationPage = new NavigationPage(projectsManager, temperatureStateManager, laserProjectorStateManager);
+                navigationPage = new NavigationPage(projectsManager, motorsStateManager, temperatureStateManager, laserProjectorStateManager);
                 this.Controls.Add(navigationPage);
             }
             else
@@ -876,6 +877,12 @@ namespace AdapaHMI
                     TouchMessageBox.Show("Error", "Connection to temperature sensor module failed. Application will exit.");
                     return false;
                 }
+
+                #endregion
+
+                #region Create motor state manager
+
+                motorsStateManager = new MotorsStateManager(motors);
 
                 #endregion
 
