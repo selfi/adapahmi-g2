@@ -32,6 +32,7 @@ namespace AdapaHMI.Pages
         private void LaserProjectorPage_Load(object sender, EventArgs e)
         {
             laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
+            UpdateButtonStates();
         }
 
         private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)

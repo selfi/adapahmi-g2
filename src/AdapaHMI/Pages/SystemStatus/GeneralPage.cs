@@ -30,19 +30,11 @@ namespace AdapaHMI.Pages.SystemStatus
                 laserProjectorPanel.Visible = false;
                 temperaturePanel.Location = new Point(temperaturePanel.Location.X, temperaturePanel.Location.Y - laserProjectorPanel.Height);
             }
-            else
-            {
-                UpdateLaserProjectorState();
-            }
 
             if (temperatureStateManager == null)
             {
                 temperaturePanel.Visible = false;
             }
-            else
-            {
-                UpdateTemperatureState();
-            } 
         }
 
         private void GeneralPage_Load(object sender, EventArgs e)
@@ -50,10 +42,12 @@ namespace AdapaHMI.Pages.SystemStatus
             if (temperatureStateManager != null)
             {
                 temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
+                UpdateTemperatureState();
             }
             if (laserProjectorStateManager != null)
             {
                 laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
+                UpdateLaserProjectorState();
             }
         }
 
@@ -83,29 +77,6 @@ namespace AdapaHMI.Pages.SystemStatus
         private void UpdateLaserProjectorState()
         {
             laserProjectorStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.State);
-            laserProjectorCheckButton.Visible = (laserProjectorStateManager.State == SystemState.Error);
-        }
-        private void laserProjectorCheckButton_Click(object sender, EventArgs e)
-        {
-            MessagePopup popup = new MessagePopup("Checking connection to laser projector...");
-            popup.Show();
-            try
-            {
-                laserProjectorStateManager.DisableProjection();
-                popup.Close();
-            }
-            catch (Exception ex) when (ex is InvalidOperationException || ex is TimeoutException)
-            {
-                // These are expected
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                // TODO: Log
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
-            }
         }
     }
 }

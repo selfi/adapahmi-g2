@@ -36,6 +36,9 @@ namespace AdapaHMI.Managers
         }
         private SystemState state = SystemState.OK;
 
+        // TODO: Logic power state
+        // TODO: Drive power state
+
         #region Responding state
 
         public SystemState MotorsRespondingState

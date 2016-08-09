@@ -27,8 +27,11 @@ namespace AdapaHMI.Pages
             InitializeComponent();
 
             systemStatusPages.Add(new SystemStatus.GeneralPage(temperatureStateManager, laserProjectorStateManager));
-            systemStatusPages.Add(new SystemStatus.PowerPage());
             systemStatusPages.Add(new SystemStatus.MotorsPage(motorsStateManager));
+            if (laserProjectorStateManager != null)
+            {
+                systemStatusPages.Add(new SystemStatus.LaserProjectorPage());
+            }
             if (temperatureStateManager != null)
             {
                 systemStatusPages.Add(new SystemStatus.TemperaturePage(temperatureStateManager));
@@ -42,8 +45,11 @@ namespace AdapaHMI.Pages
 
             categoryListBox.ListBox.SelectedIndexChanged += categoryListBox_SelectedIndexChanged;
             categoryListBox.ListBox.Items.Add("General");
-            categoryListBox.ListBox.Items.Add("Power");
             categoryListBox.ListBox.Items.Add("Motors");
+            if (laserProjectorStateManager != null)
+            {
+                categoryListBox.ListBox.Items.Add("Laser Projector");
+            }
             if (temperatureStateManager != null)
             {
                 categoryListBox.ListBox.Items.Add("Temperature");

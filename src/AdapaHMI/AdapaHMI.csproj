@@ -76,8 +76,15 @@
     </Compile>
     <Compile Include="Managers\LaserProjectorStateManager.cs" />
     <Compile Include="Managers\MotorsStateManager.cs" />
+    <Compile Include="Managers\MovementControllerStateManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
+    <Compile Include="Pages\SystemStatus\LaserProjectorPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\LaserProjectorPage.Designer.cs">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="ProjectsFolder.cs" />
     <Compile Include="MotorPositionsFile.cs" />
     <Compile Include="Managers\MotorPositionsFileManager.cs" />
@@ -93,7 +100,6 @@
     <Compile Include="Pages\InitializationPage.Designer.cs">
       <DependentUpon>InitializationPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Managers\MouldStateManager.cs" />
     <Compile Include="Pages\PowerPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -111,12 +117,6 @@
     </Compile>
     <Compile Include="Pages\SystemStatus\MotorsPage.Designer.cs">
       <DependentUpon>MotorsPage.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\SystemStatus\PowerPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\SystemStatus\PowerPage.Designer.cs">
-      <DependentUpon>PowerPage.cs</DependentUpon>
     </Compile>
     <Compile Include="Pages\SystemStatus\TemperaturePage.cs">
       <SubType>UserControl</SubType>
@@ -242,11 +242,11 @@
     <EmbeddedResource Include="Pages\SystemStatus\GeneralPage.resx">
       <DependentUpon>GeneralPage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SystemStatus\LaserProjectorPage.resx">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatus\MotorsPage.resx">
       <DependentUpon>MotorsPage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\SystemStatus\PowerPage.resx">
-      <DependentUpon>PowerPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatus\TemperaturePage.resx">
       <DependentUpon>TemperaturePage.cs</DependentUpon>

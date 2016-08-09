@@ -880,7 +880,7 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Create motor state manager
+                #region Create motors state manager
 
                 motorsStateManager = new MotorsStateManager(motors);
 
@@ -897,12 +897,13 @@ namespace AdapaHMI
 
                 #region Create laser projector state manager
 
-                if (laserProjector != null)
+                // TODO
+                /*if (laserProjector != null)
                 {
                     laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
                         Properties.Settings.Default.LaserProjectorLPMPath,
                         movementController);
-                }
+                }*/
 
                 #endregion
 
