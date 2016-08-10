@@ -39,8 +39,8 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private void TemperaturePage_Load(object sender, EventArgs e)
         {
-            UpdateTemperature();
             temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
+            UpdateTemperature();
         }
 
         private void TemperatureStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)

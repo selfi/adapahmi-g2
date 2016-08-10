@@ -32,6 +32,7 @@ namespace AdapaHMI.Pages
         private void LaserProjectorPage_Load(object sender, EventArgs e)
         {
             laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
+            UpdateButtonStates();
         }
 
         private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -51,28 +52,16 @@ namespace AdapaHMI.Pages
         {
             if (laserProjectorStateManager.PowerState != SystemState.OK)
             {
-                DisableButton(laserProjectorOnButton);
-                DisableButton(laserProjectorOffButton);
-                DisableButton(laserProjectorCalibrateButton);
+                NavigationPage.DisableButton(laserProjectorOnButton);
+                NavigationPage.DisableButton(laserProjectorOffButton);
+                NavigationPage.DisableButton(laserProjectorCalibrateButton);
             }
             else
             {
-                EnableButton(laserProjectorOnButton);
-                EnableButton(laserProjectorOffButton);
-                EnableButton(laserProjectorCalibrateButton);
+                NavigationPage.EnableButton(laserProjectorOnButton);
+                NavigationPage.EnableButton(laserProjectorOffButton);
+                NavigationPage.EnableButton(laserProjectorCalibrateButton);
             }
-        }
-
-        private void DisableButton(Button button)
-        {
-            button.FlatAppearance.BorderColor = Color.Silver;
-            button.Enabled = false;
-        }
-
-        private void EnableButton(Button button)
-        {
-            button.FlatAppearance.BorderColor = SystemColors.Highlight;
-            button.Enabled = true;
         }
 
         private void laserProjectorOnButton_Click(object sender, EventArgs e)

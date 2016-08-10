@@ -58,6 +58,7 @@ namespace AdapaHMI.Pages.Projects
                 laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
             }
             projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
+            UpdateProjectionsListBoxState();
         }
 
         private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)

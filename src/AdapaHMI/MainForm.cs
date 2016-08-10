@@ -23,8 +23,12 @@ namespace AdapaHMI
 
         private MotorPositionsFileManager motorPositionsFileManager;
         private ProjectsManager projectsManager;
-        private TemperatureStateManager temperatureStateManager = null;
+
+        private MovementControllerStateManager movementControllerStateManager;
+        private MotorsStateManager motorsStateManager;
         private LaserProjectorStateManager laserProjectorStateManager = null;
+        private TemperatureStateManager temperatureStateManager = null;
+        private MouldStateManager mouldStateManager;
 
         private BusPort controlBusPort;
         private BusPort motorBusPort;
@@ -57,7 +61,12 @@ namespace AdapaHMI
         {
             if (await InitializeAsync())
             {
-                navigationPage = new NavigationPage(projectsManager, temperatureStateManager, laserProjectorStateManager);
+                navigationPage = new NavigationPage(projectsManager, 
+                    movementControllerStateManager,
+                    motorsStateManager, 
+                    laserProjectorStateManager, 
+                    temperatureStateManager, 
+                    mouldStateManager);
                 this.Controls.Add(navigationPage);
             }
             else
@@ -123,9 +132,6 @@ namespace AdapaHMI
                 }
 
                 #endregion
-
-                // TEMP
-                return true;
 
                 if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
                 {
@@ -879,12 +885,15 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Create temperature state manager
+                #region Create Movement controller state manager
 
-                if (temperatureSensorModule != null)
-                {
-                    temperatureStateManager = new TemperatureStateManager(temperatureSensorModule, temperatureSensorModuleConfiguration);
-                }
+                movementControllerStateManager = new MovementControllerStateManager(movementController);
+
+                #endregion
+
+                #region Create motors state manager
+
+                motorsStateManager = new MotorsStateManager(motors, movementControllerStateManager);
 
                 #endregion
 
@@ -894,8 +903,26 @@ namespace AdapaHMI
                 {
                     laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
                         Properties.Settings.Default.LaserProjectorLPMPath,
-                        movementController);
+                        movementControllerStateManager);
                 }
+
+                #endregion
+
+                #region Create temperature state manager
+
+                if (temperatureSensorModule != null)
+                {
+                    temperatureStateManager = new TemperatureStateManager(temperatureSensorModule, temperatureSensorModuleConfiguration);
+                }
+
+                #endregion
+
+                #region Create Mould state manager
+
+                mouldStateManager = new MouldStateManager(movementControllerStateManager,
+                    motorsStateManager,
+                    laserProjectorStateManager,
+                    temperatureStateManager);
 
                 #endregion
 

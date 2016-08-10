@@ -45,6 +45,7 @@
             this.categoryListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.categoryListBox.Location = new System.Drawing.Point(0, 24);
             this.categoryListBox.Name = "categoryListBox";
+            this.categoryListBox.ScrollButtonsAnchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.categoryListBox.ScrollButtonsVisible = false;
             this.categoryListBox.Size = new System.Drawing.Size(300, 644);
             this.categoryListBox.TabIndex = 0;

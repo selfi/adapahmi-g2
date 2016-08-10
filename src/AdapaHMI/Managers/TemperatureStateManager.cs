@@ -76,7 +76,7 @@ namespace AdapaHMI.Managers
 
             temperatureStates = new SystemState[temperatureSensorModule.Temperatures.Count];
 
-            UpdateState();
+            UpdateState(temperatureSensorModule);
 
             temperatureSensorModule.PropertyChanged += TemperatureSensorModule_PropertyChanged;
         }
@@ -87,16 +87,16 @@ namespace AdapaHMI.Managers
             {
                 case "Temperatures":
                     OnPropertyChanged("Temperatures");
-                    UpdateState();
+                    UpdateState(sender as TemperatureSensorModule);
                     break;
                 case "IsResponding":
                     OnPropertyChanged("IsResponding");
-                    UpdateState();
+                    UpdateState(sender as TemperatureSensorModule);
                     break;
             }
         }
 
-        private void UpdateState()
+        private void UpdateState(TemperatureSensorModule temperatureSensorModule)
         {
             if (!temperatureSensorModule.IsResponding)
             {

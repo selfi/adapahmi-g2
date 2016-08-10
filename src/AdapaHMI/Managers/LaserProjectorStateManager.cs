@@ -34,25 +34,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private SystemState state = SystemState.OK;
-
-        public bool IsResponding
-        {
-            get
-            {
-                return isResponding;
-            }
-            private set
-            {
-                if (value != isResponding)
-                {
-                    isResponding = value;
-                    OnPropertyChanged("IsResponding");
-                    UpdateState();
-                }
-            }
-        }
-        private bool isResponding = true;
+        private SystemState state;        
 
         public SystemState PowerState
         {
@@ -65,56 +47,62 @@ namespace AdapaHMI.Managers
                 if (value != powerState)
                 {
                     powerState = value;
-                    OnPropertyChanged("IsPowered");
+                    OnPropertyChanged("PowerState");
                     UpdateState();
                 }
             }
         }
-        private SystemState powerState = SystemState.OK;
+        private SystemState powerState;
+
+        public SystemState RespondingState
+        {
+            get
+            {
+                return respondingState;
+            }
+            private set
+            {
+                if (value != respondingState)
+                {
+                    respondingState = value;
+                    OnPropertyChanged("RespondingState");
+                    UpdateState();
+                }
+            }
+        }
+        private SystemState respondingState = SystemState.Unknown;
 
         private LaserProjector laserProjector;
         private string lpmPath;
-        private MovementController movementController;
 
-        public LaserProjectorStateManager(LaserProjector laserProjector, string lpmPath, MovementController movementController)
+        public LaserProjectorStateManager(LaserProjector laserProjector, string lpmPath, MovementControllerStateManager movementControllerStateManager)
         {
             this.laserProjector = laserProjector;
             this.lpmPath = lpmPath;
-            this.movementController = movementController;
 
-            UpdatePowerState();
+            UpdatePowerState(movementControllerStateManager);
 
-            movementController.PropertyChanged += MovementController_PropertyChanged;
+            movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
         }
 
-        private void MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)
             {
-                case "IsResponding":
-                case "Warnings":
-                case "MotorLogicPowerOn":
-                    UpdatePowerState();
+                case "RespondingState":
+                case "EmergencyStopState":
+                case "MotorLogicPowerState":
+                    UpdatePowerState(sender as MovementControllerStateManager);
                     break;
             }
         }
 
-        private void UpdatePowerState()
+        private void UpdatePowerState(MovementControllerStateManager movementControllerStateManager)
         {
-            if (!movementController.IsResponding)
+            PowerState = movementControllerStateManager.MotorLogicPowerState;
+            if (PowerState == SystemState.Warning)
             {
-                PowerState = SystemState.Unknown;
-                return;
-            }
-
-            if (movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated) || 
-                !movementController.MotorLogicPowerOn)
-            {
-                PowerState = SystemState.Warning;
-            }
-            else
-            {
-                PowerState = SystemState.OK;
+                RespondingState = SystemState.Unknown;
             }
         }
 
@@ -126,14 +114,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                if (IsResponding)
-                {
-                    State = SystemState.OK;
-                }
-                else
-                {
-                    State = SystemState.Error;
-                }
+                State = RespondingState;
             }
         }
 
@@ -144,11 +125,11 @@ namespace AdapaHMI.Managers
             try
             {
                 laserProjector.EnableProjection();
-                IsResponding = true;
+                RespondingState = SystemState.OK;
             }
             catch (TimeoutException)
             {
-                IsResponding = false;
+                RespondingState = SystemState.Error;
                 throw;
             }
         }
@@ -160,11 +141,11 @@ namespace AdapaHMI.Managers
             try
             {
                 laserProjector.DisableProjection();
-                IsResponding = true;
+                RespondingState = SystemState.OK;
             }
             catch (TimeoutException)
             {
-                IsResponding = false;
+                RespondingState = SystemState.Error;
                 throw;
             }
         }
@@ -176,11 +157,11 @@ namespace AdapaHMI.Managers
             try
             {
                 laserProjector.CalibrateProjector();
-                IsResponding = true;
+                RespondingState = SystemState.OK;
             }
             catch (TimeoutException)
             {
-                IsResponding = false;
+                RespondingState = SystemState.Error;
                 throw;
             }
         }
@@ -192,11 +173,11 @@ namespace AdapaHMI.Managers
             try
             {
                 await laserProjector.SendProjectionFileAsync(projectionFilePath);
-                IsResponding = true;
+                RespondingState = SystemState.OK;
             }
             catch (TimeoutException)
             {
-                IsResponding = false;
+                RespondingState = SystemState.Error;
                 throw;
             }
         }

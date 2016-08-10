@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+using AdapaHMI.Managers;
+
 namespace AdapaHMI.Pages
 {
     public partial class PowerPage : UserControl
