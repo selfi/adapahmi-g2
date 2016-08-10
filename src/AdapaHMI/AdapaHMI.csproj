@@ -76,6 +76,7 @@
     </Compile>
     <Compile Include="Managers\LaserProjectorStateManager.cs" />
     <Compile Include="Managers\MotorsStateManager.cs" />
+    <Compile Include="Managers\MouldStateManager.cs" />
     <Compile Include="Managers\MovementControllerStateManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />

@@ -14,8 +14,7 @@ using System.Collections.ObjectModel;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
-    // TODO: Update when calibrate button is enabled
-    // TODO: Update when clear error buttons are enabled
+    // TODO: Update when calibrate button is visible and enabled
     public partial class MotorsPage : UserControl
     {
         private MotorsStateManager motorsStateManager;
@@ -43,6 +42,12 @@ namespace AdapaHMI.Pages.SystemStatus
 
             switch (e.PropertyName)
             {
+                case "LogicPowerState":
+                    UpdateLogicPowerState();
+                    break;
+                case "DrivePowerState":
+                    UpdateDrivePowerState();
+                    break;
                 case "MotorsRespondingState":
                     UpdateMotorsRespondingState();
                     break;
@@ -94,6 +99,8 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private void UpdateComponents()
         {
+            UpdateLogicPowerState();
+            UpdateDrivePowerState();
             UpdateMotorsRespondingState();
             UpdateMotorsNotResponding();
             UpdateMotorsPosition();
@@ -111,20 +118,50 @@ namespace AdapaHMI.Pages.SystemStatus
             UpdateMotorsPreDriverFault();
         }
 
+        private void UpdateLogicPowerState()
+        {
+            logicPowerStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.LogicPowerState);
+        }
+        private void UpdateDrivePowerState()
+        {
+            drivePowerStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.DrivePowerState);
+
+            if (motorsStateManager.DrivePowerState == SystemState.OK)
+            {
+                drivePowerToggleButton.Text = "Turn off";
+                NavigationPage.EnableButton(drivePowerToggleButton);
+            }
+            else if (motorsStateManager.DrivePowerState == SystemState.Warning)
+            {
+                drivePowerToggleButton.Text = "Turn on";
+                NavigationPage.EnableButton(drivePowerToggleButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(drivePowerToggleButton);
+            }
+        }
         private void UpdateMotorsRespondingState()
         {
             motorsRespondingStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsRespondingState);
         }
         private void UpdateMotorsNotResponding()
         {
-            ReadOnlyCollection<ushort> motorsNotResponding = motorsStateManager.MotorsNotResponding;
-            if (motorsNotResponding.Count == 0)
+            if (motorsStateManager.MotorsRespondingState == SystemState.Unknown)
             {
                 motorsNotRespondingLabel.Text = "";
             }
             else
             {
-                motorsNotRespondingLabel.Text = "(" + intervalStringFromSortedNumbers(motorsNotResponding) + ")";
+                ReadOnlyCollection<ushort> motorsNotResponding = motorsStateManager.MotorsNotResponding;
+                if (motorsNotResponding.Count == 0)
+                {
+                    motorsNotRespondingLabel.Text = "";
+                }
+                else
+                {
+                    motorsNotRespondingLabel.Text = "(" + intervalStringFromSortedNumbers(motorsNotResponding) + ")";
+                }
             }
         }
         private void UpdateMotorsPosition()
@@ -137,14 +174,21 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsPositionCalibrationNeeded()
         {
-            ReadOnlyCollection<ushort> motorsPositionCalibrationNeeded = motorsStateManager.MotorsPositionCalibrationNeeded;
-            if (motorsPositionCalibrationNeeded.Count == 0)
+            if (motorsStateManager.MotorsPositionCalibrationState == SystemState.Unknown)
             {
                 motorsPositionCalibrationNeededLabel.Text = "";
             }
             else
             {
-                motorsPositionCalibrationNeededLabel.Text = "(" + intervalStringFromSortedNumbers(motorsPositionCalibrationNeeded) + ")";
+                ReadOnlyCollection<ushort> motorsPositionCalibrationNeeded = motorsStateManager.MotorsPositionCalibrationNeeded;
+                if (motorsPositionCalibrationNeeded.Count == 0)
+                {
+                    motorsPositionCalibrationNeededLabel.Text = "";
+                }
+                else
+                {
+                    motorsPositionCalibrationNeededLabel.Text = "(" + intervalStringFromSortedNumbers(motorsPositionCalibrationNeeded) + ")";
+                }
             }
         }
         private void UpdateMotorsEncoderAlignmentState()
@@ -153,21 +197,28 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsEncoderMisaligned()
         {
-            ReadOnlyCollection<ushort> motorsEncoderAccuracyReduced = motorsStateManager.MotorsEncoderAccuracyReduced;
-            ReadOnlyCollection<ushort> motorsEncoderMisaligned = motorsStateManager.MotorsEncoderMisaligned;
-
-            if (motorsEncoderAccuracyReduced.Count == 0 &&
-                motorsEncoderMisaligned.Count == 0)
+            if (motorsStateManager.MotorsEncoderAlignmentState == SystemState.Unknown)
             {
                 motorsEncoderMisalignedLabel.Text = "";
             }
-            else if (motorsEncoderMisaligned.Count > 0)
-            {
-                motorsEncoderMisalignedLabel.Text = "(" + intervalStringFromSortedNumbers(motorsEncoderMisaligned) + ")";
-            }
             else
             {
-                motorsEncoderMisalignedLabel.Text = "(" + intervalStringFromSortedNumbers(motorsEncoderAccuracyReduced) + ")";
+                ReadOnlyCollection<ushort> motorsEncoderAccuracyReduced = motorsStateManager.MotorsEncoderAccuracyReduced;
+                ReadOnlyCollection<ushort> motorsEncoderMisaligned = motorsStateManager.MotorsEncoderMisaligned;
+
+                if (motorsEncoderAccuracyReduced.Count == 0 &&
+                    motorsEncoderMisaligned.Count == 0)
+                {
+                    motorsEncoderMisalignedLabel.Text = "";
+                }
+                else if (motorsEncoderMisaligned.Count > 0)
+                {
+                    motorsEncoderMisalignedLabel.Text = "(" + intervalStringFromSortedNumbers(motorsEncoderMisaligned) + ")";
+                }
+                else
+                {
+                    motorsEncoderMisalignedLabel.Text = "(" + intervalStringFromSortedNumbers(motorsEncoderAccuracyReduced) + ")";
+                }
             }
         }
         private void UpdateMotorsDriveVoltageState()
@@ -176,14 +227,21 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsLowDriveVoltage()
         {
-            ReadOnlyCollection<ushort> motorsLowDriveVoltage = motorsStateManager.MotorsLowDriveVoltage;
-            if (motorsLowDriveVoltage.Count == 0)
+            if (motorsStateManager.MotorsDriveVoltageState == SystemState.Unknown)
             {
                 motorsLowDriveVoltageLabel.Text = "";
             }
             else
             {
-                motorsLowDriveVoltageLabel.Text = "(" + intervalStringFromSortedNumbers(motorsLowDriveVoltage) + ")";
+                ReadOnlyCollection<ushort> motorsLowDriveVoltage = motorsStateManager.MotorsLowDriveVoltage;
+                if (motorsLowDriveVoltage.Count == 0)
+                {
+                    motorsLowDriveVoltageLabel.Text = "";
+                }
+                else
+                {
+                    motorsLowDriveVoltageLabel.Text = "(" + intervalStringFromSortedNumbers(motorsLowDriveVoltage) + ")";
+                }
             }
         }
         private void UpdateMotorsDriverTemperatureState()
@@ -192,14 +250,21 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsDriverOverTemperature()
         {
-            ReadOnlyCollection<ushort> motorsDriverOverTemperature = motorsStateManager.MotorsDriverOverTemperature;
-            if (motorsDriverOverTemperature.Count == 0)
+            if (motorsStateManager.MotorsDriverTemperatureState == SystemState.Unknown)
             {
                 motorsDriverOverTemperatureLabel.Text = "";
             }
             else
             {
-                motorsDriverOverTemperatureLabel.Text = "(" + intervalStringFromSortedNumbers(motorsDriverOverTemperature) + ")";
+                ReadOnlyCollection<ushort> motorsDriverOverTemperature = motorsStateManager.MotorsDriverOverTemperature;
+                if (motorsDriverOverTemperature.Count == 0)
+                {
+                    motorsDriverOverTemperatureLabel.Text = "";
+                }
+                else
+                {
+                    motorsDriverOverTemperatureLabel.Text = "(" + intervalStringFromSortedNumbers(motorsDriverOverTemperature) + ")";
+                }
             }
         }
         private void UpdateMotorsDriverCurrentState()
@@ -208,16 +273,24 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsDriverOverCurrent()
         {
-            ReadOnlyCollection<ushort> motorsDriverOverCurrent = motorsStateManager.MotorsDriverOverCurrent;
-            if (motorsDriverOverCurrent.Count == 0)
+            if (motorsStateManager.MotorsDriverCurrentState == SystemState.Unknown)
             {
-                motorsDriverOverCurrentLabel.Text = "";
                 motorsDriverCurrentClearErrorButton.Visible = false;
+                motorsDriverOverCurrentLabel.Text = "";
             }
             else
             {
-                motorsDriverOverCurrentLabel.Text = "(" + intervalStringFromSortedNumbers(motorsDriverOverCurrent) + ")";
-                motorsDriverCurrentClearErrorButton.Visible = true;
+                ReadOnlyCollection<ushort> motorsDriverOverCurrent = motorsStateManager.MotorsDriverOverCurrent;
+                if (motorsDriverOverCurrent.Count == 0)
+                {
+                    motorsDriverCurrentClearErrorButton.Visible = false;
+                    motorsDriverOverCurrentLabel.Text = "";
+                }
+                else
+                {
+                    motorsDriverCurrentClearErrorButton.Visible = true;
+                    motorsDriverOverCurrentLabel.Text = "(" + intervalStringFromSortedNumbers(motorsDriverOverCurrent) + ")";
+                }
             }
         }
         private void UpdateMotorsPreDriverState()
@@ -226,16 +299,24 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsPreDriverFault()
         {
-            ReadOnlyCollection<ushort> motorsPreDriverFault = motorsStateManager.MotorsPreDriverFault;
-            if (motorsPreDriverFault.Count == 0)
+            if (motorsStateManager.MotorsPreDriverState == SystemState.Unknown)
             {
-                motorsPreDriverFaultLabel.Text = "";
                 motorsPreDriverClearErrorButton.Visible = false;
+                motorsPreDriverFaultLabel.Text = "";
             }
             else
             {
-                motorsPreDriverFaultLabel.Text = "(" + intervalStringFromSortedNumbers(motorsPreDriverFault) + ")";
-                motorsPreDriverClearErrorButton.Visible = true;
+                ReadOnlyCollection<ushort> motorsPreDriverFault = motorsStateManager.MotorsPreDriverFault;
+                if (motorsPreDriverFault.Count == 0)
+                {
+                    motorsPreDriverClearErrorButton.Visible = false;
+                    motorsPreDriverFaultLabel.Text = "";
+                }
+                else
+                {
+                    motorsPreDriverClearErrorButton.Visible = true;
+                    motorsPreDriverFaultLabel.Text = "(" + intervalStringFromSortedNumbers(motorsPreDriverFault) + ")";
+                }
             }
         }
 
@@ -284,6 +365,26 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 yield return currentInterval.Value;
             }
+        }
+
+        private void drivePowerToggleButton_Click(object sender, EventArgs e)
+        {
+            // TODO
+        }
+
+        private void motorsPositionCalibrateButton_Click(object sender, EventArgs e)
+        {
+            // TODO
+        }
+
+        private void motorsDriverCurrentClearErrorButton_Click(object sender, EventArgs e)
+        {
+            // TODO
+        }
+
+        private void motorsPreDriverClearErrorButton_Click(object sender, EventArgs e)
+        {
+            // TODO
         }
     }
 }

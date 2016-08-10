@@ -30,38 +30,38 @@
         {
             this.title = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
+            this.motorsPositionLabel = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.mouldStatePictureBox = new System.Windows.Forms.PictureBox();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.button4 = new System.Windows.Forms.Button();
+            this.motorsPositionCalibrationButton = new System.Windows.Forms.Button();
+            this.motorsPositionCalibrationStatePictureBox = new System.Windows.Forms.PictureBox();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.movementControllerStatePictureBox = new System.Windows.Forms.PictureBox();
             this.temperaturePanel = new System.Windows.Forms.Panel();
+            this.temperatureStatePictureBox = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.laserProjectorPanel = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.laserProjectorStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.temperatureStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
-            this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
-            this.pictureBox9 = new System.Windows.Forms.PictureBox();
+            this.emergencyStopStatePictureBox = new System.Windows.Forms.PictureBox();
+            this.motorsStatePictureBox = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.mouldStatePictureBox)).BeginInit();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsPositionCalibrationStatePictureBox)).BeginInit();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.movementControllerStatePictureBox)).BeginInit();
             this.temperaturePanel.SuspendLayout();
-            this.laserProjectorPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.temperatureStatePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
+            this.laserProjectorPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emergencyStopStatePictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsStatePictureBox)).BeginInit();
             this.SuspendLayout();
             // 
             // title
@@ -84,15 +84,15 @@
             this.label3.TabIndex = 24;
             this.label3.Text = "Positions";
             // 
-            // label4
+            // motorsPositionLabel
             // 
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(226, 62);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(450, 25);
-            this.label4.TabIndex = 25;
-            this.label4.Text = "AtZero";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.motorsPositionLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.motorsPositionLabel.Location = new System.Drawing.Point(105, 62);
+            this.motorsPositionLabel.Name = "motorsPositionLabel";
+            this.motorsPositionLabel.Size = new System.Drawing.Size(571, 25);
+            this.motorsPositionLabel.TabIndex = 25;
+            this.motorsPositionLabel.Text = "AtZero";
+            this.motorsPositionLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // label5
             // 
@@ -138,48 +138,76 @@
             // 
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel1.Controls.Add(this.title);
-            this.panel1.Controls.Add(this.pictureBox5);
+            this.panel1.Controls.Add(this.mouldStatePictureBox);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(700, 50);
             this.panel1.TabIndex = 40;
             // 
+            // mouldStatePictureBox
+            // 
+            this.mouldStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.mouldStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.mouldStatePictureBox.Name = "mouldStatePictureBox";
+            this.mouldStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.mouldStatePictureBox.TabIndex = 23;
+            this.mouldStatePictureBox.TabStop = false;
+            // 
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.panel2.Controls.Add(this.button4);
+            this.panel2.Controls.Add(this.motorsPositionCalibrationButton);
             this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.pictureBox6);
+            this.panel2.Controls.Add(this.motorsPositionCalibrationStatePictureBox);
             this.panel2.Location = new System.Drawing.Point(0, 100);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(700, 50);
             this.panel2.TabIndex = 41;
             // 
-            // button4
+            // motorsPositionCalibrationButton
             // 
-            this.button4.BackColor = System.Drawing.Color.White;
-            this.button4.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
-            this.button4.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.button4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.button4.Location = new System.Drawing.Point(532, 5);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(100, 40);
-            this.button4.TabIndex = 49;
-            this.button4.Text = "Calibrate";
-            this.button4.UseVisualStyleBackColor = false;
+            this.motorsPositionCalibrationButton.BackColor = System.Drawing.Color.White;
+            this.motorsPositionCalibrationButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.motorsPositionCalibrationButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.motorsPositionCalibrationButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.motorsPositionCalibrationButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.motorsPositionCalibrationButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.motorsPositionCalibrationButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.motorsPositionCalibrationButton.Location = new System.Drawing.Point(532, 5);
+            this.motorsPositionCalibrationButton.Name = "motorsPositionCalibrationButton";
+            this.motorsPositionCalibrationButton.Size = new System.Drawing.Size(100, 40);
+            this.motorsPositionCalibrationButton.TabIndex = 49;
+            this.motorsPositionCalibrationButton.Text = "Calibrate";
+            this.motorsPositionCalibrationButton.UseVisualStyleBackColor = false;
+            this.motorsPositionCalibrationButton.Click += new System.EventHandler(this.motorsPositionCalibrationButton_Click);
+            // 
+            // motorsPositionCalibrationStatePictureBox
+            // 
+            this.motorsPositionCalibrationStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
+            this.motorsPositionCalibrationStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.motorsPositionCalibrationStatePictureBox.Name = "motorsPositionCalibrationStatePictureBox";
+            this.motorsPositionCalibrationStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsPositionCalibrationStatePictureBox.TabIndex = 39;
+            this.motorsPositionCalibrationStatePictureBox.TabStop = false;
             // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel3.Controls.Add(this.label8);
-            this.panel3.Controls.Add(this.pictureBox9);
+            this.panel3.Controls.Add(this.movementControllerStatePictureBox);
             this.panel3.Location = new System.Drawing.Point(0, 200);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(700, 50);
             this.panel3.TabIndex = 42;
+            // 
+            // movementControllerStatePictureBox
+            // 
+            this.movementControllerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
+            this.movementControllerStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.movementControllerStatePictureBox.Name = "movementControllerStatePictureBox";
+            this.movementControllerStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.movementControllerStatePictureBox.TabIndex = 38;
+            this.movementControllerStatePictureBox.TabStop = false;
             // 
             // temperaturePanel
             // 
@@ -190,6 +218,15 @@
             this.temperaturePanel.Name = "temperaturePanel";
             this.temperaturePanel.Size = new System.Drawing.Size(700, 50);
             this.temperaturePanel.TabIndex = 43;
+            // 
+            // temperatureStatePictureBox
+            // 
+            this.temperatureStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.temperatureStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.temperatureStatePictureBox.Name = "temperatureStatePictureBox";
+            this.temperatureStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.temperatureStatePictureBox.TabIndex = 36;
+            this.temperatureStatePictureBox.TabStop = false;
             // 
             // label1
             // 
@@ -221,15 +258,6 @@
             this.laserProjectorPanel.Size = new System.Drawing.Size(700, 50);
             this.laserProjectorPanel.TabIndex = 53;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.pictureBox1.Location = new System.Drawing.Point(644, 259);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox1.TabIndex = 31;
-            this.pictureBox1.TabStop = false;
-            // 
             // laserProjectorStatePictureBox
             // 
             this.laserProjectorStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
@@ -239,65 +267,38 @@
             this.laserProjectorStatePictureBox.TabIndex = 36;
             this.laserProjectorStatePictureBox.TabStop = false;
             // 
-            // temperatureStatePictureBox
+            // emergencyStopStatePictureBox
             // 
-            this.temperatureStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.temperatureStatePictureBox.Location = new System.Drawing.Point(644, 9);
-            this.temperatureStatePictureBox.Name = "temperatureStatePictureBox";
-            this.temperatureStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.temperatureStatePictureBox.TabIndex = 36;
-            this.temperatureStatePictureBox.TabStop = false;
+            this.emergencyStopStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.emergencyStopStatePictureBox.Location = new System.Drawing.Point(644, 259);
+            this.emergencyStopStatePictureBox.Name = "emergencyStopStatePictureBox";
+            this.emergencyStopStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.emergencyStopStatePictureBox.TabIndex = 31;
+            this.emergencyStopStatePictureBox.TabStop = false;
             // 
-            // pictureBox8
+            // motorsStatePictureBox
             // 
-            this.pictureBox8.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.pictureBox8.Location = new System.Drawing.Point(644, 159);
-            this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox8.TabIndex = 31;
-            this.pictureBox8.TabStop = false;
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
-            this.pictureBox6.Location = new System.Drawing.Point(644, 9);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox6.TabIndex = 39;
-            this.pictureBox6.TabStop = false;
-            // 
-            // pictureBox5
-            // 
-            this.pictureBox5.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.pictureBox5.Location = new System.Drawing.Point(644, 9);
-            this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox5.TabIndex = 23;
-            this.pictureBox5.TabStop = false;
-            // 
-            // pictureBox9
-            // 
-            this.pictureBox9.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
-            this.pictureBox9.Location = new System.Drawing.Point(644, 9);
-            this.pictureBox9.Name = "pictureBox9";
-            this.pictureBox9.Size = new System.Drawing.Size(32, 32);
-            this.pictureBox9.TabIndex = 38;
-            this.pictureBox9.TabStop = false;
+            this.motorsStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.motorsStatePictureBox.Location = new System.Drawing.Point(644, 159);
+            this.motorsStatePictureBox.Name = "motorsStatePictureBox";
+            this.motorsStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsStatePictureBox.TabIndex = 31;
+            this.motorsStatePictureBox.TabStop = false;
             // 
             // GeneralPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.emergencyStopStatePictureBox);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.pictureBox8);
+            this.Controls.Add(this.motorsStatePictureBox);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.laserProjectorPanel);
             this.Controls.Add(this.temperaturePanel);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.label4);
+            this.Controls.Add(this.motorsPositionLabel);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.panel1);
             this.Name = "GeneralPage";
@@ -305,21 +306,21 @@
             this.Load += new System.EventHandler(this.GeneralPage_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.mouldStatePictureBox)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsPositionCalibrationStatePictureBox)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.movementControllerStatePictureBox)).EndInit();
             this.temperaturePanel.ResumeLayout(false);
             this.temperaturePanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.temperatureStatePictureBox)).EndInit();
             this.laserProjectorPanel.ResumeLayout(false);
             this.laserProjectorPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.temperatureStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.emergencyStopStatePictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsStatePictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -327,26 +328,26 @@
 
         #endregion
         private System.Windows.Forms.Label title;
-        private System.Windows.Forms.PictureBox pictureBox5;
+        private System.Windows.Forms.PictureBox mouldStatePictureBox;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label motorsPositionLabel;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.PictureBox pictureBox8;
+        private System.Windows.Forms.PictureBox motorsStatePictureBox;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.PictureBox temperatureStatePictureBox;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.PictureBox pictureBox9;
-        private System.Windows.Forms.PictureBox pictureBox6;
+        private System.Windows.Forms.PictureBox movementControllerStatePictureBox;
+        private System.Windows.Forms.PictureBox motorsPositionCalibrationStatePictureBox;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel temperaturePanel;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button motorsPositionCalibrationButton;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox laserProjectorStatePictureBox;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox emergencyStopStatePictureBox;
         private System.Windows.Forms.Panel laserProjectorPanel;
     }
 }

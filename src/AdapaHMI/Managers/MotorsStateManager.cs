@@ -36,8 +36,51 @@ namespace AdapaHMI.Managers
         }
         private SystemState state = SystemState.OK;
 
-        // TODO: Logic power state
-        // TODO: Drive power state
+        #region Logic power state
+
+        public SystemState LogicPowerState
+        {
+            get
+            {
+                return logicPowerState;
+            }
+            private set
+            {
+                if (value != logicPowerState)
+                {
+                    logicPowerState = value;
+                    OnPropertyChanged("LogicPowerState");
+                    UpdateRespondingState();
+                    UpdateState();
+                }
+            }
+        }
+        private SystemState logicPowerState = SystemState.OK;
+
+        #endregion
+
+        #region Drive power state
+
+        public SystemState DrivePowerState
+        {
+            get
+            {
+                return drivePowerState;
+            }
+            private set
+            {
+                if (value != drivePowerState)
+                {
+                    drivePowerState = value;
+                    OnPropertyChanged("DrivePowerState");
+                    UpdateDriveVoltageState();
+                    UpdateState();
+                }
+            }
+        }
+        private SystemState drivePowerState = SystemState.OK;
+
+        #endregion
 
         #region Responding state
 
@@ -53,11 +96,12 @@ namespace AdapaHMI.Managers
                 {
                     motorsRespondingState = value;
                     OnPropertyChanged("MotorsRespondingState");
-                    UpdateAllStateProperties();
+                    UpdateErrorAndWarningStates();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsRespondingState;
+        private SystemState motorsRespondingState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsNotResponding
         {
@@ -91,7 +135,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private MotorsPosition motorsPosition;
+        private MotorsPosition motorsPosition = MotorsPosition.AtZero;
 
         public ReadOnlyCollection<int> MotorsPositions
         {
@@ -122,11 +166,11 @@ namespace AdapaHMI.Managers
                 {
                     motorsPositionCalibrationState = value;
                     OnPropertyChanged("MotorsPositionCalibrationState");
-                    UpdateStateProperty();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsPositionCalibrationState;
+        private SystemState motorsPositionCalibrationState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsPositionCalibrationNeeded
         {
@@ -157,11 +201,11 @@ namespace AdapaHMI.Managers
                 {
                     motorsEncoderAlignmentState = value;
                     OnPropertyChanged("MotorsEncoderAlignmentState");
-                    UpdateStateProperty();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsEncoderAlignmentState;
+        private SystemState motorsEncoderAlignmentState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsEncoderAccuracyReduced
         {
@@ -205,11 +249,11 @@ namespace AdapaHMI.Managers
                 {
                     motorsDriveVoltageState = value;
                     OnPropertyChanged("MotorsDriveVoltageState");
-                    UpdateStateProperty();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsDriveVoltageState;
+        private SystemState motorsDriveVoltageState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsLowDriveVoltage
         {
@@ -240,11 +284,11 @@ namespace AdapaHMI.Managers
                 {
                     motorsDriverTemperatureState = value;
                     OnPropertyChanged("MotorsDriverTemperatureState");
-                    UpdateStateProperty();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsDriverTemperatureState;
+        private SystemState motorsDriverTemperatureState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsDriverOverTemperature
         {
@@ -275,11 +319,11 @@ namespace AdapaHMI.Managers
                 {
                     motorsDriverCurrentState = value;
                     OnPropertyChanged("MotorsDriverCurrentState");
-                    UpdateStateProperty();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsDriverCurrentState;
+        private SystemState motorsDriverCurrentState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsDriverOverCurrent
         {
@@ -310,11 +354,11 @@ namespace AdapaHMI.Managers
                 {
                     motorsPreDriverState = value;
                     OnPropertyChanged("MotorsPreDriverState");
-                    UpdateStateProperty();
+                    UpdateState();
                 }
             }
         }
-        private SystemState motorsPreDriverState;
+        private SystemState motorsPreDriverState = SystemState.OK;
 
         public ReadOnlyCollection<ushort> MotorsPreDriverFault
         {
@@ -333,24 +377,38 @@ namespace AdapaHMI.Managers
 
         Motor[] motors;
 
-        public MotorsStateManager(Motor[] motors)
+        public MotorsStateManager(Motor[] motors, MovementControllerStateManager movementControllerStateManager)
         {
             this.motors = motors;
 
-            foreach(Motor motor in motors)
+            foreach (Motor motor in motors)
             {
                 motorsPositions.Add(motor.Position);
                 UpdateNotRespondingList(motor);
                 UpdatePositionCalibrationNeededList(motor);
                 UpdateErrorLists(motor);
             }
+            UpdatePowerStates(movementControllerStateManager);
 
+            movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
             foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += Motor_PropertyChanged;
             }
         }
 
+        private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case "RespondingState":
+                case "MotorLogicPowerState":
+                case "MotorDrivePowerState":
+                case "EmergencyStopState":
+                    UpdatePowerStates(sender as MovementControllerStateManager);
+                    break;
+            }   
+        }
         private void Motor_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             Motor motor = sender as Motor;
@@ -373,27 +431,7 @@ namespace AdapaHMI.Managers
             }
         }
 
-        private void UpdateStateProperty()
-        {
-            if (MotorsRespondingState == SystemState.Error ||
-                MotorsEncoderAlignmentState == SystemState.Error ||
-                MotorsDriveVoltageState == SystemState.Error ||
-                MotorsDriverTemperatureState == SystemState.Error ||
-                MotorsDriverCurrentState == SystemState.Error ||
-                MotorsPreDriverState == SystemState.Error)
-            {
-                State = SystemState.Error;
-            }
-            else if (MotorsPositionCalibrationState == SystemState.Warning) // Reduced encoder accuracy is not affecting for the overall state
-            {
-                State = SystemState.Warning;
-            }
-            else
-            {
-                State = SystemState.OK;
-            }
-        }
-        private void UpdateAllStateProperties()
+        private void UpdateErrorAndWarningStates()
         {
             UpdatePositionCalibrationState();
             UpdateEncoderAlignmentState();
@@ -403,14 +441,33 @@ namespace AdapaHMI.Managers
             UpdatePreDriverState();
         }
 
+        private void UpdateErrorLists(Motor motor)
+        {
+            UpdateEncoderAlignmentLists(motor);
+            UpdateLowDriveVoltageList(motor);
+            UpdateDriverOverTemperatureList(motor);
+            UpdateDriverOverCurrentList(motor);
+            UpdatePreDriverFaultList(motor);
+        }
+
         private void UpdatePosition(Motor motor)
         {
             int index = Array.FindIndex(motors, (m) => m.Address == motor.Address);
             if (index != -1)
             {
-                if (motorsPositions[index] != motor.Position)
+                int motorPosition;
+                lock (motorsPositionsLock)
                 {
-                    motorsPositions[index] = motor.Position;
+                    motorPosition = motorsPositions[index];
+                }
+                
+                if (motorPosition != motor.Position)
+                {
+                    lock (motorsPositionsLock)
+                    {
+                        motorsPositions[index] = motor.Position;
+                    }
+
                     OnPropertyChanged("MotorsPositions");
 
                     if (MotorsPosition == MotorsPosition.AtZero)
@@ -424,7 +481,12 @@ namespace AdapaHMI.Managers
                     {
                         if (motor.Position == 0)
                         {
-                            if (motorsPositions.All((position) => position == 0))
+                            bool allAtZero;
+                            lock (motorsPositionsLock)
+                            {
+                                allAtZero = motorsPositions.All((position) => position == 0);
+                            }
+                            if (allAtZero)
                             {
                                 MotorsPosition = MotorsPosition.AtZero;
                             }
@@ -433,15 +495,8 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        
-        private void UpdateErrorLists(Motor motor)
-        {
-            UpdateEncoderAlignmentLists(motor);
-            UpdateLowDriveVoltageList(motor);
-            UpdateDriverOverTemperatureList(motor);
-            UpdateDriverOverCurrentList(motor);
-            UpdatePreDriverFaultList(motor);
-        }
+
+        #region Lists updating
 
         private void UpdateNotRespondingList(Motor motor)
         {
@@ -451,6 +506,7 @@ namespace AdapaHMI.Managers
             }
             UpdateRespondingState();
         }
+
         private void UpdatePositionCalibrationNeededList(Motor motor)
         {
             if (UpdateMotorAddressList(motorsPositionCalibrationNeeded,
@@ -462,6 +518,7 @@ namespace AdapaHMI.Managers
             }
             UpdatePositionCalibrationState();
         }
+
         private void UpdateEncoderAlignmentLists(Motor motor)
         {
             if (UpdateMotorAddressList(motorsEncoderAccuracyReduced, 
@@ -525,22 +582,67 @@ namespace AdapaHMI.Managers
             UpdatePreDriverState();
         }
 
-        private void UpdateRespondingState()
+        #endregion
+
+        #region State updating
+
+        private void UpdateState()
         {
-            int notRespondingCount;
-            lock (motorsNotRespondingLock)
+            if (LogicPowerState == SystemState.Warning)
             {
-                notRespondingCount = motorsNotResponding.Count;
+                State = SystemState.Warning;
+                return;
             }
-            if (notRespondingCount > 0)
+
+            if (MotorsRespondingState == SystemState.Error ||
+                MotorsEncoderAlignmentState == SystemState.Error ||
+                MotorsDriveVoltageState == SystemState.Error ||
+                MotorsDriverTemperatureState == SystemState.Error ||
+                MotorsDriverCurrentState == SystemState.Error ||
+                MotorsPreDriverState == SystemState.Error)
             {
-                MotorsRespondingState = SystemState.Error;
+                State = SystemState.Error;
+            }
+            else if (MotorsPositionCalibrationState == SystemState.Warning || DrivePowerState == SystemState.Warning) // Reduced encoder accuracy is not affecting for the overall state
+            {
+                State = SystemState.Warning;
             }
             else
             {
-                MotorsRespondingState = SystemState.OK;
+                State = SystemState.OK;
             }
         }
+
+        private void UpdatePowerStates(MovementControllerStateManager movementControllerStateManager)
+        {
+            LogicPowerState = movementControllerStateManager.MotorLogicPowerState;
+            DrivePowerState = movementControllerStateManager.MotorDrivePowerState;
+        }
+
+        private void UpdateRespondingState()
+        {
+            if (LogicPowerState == SystemState.OK || LogicPowerState == SystemState.Unknown)
+            {
+                int notRespondingCount;
+                lock (motorsNotRespondingLock)
+                {
+                    notRespondingCount = motorsNotResponding.Count;
+                }
+                if (notRespondingCount > 0)
+                {
+                    MotorsRespondingState = SystemState.Error;
+                }
+                else
+                {
+                    MotorsRespondingState = SystemState.OK;
+                }
+            }
+            else
+            {
+                MotorsRespondingState = SystemState.Unknown;
+            }
+        }
+
         private void UpdatePositionCalibrationState()
         {
             if (MotorsRespondingState != SystemState.OK)
@@ -565,6 +667,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
+
         private void UpdateEncoderAlignmentState()
         {
             if (MotorsRespondingState != SystemState.OK)
@@ -600,7 +703,7 @@ namespace AdapaHMI.Managers
         }
         private void UpdateDriveVoltageState()
         {
-            if (MotorsRespondingState != SystemState.OK)
+            if (MotorsRespondingState != SystemState.OK || DrivePowerState == SystemState.Warning)
             {
                 MotorsDriveVoltageState = SystemState.Unknown;
             }
@@ -694,6 +797,8 @@ namespace AdapaHMI.Managers
                 }
             }
         }
+
+        #endregion
 
         private bool UpdateMotorAddressList(SortedSet<ushort> addressList, object listLock, bool add, ushort address)
         {

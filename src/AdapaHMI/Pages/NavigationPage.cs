@@ -17,18 +17,41 @@ namespace AdapaHMI.Pages
         private PowerPage powerPage;
 
         private ProjectsManager projectsManager;
-        private MotorsStateManager motorsStateManager;
-        private TemperatureStateManager temperatureStateManager;
-        private LaserProjectorStateManager laserProjectorStateManager;
 
-        public NavigationPage(ProjectsManager projectsManager, MotorsStateManager motorsStateManager, TemperatureStateManager temperatureStateManager, LaserProjectorStateManager laserProjectorStateManager)
+        private MovementControllerStateManager movementControllerStateManager;
+        private MotorsStateManager motorsStateManager;
+        private LaserProjectorStateManager laserProjectorStateManager;
+        private TemperatureStateManager temperatureStateManager;
+        private MouldStateManager mouldStateManager;
+
+        public static void DisableButton(Button button)
+        {
+            button.FlatAppearance.BorderColor = Color.Silver;
+            button.Enabled = false;
+        }
+
+        public static void EnableButton(Button button)
+        {
+            button.FlatAppearance.BorderColor = SystemColors.Highlight;
+            button.Enabled = true;
+        }
+
+        public NavigationPage(ProjectsManager projectsManager, 
+            MovementControllerStateManager movementControllerStateManager, 
+            MotorsStateManager motorsStateManager, 
+            LaserProjectorStateManager laserProjectorStateManager, 
+            TemperatureStateManager temperatureStateManager, 
+            MouldStateManager mouldStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+
+            this.movementControllerStateManager = movementControllerStateManager;
             this.motorsStateManager = motorsStateManager;
-            this.temperatureStateManager = temperatureStateManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
+            this.temperatureStateManager = temperatureStateManager;
+            this.mouldStateManager = mouldStateManager;
 
             if (laserProjectorStateManager == null)
             {
@@ -110,7 +133,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage(motorsStateManager, temperatureStateManager, laserProjectorStateManager);
+            systemStatusPage = new SystemStatusPage(movementControllerStateManager, motorsStateManager, laserProjectorStateManager, temperatureStateManager, mouldStateManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);

@@ -249,7 +249,8 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                if (movementController.MotorLogicPowerOn)
+                if (movementController.MotorLogicPowerOn && 
+                    !movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
                 {
                     MotorLogicPowerState = SystemState.OK;
                 }

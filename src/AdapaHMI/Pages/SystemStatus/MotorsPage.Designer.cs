@@ -32,20 +32,24 @@
             this.motorsDriverCurrentClearErrorButton = new System.Windows.Forms.Button();
             this.motorsDriverOverCurrentLabel = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.motorsDriverCurrentStatePictureBox = new System.Windows.Forms.PictureBox();
             this.label9 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.motorsLowDriveVoltageLabel = new System.Windows.Forms.Label();
+            this.motorsDriveVoltageStatePictureBox = new System.Windows.Forms.PictureBox();
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.motorsPositionCalibrationNeededLabel = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
+            this.motorsPositionCalibrationStatePictureBox = new System.Windows.Forms.PictureBox();
             this.motorsPositionCalibrateButton = new System.Windows.Forms.Button();
             this.motorsNotRespondingLabel = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.motorsPositionLabel = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.motorsRespondingStatePictureBox = new System.Windows.Forms.PictureBox();
             this.label10 = new System.Windows.Forms.Label();
             this.motorsEncoderMisalignedLabel = new System.Windows.Forms.Label();
             this.motorsDriverOverTemperatureLabel = new System.Windows.Forms.Label();
@@ -53,30 +57,26 @@
             this.motorsPreDriverClearErrorButton = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
             this.title = new System.Windows.Forms.Label();
-            this.motorDrivePowerToggleButton = new System.Windows.Forms.Button();
+            this.logicPowerStatePictureBox = new System.Windows.Forms.PictureBox();
+            this.drivePowerToggleButton = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.motorDrivePowerStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.motorLogicPowerStatePictureBox = new System.Windows.Forms.PictureBox();
+            this.drivePowerStatePictureBox = new System.Windows.Forms.PictureBox();
             this.motorsPreDriverStatePictureBox = new System.Windows.Forms.PictureBox();
             this.motorsDriverTemperatureStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.motorsDriverCurrentStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.motorsDriveVoltageStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.motorsPositionCalibrationStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.motorsRespondingStatePictureBox = new System.Windows.Forms.PictureBox();
             this.motorsEncoderAlignmentStatePictureBox = new System.Windows.Forms.PictureBox();
             this.panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsDriverCurrentStatePictureBox)).BeginInit();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsDriveVoltageStatePictureBox)).BeginInit();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsPositionCalibrationStatePictureBox)).BeginInit();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsRespondingStatePictureBox)).BeginInit();
             this.panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.motorDrivePowerStatePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorLogicPowerStatePictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.logicPowerStatePictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.drivePowerStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsPreDriverStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsDriverTemperatureStatePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsDriverCurrentStatePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsDriveVoltageStatePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsPositionCalibrationStatePictureBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsRespondingStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsEncoderAlignmentStatePictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -87,7 +87,7 @@
             this.panel4.Controls.Add(this.motorsDriverOverCurrentLabel);
             this.panel4.Controls.Add(this.label2);
             this.panel4.Controls.Add(this.motorsDriverCurrentStatePictureBox);
-            this.panel4.Location = new System.Drawing.Point(0, 446);
+            this.panel4.Location = new System.Drawing.Point(0, 400);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(700, 50);
             this.panel4.TabIndex = 53;
@@ -107,6 +107,7 @@
             this.motorsDriverCurrentClearErrorButton.TabIndex = 61;
             this.motorsDriverCurrentClearErrorButton.Text = "Clear Error";
             this.motorsDriverCurrentClearErrorButton.UseVisualStyleBackColor = false;
+            this.motorsDriverCurrentClearErrorButton.Click += new System.EventHandler(this.motorsDriverCurrentClearErrorButton_Click);
             // 
             // motorsDriverOverCurrentLabel
             // 
@@ -128,11 +129,20 @@
             this.label2.TabIndex = 54;
             this.label2.Text = "Driver Current";
             // 
+            // motorsDriverCurrentStatePictureBox
+            // 
+            this.motorsDriverCurrentStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.motorsDriverCurrentStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.motorsDriverCurrentStatePictureBox.Name = "motorsDriverCurrentStatePictureBox";
+            this.motorsDriverCurrentStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsDriverCurrentStatePictureBox.TabIndex = 54;
+            this.motorsDriverCurrentStatePictureBox.TabStop = false;
+            // 
             // label9
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(12, 408);
+            this.label9.Location = new System.Drawing.Point(12, 362);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(174, 25);
             this.label9.TabIndex = 35;
@@ -144,7 +154,7 @@
             this.panel3.Controls.Add(this.motorsLowDriveVoltageLabel);
             this.panel3.Controls.Add(this.motorsDriveVoltageStatePictureBox);
             this.panel3.Controls.Add(this.label8);
-            this.panel3.Location = new System.Drawing.Point(0, 346);
+            this.panel3.Location = new System.Drawing.Point(0, 300);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(700, 50);
             this.panel3.TabIndex = 52;
@@ -158,6 +168,15 @@
             this.motorsLowDriveVoltageLabel.TabIndex = 56;
             this.motorsLowDriveVoltageLabel.Text = "(1-4, 25, 52, 64-56, 202-242)";
             this.motorsLowDriveVoltageLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // motorsDriveVoltageStatePictureBox
+            // 
+            this.motorsDriveVoltageStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.motorsDriveVoltageStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.motorsDriveVoltageStatePictureBox.Name = "motorsDriveVoltageStatePictureBox";
+            this.motorsDriveVoltageStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsDriveVoltageStatePictureBox.TabIndex = 31;
+            this.motorsDriveVoltageStatePictureBox.TabStop = false;
             // 
             // label8
             // 
@@ -173,7 +192,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(12, 308);
+            this.label7.Location = new System.Drawing.Point(12, 262);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(173, 25);
             this.label7.TabIndex = 30;
@@ -186,7 +205,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.motorsPositionCalibrationStatePictureBox);
             this.panel2.Controls.Add(this.motorsPositionCalibrateButton);
-            this.panel2.Location = new System.Drawing.Point(0, 246);
+            this.panel2.Location = new System.Drawing.Point(0, 200);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(700, 50);
             this.panel2.TabIndex = 51;
@@ -211,6 +230,15 @@
             this.label5.TabIndex = 26;
             this.label5.Text = "Positions calibrated";
             // 
+            // motorsPositionCalibrationStatePictureBox
+            // 
+            this.motorsPositionCalibrationStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
+            this.motorsPositionCalibrationStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.motorsPositionCalibrationStatePictureBox.Name = "motorsPositionCalibrationStatePictureBox";
+            this.motorsPositionCalibrationStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsPositionCalibrationStatePictureBox.TabIndex = 39;
+            this.motorsPositionCalibrationStatePictureBox.TabStop = false;
+            // 
             // motorsPositionCalibrateButton
             // 
             this.motorsPositionCalibrateButton.BackColor = System.Drawing.Color.White;
@@ -226,6 +254,7 @@
             this.motorsPositionCalibrateButton.TabIndex = 61;
             this.motorsPositionCalibrateButton.Text = "Calibrate";
             this.motorsPositionCalibrateButton.UseVisualStyleBackColor = false;
+            this.motorsPositionCalibrateButton.Click += new System.EventHandler(this.motorsPositionCalibrateButton_Click);
             // 
             // motorsNotRespondingLabel
             // 
@@ -250,7 +279,7 @@
             // motorsPositionLabel
             // 
             this.motorsPositionLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorsPositionLabel.Location = new System.Drawing.Point(105, 209);
+            this.motorsPositionLabel.Location = new System.Drawing.Point(105, 162);
             this.motorsPositionLabel.Name = "motorsPositionLabel";
             this.motorsPositionLabel.Size = new System.Drawing.Size(571, 25);
             this.motorsPositionLabel.TabIndex = 45;
@@ -261,7 +290,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 209);
+            this.label3.Location = new System.Drawing.Point(12, 162);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(87, 25);
             this.label3.TabIndex = 44;
@@ -273,16 +302,25 @@
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.motorsNotRespondingLabel);
             this.panel1.Controls.Add(this.motorsRespondingStatePictureBox);
-            this.panel1.Location = new System.Drawing.Point(0, 146);
+            this.panel1.Location = new System.Drawing.Point(0, 100);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(700, 50);
             this.panel1.TabIndex = 50;
+            // 
+            // motorsRespondingStatePictureBox
+            // 
+            this.motorsRespondingStatePictureBox.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
+            this.motorsRespondingStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.motorsRespondingStatePictureBox.Name = "motorsRespondingStatePictureBox";
+            this.motorsRespondingStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.motorsRespondingStatePictureBox.TabIndex = 49;
+            this.motorsRespondingStatePictureBox.TabStop = false;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(12, 508);
+            this.label10.Location = new System.Drawing.Point(12, 462);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(97, 25);
             this.label10.TabIndex = 55;
@@ -291,7 +329,7 @@
             // motorsEncoderMisalignedLabel
             // 
             this.motorsEncoderMisalignedLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorsEncoderMisalignedLabel.Location = new System.Drawing.Point(191, 308);
+            this.motorsEncoderMisalignedLabel.Location = new System.Drawing.Point(191, 262);
             this.motorsEncoderMisalignedLabel.Name = "motorsEncoderMisalignedLabel";
             this.motorsEncoderMisalignedLabel.Size = new System.Drawing.Size(447, 25);
             this.motorsEncoderMisalignedLabel.TabIndex = 50;
@@ -301,7 +339,7 @@
             // motorsDriverOverTemperatureLabel
             // 
             this.motorsDriverOverTemperatureLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorsDriverOverTemperatureLabel.Location = new System.Drawing.Point(192, 408);
+            this.motorsDriverOverTemperatureLabel.Location = new System.Drawing.Point(192, 362);
             this.motorsDriverOverTemperatureLabel.Name = "motorsDriverOverTemperatureLabel";
             this.motorsDriverOverTemperatureLabel.Size = new System.Drawing.Size(446, 25);
             this.motorsDriverOverTemperatureLabel.TabIndex = 57;
@@ -311,7 +349,7 @@
             // motorsPreDriverFaultLabel
             // 
             this.motorsPreDriverFaultLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorsPreDriverFaultLabel.Location = new System.Drawing.Point(115, 508);
+            this.motorsPreDriverFaultLabel.Location = new System.Drawing.Point(115, 462);
             this.motorsPreDriverFaultLabel.Name = "motorsPreDriverFaultLabel";
             this.motorsPreDriverFaultLabel.Size = new System.Drawing.Size(391, 25);
             this.motorsPreDriverFaultLabel.TabIndex = 59;
@@ -327,18 +365,19 @@
             this.motorsPreDriverClearErrorButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.motorsPreDriverClearErrorButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsPreDriverClearErrorButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.motorsPreDriverClearErrorButton.Location = new System.Drawing.Point(512, 501);
+            this.motorsPreDriverClearErrorButton.Location = new System.Drawing.Point(512, 455);
             this.motorsPreDriverClearErrorButton.Name = "motorsPreDriverClearErrorButton";
             this.motorsPreDriverClearErrorButton.Size = new System.Drawing.Size(120, 40);
             this.motorsPreDriverClearErrorButton.TabIndex = 60;
             this.motorsPreDriverClearErrorButton.Text = "Clear Error";
             this.motorsPreDriverClearErrorButton.UseVisualStyleBackColor = false;
+            this.motorsPreDriverClearErrorButton.Click += new System.EventHandler(this.motorsPreDriverClearErrorButton_Click);
             // 
             // panel5
             // 
             this.panel5.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel5.Controls.Add(this.title);
-            this.panel5.Controls.Add(this.motorLogicPowerStatePictureBox);
+            this.panel5.Controls.Add(this.logicPowerStatePictureBox);
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(700, 50);
@@ -354,54 +393,55 @@
             this.title.TabIndex = 22;
             this.title.Text = "Logic Power";
             // 
-            // motorDrivePowerToggleButton
+            // logicPowerStatePictureBox
             // 
-            this.motorDrivePowerToggleButton.BackColor = System.Drawing.Color.White;
-            this.motorDrivePowerToggleButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
-            this.motorDrivePowerToggleButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.motorDrivePowerToggleButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
-            this.motorDrivePowerToggleButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.motorDrivePowerToggleButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorDrivePowerToggleButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.motorDrivePowerToggleButton.Location = new System.Drawing.Point(532, 52);
-            this.motorDrivePowerToggleButton.Name = "motorDrivePowerToggleButton";
-            this.motorDrivePowerToggleButton.Size = new System.Drawing.Size(100, 40);
-            this.motorDrivePowerToggleButton.TabIndex = 66;
-            this.motorDrivePowerToggleButton.Text = "Turn Off";
-            this.motorDrivePowerToggleButton.UseVisualStyleBackColor = false;
+            this.logicPowerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
+            this.logicPowerStatePictureBox.Location = new System.Drawing.Point(644, 9);
+            this.logicPowerStatePictureBox.Name = "logicPowerStatePictureBox";
+            this.logicPowerStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.logicPowerStatePictureBox.TabIndex = 23;
+            this.logicPowerStatePictureBox.TabStop = false;
+            // 
+            // drivePowerToggleButton
+            // 
+            this.drivePowerToggleButton.BackColor = System.Drawing.Color.White;
+            this.drivePowerToggleButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.drivePowerToggleButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.drivePowerToggleButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.drivePowerToggleButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.drivePowerToggleButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.drivePowerToggleButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.drivePowerToggleButton.Location = new System.Drawing.Point(532, 55);
+            this.drivePowerToggleButton.Name = "drivePowerToggleButton";
+            this.drivePowerToggleButton.Size = new System.Drawing.Size(100, 40);
+            this.drivePowerToggleButton.TabIndex = 66;
+            this.drivePowerToggleButton.Text = "Turn Off";
+            this.drivePowerToggleButton.UseVisualStyleBackColor = false;
+            this.drivePowerToggleButton.Click += new System.EventHandler(this.drivePowerToggleButton_Click);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 59);
+            this.label1.Location = new System.Drawing.Point(12, 62);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(113, 25);
             this.label1.TabIndex = 64;
             this.label1.Text = "Drive Power";
             // 
-            // motorDrivePowerStatePictureBox
+            // drivePowerStatePictureBox
             // 
-            this.motorDrivePowerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
-            this.motorDrivePowerStatePictureBox.Location = new System.Drawing.Point(644, 56);
-            this.motorDrivePowerStatePictureBox.Name = "motorDrivePowerStatePictureBox";
-            this.motorDrivePowerStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.motorDrivePowerStatePictureBox.TabIndex = 65;
-            this.motorDrivePowerStatePictureBox.TabStop = false;
-            // 
-            // motorLogicPowerStatePictureBox
-            // 
-            this.motorLogicPowerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.motorLogicPowerStatePictureBox.Location = new System.Drawing.Point(644, 9);
-            this.motorLogicPowerStatePictureBox.Name = "motorLogicPowerStatePictureBox";
-            this.motorLogicPowerStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.motorLogicPowerStatePictureBox.TabIndex = 23;
-            this.motorLogicPowerStatePictureBox.TabStop = false;
+            this.drivePowerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
+            this.drivePowerStatePictureBox.Location = new System.Drawing.Point(644, 59);
+            this.drivePowerStatePictureBox.Name = "drivePowerStatePictureBox";
+            this.drivePowerStatePictureBox.Size = new System.Drawing.Size(32, 32);
+            this.drivePowerStatePictureBox.TabIndex = 65;
+            this.drivePowerStatePictureBox.TabStop = false;
             // 
             // motorsPreDriverStatePictureBox
             // 
             this.motorsPreDriverStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.motorsPreDriverStatePictureBox.Location = new System.Drawing.Point(644, 505);
+            this.motorsPreDriverStatePictureBox.Location = new System.Drawing.Point(644, 459);
             this.motorsPreDriverStatePictureBox.Name = "motorsPreDriverStatePictureBox";
             this.motorsPreDriverStatePictureBox.Size = new System.Drawing.Size(32, 32);
             this.motorsPreDriverStatePictureBox.TabIndex = 55;
@@ -410,52 +450,16 @@
             // motorsDriverTemperatureStatePictureBox
             // 
             this.motorsDriverTemperatureStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.motorsDriverTemperatureStatePictureBox.Location = new System.Drawing.Point(644, 405);
+            this.motorsDriverTemperatureStatePictureBox.Location = new System.Drawing.Point(644, 359);
             this.motorsDriverTemperatureStatePictureBox.Name = "motorsDriverTemperatureStatePictureBox";
             this.motorsDriverTemperatureStatePictureBox.Size = new System.Drawing.Size(32, 32);
             this.motorsDriverTemperatureStatePictureBox.TabIndex = 36;
             this.motorsDriverTemperatureStatePictureBox.TabStop = false;
             // 
-            // motorsDriverCurrentStatePictureBox
-            // 
-            this.motorsDriverCurrentStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.motorsDriverCurrentStatePictureBox.Location = new System.Drawing.Point(644, 9);
-            this.motorsDriverCurrentStatePictureBox.Name = "motorsDriverCurrentStatePictureBox";
-            this.motorsDriverCurrentStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.motorsDriverCurrentStatePictureBox.TabIndex = 54;
-            this.motorsDriverCurrentStatePictureBox.TabStop = false;
-            // 
-            // motorsDriveVoltageStatePictureBox
-            // 
-            this.motorsDriveVoltageStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.motorsDriveVoltageStatePictureBox.Location = new System.Drawing.Point(644, 9);
-            this.motorsDriveVoltageStatePictureBox.Name = "motorsDriveVoltageStatePictureBox";
-            this.motorsDriveVoltageStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.motorsDriveVoltageStatePictureBox.TabIndex = 31;
-            this.motorsDriveVoltageStatePictureBox.TabStop = false;
-            // 
-            // motorsPositionCalibrationStatePictureBox
-            // 
-            this.motorsPositionCalibrationStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
-            this.motorsPositionCalibrationStatePictureBox.Location = new System.Drawing.Point(644, 9);
-            this.motorsPositionCalibrationStatePictureBox.Name = "motorsPositionCalibrationStatePictureBox";
-            this.motorsPositionCalibrationStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.motorsPositionCalibrationStatePictureBox.TabIndex = 39;
-            this.motorsPositionCalibrationStatePictureBox.TabStop = false;
-            // 
-            // motorsRespondingStatePictureBox
-            // 
-            this.motorsRespondingStatePictureBox.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
-            this.motorsRespondingStatePictureBox.Location = new System.Drawing.Point(644, 9);
-            this.motorsRespondingStatePictureBox.Name = "motorsRespondingStatePictureBox";
-            this.motorsRespondingStatePictureBox.Size = new System.Drawing.Size(32, 32);
-            this.motorsRespondingStatePictureBox.TabIndex = 49;
-            this.motorsRespondingStatePictureBox.TabStop = false;
-            // 
             // motorsEncoderAlignmentStatePictureBox
             // 
             this.motorsEncoderAlignmentStatePictureBox.Image = global::AdapaHMI.Properties.Resources.question_mark_icon;
-            this.motorsEncoderAlignmentStatePictureBox.Location = new System.Drawing.Point(644, 305);
+            this.motorsEncoderAlignmentStatePictureBox.Location = new System.Drawing.Point(644, 259);
             this.motorsEncoderAlignmentStatePictureBox.Name = "motorsEncoderAlignmentStatePictureBox";
             this.motorsEncoderAlignmentStatePictureBox.Size = new System.Drawing.Size(32, 32);
             this.motorsEncoderAlignmentStatePictureBox.TabIndex = 48;
@@ -466,9 +470,9 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.motorDrivePowerToggleButton);
+            this.Controls.Add(this.drivePowerToggleButton);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.motorDrivePowerStatePictureBox);
+            this.Controls.Add(this.drivePowerStatePictureBox);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.motorsPositionLabel);
             this.Controls.Add(this.label3);
@@ -491,22 +495,22 @@
             this.Load += new System.EventHandler(this.MotorsPage_Load);
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsDriverCurrentStatePictureBox)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsDriveVoltageStatePictureBox)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsPositionCalibrationStatePictureBox)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.motorsRespondingStatePictureBox)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.motorDrivePowerStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorLogicPowerStatePictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.logicPowerStatePictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.drivePowerStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsPreDriverStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsDriverTemperatureStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsDriverCurrentStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsDriveVoltageStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsPositionCalibrationStatePictureBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.motorsRespondingStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsEncoderAlignmentStatePictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -547,9 +551,9 @@
         private System.Windows.Forms.Label motorsPositionCalibrationNeededLabel;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Label title;
-        private System.Windows.Forms.PictureBox motorLogicPowerStatePictureBox;
-        private System.Windows.Forms.Button motorDrivePowerToggleButton;
+        private System.Windows.Forms.PictureBox logicPowerStatePictureBox;
+        private System.Windows.Forms.Button drivePowerToggleButton;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.PictureBox motorDrivePowerStatePictureBox;
+        private System.Windows.Forms.PictureBox drivePowerStatePictureBox;
     }
 }

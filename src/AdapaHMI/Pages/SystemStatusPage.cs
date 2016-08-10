@@ -22,15 +22,23 @@ namespace AdapaHMI.Pages
     {
         List<UserControl> systemStatusPages = new List<UserControl>();
 
-        public SystemStatusPage(MotorsStateManager motorsStateManager, TemperatureStateManager temperatureStateManager, LaserProjectorStateManager laserProjectorStateManager)
+        public SystemStatusPage(MovementControllerStateManager movementControllerStateManager,
+            MotorsStateManager motorsStateManager,
+            LaserProjectorStateManager laserProjectorStateManager,
+            TemperatureStateManager temperatureStateManager,
+            MouldStateManager mouldStateManager)
         {
             InitializeComponent();
 
-            systemStatusPages.Add(new SystemStatus.GeneralPage(temperatureStateManager, laserProjectorStateManager));
+            systemStatusPages.Add(new SystemStatus.GeneralPage(movementControllerStateManager,
+                motorsStateManager,
+                laserProjectorStateManager,
+                temperatureStateManager,
+                mouldStateManager));
             systemStatusPages.Add(new SystemStatus.MotorsPage(motorsStateManager));
             if (laserProjectorStateManager != null)
             {
-                systemStatusPages.Add(new SystemStatus.LaserProjectorPage());
+                systemStatusPages.Add(new SystemStatus.LaserProjectorPage(laserProjectorStateManager));
             }
             if (temperatureStateManager != null)
             {
