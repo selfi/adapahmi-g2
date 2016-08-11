@@ -310,6 +310,8 @@
             this.shapingTimeMinutesInputTextBox.TabIndex = 72;
             this.shapingTimeMinutesInputTextBox.Text = "0";
             this.shapingTimeMinutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.shapingTimeMinutesInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.shapingTimeMinutesInputTextBox_KeyPress);
+            this.shapingTimeMinutesInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.shapingTimeMinutesInputTextBox_Validating);
             // 
             // panel1
             // 
@@ -332,6 +334,8 @@
             this.shapingTimeSecondsInputTextBox.TabIndex = 72;
             this.shapingTimeSecondsInputTextBox.Text = "0";
             this.shapingTimeSecondsInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.shapingTimeSecondsInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.shapingTimeSecondsInputTextBox_KeyPress);
+            this.shapingTimeSecondsInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.shapingTimeSecondsInputTextBox_Validating);
             // 
             // label6
             // 

@@ -217,6 +217,68 @@ namespace AdapaHMI.Pages.Projects
             // TODO
         }
 
-        // TODO: Shaping time input
+        private void shapingTimeMinutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            HandleShapeTimeInputKeyPress(e);
+        }
+        private void shapingTimeMinutesInputTextBox_Validating(object sender, CancelEventArgs e)
+        {
+            SetShapingTime();
+        }
+        private void shapingTimeSecondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            HandleShapeTimeInputKeyPress(e);
+        }
+        private void shapingTimeSecondsInputTextBox_Validating(object sender, CancelEventArgs e)
+        {
+            SetShapingTime();
+        }
+
+        private void HandleShapeTimeInputKeyPress(KeyPressEventArgs e)
+        {
+            if (e.KeyChar == '\r')
+            {
+                e.Handled = true;
+                this.ActiveControl = null;
+            }
+            else if (!char.IsDigit(e.KeyChar))
+            {
+                if (e.KeyChar != '\b')
+                {
+                    e.Handled = true;
+                }
+            }
+            else if (shapingTimeSecondsInputTextBox.Text.Length >= 9)
+            {
+                e.Handled = true;
+            }
+        }
+        private void SetShapingTime()
+        {
+            int minutes = GetMinutesInput();
+            int seconds = GetSecondsInput();
+            TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
+            shapeManager.SetShapingTime(shapingTime);
+        }
+        private int GetMinutesInput()
+        {
+            int minutes;
+            if (!int.TryParse(shapingTimeMinutesInputTextBox.Text, out minutes))
+            {
+                shapingTimeMinutesInputTextBox.Text = "0";
+                return 0;
+            }
+            return minutes;
+        }
+        private int GetSecondsInput()
+        {
+            int seconds;
+            if (!int.TryParse(shapingTimeSecondsInputTextBox.Text, out seconds))
+            {
+                shapingTimeSecondsInputTextBox.Text = "0";
+                return 0;
+            }
+            return seconds;
+        }
     }
 }
