@@ -79,6 +79,7 @@
     <Compile Include="Managers\MouldStateManager.cs" />
     <Compile Include="Managers\MovementControllerStateManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
+    <Compile Include="Managers\ShapeManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
     <Compile Include="Pages\SystemStatus\LaserProjectorPage.cs">
       <SubType>UserControl</SubType>

@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 using AdapaHMI.Managers;
+using System.IO;
+using AdapaHMI.Controls;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -87,39 +89,100 @@ namespace AdapaHMI.Pages.Projects
 
         private void projectsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (projectsListBox.ListBox.SelectedItem != null)
+            try
             {
-                try
+                if (projectsListBox.ListBox.SelectedItem != null)
                 {
-                    projectsManager.SelectProject((string)projectsListBox.ListBox.SelectedItem);
+                    try
+                    {
+                        projectsManager.SelectProject((string)projectsListBox.ListBox.SelectedItem);
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        try
+                        {
+                            projectsManager.RefreshProjects();
+                        }
+                        catch (IOException)
+                        {
+                            TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                        }
+                    }
+                    catch (IOException)
+                    {
+                        TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                    }
                 }
-                catch
-                {
-                    projectsManager.RefreshProjects();
-                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
 
         private void panelsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (panelsListBox.ListBox.SelectedItem != null)
+            try
             {
-                try
+                if (panelsListBox.ListBox.SelectedItem != null)
                 {
-                    projectsManager.SelectPanel((string)panelsListBox.ListBox.SelectedItem);
+                    try
+                    {
+                        projectsManager.SelectPanel((string)panelsListBox.ListBox.SelectedItem);
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        try
+                        {
+                            projectsManager.RefreshProjects();
+                            projectsManager.RefreshPanels();
+                        }
+                        catch (IOException)
+                        {
+                            TouchMessageBox.Show("Error", "Failed to access panels folder.");
+                        }
+                    }
+                    catch (IOException)
+                    {
+                        TouchMessageBox.Show("Error", "Failed to access panel folder.");
+                    }
+                    catch (ArgumentException)
+                    {
+                        TouchMessageBox.Show("Error", "Panel is not valid.");
+                    }
                 }
-                catch
-                {
-                    projectsManager.RefreshPanels();
-                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
 
         private void PanelSelectPage_VisibleChanged(object sender, EventArgs e)
         {
-            if (this.Visible)
+            try
             {
-                projectsManager.RefreshProjects();
+                if (this.Visible)
+                {
+                    try
+                    {
+                        projectsManager.RefreshProjects();
+                    }
+                    catch (IOException)
+                    {
+                        TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
     }

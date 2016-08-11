@@ -364,5 +364,45 @@ namespace AdapaHMI.Properties {
                 return ((int)(this["LaserProjectorSocketLingerTime"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        public double ActuatorTravel {
+            get {
+                return ((double)(this["ActuatorTravel"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        public double ActuatorLead {
+            get {
+                return ((double)(this["ActuatorLead"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1600")]
+        public int MotorStepsPerRevolution {
+            get {
+                return ((int)(this["MotorStepsPerRevolution"]));
+            }
+        }
+        
+        /// <summary>
+        /// (µsteps / s) / mm
+        /// </summary>
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Configuration.SettingsDescriptionAttribute("(µsteps / s) / mm")]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0.5")]
+        public double ShapingVelocityResolution {
+            get {
+                return ((double)(this["ShapingVelocityResolution"]));
+            }
+        }
     }
 }

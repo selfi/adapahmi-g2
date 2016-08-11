@@ -5,13 +5,12 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace AdapaHMI.Managers
 {
     public class ProjectsManager : INotifyPropertyChanged
     {
-        private ProjectsFolder projectsFolder;
-
         public string[] Projects
         {
             get
@@ -80,24 +79,45 @@ namespace AdapaHMI.Managers
         }
         private string selectedPanel = "";
 
-        // INotifyPropertyChanged interface
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
+        public string[] PanelProjections
         {
-            PropertyChangedEventHandler handler = PropertyChanged;
-            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+            get
+            {
+                return panelProjections;
+            }
+            private set
+            {
+                if (value != panelProjections)
+                {
+                    panelProjections = value;
+                    OnPropertyChanged("PanelProjections");
+                }
+            }
         }
+        private string[] panelProjections = new string[] { };
 
-        public ProjectsManager(ProjectsFolder projectsFolder)
+        private ProjectsFolder projectsFolder;
+        private ShapeManager shapeManager;
+
+        public ProjectsManager(ProjectsFolder projectsFolder, ShapeManager shapeManager)
         {
             if (projectsFolder == null) throw new ArgumentNullException();
+            if (shapeManager == null) throw new ArgumentNullException();
             this.projectsFolder = projectsFolder;
+            this.shapeManager = shapeManager;
         }
 
         public void RefreshProjects()
         {
-            string[] projectNames = projectsFolder.GetProjectNames();
-            Projects = projectNames;
+            string[] projectNames;
+            try
+            {
+                projectNames = projectsFolder.GetProjectNames();
+            }
+            catch (Exception ex)
+            {
+                throw new IOException("", ex);
+            }
             if (SelectedProject != "")
             {
                 if (!projectNames.Contains(SelectedProject))
@@ -105,13 +125,27 @@ namespace AdapaHMI.Managers
                     ClearSelectedProject();
                 }
             }
+            Projects = projectNames; 
         }
 
         public void RefreshPanels()
         {
-            if (SelectedProject == "") return;
-
-            string[] panelNames = projectsFolder.GetPanelNames(SelectedProject);
+            string[] panelNames;
+            if (SelectedProject == "")
+            {
+                panelNames = new string[] { };
+            }
+            else
+            {
+                try
+                {
+                    panelNames = projectsFolder.GetPanelNames(SelectedProject);
+                }
+                catch (Exception ex)
+                {
+                    throw new IOException("", ex);
+                }
+            }
             if (SelectedPanel != "")
             {
                 if (!panelNames.Contains(SelectedPanel))
@@ -119,6 +153,7 @@ namespace AdapaHMI.Managers
                     ClearSelectedPanel();
                 }
             }
+            Panels = panelNames;
         }
 
         public void SelectProject(string projectName)
@@ -129,8 +164,17 @@ namespace AdapaHMI.Managers
                 {
                     throw new InvalidOperationException();
                 }
+                string[] panelNames;
+                try
+                {
+                    panelNames = projectsFolder.GetPanelNames(projectName);
+                }
+                catch (Exception ex)
+                {
+                    throw new IOException("", ex);
+                }
                 SelectedProject = projectName;
-                Panels = projectsFolder.GetPanelNames(projectName);
+                Panels = panelNames;
             }
         }
 
@@ -142,8 +186,20 @@ namespace AdapaHMI.Managers
                 {
                     throw new InvalidOperationException();
                 }
+                double[] panelPositions;
+                string[] panelProjectionNames;
+                try
+                {
+                    panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+                    panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
+                }
+                catch (Exception ex)
+                {
+                    throw new IOException("", ex);
+                }
+                shapeManager.SetShapePositions(panelPositions); // Will throw ArgumentException if positions are invalid
                 SelectedPanel = panelName;
-                // TODO: Get panel info
+                PanelProjections = panelProjectionNames;
             }
         }
 
@@ -156,7 +212,25 @@ namespace AdapaHMI.Managers
 
         public void ClearSelectedPanel()
         {
+            PanelProjections = new string[] { };
             SelectedPanel = "";
+        }
+
+        public string GetPanelProjectionPath(string projectionName)
+        {
+            if (SelectedProject == "" || SelectedPanel == "")
+            {
+                throw new InvalidOperationException();
+            }
+            return projectsFolder.GetPanelProjectionPath(SelectedProject, SelectedPanel, projectionName);
+        }
+
+        // INotifyPropertyChanged interface
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

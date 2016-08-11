@@ -23,6 +23,7 @@ namespace AdapaHMI
 
         private MotorPositionsFileManager motorPositionsFileManager;
         private ProjectsManager projectsManager;
+        private ShapeManager shapeManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -61,7 +62,8 @@ namespace AdapaHMI
         {
             if (await InitializeAsync())
             {
-                navigationPage = new NavigationPage(projectsManager, 
+                navigationPage = new NavigationPage(projectsManager,
+                    shapeManager,
                     movementControllerStateManager,
                     motorsStateManager, 
                     laserProjectorStateManager, 
@@ -86,26 +88,6 @@ namespace AdapaHMI
 
             try
             {
-                initializationPage.SetProgressText("Opening projects folder...");
-                Application.DoEvents();
-
-                #region Open projects folder and create ProjectsManager
-
-                ProjectsFolder projectsFolder;
-                try
-                {
-                    projectsFolder = new ProjectsFolder(Properties.Settings.Default.ProjectsPath);
-                }
-                catch (DirectoryNotFoundException)
-                {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Projects directory does not exist.");
-                    TouchMessageBox.Show("Error", "Could not find Projects directory. Application will exit.");
-                    return false;
-                }
-                projectsManager = new ProjectsManager(projectsFolder);
-
-                #endregion
-
                 if (Properties.Settings.Default.LaserProjectorAvailable)
                 {
                     initializationPage.SetProgressText("Initializing laser projector...");
@@ -838,6 +820,38 @@ namespace AdapaHMI
                     TouchMessageBox.Show("Error", "An error occured while saving motor positions. Application will exit.");
                     return false;
                 }
+
+                #endregion
+
+                initializationPage.SetProgressText("Opening projects folder...");
+                Application.DoEvents();
+
+                #region Create shape manager
+
+                shapeManager = new ShapeManager(Properties.Settings.Default.MotorsCount,
+                    Properties.Settings.Default.ActuatorTravel,
+                    Properties.Settings.Default.ActuatorLead,
+                    Properties.Settings.Default.MotorStepsPerRevolution,
+                    movementControllerConfiguration.MovementVelocity,
+                    Properties.Settings.Default.ShapingVelocityResolution,
+                    movementControllerConfiguration.MovementAcceleration);
+
+                #endregion
+
+                #region Open projects folder and create ProjectsManager
+
+                ProjectsFolder projectsFolder;
+                try
+                {
+                    projectsFolder = new ProjectsFolder(Properties.Settings.Default.ProjectsPath);
+                }
+                catch (DirectoryNotFoundException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Projects directory does not exist.");
+                    TouchMessageBox.Show("Error", "Could not find Projects directory. Application will exit.");
+                    return false;
+                }
+                projectsManager = new ProjectsManager(projectsFolder, shapeManager);
 
                 #endregion
 

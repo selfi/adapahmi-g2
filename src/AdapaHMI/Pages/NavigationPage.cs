@@ -17,6 +17,7 @@ namespace AdapaHMI.Pages
         private PowerPage powerPage;
 
         private ProjectsManager projectsManager;
+        private ShapeManager shapeManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -37,6 +38,7 @@ namespace AdapaHMI.Pages
         }
 
         public NavigationPage(ProjectsManager projectsManager, 
+            ShapeManager shapeManager,
             MovementControllerStateManager movementControllerStateManager, 
             MotorsStateManager motorsStateManager, 
             LaserProjectorStateManager laserProjectorStateManager, 
@@ -46,7 +48,7 @@ namespace AdapaHMI.Pages
             InitializeComponent();
 
             this.projectsManager = projectsManager;
-
+            this.shapeManager = shapeManager;
             this.movementControllerStateManager = movementControllerStateManager;
             this.motorsStateManager = motorsStateManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
@@ -112,7 +114,7 @@ namespace AdapaHMI.Pages
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new ProjectsPage(projectsManager, laserProjectorStateManager);
+            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);

@@ -22,16 +22,19 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages.Projects
 {
+    // TODO: Update when backButton is enabled. Should only be enabled when not at a position that is towards panel shape (Lock selected panel until mould is moved back to home if shaping was started)
     public partial class PanelPage : UserControl
     {
         ProjectsManager projectsManager;
+        ShapeManager shapeManager;
         LaserProjectorStateManager laserProjectorStateManager;
 
-        public PanelPage(ProjectsManager projectsManager, LaserProjectorStateManager laserProjectorStateManager)
+        public PanelPage(ProjectsManager projectsManager, ShapeManager shapeManager, LaserProjectorStateManager laserProjectorStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+            this.shapeManager = shapeManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
 
             if (laserProjectorStateManager == null)
@@ -53,19 +56,103 @@ namespace AdapaHMI.Pages.Projects
 
         private void PanelPage_Load(object sender, EventArgs e)
         {
+            projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
+            shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
             if (laserProjectorStateManager != null)
             {
                 laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
             }
-            projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
             UpdateProjectionsListBoxState();
+            projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
+        }
+
+        private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => ProjectsManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "SelectedPanel":
+                    panelHeader.Title = "Panel " + projectsManager.SelectedPanel + " | " + projectsManager.SelectedProject;
+                    break;
+                case "PanelProjections":
+                    UpdateProjectionsListBoxState();
+                    projectionsListBox.ListBox.BeginUpdate();
+                    projectionsListBox.ListBox.Items.Clear();
+                    if (projectsManager.PanelProjections.Length == 0)
+                    {
+                        projectionsListBox.ListBox.Items.Add("No projections found");
+                    }
+                    else
+                    {
+                        projectionsListBox.ListBox.Items.AddRange(projectsManager.PanelProjections);
+                    }
+                    projectionsListBox.ListBox.EndUpdate();
+                    break;
+            }
+        }
+
+        private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => ShapeManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "ShapingTime":
+                    UpdateShapingTime();
+                    break;
+                case "MinimumShapingTime":
+                    UpdateMinimumShapingTime();
+                    break;
+                case "MaximumShapingTime":
+                    UpdateMaximumShapingTime();
+                    break;
+                case "ShapePositionsMaxTravel":
+                    UpdateMouldTravel();
+                    break;
+            }
+        }
+
+        private void UpdateShapingTime()
+        {
+            TimeSpan shapingTime = shapeManager.ShapingTime;
+            shapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
+            shapingTimeSecondsInputTextBox.Text = shapingTime.Seconds.ToString();
+        }
+        private void UpdateMinimumShapingTime()
+        {
+            TimeSpan minShapingTime = shapeManager.MinimumShapingTime;
+            minShapingTimeMinutesLabel.Text = ((int)Math.Floor(minShapingTime.TotalMinutes)).ToString();
+            minShapingTimeSecondsLabel.Text = minShapingTime.Seconds.ToString();
+        }
+        private void UpdateMaximumShapingTime()
+        {
+            TimeSpan maxShapingTime = shapeManager.MaximumShapingTime;
+            maxShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
+            minShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
+        }
+        private void UpdateMouldTravel()
+        {
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+            mouldTravelLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString(nfi);
         }
 
         private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (projectionsListBox.ListBox.SelectedItem != null) // TODO: Make sure there is a SelectedProjection?
+            if (projectionsListBox.ListBox.SelectedItem != null)
             {
-                string projectionFilePath = ""; // TODO: Get filepath from some manager (projectsManager?)
+                string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem);
 
                 MessagePopup popup = new MessagePopup("Starting projection...");
                 popup.Show();
@@ -106,14 +193,18 @@ namespace AdapaHMI.Pages.Projects
                 BeginInvoke((Action)(() => LaserProjectorStateManager_PropertyChanged(sender, e)));
                 return;
             }
-            if (e.PropertyName == "PowerState")
+
+            switch (e.PropertyName)
             {
-                UpdateProjectionsListBoxState();
+                case "PowerState":
+                    UpdateProjectionsListBoxState();
+                    break;
             }
         }
+
         private void UpdateProjectionsListBoxState()
         {
-            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK);
+            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
         }
 
         private void backButton_Click(object sender, EventArgs e)
@@ -121,134 +212,11 @@ namespace AdapaHMI.Pages.Projects
             projectsManager.ClearSelectedPanel();
         }
 
-        /*
-        private void LoadProjections()
+        private void actionButton_Click(object sender, EventArgs e)
         {
-            // Show to user that we are loading projections
-            projectionsListBox.ListBox.BeginUpdate();
-            projectionsListBox.ListBox.Items.Clear();
-            projectionsListBox.ListBox.Items.Add("Loading...");
-            projectionsListBox.ListBox.EndUpdate();
-            Application.DoEvents();
-
-            // Get directory info
-            string panelsPath = Path.Combine(Properties.Settings.Default.ProjectsPath, panelSelectPage.SelectedProject);
-            string panelPath = Path.Combine(panelsPath, panelSelectPage.SelectedPanel);
-            DirectoryInfo panelDirInfo;
-            FileInfo[] projectionFiles;
-            try
-            {
-                panelDirInfo = new DirectoryInfo(panelPath);
-                projectionFiles = panelDirInfo.GetFiles("*.las");
-            }
-            catch
-            {
-                projectionsListBox.ListBox.BeginUpdate();
-                projectionsListBox.ListBox.Enabled = false;
-                projectionsListBox.ListBox.Items.Clear();
-                projectionsListBox.ListBox.Items.Add("No projections found");
-                projectionsListBox.ListBox.EndUpdate();
-                return;
-            }
-
-            if (projectionFiles.Length == 0)
-            {
-                projectionsListBox.ListBox.BeginUpdate();
-                projectionsListBox.ListBox.Enabled = false;
-                projectionsListBox.ListBox.Items.Clear();
-                projectionsListBox.ListBox.Items.Add("No projections found");
-                projectionsListBox.ListBox.EndUpdate();
-            }
-            else
-            {
-                string[] files = new string[projectionFiles.Length];
-                for (int i = 0; i < files.Length; i++)
-                {
-                    files[i] = projectionFiles[i].Name;
-                }
-                NaturalOrderComparer comparer = new NaturalOrderComparer();
-                Array.Sort(files, comparer);
-
-                projectionsListBox.ListBox.BeginUpdate();
-                projectionsListBox.ListBox.Enabled = true;
-                projectionsListBox.ListBox.Items.Clear();
-                for (int i = 0; i < files.Length; i++)
-                {
-                    projectionsListBox.ListBox.Items.Add(files[i]);
-                }
-                projectionsListBox.ListBox.EndUpdate();
-            }
+            // TODO
         }
 
-        private void minutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (e.KeyChar == '\r')
-            {
-                e.Handled = true;
-                //osk.Kill();
-                this.ActiveControl = null;
-            }
-            else if (!char.IsDigit(e.KeyChar))
-            {
-                if (e.KeyChar != '\b')
-                {
-                    e.Handled = true;
-                }
-            }
-            else if (minutesInputTextBox.Text.Length >= 9)
-            {
-                e.Handled = true;
-            }
-        }
-
-        private void minutesInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-        }
-
-        private void secondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (e.KeyChar == '\r')
-            {
-                e.Handled = true;
-                //osk.Kill();
-                this.ActiveControl = null;
-            }
-            else if (!char.IsDigit(e.KeyChar))
-            {
-                if (e.KeyChar != '\b')
-                {
-                    e.Handled = true;
-                }
-            }
-            else if (secondsInputTextBox.Text.Length >= 9)
-            {
-                e.Handled = true;
-            }
-        }
-
-        private void secondsInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-        }
-
-        private void PanelPage_VisibleChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void UpdateButtons()
-        {
-        }
-
-        private void shapeButton_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void homeButton_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void stopButton_Click(object sender, EventArgs e)
-        {
-        }*/
+        // TODO: Shaping time input
     }
 }
