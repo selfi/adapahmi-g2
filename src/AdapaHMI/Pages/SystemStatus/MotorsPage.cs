@@ -370,21 +370,25 @@ namespace AdapaHMI.Pages.SystemStatus
         private void drivePowerToggleButton_Click(object sender, EventArgs e)
         {
             // TODO
+            throw new NotImplementedException();
         }
 
         private void motorsPositionCalibrateButton_Click(object sender, EventArgs e)
         {
             // TODO
+            throw new NotImplementedException();
         }
 
         private void motorsDriverCurrentClearErrorButton_Click(object sender, EventArgs e)
         {
             // TODO
+            throw new NotImplementedException();
         }
 
         private void motorsPreDriverClearErrorButton_Click(object sender, EventArgs e)
         {
             // TODO
+            throw new NotImplementedException();
         }
     }
 }

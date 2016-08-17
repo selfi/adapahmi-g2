@@ -189,6 +189,7 @@ namespace AdapaHMI.Pages.SystemStatus
         private void motorsPositionCalibrationButton_Click(object sender, EventArgs e)
         {
             // TODO
+            throw new NotImplementedException();
         }
     }
 }

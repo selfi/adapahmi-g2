@@ -56,3 +56,4 @@ src/AdapaHMI/bin/Debug/Adapa.dll
 src/AdapaHMI/bin/Debug/Adapa.pdb
 src/AdapaHMI/bin/Debug/MotorConfiguration.xml
 src/AdapaHMI/bin/Debug/MovementControllerConfiguration.xml
+src/AdapaHMI/bin/Debug/TemperatureSensorModuleConfiguration.xml

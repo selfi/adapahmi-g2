@@ -709,12 +709,24 @@ namespace AdapaHMI
 
         private void Motor_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
         {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => Motor_OnBackgroundUpdateTaskExceptionThrown(taskException)));
+                return;
+            }
+
             // TODO
             throw new NotImplementedException();
         }
 
         private void MovementController_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
         {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MovementController_OnBackgroundUpdateTaskExceptionThrown(taskException)));
+                return;
+            }
+
             // TODO
             throw new NotImplementedException();
         }
