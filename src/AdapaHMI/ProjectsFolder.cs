@@ -70,7 +70,7 @@ namespace AdapaHMI
             string panelDirectoryPath = Path.Combine(projectsDirectoryPath, projectName, panelName);
 
             string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.las", SearchOption.TopDirectoryOnly);
-            string[] projectionNames = projectionFilePaths.Select(filePath => Path.GetFileName(filePath)).ToArray();
+            string[] projectionNames = projectionFilePaths.Select(filePath => Path.GetFileNameWithoutExtension(filePath)).ToArray();
             NaturalOrderComparer comparer = new NaturalOrderComparer();
             Array.Sort(projectionNames, comparer);
             return projectionNames;

@@ -48,23 +48,30 @@ namespace AdapaHMI.Pages.Projects
                 maxShapingTimePanel.Width = contentPanel.Width;
                 mouldTravelPanel.Width = contentPanel.Width;
             }
-            else
-            {
-                UpdateProjectionsListBoxState();
-            }
         }
 
         private void PanelPage_Load(object sender, EventArgs e)
         {
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
+            UpdatePanelHeader();
+            UpdatePanelProjections();
+
             shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
+            UpdateShapingTime();
+            UpdateMinimumShapingTime();
+            UpdateMaximumShapingTime();
+            UpdateMouldTravel();
+
             if (laserProjectorStateManager != null)
             {
                 laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
+                UpdateProjectionsListBoxState();
             }
-            UpdateProjectionsListBoxState();
+
             projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
         }
+
+        #region Projects manager
 
         private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -77,24 +84,40 @@ namespace AdapaHMI.Pages.Projects
             switch (e.PropertyName)
             {
                 case "SelectedPanel":
-                    panelHeader.Title = "Panel " + projectsManager.SelectedPanel + " | " + projectsManager.SelectedProject;
+                    UpdatePanelHeader();
                     break;
                 case "PanelProjections":
-                    UpdateProjectionsListBoxState();
-                    projectionsListBox.ListBox.BeginUpdate();
-                    projectionsListBox.ListBox.Items.Clear();
-                    if (projectsManager.PanelProjections.Length == 0)
-                    {
-                        projectionsListBox.ListBox.Items.Add("No projections found");
-                    }
-                    else
-                    {
-                        projectionsListBox.ListBox.Items.AddRange(projectsManager.PanelProjections);
-                    }
-                    projectionsListBox.ListBox.EndUpdate();
+                    UpdatePanelProjections();
                     break;
             }
         }
+
+        private void UpdatePanelHeader()
+        {
+            panelHeader.Title = "Panel " + projectsManager.SelectedPanel + " | " + projectsManager.SelectedProject;
+        }
+        private void UpdatePanelProjections()
+        {
+            if (laserProjectorStateManager != null)
+            {
+                UpdateProjectionsListBoxState();
+                projectionsListBox.ListBox.BeginUpdate();
+                projectionsListBox.ListBox.Items.Clear();
+                if (projectsManager.PanelProjections.Length == 0)
+                {
+                    projectionsListBox.ListBox.Items.Add("No projections found");
+                }
+                else
+                {
+                    projectionsListBox.ListBox.Items.AddRange(projectsManager.PanelProjections);
+                }
+                projectionsListBox.ListBox.EndUpdate();
+            }
+        }
+
+        #endregion
+
+        #region Shape manager
 
         private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -137,7 +160,7 @@ namespace AdapaHMI.Pages.Projects
         {
             TimeSpan maxShapingTime = shapeManager.MaximumShapingTime;
             maxShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
-            minShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
+            maxShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
         }
         private void UpdateMouldTravel()
         {
@@ -146,6 +169,31 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
             mouldTravelLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString(nfi);
+        }
+
+        #endregion
+
+        #region Laser projector manager
+
+        private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => LaserProjectorStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "PowerState":
+                    UpdateProjectionsListBoxState();
+                    break;
+            }
+        }
+
+        private void UpdateProjectionsListBoxState()
+        {
+            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
         }
 
         private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -186,26 +234,7 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
-        private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            if (InvokeRequired)
-            {
-                BeginInvoke((Action)(() => LaserProjectorStateManager_PropertyChanged(sender, e)));
-                return;
-            }
-
-            switch (e.PropertyName)
-            {
-                case "PowerState":
-                    UpdateProjectionsListBoxState();
-                    break;
-            }
-        }
-
-        private void UpdateProjectionsListBoxState()
-        {
-            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
-        }
+        #endregion
 
         private void backButton_Click(object sender, EventArgs e)
         {
@@ -259,6 +288,7 @@ namespace AdapaHMI.Pages.Projects
             int seconds = GetSecondsInput();
             TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
             shapeManager.SetShapingTime(shapingTime);
+            UpdateShapingTime(); // TODO: More elegant solution?
         }
         private int GetMinutesInput()
         {

@@ -87,7 +87,7 @@ namespace AdapaHMI.Managers
         }
         private int[] shapePositions;
 
-        public int ShapePositionsMaxTravel
+        public double ShapePositionsMaxTravel
         {
             get
             {
@@ -102,7 +102,8 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private int shapePositionsMaxTravel = 0;
+        private double shapePositionsMaxTravel = 0;
+        private int shapePositionsMaxTravelSteps = 0;
 
         private ushort motorsCount;
         private double actuatorTravel; // mm
@@ -138,17 +139,20 @@ namespace AdapaHMI.Managers
             if (positions.Any((position) => position > actuatorTravel)) throw new ArgumentException();
 
             int[] newShapePositions = new int[motorsCount];
-            int newShapePositionsMaxTravel = 0;
+            double newShapePositionsMaxTravel = 0.0;
+            int newShapePositionsMaxTravelSteps = 0;
             for (int i = 0; i < motorsCount; i++)
             {
                 newShapePositions[i] = (int)Math.Round((positions[i] / actuatorLead) * motorStepsPerRevolution);
-                if (newShapePositions[i] > newShapePositionsMaxTravel)
+                if (newShapePositions[i] > newShapePositionsMaxTravelSteps)
                 {
-                    newShapePositionsMaxTravel = newShapePositions[i];
+                    newShapePositionsMaxTravel = positions[i];
+                    newShapePositionsMaxTravelSteps = newShapePositions[i];
                 }
             }
             shapePositions = newShapePositions;
             OnPropertyChanged("ShapePositions");
+            shapePositionsMaxTravelSteps = newShapePositionsMaxTravelSteps;
             ShapePositionsMaxTravel = newShapePositionsMaxTravel;
 
             UpdateMinMaxShapingTime();
@@ -192,27 +196,27 @@ namespace AdapaHMI.Managers
 
         private ushort GetMinimumVelocity()
         {
-            return (ushort)Math.Round(shapingVelocityResolution * (((double)ShapePositionsMaxTravel / motorStepsPerRevolution) * actuatorLead));
+            return (ushort)Math.Round(shapingVelocityResolution * (((double)shapePositionsMaxTravelSteps / motorStepsPerRevolution) * actuatorLead));
         }
 
         private TimeSpan GetShapingTime(ushort shapingVelocity)
         {
             double accelerationTime = (double)shapingVelocity / shapingAcceleration;
             double accelerationSteps = 0.5 * shapingAcceleration * accelerationTime * accelerationTime;
-            if (2 * accelerationSteps > ShapePositionsMaxTravel)
+            if (2 * accelerationSteps > shapePositionsMaxTravelSteps)
             {
-                return TimeSpan.FromSeconds((int)Math.Round(2 * Math.Sqrt(ShapePositionsMaxTravel / shapingAcceleration)));
+                return TimeSpan.FromSeconds((int)Math.Round(2 * Math.Sqrt(shapePositionsMaxTravelSteps / shapingAcceleration)));
             }
             else
             {
-                return TimeSpan.FromSeconds((int)Math.Round(2 * accelerationTime + (ShapePositionsMaxTravel - 2 * accelerationSteps) / shapingVelocity));
+                return TimeSpan.FromSeconds((int)Math.Round(2 * accelerationTime + (shapePositionsMaxTravelSteps - 2 * accelerationSteps) / shapingVelocity));
             }
         }
 
         private ushort GetShapingVelocity(TimeSpan shapingTime)
         {
             double shapingTimeSeconds = shapingTime.TotalSeconds;
-            double discriminant = shapingTimeSeconds * shapingTimeSeconds - (4 * (double)ShapePositionsMaxTravel) / shapingAcceleration;
+            double discriminant = shapingTimeSeconds * shapingTimeSeconds - (4 * (double)shapePositionsMaxTravelSteps) / shapingAcceleration;
             if (discriminant < 0)
             {
                 return ushort.MaxValue;
