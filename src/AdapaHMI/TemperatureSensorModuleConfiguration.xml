@@ -3,12 +3,10 @@
   <PortName>COM1</PortName>
   <Address>0</Address>
   <UpdatePeriod>500.0</UpdatePeriod>
-  <TemperatureSensors>
-    <TemperatureSensor>
-      <Channel>1</Channel>
-      <Type>TypeJThermocouple</Type>
-    </TemperatureSensor>
-  </TemperatureSensors>
+  <TemperatureSensorType>TypeJThermocouple</TemperatureSensorType>
+  <TemperatureChannels>
+      <int>1</int>
+  </TemperatureChannels>
   <TemperatureSensorNames>
     <string>Motors</string>
   </TemperatureSensorNames>

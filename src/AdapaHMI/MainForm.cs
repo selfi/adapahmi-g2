@@ -147,10 +147,10 @@ namespace AdapaHMI
                     if (temperatureSensorModuleConfiguration.PortName.Length < 4 ||
                         temperatureSensorModuleConfiguration.Address < 0 ||
                         temperatureSensorModuleConfiguration.UpdatePeriod <= 0 ||
-                        temperatureSensorModuleConfiguration.TemperatureSensors.Length == 0 ||
-                        temperatureSensorModuleConfiguration.TemperatureSensors.Length != temperatureSensorModuleConfiguration.TemperatureSensorNames.Length ||
-                        temperatureSensorModuleConfiguration.TemperatureSensors.Length != temperatureSensorModuleConfiguration.TemperatureWarningLevels.Length ||
-                        temperatureSensorModuleConfiguration.TemperatureSensors.Length != temperatureSensorModuleConfiguration.TemperatureErrorLevels.Length)
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length == 0 ||
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureSensorNames.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureWarningLevels.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureErrorLevels.Length)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration file is not valid.");
                         TouchMessageBox.Show("Error", "Temperature sensor module configuration file is not valid. Application will exit.");
@@ -172,7 +172,8 @@ namespace AdapaHMI
                     }
 
                     temperatureSensorModule = new TemperatureSensorModule(temperatureSensorModulePort,
-                        temperatureSensorModuleConfiguration.TemperatureSensors,
+                        temperatureSensorModuleConfiguration.TemperatureChannels,
+                        temperatureSensorModuleConfiguration.TemperatureSensorType,
                         false,
                         temperatureSensorModuleConfiguration.UpdatePeriod);
                     try
@@ -651,6 +652,8 @@ namespace AdapaHMI
                     movementControllerConfiguration.StandbyCurrent,
                     TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod),
                     Properties.Settings.Default.MotorStandbyCurrentRampUpSteps);
+
+                await motorsStateManager.Initialize();
 
                 #endregion
 
