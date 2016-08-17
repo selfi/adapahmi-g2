@@ -10,6 +10,7 @@ using System.Windows.Forms;
 
 using AdapaHMI.Managers;
 using AdapaHMI.Controls;
+using System.Globalization;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
@@ -62,6 +63,11 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private void UpdateTemperature()
         {
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+
             for (int i = 0; i < temperatureDisplayItems.Length; i++)
             {
                 if (temperatureStateManager.Temperatures[i] == double.NaN || temperatureStateManager.TemperatureStates[i] == SystemState.Unknown)
@@ -70,7 +76,7 @@ namespace AdapaHMI.Pages.SystemStatus
                 }
                 else
                 {
-                    temperatureDisplayItems[i].TemperatureLabel.Text = temperatureStateManager.Temperatures[i] + " °C";
+                    temperatureDisplayItems[i].TemperatureLabel.Text = temperatureStateManager.Temperatures[i].ToString(nfi) + " °C";
                 }
 
                 temperatureDisplayItems[i].TemperatureLabel.ForeColor = SystemStatusPage.GetStateColor(temperatureStateManager.TemperatureStates[i]);

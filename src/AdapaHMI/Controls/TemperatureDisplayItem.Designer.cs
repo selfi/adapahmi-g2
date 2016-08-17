@@ -39,9 +39,9 @@
             this.temperatureLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.temperatureLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.temperatureLabel.ForeColor = System.Drawing.Color.Black;
-            this.temperatureLabel.Location = new System.Drawing.Point(572, 12);
+            this.temperatureLabel.Location = new System.Drawing.Point(438, 12);
             this.temperatureLabel.Name = "temperatureLabel";
-            this.temperatureLabel.Size = new System.Drawing.Size(66, 25);
+            this.temperatureLabel.Size = new System.Drawing.Size(200, 25);
             this.temperatureLabel.TabIndex = 61;
             this.temperatureLabel.Text = "- °C";
             this.temperatureLabel.TextAlign = System.Drawing.ContentAlignment.TopRight;

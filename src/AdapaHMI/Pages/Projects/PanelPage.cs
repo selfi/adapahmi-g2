@@ -244,6 +244,7 @@ namespace AdapaHMI.Pages.Projects
         private void actionButton_Click(object sender, EventArgs e)
         {
             // TODO
+            throw new NotImplementedException();
         }
 
         private void shapingTimeMinutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
