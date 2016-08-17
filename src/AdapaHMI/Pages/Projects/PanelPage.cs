@@ -168,7 +168,7 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
-            mouldTravelLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString(nfi);
+            mouldTravelLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString("F2", nfi);
         }
 
         #endregion

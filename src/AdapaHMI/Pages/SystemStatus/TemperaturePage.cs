@@ -66,7 +66,7 @@ namespace AdapaHMI.Pages.SystemStatus
             NumberFormatInfo nfi = new NumberFormatInfo();
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
-            nfi.NumberDecimalDigits = 2;
+            nfi.NumberDecimalDigits = 1;
 
             for (int i = 0; i < temperatureDisplayItems.Length; i++)
             {
@@ -76,7 +76,7 @@ namespace AdapaHMI.Pages.SystemStatus
                 }
                 else
                 {
-                    temperatureDisplayItems[i].TemperatureLabel.Text = temperatureStateManager.Temperatures[i].ToString(nfi) + " °C";
+                    temperatureDisplayItems[i].TemperatureLabel.Text = temperatureStateManager.Temperatures[i].ToString("F1", nfi) + " °C";
                 }
 
                 temperatureDisplayItems[i].TemperatureLabel.ForeColor = SystemStatusPage.GetStateColor(temperatureStateManager.TemperatureStates[i]);
