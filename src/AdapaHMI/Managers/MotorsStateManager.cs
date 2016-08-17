@@ -5,12 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
 using System.Collections.ObjectModel;
+using System.Threading;
 
 using Adapa.Mould;
+using Adapa.Mould.Serial;
+using System.Diagnostics;
 
 namespace AdapaHMI.Managers
 {    
-    // TEMP: Change?
     public enum MotorsPosition
     {
         AtZero = 0,
@@ -375,18 +377,79 @@ namespace AdapaHMI.Managers
 
         #endregion
 
-        Motor[] motors;
+        private Motor[] motors;
+        private MovementControllerStateManager movementControllerStateManager;
+        private PositionSynchronizationManager positionSynchronizationManager;
+        private byte motorsStandbyCurrent;
+        private TimeSpan motorStandbyCurrentRampUpStepPeriod;
+        private int motorStandbyCurrentRampUpSteps;
+        private Bus motorBus;
 
-        public MotorsStateManager(Motor[] motors, MovementControllerStateManager movementControllerStateManager)
+        public async Task ClearPreDriverFaultErrorsAsync() // TODO: Catch any exceptions?
         {
-            this.motors = motors;
+            // Pause background update
+            await Motor.PauseBackgroundUpdateAsync();
+            // Clear error on all motors that have the error
+            ReadOnlyCollection<ushort> motorAddresses = MotorsPreDriverFault;
+            foreach (ushort motorAddress in motorAddresses)
+            {
+                int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
+                Debug.Assert(motorIndex != -1);
+                if (motorIndex == -1) throw new InvalidOperationException();
+                await motors[motorIndex].ClearErrors(MotorErrors.DriverFault);
+            }
+            // Resume background update
+            Motor.StartBackgroundUpdate();
+        }
 
+        public async Task ClearDriverOverCurrentErrorsAsync() // TODO: Catch any exceptions?
+        {
+            // Pause background update
+            await Motor.PauseBackgroundUpdateAsync();
+            // Clear error on all motors that have the error
+            ReadOnlyCollection<ushort> motorAddresses = MotorsDriverOverCurrent;
+            foreach (ushort motorAddress in motorAddresses)
+            {
+                int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
+                Debug.Assert(motorIndex != -1);
+                if (motorIndex == -1) throw new InvalidOperationException();
+                await motors[motorIndex].ClearErrors(MotorErrors.DriverOverCurrent);
+            }
+            // Resume background update
+            Motor.StartBackgroundUpdate();
+        }
+
+        public MotorsStateManager(Bus motorBus, Motor[] motors, MovementControllerStateManager movementControllerStateManager, PositionSynchronizationManager positionSynchronizationManager, byte motorsStandbyCurrent, TimeSpan motorStandbyCurrentRampUpStepPeriod, int motorStandbyCurrentRampUpSteps)
+        {
+            this.motorBus = motorBus;
+            this.motors = motors;
+            this.movementControllerStateManager = movementControllerStateManager;
+            this.positionSynchronizationManager = positionSynchronizationManager;
+            this.motorsStandbyCurrent = motorsStandbyCurrent;
+            this.motorStandbyCurrentRampUpStepPeriod = motorStandbyCurrentRampUpStepPeriod;
+            this.motorStandbyCurrentRampUpSteps = motorStandbyCurrentRampUpSteps;
             foreach (Motor motor in motors)
             {
                 motorsPositions.Add(motor.Position);
-                UpdateNotRespondingList(motor);
-                UpdatePositionCalibrationNeededList(motor);
-                UpdateErrorLists(motor);
+            }
+        }
+
+        public async Task Initialize()
+        {
+            foreach (Motor motor in motors)
+            {
+                await HandleNotResponding(motor);
+
+                UpdatePosition(motor);
+
+                await HandleEncoderAccuracyReduced(motor);
+                await HandleEncoderMisalignment(motor);
+                HandlePositionCalibrationNeeded(motor);
+
+                await HandleDriverOverTemperature(motor);
+                await HandlePreDriverFault(motor);
+                //await HandleDriverOverCurrent(motor); // Don't do this as this will start communicating with the motor
+                await HandleLowDriveVoltage(motor);
             }
             UpdatePowerStates(movementControllerStateManager);
 
@@ -394,6 +457,7 @@ namespace AdapaHMI.Managers
             foreach (Motor motor in motors)
             {
                 motor.PropertyChanged += Motor_PropertyChanged;
+                motor.Updated += Motor_Updated;
             }
         }
 
@@ -409,47 +473,92 @@ namespace AdapaHMI.Managers
                     break;
             }   
         }
-        private void Motor_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private async Task Motor_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             Motor motor = sender as Motor;
-
             switch (e.PropertyName)
             {
                 case "IsResponding":
-                    UpdateNotRespondingList(motor);
+                    await HandleNotResponding(motor);
                     break;
                 case "Position":
                     UpdatePosition(motor);
                     break;
                 case "Errors":
-                    UpdateErrorLists(motor);
+                    await HandlePreDriverFault(motor);
                     break;
                 case "Warnings":
-                    UpdatePositionCalibrationNeededList(motor);
-                    UpdateErrorLists(motor);
+                    HandlePositionCalibrationNeeded(motor);
                     break;
             }
         }
-
-        private void UpdateErrorAndWarningStates()
+        private async Task Motor_Updated(object sender, EventArgs e)
         {
-            UpdatePositionCalibrationState();
-            UpdateEncoderAlignmentState();
-            UpdateDriveVoltageState();
-            UpdateDriverTemperatureState();
-            UpdateDriverCurrentState();
-            UpdatePreDriverState();
+            Motor motor = sender as Motor;
+
+            await HandleInitializationNeeded(motor);
+            await HandleEncoderAccuracyReduced(motor);
+            await HandleEncoderMisalignment(motor);
+
+            await HandleDriverOverTemperature(motor);
+            await HandleDriverOverCurrent(motor); // Must come before low drive voltage handler
+            await HandleLowDriveVoltage(motor);
         }
 
-        private void UpdateErrorLists(Motor motor)
+        #region Event handler functions
+
+        // Not responding
+        private async Task HandleNotResponding(Motor motor)
         {
-            UpdateEncoderAlignmentLists(motor);
-            UpdateLowDriveVoltageList(motor);
-            UpdateDriverOverTemperatureList(motor);
-            UpdateDriverOverCurrentList(motor);
-            UpdatePreDriverFaultList(motor);
+            if (!motor.IsResponding)
+            {
+                if (AddAddressToList(motorsNotResponding, motorsNotRespondingLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsNotResponding");
+                    UpdateRespondingState();
+                }
+            }
+            else
+            {
+                if (RemoveAddressFromList(motorsNotResponding, motorsNotRespondingLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsNotResponding");
+                    UpdateRespondingState();
+
+                    try
+                    {
+                        await motor.WriteRegisterAsync(MotorRegister.StandbyCurrent, motorsStandbyCurrent);
+                        MotorErrors errors = (MotorErrors)await motor.ReadRegisterAsync(MotorRegister.Errors);
+                        if (!errors.HasFlag(MotorErrors.DriverFault) &&
+                            !errors.HasFlag(MotorErrors.DriverOverCurrent) &&
+                            !errors.HasFlag(MotorErrors.DriverOverTemperature) &&
+                            !errors.HasFlag(MotorErrors.LowMotorVoltage))
+                        {
+                            try
+                            {
+                                await motor.WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
+                            }
+                            catch (CommandUnavailableException)
+                            {
+                            }
+                        }
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
+                    if (ListCount(motorsNotResponding, motorsNotRespondingLock) == 0)
+                    {
+                        await positionSynchronizationManager.SynchronizePositions();
+                    }
+                    else
+                    {
+                        await positionSynchronizationManager.SynchronizePosition(motor);
+                    }
+                }
+            }
         }
 
+        // Position
         private void UpdatePosition(Motor motor)
         {
             int index = Array.FindIndex(motors, (m) => m.Address == motor.Address);
@@ -460,7 +569,7 @@ namespace AdapaHMI.Managers
                 {
                     motorPosition = motorsPositions[index];
                 }
-                
+
                 if (motorPosition != motor.Position)
                 {
                     lock (motorsPositionsLock)
@@ -496,90 +605,339 @@ namespace AdapaHMI.Managers
             }
         }
 
-        #region Lists updating
-
-        private void UpdateNotRespondingList(Motor motor)
+        // Initialization needed
+        private async Task HandleInitializationNeeded(Motor motor)
         {
-            if (UpdateMotorAddressList(motorsNotResponding, motorsNotRespondingLock, !motor.IsResponding, motor.Address))
+            if (motor.Warnings.HasFlag(MotorWarnings.InitializationNeeded))
             {
-                OnPropertyChanged("MotorsNotResponding");
+                await positionSynchronizationManager.SynchronizePosition(motor);
             }
-            UpdateRespondingState();
+        }
+        // Encoder accuracy reduced
+        private async Task HandleEncoderAccuracyReduced(Motor motor)
+        {
+            // Adding to list
+            if (motor.Warnings.HasFlag(MotorWarnings.EncoderAccuracyReduced) || motor.Warnings.HasFlag(MotorWarnings.EncoderAccuracyReducedHasOccurred))
+            {
+                if (AddAddressToList(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsEncoderAccuracyReduced");
+                    UpdateEncoderAlignmentState();
+                }
+            }
+            // Removing from list
+            if (!motor.Warnings.HasFlag(MotorWarnings.EncoderAccuracyReduced))
+            {
+                // This is important since it makes sure we are not clearing the warning all the time. We should not check for the warning since it will go away if the motor restarts
+                if (ListContainsAddress(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock, motor.Address))
+                {
+                    // Clear latched warning
+                    try
+                    {
+                        await motor.ClearWarnings(MotorWarnings.EncoderAccuracyReducedHasOccurred);
+                        // Only remove error if clearing of the warning succeeded
+                        if (RemoveAddressFromList(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock, motor.Address))
+                        {
+                            OnPropertyChanged("MotorsEncoderAccuracyReduced");
+                            UpdateEncoderAlignmentState();
+                        }
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
+                }
+            }
+        }
+        // Encoder misalignment
+        private async Task HandleEncoderMisalignment(Motor motor)
+        {
+            // Adding to list
+            if (motor.Errors.HasFlag(MotorErrors.EncoderMisalignment) || motor.Warnings.HasFlag(MotorWarnings.EncoderMisalignmentHasOccurred))
+            {
+                if (AddAddressToList(motorsEncoderMisaligned, motorsEncoderMisalignedLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsEncoderMisaligned");
+                    UpdateEncoderAlignmentState();
+                }
+            }
+            // Removing from list
+            if (!motor.Errors.HasFlag(MotorErrors.EncoderMisalignment))
+            {
+                if (ListContainsAddress(motorsEncoderMisaligned, motorsEncoderMisalignedLock, motor.Address))
+                {
+                    if (await positionSynchronizationManager.SynchronizePosition(motor))
+                    {
+                        try
+                        {
+                            await motor.ClearWarnings(MotorWarnings.EncoderMisalignmentHasOccurred);
+                            // Only remove warning after synchronization and clearing of warning
+                            if (RemoveAddressFromList(motorsEncoderMisaligned, motorsEncoderMisalignedLock, motor.Address))
+                            {
+                                OnPropertyChanged("MotorsEncoderMisaligned");
+                                UpdateEncoderAlignmentState();
+                            }
+                        }
+                        catch (TimeoutException)
+                        {
+                        }
+                    }  
+                }
+            }
+        }
+        // Position calibration needed
+        private void HandlePositionCalibrationNeeded(Motor motor)
+        {
+            if (motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded))
+            {
+                if (AddAddressToList(motorsPositionCalibrationNeeded, motorsPositionCalibrationNeededLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsPositionCalibrationNeeded");
+                    UpdatePositionCalibrationState();
+                }
+            }
+            else
+            {
+                if (RemoveAddressFromList(motorsPositionCalibrationNeeded, motorsPositionCalibrationNeededLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsPositionCalibrationNeeded");
+                    UpdatePositionCalibrationState();
+                }
+            }
         }
 
-        private void UpdatePositionCalibrationNeededList(Motor motor)
+        // Driver over temperature
+        private async Task HandleDriverOverTemperature(Motor motor)
         {
-            if (UpdateMotorAddressList(motorsPositionCalibrationNeeded,
-                motorsPositionCalibrationNeededLock,
-                motor.Warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded),
-                motor.Address))
+            // Adding to list
+            if (motor.Errors.HasFlag(MotorErrors.DriverOverTemperature) || motor.Warnings.HasFlag(MotorWarnings.DriverOverTemperatureHasOccurred))
             {
-                OnPropertyChanged("MotorsPositionCalibrationNeeded");
+                if (AddAddressToList(motorsDriverOverTemperature, motorsDriverOverTemperatureLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsDriverOverTemperature");
+                    UpdateDriverTemperatureState();
+                }
             }
-            UpdatePositionCalibrationState();
+            // Removing from list
+            if (!motor.Errors.HasFlag(MotorErrors.DriverOverTemperature))
+            {
+                if (ListContainsAddress(motorsDriverOverTemperature, motorsDriverOverTemperatureLock, motor.Address))
+                {
+                    try
+                    {
+                        await motor.ClearWarnings(MotorWarnings.DriverOverTemperatureHasOccurred);
+                        // Only remove from list after clearing warning
+                        if (RemoveAddressFromList(motorsDriverOverTemperature, motorsDriverOverTemperatureLock, motor.Address))
+                        {
+                            OnPropertyChanged("MotorsDriverOverTemperature");
+                            UpdateDriverTemperatureState();
+
+                            // Ramp up current if all driver errors from all motors have cleared
+                            if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                                ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
+                                ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
+                                ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
+                            {
+                                await RampUpStandbyCurrent();
+                            }
+                        }
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
+                }
+            }
+        }
+        // Driver fault
+        private async Task HandlePreDriverFault(Motor motor)
+        {
+            // Adding to list
+            if (motor.Errors.HasFlag(MotorErrors.DriverFault))
+            {
+                if (AddAddressToList(motorsPreDriverFault, motorsPreDriverFaultLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsPreDriverFault");
+                    UpdatePreDriverState();
+                }
+            }
+            // Removing from list
+            else
+            {
+                if (RemoveAddressFromList(motorsPreDriverFault, motorsPreDriverFaultLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsPreDriverFault");
+                    UpdatePreDriverState();
+
+                    // Ramp up current if all driver errors from all motors have cleared
+                    if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                        ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
+                        ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
+                        ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
+                    {
+                        await RampUpStandbyCurrent();
+                    }
+                }
+            }
+        }
+        // Driver over current
+        private async Task HandleDriverOverCurrent(Motor motor)
+        {
+            if (motor.Errors.HasFlag(MotorErrors.DriverOverCurrent))
+            {
+                // If list doesn't already contain the error
+                if (!ListContainsAddress(motorsDriverOverCurrent, motorsDriverOverCurrentLock, motor.Address))
+                {
+                    if (motor.Errors.HasFlag(MotorErrors.LowMotorVoltage) || motor.Warnings.HasFlag(MotorWarnings.LowMotorVoltageHasOccurred))
+                    {
+                        try
+                        {
+                            await motor.ClearErrors(MotorErrors.DriverOverCurrent);
+                        }
+                        catch (TimeoutException)
+                        {
+                        }
+                    }
+                    else
+                    {
+                        if (AddAddressToList(motorsDriverOverCurrent, motorsDriverOverCurrentLock, motor.Address))
+                        {
+                            OnPropertyChanged("MotorsDriverOverCurrent");
+                            UpdateDriverCurrentState();
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (RemoveAddressFromList(motorsDriverOverCurrent, motorsDriverOverCurrentLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsDriverOverCurrent");
+                    UpdateDriverCurrentState();
+
+                    // Ramp up current if all driver errors from all motors have cleared
+                    if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                        ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
+                        ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
+                        ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
+                    {
+                        await RampUpStandbyCurrent();
+                    }
+                }
+            }
+        }
+        // Low drive voltage
+        private async Task HandleLowDriveVoltage(Motor motor)
+        {
+            // Adding error
+            if (motor.Errors.HasFlag(MotorErrors.LowMotorVoltage) || motor.Warnings.HasFlag(MotorWarnings.LowMotorVoltageHasOccurred))
+            {
+                if (AddAddressToList(motorsLowDriveVoltage, motorsLowDriveVoltageLock, motor.Address))
+                {
+                    OnPropertyChanged("MotorsLowDriveVoltage");
+                    UpdateDriveVoltageState();
+                }
+            }
+            // Removing error
+            if (!motor.Errors.HasFlag(MotorErrors.LowMotorVoltage))
+            {
+                if (ListContainsAddress(motorsLowDriveVoltage, motorsLowDriveVoltageLock, motor.Address))
+                {
+                    // Clear warning 
+                    try
+                    {
+                        await motor.ClearWarnings(MotorWarnings.LowMotorVoltageHasOccurred);
+                        // Only remove from list after clearing warning
+                        if (RemoveAddressFromList(motorsLowDriveVoltage, motorsLowDriveVoltageLock, motor.Address))
+                        {
+                            OnPropertyChanged("MotorsLowDriveVoltage");
+                            UpdateDriveVoltageState();
+
+                            // Ramp up current if all driver errors from all motors have cleared
+                            if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                                ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
+                                ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
+                                ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
+                            {
+                                await RampUpStandbyCurrent();
+                            }
+                        }
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
+                }
+            }
         }
 
-        private void UpdateEncoderAlignmentLists(Motor motor)
+        #endregion
+
+        #region Standby current ramp up
+
+        private async Task<bool> RampUpStandbyCurrent()
         {
-            if (UpdateMotorAddressList(motorsEncoderAccuracyReduced, 
-                motorsEncoderAccuracyReducedLock, 
-                motor.Warnings.HasFlag(MotorWarnings.EncoderAccuracyReducedHasOccurred), 
-                motor.Address))
+            bool success = true;
+
+            // Write smallest possible standby current to motor and put them into passive mode
+            for (int i = 0; i < motors.Length; i++)
             {
-                OnPropertyChanged("MotorsEncoderAccuracyReduced");
+                if (!motors[i].IsResponding)
+                {
+                    success = false;
+                    continue;
+                }
+                try
+                {
+                    await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, 1);
+                    await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
+                }
+                catch (CommandUnavailableException)
+                {
+                    success = false;
+                }
+                catch (TimeoutException)
+                {
+                    success = false;
+                }
             }
-            if (UpdateMotorAddressList(motorsEncoderMisaligned,
-                 motorsEncoderMisalignedLock,
-                 motor.Warnings.HasFlag(MotorWarnings.EncoderMisalignmentHasOccurred),
-                 motor.Address))
+
+            // Ramp up current
+            Stopwatch stepTimer = new Stopwatch();
+            for (int stepIterator = 0; stepIterator < motorStandbyCurrentRampUpSteps; stepIterator++)
             {
-                OnPropertyChanged("MotorsEncoderMisaligned");
+                byte stepCurrent = (byte)Math.Round(((stepIterator + 1) * ((double)motorsStandbyCurrent - 1)) / motorStandbyCurrentRampUpSteps + 1);
+                stepTimer.Restart();
+                try
+                {
+                    await Motor.BroadcastWriteRegisterAsync(motorBus, Device.BroadcastAddress, MotorRegister.StandbyCurrent, stepCurrent);
+                }
+                catch (TransmissionTimeoutException)
+                {
+                }
+                TimeSpan elapsed = stepTimer.Elapsed;
+                if (elapsed < motorStandbyCurrentRampUpStepPeriod)
+                {
+                    await Task.Delay(motorStandbyCurrentRampUpStepPeriod - elapsed);
+                }
             }
-            UpdateEncoderAlignmentState();
-        }
-        private void UpdateLowDriveVoltageList(Motor motor)
-        {
-            if (UpdateMotorAddressList(motorsLowDriveVoltage,
-                motorsLowDriveVoltageLock,
-                motor.Warnings.HasFlag(MotorWarnings.LowMotorVoltageHasOccurred),
-                motor.Address))
+
+            // Make sure correct standby current is set on all motors
+            for (int i = 0; i < motors.Length; i++)
             {
-                OnPropertyChanged("MotorsLowDriveVoltage");
+                if (!motors[i].IsResponding)
+                {
+                    success = false;
+                    continue;
+                }
+                try
+                {
+                    await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, motorsStandbyCurrent);
+                }
+                catch (TimeoutException)
+                {
+                    success = false;
+                }
             }
-            UpdateDriveVoltageState();
-        }
-        private void UpdateDriverOverTemperatureList(Motor motor)
-        {
-            if (UpdateMotorAddressList(motorsDriverOverTemperature,
-                motorsDriverOverTemperatureLock,
-                motor.Warnings.HasFlag(MotorWarnings.DriverOverTemperatureHasOccurred),
-                motor.Address))
-            {
-                OnPropertyChanged("MotorsDriverOverTemperature");
-            }
-            UpdateDriverTemperatureState();
-        }
-        private void UpdateDriverOverCurrentList(Motor motor)
-        {
-            if (UpdateMotorAddressList(motorsDriverOverCurrent,
-                motorsDriverOverCurrentLock,
-                motor.Warnings.HasFlag(MotorErrors.DriverOverCurrent),
-                motor.Address))
-            {
-                OnPropertyChanged("MotorsDriverOverCurrent");
-            }
-            UpdateDriverCurrentState();
-        }
-        private void UpdatePreDriverFaultList(Motor motor)
-        {
-            if (UpdateMotorAddressList(motorsPreDriverFault,
-                motorsPreDriverFaultLock,
-                motor.Errors.HasFlag(MotorErrors.DriverFault),
-                motor.Address))
-            {
-                OnPropertyChanged("MotorsPreDriverFault");
-            }
-            UpdatePreDriverState();
+
+            return success;
         }
 
         #endregion
@@ -623,11 +981,7 @@ namespace AdapaHMI.Managers
         {
             if (LogicPowerState == SystemState.OK || LogicPowerState == SystemState.Unknown)
             {
-                int notRespondingCount;
-                lock (motorsNotRespondingLock)
-                {
-                    notRespondingCount = motorsNotResponding.Count;
-                }
+                int notRespondingCount = ListCount(motorsNotResponding, motorsNotRespondingLock);
                 if (notRespondingCount > 0)
                 {
                     MotorsRespondingState = SystemState.Error;
@@ -643,6 +997,16 @@ namespace AdapaHMI.Managers
             }
         }
 
+        private void UpdateErrorAndWarningStates()
+        {
+            UpdatePositionCalibrationState();
+            UpdateEncoderAlignmentState();
+            UpdateDriveVoltageState();
+            UpdateDriverTemperatureState();
+            UpdateDriverCurrentState();
+            UpdatePreDriverState();
+        }
+
         private void UpdatePositionCalibrationState()
         {
             if (MotorsRespondingState != SystemState.OK)
@@ -651,12 +1015,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                int calibrationNeededCount;
-                lock (motorsPositionCalibrationNeededLock)
-                {
-                    calibrationNeededCount = motorsPositionCalibrationNeeded.Count;
-                }
-
+                int calibrationNeededCount = ListCount(motorsPositionCalibrationNeeded, motorsPositionCalibrationNeededLock);
                 if (calibrationNeededCount > 0)
                 {
                     MotorsPositionCalibrationState = SystemState.Warning;
@@ -676,17 +1035,8 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                int encoderAccuracyReducedCount;
-                lock (motorsEncoderAccuracyReducedLock)
-                {
-                    encoderAccuracyReducedCount = motorsEncoderAccuracyReduced.Count;
-                }
-                int encoderMisalignedCount;
-                lock (motorsEncoderMisalignedLock)
-                {
-                    encoderMisalignedCount = motorsEncoderMisaligned.Count;
-                }
-
+                int encoderAccuracyReducedCount = ListCount(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock);
+                int encoderMisalignedCount = ListCount(motorsEncoderMisaligned, motorsEncoderMisalignedLock);
                 if (encoderMisalignedCount > 0)
                 {
                     MotorsEncoderAlignmentState = SystemState.Error;
@@ -709,12 +1059,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                int lowDriveVoltageCount;
-                lock (motorsLowDriveVoltageLock)
-                {
-                    lowDriveVoltageCount = motorsLowDriveVoltage.Count;
-                }
-
+                int lowDriveVoltageCount = ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock);
                 if (lowDriveVoltageCount > 0)
                 {
                     MotorsDriveVoltageState = SystemState.Error;
@@ -733,12 +1078,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                int driverOverTemperatureCount;
-                lock (motorsDriverOverTemperatureLock)
-                {
-                    driverOverTemperatureCount = motorsDriverOverTemperature.Count;
-                }
-
+                int driverOverTemperatureCount = ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock);
                 if (driverOverTemperatureCount > 0)
                 {
                     MotorsDriverTemperatureState = SystemState.Error;
@@ -757,12 +1097,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                int driverOverCurrentCount;
-                lock (motorsDriverOverCurrentLock)
-                {
-                    driverOverCurrentCount = motorsDriverOverCurrent.Count;
-                }
-
+                int driverOverCurrentCount = ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock);
                 if (driverOverCurrentCount > 0)
                 {
                     MotorsDriverCurrentState = SystemState.Error;
@@ -781,12 +1116,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                int preDriverFaultCount;
-                lock (motorsPreDriverFaultLock)
-                {
-                    preDriverFaultCount = motorsPreDriverFault.Count;
-                }
-
+                int preDriverFaultCount = ListCount(motorsPreDriverFault, motorsPreDriverFaultLock);
                 if (preDriverFaultCount > 0)
                 {
                     MotorsPreDriverState = SystemState.Error;
@@ -800,27 +1130,38 @@ namespace AdapaHMI.Managers
 
         #endregion
 
-        private bool UpdateMotorAddressList(SortedSet<ushort> addressList, object listLock, bool add, ushort address)
+        #region List helper functions
+
+        private bool ListContainsAddress(SortedSet<ushort> addressList, object listLock, ushort address)
         {
-            if (add)
+            lock (listLock)
             {
-                bool added = false;
-                lock (listLock)
-                {
-                    added = addressList.Add(address);
-                }
-                return added;
-            }
-            else
-            {
-                bool removed;
-                lock (listLock)
-                {
-                    removed = addressList.Remove(address);
-                }
-                return removed;
+                return addressList.Contains(address);
             }
         }
+        private bool RemoveAddressFromList(SortedSet<ushort> addressList, object listLock, ushort address)
+        {
+            lock (listLock)
+            {
+                return addressList.Remove(address);
+            }
+        }
+        private bool AddAddressToList(SortedSet<ushort> addressList, object listLock, ushort address)
+        {
+            lock (listLock)
+            {
+                return addressList.Add(address);
+            }
+        }
+        private int ListCount(SortedSet<ushort> addressList, object listLock)
+        {
+            lock (listLock)
+            {
+                return addressList.Count;
+            }
+        }
+
+        #endregion
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)

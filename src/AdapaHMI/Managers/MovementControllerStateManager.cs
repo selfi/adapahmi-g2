@@ -129,11 +129,23 @@ namespace AdapaHMI.Managers
         }
         private SystemState emergencyStopState;
 
-        private MovementController movementController;
+        public async Task SetDrivePower(bool on) // TODO: Catch any exceptions?
+        {
+            // Pause updating
+            await MovementController.PauseBackgroundUpdateAsync();
+            // Write drive power
+            await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, on ? 1 : 0);
+            // Resume updating
+            MovementController.StartBackgroundUpdate();
+        }
 
-        public MovementControllerStateManager(MovementController movementController)
+        private MovementController movementController;
+        private PositionSynchronizationManager positionSynchronizationManager;
+
+        public MovementControllerStateManager(MovementController movementController, PositionSynchronizationManager positionSynchronizationManager)
         {
             this.movementController = movementController;
+            this.positionSynchronizationManager = positionSynchronizationManager;
 
             UpdateRespondingState();
             UpdateAllStateProperties();
@@ -166,12 +178,13 @@ namespace AdapaHMI.Managers
             UpdateEmergencyStopState();
         }
 
-        private void MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private async Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)
             {
                 case "IsResponding":
                     UpdateRespondingState();
+                    await HandleResponding();
                     break;
                 case "MotorLogicPowerOn":
                     UpdateMotorLogicPowerState();
@@ -184,7 +197,23 @@ namespace AdapaHMI.Managers
                     break;
                 case "Warnings":
                     UpdateEmergencyStopState();
+                    await HandleInitializationNeeded();
                     break;
+            }
+        }
+
+        private async Task HandleResponding()
+        {
+            if (movementController.IsResponding)
+            {
+                await positionSynchronizationManager.SynchronizePositions();
+            }
+        }
+        private async Task HandleInitializationNeeded()
+        {
+            if (movementController.Warnings.HasFlag(MovementControllerWarnings.InitializationNeeded))
+            {
+                await positionSynchronizationManager.SynchronizePositions();
             }
         }
 
@@ -249,8 +278,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                if (movementController.MotorLogicPowerOn && 
-                    !movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
+                if (movementController.MotorLogicPowerOn)
                 {
                     MotorLogicPowerState = SystemState.OK;
                 }
@@ -268,7 +296,8 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                if (movementController.MotorDrivePowerOn)
+                if (movementController.MotorDrivePowerOn &&
+                    !movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
                 {
                     MotorDrivePowerState = SystemState.OK;
                 }

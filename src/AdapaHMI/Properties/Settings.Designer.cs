@@ -286,24 +286,6 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("MotorPositions")]
-        public string MotorPositionsFileDirectory {
-            get {
-                return ((string)(this["MotorPositionsFileDirectory"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("800")]
-        public int MotorPositionsMaxDeviation {
-            get {
-                return ((int)(this["MotorPositionsMaxDeviation"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("TemperatureSensorModuleConfiguration.xml")]
         public string TemperatureSensorModuleConfigurationFilePath {
             get {

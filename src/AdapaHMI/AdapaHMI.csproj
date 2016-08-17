@@ -78,6 +78,7 @@
     <Compile Include="Managers\MotorsStateManager.cs" />
     <Compile Include="Managers\MouldStateManager.cs" />
     <Compile Include="Managers\MovementControllerStateManager.cs" />
+    <Compile Include="Managers\PositionSynchronizationManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
     <Compile Include="Managers\ShapeManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
@@ -88,8 +89,6 @@
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>
     </Compile>
     <Compile Include="ProjectsFolder.cs" />
-    <Compile Include="MotorPositionsFile.cs" />
-    <Compile Include="Managers\MotorPositionsFileManager.cs" />
     <Compile Include="Pages\NavigationPage.cs">
       <SubType>UserControl</SubType>
     </Compile>

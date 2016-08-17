@@ -99,7 +99,20 @@ namespace AdapaHMI.Managers
 
         private void UpdatePowerState(MovementControllerStateManager movementControllerStateManager)
         {
-            PowerState = movementControllerStateManager.MotorLogicPowerState;
+            SystemState logicPowerState = movementControllerStateManager.MotorLogicPowerState;
+            SystemState emergencyStopState = movementControllerStateManager.EmergencyStopState;
+            if (logicPowerState == SystemState.Unknown || emergencyStopState == SystemState.Unknown)
+            {
+                PowerState = SystemState.Unknown;
+            }
+            else if (logicPowerState == SystemState.Warning || emergencyStopState == SystemState.Warning)
+            {
+                PowerState = SystemState.Warning;
+            }
+            else
+            {
+                PowerState = SystemState.OK;
+            }
             if (PowerState == SystemState.Warning)
             {
                 RespondingState = SystemState.Unknown;

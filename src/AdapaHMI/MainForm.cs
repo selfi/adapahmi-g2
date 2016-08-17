@@ -21,7 +21,7 @@ namespace AdapaHMI
     {
         private NavigationPage navigationPage;
 
-        private MotorPositionsFileManager motorPositionsFileManager;
+        private PositionSynchronizationManager positionSynchronizationManager;
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
 
@@ -332,7 +332,7 @@ namespace AdapaHMI
                         await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 0);
 
                         // Wait to make sure drive power is off
-                        await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime));
+                        await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime)); // TODO: Replace with check for low motor voltage?
                     }
 
                     await movementController.ClearWarnings(MovementControllerWarnings.PrematureStopCommunicationError |
@@ -400,9 +400,6 @@ namespace AdapaHMI
                             await motors[i].ResetAsync();
                             await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorResetTime));
                         }
-
-                        // Write smallest possible standby current to motor
-                        await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, 1);
                     }
                 }
                 catch (TimeoutException)
@@ -452,13 +449,14 @@ namespace AdapaHMI
                 }
 
                 // Wait until drive power has come on
-                await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOnTime));
+                await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOnTime)); // TODO: Replace with check for low motor voltage?
 
-                // Put motors into passive mode
+                // Write smallest possible standby current to motor and put them into passive mode
                 try
                 {
                     for (i = 0; i < motors.Length; i++)
                     {
+                        await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, 1);
                         await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
                     }
                 }
@@ -531,293 +529,32 @@ namespace AdapaHMI
 
                 #endregion
 
-                initializationPage.SetProgressText("Loading motor positions...");
-                Application.DoEvents();
-
-                #region Load stored motor positions
-
-                bool storedMotorPositionsLoaded;
-                try
-                {
-                    motorPositionsFileManager = new MotorPositionsFileManager(Properties.Settings.Default.MotorPositionsFileDirectory);
-                    storedMotorPositionsLoaded = motorPositionsFileManager.Load();
-                }
-                catch (Exception ex)
-                {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "An exception occured while loading stored motor positions: " + Environment.NewLine + ex.ToString());
-                    TouchMessageBox.Show("Error", "An error occured while loading stored motor positions. Application will exit.");
-                    return false;
-                }
-
-                if (storedMotorPositionsLoaded)
-                {
-                    if (motorPositionsFileManager.Positions.Count != motors.Length ||
-                        (motorPositionsFileManager.TargetPositions.Count != motors.Length && motorPositionsFileManager.TargetPositions.Count != 0))
-                    {
-                        motorPositionsFileManager.Positions.Clear();
-                        motorPositionsFileManager.TargetPositions.Clear();
-                        storedMotorPositionsLoaded = false;
-                    }
-                }
-
-                #endregion
-
-                initializationPage.SetProgressText("Checking motor positions...");
-                Application.DoEvents();
-
-                #region Check movement controller positions
-
-                int[] movementControllerMotorPositions;
-                try
-                {
-                    movementControllerMotorPositions = await movementController.ReadPositionsAsync(0, (ushort)motors.Length);
-                }
-                catch (TimeoutException)
-                {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                    return false;
-                }
-
-                // If stored positions are loaded, check that FRAM positions correspond to stored positions
-                if (storedMotorPositionsLoaded)
-                {
-                    // If there are no target positions stored we were idle when we last shut down
-                    if (motorPositionsFileManager.TargetPositions.Count == 0)
-                    {
-                        // Compare positions directly. They might not be the same if the movement controller was updated with a position from a motor,
-                        // but the HMI turned off before it could also be updated.
-                        for (i = 0; i < movementControllerMotorPositions.Length; i++)
-                        {
-                            if (Math.Abs(movementControllerMotorPositions[i] - motorPositionsFileManager.Positions[i]) > Properties.Settings.Default.MotorPositionsMaxDeviation)
-                            {
-                                // Devaiation between movement controller and HMI is too big.
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor positions for motor " + i + " not within max deviation. Stored position: " + motorPositionsFileManager.Positions[i] + ". MovementController position: " + movementControllerMotorPositions[i] + ".");
-                                TouchMessageBox.Show("Error", "Failed to initialize positions. A mismatch was detected. Application will exit.");
-                                return false;
-                            }
-                        }
-                    }
-                    // Otherwise it was during a movement.
-                    else
-                    {
-                        if (motorPositionsFileManager.Positions.All(position => position == 0) && motorPositionsFileManager.TargetPositions.All(targetPosition => targetPosition < 0))
-                        {
-                            // We were doing calibration, so movement controller has to be at zero or at targetPositions
-                            if (!motorPositionsFileManager.Positions.SequenceEqual(movementControllerMotorPositions))
-                            {
-                                if (!motorPositionsFileManager.TargetPositions.SequenceEqual(movementControllerMotorPositions))
-                                {
-                                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement controller positions were not all at zero or at end-stop positions when stored positions indicated that a calibration was under way.");
-                                    TouchMessageBox.Show("Error", "Failed to initialize positions. A mismatch was detected. Application will exit.");
-                                    return false;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            // Going to or from shape
-                            // Positions on Movement Controller should be an interpolation between Positions and TargetPositions
-                            // Get interpolated positions from stored positions, stored target positions, and movement controller position of max travel motor.
-                            int maxTravelMotorIndex = 0;
-                            int maxTravel = 0;
-                            for (i = 0; i < motorPositionsFileManager.Positions.Count; i++)
-                            {
-                                int travel = Math.Abs(motorPositionsFileManager.TargetPositions[i] - motorPositionsFileManager.Positions[i]);
-                                if (travel > maxTravel)
-                                {
-                                    maxTravelMotorIndex = i;
-                                    maxTravel = travel;
-                                }
-                            }
-                            double completionRatio = (double)(movementControllerMotorPositions[maxTravelMotorIndex] - motorPositionsFileManager.Positions[maxTravelMotorIndex]) / (motorPositionsFileManager.TargetPositions[maxTravelMotorIndex] - motorPositionsFileManager.Positions[maxTravelMotorIndex]);
-                            int[] interpolatedPositions = new int[motorPositionsFileManager.Positions.Count];
-                            for (i = 0; i < motorPositionsFileManager.Positions.Count; i++)
-                            {
-                                interpolatedPositions[i] = (int)Math.Round((motorPositionsFileManager.TargetPositions[i] - motorPositionsFileManager.Positions[i]) * completionRatio) + motorPositionsFileManager.Positions[i];
-                            }
-                            // Compare interpolated positions with positions on Movement Controller.
-                            for (i = 0; i < movementControllerMotorPositions.Length; i++)
-                            {
-                                if (Math.Abs(movementControllerMotorPositions[i] - interpolatedPositions[i]) > Properties.Settings.Default.MotorPositionsMaxDeviation)
-                                {
-                                    // Devaiation between movement controller and HMI is too big.
-                                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor positions for motor " + i + " not within max deviation. Stored interpolated position: " + interpolatedPositions[i] + ". MovementController position: " + movementControllerMotorPositions[i] + ".");
-                                    TouchMessageBox.Show("Error", "Failed to initialize positions. A mismatch was detected. Application will exit.");
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                #endregion
-
                 initializationPage.SetProgressText("Synchronizing motor positions...");
                 Application.DoEvents();
 
                 #region Synchronize positions
 
-                if (movementControllerMotorPositions.Any(position => position != 0))
+                positionSynchronizationManager = new PositionSynchronizationManager(movementController, motors);
+
+                if (!await positionSynchronizationManager.SynchronizePositions())
                 {
-                    // In a shape
+                    if (!movementController.IsResponding)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
+                        TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                        return false;
+                    }
                     for (i = 0; i < motors.Length; i++)
                     {
-                        // Get warnings from motors
-                        MotorWarnings warnings;
-                        try
-                        {
-                            warnings = (MotorWarnings)(await motors[i].ReadRegisterAsync(MotorRegister.Warnings));
-                        }
-                        catch (TimeoutException)
+                        if (!motors[i].IsResponding)
                         {
                             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
                             TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
                             return false;
                         }
-                        // Initialize motor from movement controller if InitializationNeeded warning or EncoderMisalignment warning
-                        if (warnings.HasFlag(MotorWarnings.InitializationNeeded) || warnings.HasFlag(MotorWarnings.EncoderMisalignmentHasOccurred))
-                        {
-                            try
-                            {
-                                await motors[i].InitializeAsync(movementControllerMotorPositions[i], movementControllerMotorPositions[i], true);
-                                await motors[i].ClearWarnings(MotorWarnings.MaxFollowErrorExceededHasOccurred);
-                            }
-                            catch (TimeoutException)
-                            {
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                                TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
-                                return false;
-                            }
-                            // Update stored position as well
-                            motorPositionsFileManager.Positions[i] = movementControllerMotorPositions[i];
-                        }
-                        // Otherwise update movement controller
-                        else
-                        {
-                            int motorPosition;
-                            try
-                            {
-                                motorPosition = await motors[i].ReadRegisterAsync(MotorRegister.Position);
-                            }
-                            catch (TimeoutException)
-                            {
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                                TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
-                                return false;
-                            }
-                            if (motorPosition != movementControllerMotorPositions[i])
-                            {
-                                try
-                                {
-                                    await movementController.WritePositionsAsync((ushort)i, new int[] { motorPosition });
-                                }
-                                catch (TimeoutException)
-                                {
-                                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                                    return false;
-                                }
-                            }
-                            // Update stored position as well
-                            motorPositionsFileManager.Positions[i] = motorPosition;
-                        }
                     }
-                }
-                else
-                {
-                    // Either at zero or calibrating
-                    bool calibrationNeeded = false;
-                    for (i = 0; i < motors.Length; i++)
-                    {
-                        MotorWarnings warnings;
-                        try
-                        {
-                            warnings = (MotorWarnings)(await motors[i].ReadRegisterAsync(MotorRegister.Warnings));
-                        }
-                        catch (TimeoutException)
-                        {
-                            TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                            TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
-                            return false;
-                        }
-                        if (warnings.HasFlag(MotorWarnings.PositionCalibrationNeeded))
-                        {
-                            calibrationNeeded = true;
-                            break;
-                        }
-                    }
-                    if (calibrationNeeded)
-                    {
-                        for (i = 0; i < motors.Length; i++)
-                        {
-                            try
-                            {
-                                await motors[i].InitializeAsync(0, 0, true);
-                                await motors[i].ClearWarnings(MotorWarnings.MaxFollowErrorExceededHasOccurred);
-                            }
-                            catch (TimeoutException)
-                            {
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                                TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
-                                return false;
-                            }
-                            // Update stored position as well
-                            motorPositionsFileManager.Positions[i] = 0;
-                        }
-                    }
-                    else
-                    {
-                        for (i = 0; i < motors.Length; i++)
-                        {
-                            int motorPosition;
-                            try
-                            {
-                                motorPosition = await motors[i].ReadRegisterAsync(MotorRegister.Position);
-                            }
-                            catch (TimeoutException)
-                            {
-                                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                                TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
-                                return false;
-                            }
-                            if (motorPosition != movementControllerMotorPositions[i])
-                            {
-                                try
-                                {
-                                    await movementController.WritePositionsAsync((ushort)i, new int[] { motorPosition });
-                                }
-                                catch (TimeoutException)
-                                {
-                                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
-                                    return false;
-                                }
-                            }
-                            // Update stored position as well
-                            motorPositionsFileManager.Positions[i] = motorPosition;
-                        }
-                    }
-                }
-                await movementController.ClearWarnings(MovementControllerWarnings.InitializationNeeded);
-
-                #endregion
-
-                initializationPage.SetProgressText("Saving motor positions...");
-                Application.DoEvents();
-
-                #region Save motor positions
-
-                // Save new positions
-                motorPositionsFileManager.TargetPositions.Clear();
-                try
-                {
-                    motorPositionsFileManager.Save();
-                }
-                catch (Exception ex)
-                {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "An exception occured while saving motor positions during initialization: " + Environment.NewLine + ex.ToString());
-                    TouchMessageBox.Show("Error", "An error occured while saving motor positions. Application will exit.");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to unknown device failed during initialization.");
+                    TouchMessageBox.Show("Error", "Connection to Movement Controller or motors failed. Application will exit.");
                     return false;
                 }
 
@@ -901,13 +638,19 @@ namespace AdapaHMI
 
                 #region Create Movement controller state manager
 
-                movementControllerStateManager = new MovementControllerStateManager(movementController);
+                movementControllerStateManager = new MovementControllerStateManager(movementController, positionSynchronizationManager);
 
                 #endregion
 
                 #region Create motors state manager
 
-                motorsStateManager = new MotorsStateManager(motors, movementControllerStateManager);
+                motorsStateManager = new MotorsStateManager(motorBus, 
+                    motors, 
+                    movementControllerStateManager, 
+                    positionSynchronizationManager, 
+                    movementControllerConfiguration.StandbyCurrent,
+                    TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod),
+                    Properties.Settings.Default.MotorStandbyCurrentRampUpSteps);
 
                 #endregion
 
@@ -975,7 +718,7 @@ namespace AdapaHMI
 
         private TimeSpan TimeSpanFromFractionalMilliSeconds(double value)
         {
-            return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerMillisecond * value)); ;
+            return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerMillisecond * value));
         }
     }
 }
