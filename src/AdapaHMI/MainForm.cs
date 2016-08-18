@@ -21,7 +21,7 @@ namespace AdapaHMI
     {
         private NavigationPage navigationPage;
 
-        private PositionSynchronizationManager positionSynchronizationManager;
+        private PositionsManager positionsManager;
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
 
@@ -535,9 +535,9 @@ namespace AdapaHMI
 
                 #region Synchronize positions
 
-                positionSynchronizationManager = new PositionSynchronizationManager(movementController, motors);
+                positionsManager = new PositionsManager(movementController, motors);
 
-                if (!await positionSynchronizationManager.SynchronizePositions())
+                if (!await positionsManager.SynchronizeAllPositions())
                 {
                     if (!movementController.IsResponding)
                     {
@@ -639,7 +639,10 @@ namespace AdapaHMI
 
                 #region Create Movement controller state manager
 
-                movementControllerStateManager = new MovementControllerStateManager(movementController, positionSynchronizationManager);
+                movementControllerStateManager = new MovementControllerStateManager(movementController, 
+                    motors, 
+                    positionsManager, 
+                    movementControllerConfiguration.StandbyCurrent);
 
                 #endregion
 
@@ -648,7 +651,7 @@ namespace AdapaHMI
                 motorsStateManager = new MotorsStateManager(motorBus, 
                     motors, 
                     movementControllerStateManager, 
-                    positionSynchronizationManager, 
+                    positionsManager, 
                     movementControllerConfiguration.StandbyCurrent,
                     TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod),
                     Properties.Settings.Default.MotorStandbyCurrentRampUpSteps);

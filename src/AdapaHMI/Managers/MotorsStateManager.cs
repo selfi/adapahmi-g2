@@ -15,7 +15,7 @@ namespace AdapaHMI.Managers
 {    
     public enum MotorsPosition
     {
-        AtZero = 0,
+        AtHome = 0,
         AtPosition
     }
 
@@ -137,7 +137,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private MotorsPosition motorsPosition = MotorsPosition.AtZero;
+        private MotorsPosition motorsPosition = MotorsPosition.AtHome;
 
         public ReadOnlyCollection<int> MotorsPositions
         {
@@ -379,13 +379,13 @@ namespace AdapaHMI.Managers
 
         private Motor[] motors;
         private MovementControllerStateManager movementControllerStateManager;
-        private PositionSynchronizationManager positionSynchronizationManager;
+        private PositionsManager positionsManager;
         private byte motorsStandbyCurrent;
         private TimeSpan motorStandbyCurrentRampUpStepPeriod;
         private int motorStandbyCurrentRampUpSteps;
         private Bus motorBus;
 
-        public async Task ClearPreDriverFaultErrorsAsync() // TODO: Catch any exceptions?
+        public async Task ClearPreDriverFaultErrorsAsync()
         {
             // Pause background update
             await Motor.PauseBackgroundUpdateAsync();
@@ -398,6 +398,7 @@ namespace AdapaHMI.Managers
                     int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
                     Debug.Assert(motorIndex != -1);
                     if (motorIndex == -1) throw new InvalidOperationException();
+                    if (!motors[motorIndex].IsResponding) throw new TimeoutException();
                     await motors[motorIndex].ClearErrors(MotorErrors.DriverFault);
                 }
             }
@@ -408,7 +409,7 @@ namespace AdapaHMI.Managers
             }
         }
 
-        public async Task ClearDriverOverCurrentErrorsAsync() // TODO: Catch any exceptions?
+        public async Task ClearDriverOverCurrentErrorsAsync()
         {
             // Pause background update
             await Motor.PauseBackgroundUpdateAsync();
@@ -421,6 +422,7 @@ namespace AdapaHMI.Managers
                     int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
                     Debug.Assert(motorIndex != -1);
                     if (motorIndex == -1) throw new InvalidOperationException();
+                    if (!motors[motorIndex].IsResponding) throw new TimeoutException();
                     await motors[motorIndex].ClearErrors(MotorErrors.DriverOverCurrent);
                 }
             }
@@ -431,12 +433,12 @@ namespace AdapaHMI.Managers
             }
         }
 
-        public MotorsStateManager(Bus motorBus, Motor[] motors, MovementControllerStateManager movementControllerStateManager, PositionSynchronizationManager positionSynchronizationManager, byte motorsStandbyCurrent, TimeSpan motorStandbyCurrentRampUpStepPeriod, int motorStandbyCurrentRampUpSteps)
+        public MotorsStateManager(Bus motorBus, Motor[] motors, MovementControllerStateManager movementControllerStateManager, PositionsManager positionsManager, byte motorsStandbyCurrent, TimeSpan motorStandbyCurrentRampUpStepPeriod, int motorStandbyCurrentRampUpSteps)
         {
             this.motorBus = motorBus;
             this.motors = motors;
             this.movementControllerStateManager = movementControllerStateManager;
-            this.positionSynchronizationManager = positionSynchronizationManager;
+            this.positionsManager = positionsManager;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
             this.motorStandbyCurrentRampUpStepPeriod = motorStandbyCurrentRampUpStepPeriod;
             this.motorStandbyCurrentRampUpSteps = motorStandbyCurrentRampUpSteps;
@@ -561,11 +563,11 @@ namespace AdapaHMI.Managers
                     }
                     if (ListCount(motorsNotResponding, motorsNotRespondingLock) == 0)
                     {
-                        await positionSynchronizationManager.SynchronizePositions();
+                        await positionsManager.SynchronizeAllPositions();
                     }
                     else
                     {
-                        await positionSynchronizationManager.SynchronizePosition(motor);
+                        await positionsManager.SynchronizePosition(motor);
                     }
                 }
             }
@@ -592,7 +594,7 @@ namespace AdapaHMI.Managers
 
                     OnPropertyChanged("MotorsPositions");
 
-                    if (MotorsPosition == MotorsPosition.AtZero)
+                    if (MotorsPosition == MotorsPosition.AtHome)
                     {
                         if (motor.Position != 0)
                         {
@@ -610,7 +612,7 @@ namespace AdapaHMI.Managers
                             }
                             if (allAtZero)
                             {
-                                MotorsPosition = MotorsPosition.AtZero;
+                                MotorsPosition = MotorsPosition.AtHome;
                             }
                         }
                     }
@@ -623,7 +625,7 @@ namespace AdapaHMI.Managers
         {
             if (motor.Warnings.HasFlag(MotorWarnings.InitializationNeeded))
             {
-                await positionSynchronizationManager.SynchronizePosition(motor);
+                await positionsManager.SynchronizePosition(motor);
             }
         }
         // Encoder accuracy reduced
@@ -679,7 +681,7 @@ namespace AdapaHMI.Managers
             {
                 if (ListContainsAddress(motorsEncoderMisaligned, motorsEncoderMisalignedLock, motor.Address))
                 {
-                    if (await positionSynchronizationManager.SynchronizePosition(motor))
+                    if (await positionsManager.SynchronizePosition(motor))
                     {
                         try
                         {

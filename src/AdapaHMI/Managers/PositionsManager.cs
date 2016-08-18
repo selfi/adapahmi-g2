@@ -6,25 +6,92 @@ using System.Threading.Tasks;
 using System.Threading;
 
 using Adapa.Mould;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 
 namespace AdapaHMI.Managers
 {
-    public class PositionSynchronizationManager
+    public class PositionsManager : INotifyPropertyChanged
     {
+        public ReadOnlyCollection<int> Positions
+        {
+            get
+            {
+                return Array.AsReadOnly(positions.Clone() as int[]);
+            }
+        }
+        private int[] positions;
+
+        public bool Synchronized
+        {
+            get
+            {
+                return synchronized;
+            }
+            private set
+            {
+                if (value != synchronized)
+                {
+                    synchronized = value;
+                    OnPropertyChanged("Synchronized");
+                }
+            }
+        }
+        private bool synchronized = false;
+
         private MovementController movementController;
         private Motor[] motors;
         private SemaphoreSlim positionSynchronizationLock = new SemaphoreSlim(1, 1);
 
-        public PositionSynchronizationManager(MovementController movementController, Motor[] motors)
+        public PositionsManager(MovementController movementController, Motor[] motors)
         {
             if (movementController == null) throw new ArgumentNullException();
             if (motors == null) throw new ArgumentNullException();
 
             this.movementController = movementController;
             this.motors = motors;
+            this.positions = Enumerable.Repeat(0, motors.Length).ToArray();
+
+            movementController.PropertyChanged += MovementController_PropertyChanged;
+            foreach (Motor motor in motors)
+            {
+                motor.PropertyChanged += Motor_PropertyChanged;
+            }
         }
 
-        public async Task<bool> SynchronizePositions()
+        private Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            MovementController movementController = sender as MovementController;
+
+            switch (e.PropertyName)
+            {
+                case "IsResponding":
+                    if (!movementController.IsResponding)
+                    {
+                        Synchronized = false;
+                    }
+                    break;
+            }
+            return Task.FromResult(0);
+        }
+
+        private Task Motor_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            Motor motor = sender as Motor;
+
+            switch (e.PropertyName)
+            {
+                case "IsResponding":
+                    if (!motor.IsResponding)
+                    {
+                        Synchronized = false;
+                    }
+                    break;
+            }
+            return Task.FromResult(0);
+        }
+
+        public async Task<bool> SynchronizeAllPositions()
         {
             await positionSynchronizationLock.WaitAsync();
             try
@@ -40,6 +107,7 @@ namespace AdapaHMI.Managers
                     return false;
                 }
                 bool synchronizationFailed = false;
+                bool positionsChanged = false;
                 for (int i = 0; i < motors.Length; i++)
                 {
                     if (!motors[i].IsResponding)
@@ -49,12 +117,19 @@ namespace AdapaHMI.Managers
                     }
                     try
                     {
-                        await SynchronizePosition(movementControllerPositions, motors[i]);
+                        if (await SynchronizePosition(movementControllerPositions, motors[i]))
+                        {
+                            positionsChanged = true;
+                        }
                     }
                     catch (TimeoutException)
                     {
                         synchronizationFailed = true;
                     }
+                }
+                if (positionsChanged)
+                {
+                    OnPropertyChanged("Positions");
                 }
                 if (synchronizationFailed)
                 {
@@ -68,6 +143,7 @@ namespace AdapaHMI.Managers
                 {
                     return false;
                 }
+                Synchronized = true;
                 return true;
             }
             finally
@@ -86,7 +162,10 @@ namespace AdapaHMI.Managers
                 try
                 {
                     int[] movementControllerPositions = await movementController.ReadPositionsAsync(0, (ushort)motors.Length);
-                    await SynchronizePosition(movementControllerPositions, motor);
+                    if (await SynchronizePosition(movementControllerPositions, motor))
+                    {
+                        OnPropertyChanged("Positions");
+                    }
                 }
                 catch (TimeoutException)
                 {
@@ -100,11 +179,12 @@ namespace AdapaHMI.Managers
             }
         }
 
-        private async Task SynchronizePosition(int[] movementControllerPositions, Motor motor)
+        private async Task<bool> SynchronizePosition(int[] movementControllerPositions, Motor motor)
         {
             int motorIndex = Array.FindIndex(motors, (m) => m.Address == motor.Address);
             if (motorIndex == -1) throw new ArgumentException();
 
+            bool positionChanged = false;
             // Get position from motor (before warnings!)
             int motorPosition = await motor.ReadRegisterAsync(MotorRegister.Position);
             // Get warnings from motor
@@ -116,6 +196,11 @@ namespace AdapaHMI.Managers
                 if (warnings.HasFlag(MotorWarnings.InitializationNeeded) || warnings.HasFlag(MotorWarnings.EncoderMisalignmentHasOccurred))
                 {
                     await motor.InitializeAsync(movementControllerPositions[motorIndex], movementControllerPositions[motorIndex], true);
+                    if (positions[motorIndex] != movementControllerPositions[motorIndex])
+                    {
+                        positions[motorIndex] = movementControllerPositions[motorIndex];
+                        positionChanged = true;
+                    }
                 }
                 // Otherwise update movement controller
                 else
@@ -123,6 +208,11 @@ namespace AdapaHMI.Managers
                     if (motorPosition != movementControllerPositions[motorIndex])
                     {
                         await movementController.WritePositionsAsync((ushort)motorIndex, new int[] { motorPosition });
+                        if (positions[motorIndex] != motorPosition)
+                        {
+                            positions[motorIndex] = motorPosition;
+                            positionChanged = true;
+                        }
                     }
                 }
             }
@@ -133,8 +223,21 @@ namespace AdapaHMI.Managers
                 {
                     // Initialize motor if it is not at zero or if it has a InitializationNeeded warning or EncoderMisalignment warning
                     await motor.InitializeAsync(movementControllerPositions[motorIndex], movementControllerPositions[motorIndex], true);
+                    if (positions[motorIndex] != movementControllerPositions[motorIndex])
+                    {
+                        positions[motorIndex] = movementControllerPositions[motorIndex];
+                        positionChanged = true;
+                    }
                 }
             }
+            return positionChanged;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

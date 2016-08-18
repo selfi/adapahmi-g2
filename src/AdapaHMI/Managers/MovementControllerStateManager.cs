@@ -4,8 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
+using System.Diagnostics;
 
 using Adapa.Mould;
+using Adapa.Mould.Serial;
 
 namespace AdapaHMI.Managers
 {
@@ -19,6 +21,17 @@ namespace AdapaHMI.Managers
         Calibrating,
         StoppingCalibration,
         Unknown
+    }
+
+    public enum MovementError
+    {
+        None,
+        MovementControllerRestarted,
+        WrongInitialMotorState,
+        MotorCommunicationError,
+        MotorError,
+        MotorRestart,
+        EndStopNotReached
     }
 
     public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged
@@ -126,12 +139,47 @@ namespace AdapaHMI.Managers
         }
         private SystemState emergencyStopState;
 
-        public async Task SetDrivePower(bool on) // TODO: Catch any exceptions?
+        public MovementError LastMovementError
+        {
+            get
+            {
+                return lastMovementError;
+            }
+            private set
+            {
+                if (value != lastMovementError)
+                {
+                    lastMovementError = value;
+                    OnPropertyChanged("LastMovementError");
+                }
+            }
+        }
+        private MovementError lastMovementError;
+
+        public ushort LastErrorMotorAddress
+        {
+            get
+            {
+                return lastErrorMotorAddres;
+            }
+            private set
+            {
+                if (value != lastErrorMotorAddres)
+                {
+                    lastErrorMotorAddres = value;
+                    OnPropertyChanged("LastErrorMotorAddress");
+                }
+            }
+        }
+        private ushort lastErrorMotorAddres;
+
+        public async Task SetDrivePowerAsync(bool on)
         {
             // Pause updating
             await MovementController.PauseBackgroundUpdateAsync();
             try
             {
+                if (!movementController.IsResponding) throw new TimeoutException();
                 // Write drive power
                 await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, on ? 1 : 0);
             }
@@ -142,16 +190,143 @@ namespace AdapaHMI.Managers
             }
         }
 
-        private MovementController movementController;
-        private PositionSynchronizationManager positionSynchronizationManager;
+        public async Task StartMovementAsync(int[] targetPositions, int movementVelocity)
+        {
+            if (targetPositions == null) throw new ArgumentNullException();
+            if (targetPositions.Length != motors.Length) throw new ArgumentException();
 
-        public MovementControllerStateManager(MovementController movementController, PositionSynchronizationManager positionSynchronizationManager)
+            if (movementStarted) throw new InvalidOperationException();
+
+            // Pause updating
+            await MovementController.PauseBackgroundUpdateAsync();
+            try
+            {
+                if (!movementController.IsResponding)
+                {
+                    throw new TimeoutException();
+                }
+
+                // Pause motor updating
+                await Motor.PauseBackgroundUpdateAsync();
+                try
+                {
+                    foreach (Motor motor in motors)
+                    {
+                        if (!motor.IsResponding) throw new TimeoutException();
+                    }
+
+                    MotorWarnings[] motorWarnings = new MotorWarnings[motors.Length];
+                    for (int i = 0; i < motors.Length; i++)
+                    {
+                        motorWarnings[i] = (MotorWarnings)await motors[i].ReadRegisterAsync(MotorRegister.Warnings);
+                    }
+                    if (targetPositions.Any((targetPos) => targetPos != 0) && motorWarnings.Any((warning) => warning.HasFlag(MotorWarnings.PositionCalibrationNeeded))) // TODO: Check this on movement controller instead?
+                    {
+                        throw new InvalidOperationException();
+                    }
+                    await movementController.WriteRegisterAsync(MovementControllerRegister.MovementVelocity, movementVelocity);
+                    await movementController.MoveAsync(targetPositions);
+                    movementStarted = true;
+                }
+                catch (Exception)
+                {
+                    // Resume motor updating if starting movement fails
+                    Motor.StartBackgroundUpdate();
+                    throw;
+                }
+            }
+            finally
+            {
+                // Resume updating
+                MovementController.StartBackgroundUpdate();
+            }
+        }
+
+        public async Task StartCalibrationAsync(int[] endStopPositions)
+        {
+            if (endStopPositions == null) throw new ArgumentNullException();
+            if (endStopPositions.Length != motors.Length) throw new ArgumentException();
+
+            if (movementStarted) throw new InvalidOperationException();
+
+            // Pause updating
+            await MovementController.PauseBackgroundUpdateAsync();
+            try
+            {
+                if (!movementController.IsResponding)
+                {
+                    throw new TimeoutException();
+                }
+
+                // Pause motor updating
+                await Motor.PauseBackgroundUpdateAsync();
+                try
+                {
+                    foreach (Motor motor in motors)
+                    {
+                        if (!motor.IsResponding) throw new TimeoutException();
+                    }
+
+                    int[] movementControllerPositions = await movementController.ReadPositionsAsync(0, (ushort)motors.Length);
+                    if (movementControllerPositions.Any((pos) => pos != 0))
+                    {
+                        throw new InvalidOperationException();
+                    }
+                    for (int i = 0; i < motors.Length; i++)
+                    {
+                        await motors[i].InitializeAsync(0, 0, true);
+                    }
+                    await movementController.CalibratePositionsAsync(endStopPositions);
+                    movementStarted = true;
+                }
+                catch (Exception)
+                {
+                    // Resume motor updating if starting movement fails
+                    Motor.StartBackgroundUpdate();
+                    throw;
+                }
+            }
+            finally
+            {
+                // Resume updating
+                MovementController.StartBackgroundUpdate();
+            }
+        }
+
+        public async Task StopMovementAsync()
+        {
+            // Pause updating
+            await MovementController.PauseBackgroundUpdateAsync();
+            try
+            {
+                if (!movementController.IsResponding)
+                {
+                    throw new TimeoutException();
+                }
+                await movementController.StopAsync();
+            }
+            finally
+            {
+                // Resume updating
+                MovementController.StartBackgroundUpdate();
+            }
+        }
+
+        private MovementController movementController;
+        private Motor[] motors;
+        private PositionsManager positionsManager;
+        private byte motorsStandbyCurrent;
+
+        private bool movementStarted = false;
+
+        public MovementControllerStateManager(MovementController movementController, Motor[] motors, PositionsManager positionsManager, byte motorsStandbyCurrent)
         {
             this.movementController = movementController;
-            this.positionSynchronizationManager = positionSynchronizationManager;
+            this.motors = motors;
+            this.positionsManager = positionsManager;
+            this.motorsStandbyCurrent = motorsStandbyCurrent;
 
-            UpdateRespondingState();
-            UpdateAllStateExceptResponding();
+            UpdateRespondingState(); // Will also update all other state
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
             movementController.Updated += MovementController_Updated;
@@ -172,16 +347,20 @@ namespace AdapaHMI.Managers
                     UpdateMotorDrivePowerState();
                     break;
                 case "Status":
-                    UpdateMovementState();
+                    // TODO: Keep empty?
+                case "LastErrorMotorAddress":
+                    UpdateLastErrorMotorAddress();
                     break;
                 case "Warnings":
                     await HandleInitializationNeeded();
+                    UpdateEmergencyStopState();
                     break;
             }
         }
 
         private async Task MovementController_Updated(object sender, EventArgs e)
         {
+            await HandleMovement();
             await HandleEmergencyStop();
         }
 
@@ -189,14 +368,14 @@ namespace AdapaHMI.Managers
         {
             if (movementController.IsResponding)
             {
-                await positionSynchronizationManager.SynchronizePositions();
+                await positionsManager.SynchronizeAllPositions();
             } 
         }
         private async Task HandleInitializationNeeded()
         {
             if (movementController.Warnings.HasFlag(MovementControllerWarnings.InitializationNeeded))
             {
-                await positionSynchronizationManager.SynchronizePositions();
+                await positionsManager.SynchronizeAllPositions();
             }
         }
         private async Task HandleEmergencyStop()
@@ -213,6 +392,97 @@ namespace AdapaHMI.Managers
                 {
                 }
             }
+        }
+        private async Task HandleMovement()
+        {
+            if (movementStarted && movementController.Status.HasFlag(MovementControllerStatus.Idle))
+            {
+                await positionsManager.SynchronizeAllPositions();
+
+                bool errorOccured = false;
+                if (!movementController.IsResponding)
+                {
+                    errorOccured = true;
+                }
+                else
+                {
+                    try
+                    {
+                        MovementControllerWarnings warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
+                        warnings &= ~(MovementControllerWarnings.EmergencyStopActivated | MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
+
+                        if (!warnings.HasFlag(MovementControllerWarnings.None))
+                        {
+                            errorOccured = true;
+
+                            if (warnings.HasFlag(MovementControllerWarnings.InitializationNeeded))
+                            {
+                                LastMovementError = MovementError.MovementControllerRestarted;
+                            }
+                            else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopWrongInitialMotorState))
+                            {
+                                LastMovementError = MovementError.WrongInitialMotorState;
+                            }
+                            else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopCommunicationError))
+                            {
+                                LastMovementError = MovementError.MotorCommunicationError;
+                            }
+                            else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopMotorError))
+                            {
+                                LastMovementError = MovementError.MotorError;
+                            }
+                            else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopMotorRestart))
+                            {
+                                LastMovementError = MovementError.MotorRestart;
+                            }
+                            else // MovementControllerWarnings.CalibrationFailedEndStopNotReached
+                            {
+                                LastMovementError = MovementError.EndStopNotReached;
+                            }
+                        }
+                        else
+                        {
+                            LastMovementError = MovementError.None;
+                        }
+
+                        if (!movementController.MotorDrivePowerOn)
+                        {
+                            await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 1);
+                        }
+                    }
+                    catch (TimeoutException)
+                    {
+                        errorOccured = true;
+                    } 
+                }
+
+                if (errorOccured)
+                {
+                    foreach (Motor motor in motors)
+                    {
+                        if (!motor.IsResponding) continue;
+                        try
+                        {
+                            await motor.WriteRegisterAsync(MotorRegister.StandbyCurrent, motorsStandbyCurrent);
+                            await motor.WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
+                        }
+                        catch (TimeoutException)
+                        {
+                        }
+                        catch (CommandUnavailableException)
+                        {
+                        }
+                    }
+                }
+
+                movementStarted = false;
+                Motor.StartBackgroundUpdate();
+            }
+            UpdateMovementState();
+        }
+        private void UpdateLastErrorMotorAddress()
+        {
+            LastErrorMotorAddress = movementController.LastErrorMotorAddress;
         }
 
         #region State updating

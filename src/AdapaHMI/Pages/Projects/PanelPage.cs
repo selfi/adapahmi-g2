@@ -42,11 +42,20 @@ namespace AdapaHMI.Pages.Projects
                 projectionsListBox.Visible = false;
                 projectionsTitleLabel.Title = "";
                 contentPanel.Width = this.Width - backButton.Width;
-                actionButton.Width = contentPanel.Width;
+
+                shapingPanel.Width = contentPanel.Width;
+                shapeButton.Width = contentPanel.Width;
                 shapingTimePanel.Width = contentPanel.Width;
                 minShapingTimePanel.Width = contentPanel.Width;
                 maxShapingTimePanel.Width = contentPanel.Width;
-                mouldTravelPanel.Width = contentPanel.Width;
+                shapeDistancePanel.Width = contentPanel.Width;
+
+                homingPanel.Width = contentPanel.Width;
+                homeButton.Width = contentPanel.Width;
+                homingTimePanel.Width = contentPanel.Width;
+                minHomingTimePanel.Width = contentPanel.Width;
+                maxHomingTimePanel.Width = contentPanel.Width;
+                homeDistancePanel.Width = contentPanel.Width;
             }
         }
 
@@ -168,7 +177,7 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
-            mouldTravelLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString("F2", nfi);
+            shapeDistanceLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString("F2", nfi);
         }
 
         #endregion
@@ -241,7 +250,13 @@ namespace AdapaHMI.Pages.Projects
             projectsManager.ClearSelectedPanel();
         }
 
-        private void actionButton_Click(object sender, EventArgs e)
+        private void shapeButton_Click(object sender, EventArgs e)
+        {
+            // TODO
+            throw new NotImplementedException();
+        }
+
+        private void homeButton_Click(object sender, EventArgs e)
         {
             // TODO
             throw new NotImplementedException();
