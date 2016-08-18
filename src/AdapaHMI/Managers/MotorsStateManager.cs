@@ -389,34 +389,46 @@ namespace AdapaHMI.Managers
         {
             // Pause background update
             await Motor.PauseBackgroundUpdateAsync();
-            // Clear error on all motors that have the error
-            ReadOnlyCollection<ushort> motorAddresses = MotorsPreDriverFault;
-            foreach (ushort motorAddress in motorAddresses)
+            try
             {
-                int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
-                Debug.Assert(motorIndex != -1);
-                if (motorIndex == -1) throw new InvalidOperationException();
-                await motors[motorIndex].ClearErrors(MotorErrors.DriverFault);
+                // Clear error on all motors that have the error
+                ReadOnlyCollection<ushort> motorAddresses = MotorsPreDriverFault;
+                foreach (ushort motorAddress in motorAddresses)
+                {
+                    int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
+                    Debug.Assert(motorIndex != -1);
+                    if (motorIndex == -1) throw new InvalidOperationException();
+                    await motors[motorIndex].ClearErrors(MotorErrors.DriverFault);
+                }
             }
-            // Resume background update
-            Motor.StartBackgroundUpdate();
+            finally
+            {
+                // Resume background update
+                Motor.StartBackgroundUpdate();
+            }
         }
 
         public async Task ClearDriverOverCurrentErrorsAsync() // TODO: Catch any exceptions?
         {
             // Pause background update
             await Motor.PauseBackgroundUpdateAsync();
-            // Clear error on all motors that have the error
-            ReadOnlyCollection<ushort> motorAddresses = MotorsDriverOverCurrent;
-            foreach (ushort motorAddress in motorAddresses)
+            try
             {
-                int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
-                Debug.Assert(motorIndex != -1);
-                if (motorIndex == -1) throw new InvalidOperationException();
-                await motors[motorIndex].ClearErrors(MotorErrors.DriverOverCurrent);
+                // Clear error on all motors that have the error
+                ReadOnlyCollection<ushort> motorAddresses = MotorsDriverOverCurrent;
+                foreach (ushort motorAddress in motorAddresses)
+                {
+                    int motorIndex = Array.FindIndex(motors, (m) => m.Address == motorAddress);
+                    Debug.Assert(motorIndex != -1);
+                    if (motorIndex == -1) throw new InvalidOperationException();
+                    await motors[motorIndex].ClearErrors(MotorErrors.DriverOverCurrent);
+                }
             }
-            // Resume background update
-            Motor.StartBackgroundUpdate();
+            finally
+            {
+                // Resume background update
+                Motor.StartBackgroundUpdate();
+            }
         }
 
         public MotorsStateManager(Bus motorBus, Motor[] motors, MovementControllerStateManager movementControllerStateManager, PositionSynchronizationManager positionSynchronizationManager, byte motorsStandbyCurrent, TimeSpan motorStandbyCurrentRampUpStepPeriod, int motorStandbyCurrentRampUpSteps)
@@ -525,6 +537,7 @@ namespace AdapaHMI.Managers
                     OnPropertyChanged("MotorsNotResponding");
                     UpdateRespondingState();
 
+                    if (!motor.IsResponding) return;
                     try
                     {
                         await motor.WriteRegisterAsync(MotorRegister.StandbyCurrent, motorsStandbyCurrent);
@@ -631,6 +644,7 @@ namespace AdapaHMI.Managers
                 // This is important since it makes sure we are not clearing the warning all the time. We should not check for the warning since it will go away if the motor restarts
                 if (ListContainsAddress(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock, motor.Address))
                 {
+                    if (!motor.IsResponding) return;
                     // Clear latched warning
                     try
                     {
@@ -722,6 +736,7 @@ namespace AdapaHMI.Managers
             {
                 if (ListContainsAddress(motorsDriverOverTemperature, motorsDriverOverTemperatureLock, motor.Address))
                 {
+                    if (!motor.IsResponding) return;
                     try
                     {
                         await motor.ClearWarnings(MotorWarnings.DriverOverTemperatureHasOccurred);
@@ -788,6 +803,7 @@ namespace AdapaHMI.Managers
                 {
                     if (motor.Errors.HasFlag(MotorErrors.LowMotorVoltage) || motor.Warnings.HasFlag(MotorWarnings.LowMotorVoltageHasOccurred))
                     {
+                        if (!motor.IsResponding) return;
                         try
                         {
                             await motor.ClearErrors(MotorErrors.DriverOverCurrent);
@@ -841,6 +857,7 @@ namespace AdapaHMI.Managers
             {
                 if (ListContainsAddress(motorsLowDriveVoltage, motorsLowDriveVoltageLock, motor.Address))
                 {
+                    if (!motor.IsResponding) return;
                     // Clear warning 
                     try
                     {

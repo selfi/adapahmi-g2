@@ -52,7 +52,7 @@ namespace AdapaHMI.Managers
                 {
                     respondingState = value;
                     OnPropertyChanged("RespondingState");
-                    UpdateAllStateProperties();
+                    UpdateAllStateExceptResponding();
                 }
             }
         }
@@ -87,7 +87,6 @@ namespace AdapaHMI.Managers
                 {
                     motorLogicPowerState = value;
                     OnPropertyChanged("MotorLogicPowerState");
-                    UpdateStateProperty();
                 }
             }
         }
@@ -105,7 +104,6 @@ namespace AdapaHMI.Managers
                 {
                     motorDrivePowerState = value;
                     OnPropertyChanged("MotorDrivePowerState");
-                    UpdateStateProperty();
                 }
             }
         }
@@ -123,7 +121,6 @@ namespace AdapaHMI.Managers
                 {
                     emergencyStopState = value;
                     OnPropertyChanged("EmergencyStopState");
-                    UpdateStateProperty();
                 }
             }
         }
@@ -133,10 +130,16 @@ namespace AdapaHMI.Managers
         {
             // Pause updating
             await MovementController.PauseBackgroundUpdateAsync();
-            // Write drive power
-            await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, on ? 1 : 0);
-            // Resume updating
-            MovementController.StartBackgroundUpdate();
+            try
+            {
+                // Write drive power
+                await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, on ? 1 : 0);
+            }
+            finally
+            {
+                // Resume updating
+                MovementController.StartBackgroundUpdate();
+            }
         }
 
         private MovementController movementController;
@@ -148,34 +151,10 @@ namespace AdapaHMI.Managers
             this.positionSynchronizationManager = positionSynchronizationManager;
 
             UpdateRespondingState();
-            UpdateAllStateProperties();
+            UpdateAllStateExceptResponding();
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
-        }
-
-        private void UpdateStateProperty()
-        {
-            if (RespondingState == SystemState.Error)
-            {
-                State = SystemState.Error;
-            }
-            else if (MotorLogicPowerState == SystemState.Warning ||
-                MotorDrivePowerState == SystemState.Warning ||
-                EmergencyStopState == SystemState.Warning)
-            {
-                State = SystemState.Warning;
-            }
-            else
-            {
-                State = SystemState.OK;
-            }
-        }
-        private void UpdateAllStateProperties()
-        {
-            UpdateMovementState();
-            UpdateMotorLogicPowerState();
-            UpdateMotorDrivePowerState();
-            UpdateEmergencyStopState();
+            movementController.Updated += MovementController_Updated;
         }
 
         private async Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -184,7 +163,7 @@ namespace AdapaHMI.Managers
             {
                 case "IsResponding":
                     UpdateRespondingState();
-                    await HandleResponding();
+                    await HandleIsResponding();
                     break;
                 case "MotorLogicPowerOn":
                     UpdateMotorLogicPowerState();
@@ -196,18 +175,22 @@ namespace AdapaHMI.Managers
                     UpdateMovementState();
                     break;
                 case "Warnings":
-                    UpdateEmergencyStopState();
                     await HandleInitializationNeeded();
                     break;
             }
         }
 
-        private async Task HandleResponding()
+        private async Task MovementController_Updated(object sender, EventArgs e)
+        {
+            await HandleEmergencyStop();
+        }
+
+        private async Task HandleIsResponding()
         {
             if (movementController.IsResponding)
             {
                 await positionSynchronizationManager.SynchronizePositions();
-            }
+            } 
         }
         private async Task HandleInitializationNeeded()
         {
@@ -215,6 +198,36 @@ namespace AdapaHMI.Managers
             {
                 await positionSynchronizationManager.SynchronizePositions();
             }
+        }
+        private async Task HandleEmergencyStop()
+        {
+            if (!movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated) && 
+                movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
+            {
+                if (!movementController.IsResponding) return;
+                try
+                {
+                    await movementController.ClearWarnings(MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
+                }
+                catch (TimeoutException)
+                {
+                }
+            }
+        }
+
+        #region State updating
+
+        private void UpdateState()
+        {
+            State = RespondingState;
+        }
+        private void UpdateAllStateExceptResponding()
+        {
+            UpdateMovementState();
+            UpdateMotorLogicPowerState();
+            UpdateMotorDrivePowerState();
+            UpdateEmergencyStopState();
+            UpdateState();
         }
 
         private void UpdateRespondingState()
@@ -325,6 +338,8 @@ namespace AdapaHMI.Managers
                 }
             }
         }
+
+        #endregion
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
