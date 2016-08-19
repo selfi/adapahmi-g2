@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using System.ComponentModel;
 
 using AdapaHMI.Managers;
 
@@ -111,7 +112,7 @@ namespace AdapaHMI.Pages
             selectedPageIndicatorLabel.Location = new Point(selectedPageButton.Location.X, selectedPageIndicatorLabel.Location.Y);
         }
 
-        private void MainPage_Load(object sender, EventArgs e)
+        private void NavigationPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
             projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
@@ -145,6 +146,30 @@ namespace AdapaHMI.Pages
             powerPage.Dock = DockStyle.Fill;
             powerPage.Visible = false;
             pagePanel.Controls.Add(powerPage);
+
+            mouldStateManager.PropertyChanged += MouldStateManager_PropertyChanged;
+            UpdateSystemStatus();
+        }
+
+        private void MouldStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MouldStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateSystemStatus();
+                    break;
+            }
+        }
+
+        private void UpdateSystemStatus()
+        {
+            systemStatusButton.Image = SystemStatusPage.GetStateImage(mouldStateManager.State);
         }
     }
 }

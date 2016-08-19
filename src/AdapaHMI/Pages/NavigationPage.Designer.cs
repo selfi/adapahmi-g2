@@ -191,7 +191,7 @@
             this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "NavigationPage";
             this.Size = new System.Drawing.Size(1024, 769);
-            this.Load += new System.EventHandler(this.MainPage_Load);
+            this.Load += new System.EventHandler(this.NavigationPage_Load);
             this.ResumeLayout(false);
 
         }
