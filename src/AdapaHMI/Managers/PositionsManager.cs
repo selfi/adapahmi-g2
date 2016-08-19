@@ -13,14 +13,18 @@ namespace AdapaHMI.Managers
 {
     public class PositionsManager : INotifyPropertyChanged
     {
-        public ReadOnlyCollection<int> Positions
+        public int[] Positions
         {
             get
             {
-                return Array.AsReadOnly(positions.Clone() as int[]);
+                lock (positionsLock)
+                {
+                    return positions.Clone() as int[];
+                }
             }
         }
         private int[] positions;
+        private object positionsLock = new object();
 
         public bool Synchronized
         {
@@ -196,10 +200,13 @@ namespace AdapaHMI.Managers
                 if (warnings.HasFlag(MotorWarnings.InitializationNeeded) || warnings.HasFlag(MotorWarnings.EncoderMisalignmentHasOccurred))
                 {
                     await motor.InitializeAsync(movementControllerPositions[motorIndex], movementControllerPositions[motorIndex], true);
-                    if (positions[motorIndex] != movementControllerPositions[motorIndex])
+                    lock (positionsLock)
                     {
-                        positions[motorIndex] = movementControllerPositions[motorIndex];
-                        positionChanged = true;
+                        if (positions[motorIndex] != movementControllerPositions[motorIndex])
+                        {
+                            positions[motorIndex] = movementControllerPositions[motorIndex];
+                            positionChanged = true;
+                        }
                     }
                 }
                 // Otherwise update movement controller
@@ -208,10 +215,13 @@ namespace AdapaHMI.Managers
                     if (motorPosition != movementControllerPositions[motorIndex])
                     {
                         await movementController.WritePositionsAsync((ushort)motorIndex, new int[] { motorPosition });
-                        if (positions[motorIndex] != motorPosition)
+                        lock (positionsLock)
                         {
-                            positions[motorIndex] = motorPosition;
-                            positionChanged = true;
+                            if (positions[motorIndex] != motorPosition)
+                            {
+                                positions[motorIndex] = motorPosition;
+                                positionChanged = true;
+                            }
                         }
                     }
                 }
@@ -223,10 +233,13 @@ namespace AdapaHMI.Managers
                 {
                     // Initialize motor if it is not at zero or if it has a InitializationNeeded warning or EncoderMisalignment warning
                     await motor.InitializeAsync(movementControllerPositions[motorIndex], movementControllerPositions[motorIndex], true);
-                    if (positions[motorIndex] != movementControllerPositions[motorIndex])
+                    lock (positionsLock)
                     {
-                        positions[motorIndex] = movementControllerPositions[motorIndex];
-                        positionChanged = true;
+                        if (positions[motorIndex] != movementControllerPositions[motorIndex])
+                        {
+                            positions[motorIndex] = movementControllerPositions[motorIndex];
+                            positionChanged = true;
+                        }
                     }
                 }
             }

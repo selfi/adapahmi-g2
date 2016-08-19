@@ -220,7 +220,7 @@ namespace AdapaHMI.Managers
                     {
                         motorWarnings[i] = (MotorWarnings)await motors[i].ReadRegisterAsync(MotorRegister.Warnings);
                     }
-                    if (targetPositions.Any((targetPos) => targetPos != 0) && motorWarnings.Any((warning) => warning.HasFlag(MotorWarnings.PositionCalibrationNeeded))) // TODO: Check this on movement controller instead?
+                    if (targetPositions.Any((targetPos) => targetPos != 0) && motorWarnings.Any((warning) => warning.HasFlag(MotorWarnings.PositionCalibrationNeeded)))
                     {
                         throw new InvalidOperationException();
                     }

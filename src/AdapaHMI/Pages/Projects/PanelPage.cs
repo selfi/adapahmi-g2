@@ -22,20 +22,30 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages.Projects
 {
-    // TODO: Update when backButton is enabled. Should only be enabled when not at a position that is towards panel shape (Lock selected panel until mould is moved back to home if shaping was started)
     public partial class PanelPage : UserControl
     {
         ProjectsManager projectsManager;
         ShapeManager shapeManager;
         LaserProjectorStateManager laserProjectorStateManager;
+        MotorsStateManager motorsStateManager;
+        TemperatureStateManager temperatureStateManager;
+        MovementControllerStateManager movementControllerStateManager;
 
-        public PanelPage(ProjectsManager projectsManager, ShapeManager shapeManager, LaserProjectorStateManager laserProjectorStateManager)
+        public PanelPage(ProjectsManager projectsManager, 
+            ShapeManager shapeManager, 
+            LaserProjectorStateManager laserProjectorStateManager, 
+            MotorsStateManager motorsStateManager, 
+            TemperatureStateManager temperatureStateManager,
+            MovementControllerStateManager movementControllerStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
             this.shapeManager = shapeManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
+            this.motorsStateManager = motorsStateManager;
+            this.temperatureStateManager = temperatureStateManager;
+            this.movementControllerStateManager = movementControllerStateManager;
 
             if (laserProjectorStateManager == null)
             {
@@ -62,22 +72,42 @@ namespace AdapaHMI.Pages.Projects
         private void PanelPage_Load(object sender, EventArgs e)
         {
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
+
             UpdatePanelHeader();
             UpdatePanelProjections();
 
+            movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
+            motorsStateManager.PropertyChanged += MotorsStateManager_PropertyChanged;
+            if (temperatureStateManager != null)
+            {
+                temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
+            }
             shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
+
+            UpdateBackButtonState();
+
+            UpdateShapingPanelState();
+            UpdateHomingPanelState();
+
+            UpdateShapeButtonState();
+            UpdateHomeButtonState();
+
             UpdateShapingTime();
             UpdateMinimumShapingTime();
             UpdateMaximumShapingTime();
-            UpdateMouldTravel();
+            UpdateShapeDistance();
+
+            UpdateHomingTime();
+            UpdateMinimumHomingTime();
+            UpdateMaximumHomingTime();
+            UpdateHomeDistance();
 
             if (laserProjectorStateManager != null)
             {
                 laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
                 UpdateProjectionsListBoxState();
+                projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
             }
-
-            projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
         }
 
         #region Projects manager
@@ -126,6 +156,77 @@ namespace AdapaHMI.Pages.Projects
 
         #endregion
 
+        #region MovementController state manager
+
+        private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MovementControllerStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+                case "MovementState":
+                    UpdateBackButtonState();
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+            }
+        }
+
+        #endregion
+
+        #region Motors state manager
+
+        private void MotorsStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MotorsStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+                case "DrivePowerState":
+                    UpdateHomeButtonState();
+                    break;
+            }
+        }
+
+        #endregion
+
+        #region Temperature state manager
+
+        private void TemperatureStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => TemperatureStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+            }
+        }
+
+        #endregion
+
         #region Shape manager
 
         private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -138,6 +239,25 @@ namespace AdapaHMI.Pages.Projects
 
             switch (e.PropertyName)
             {
+                case "IsAtShape":
+                    UpdateShapingPanelState();
+                    break;
+                case "IsAtHome":
+                    UpdateBackButtonState();
+                    UpdateHomingPanelState();
+                    break;
+                case "CanShape":
+                    UpdateShapingPanelState();
+                    UpdateShapeButtonState();
+                    break;
+                case "IsValid":
+                    UpdateBackButtonState();
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    UpdateShapingTime();
+                    UpdateHomingTime();
+                    break;
+
                 case "ShapingTime":
                     UpdateShapingTime();
                     break;
@@ -147,14 +267,48 @@ namespace AdapaHMI.Pages.Projects
                 case "MaximumShapingTime":
                     UpdateMaximumShapingTime();
                     break;
-                case "ShapePositionsMaxTravel":
-                    UpdateMouldTravel();
+                case "ShapeDistance":
+                    UpdateShapeDistance();
+                    break;
+
+                case "HomingTime":
+                    UpdateHomingTime();
+                    break;
+                case "MinimumHomingTime":
+                    UpdateMinimumHomingTime();
+                    break;
+                case "MaximumHomingTime":
+                    UpdateMaximumHomingTime();
+                    break;
+                case "HomeDistance":
+                    UpdateHomeDistance();
                     break;
             }
         }
 
+        private void UpdateShapingPanelState()
+        {
+            if (shapeManager.IsAtShape || !shapeManager.CanShape)
+            {
+                shapingPanel.Visible = false;
+                homingPanel.Location = shapingPanel.Location;
+            }
+            else
+            {
+                shapingPanel.Visible = true;
+                homingPanel.Location = new Point(0, 250);
+            }
+        }
+        private void UpdateHomingPanelState()
+        {
+            homingPanel.Visible = !shapeManager.IsAtHome;
+        }
+
         private void UpdateShapingTime()
         {
+            shapingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            shapingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+
             TimeSpan shapingTime = shapeManager.ShapingTime;
             shapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
             shapingTimeSecondsInputTextBox.Text = shapingTime.Seconds.ToString();
@@ -171,16 +325,102 @@ namespace AdapaHMI.Pages.Projects
             maxShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
             maxShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
         }
-        private void UpdateMouldTravel()
+        private void UpdateShapeDistance()
         {
             NumberFormatInfo nfi = new NumberFormatInfo();
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
-            shapeDistanceLabel.Text = shapeManager.ShapePositionsMaxTravel.ToString("F2", nfi);
+            shapeDistanceLabel.Text = shapeManager.ShapeDistance.ToString("F2", nfi);
+        }
+
+        private void UpdateHomingTime()
+        {
+            homingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            homingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+
+            TimeSpan homingTime = shapeManager.HomingTime;
+            homingTimeMinutesInputTextBox.Text = ((int)Math.Floor(homingTime.TotalMinutes)).ToString();
+            homingTimeSecondsInputTextBox.Text = homingTime.Seconds.ToString();
+        }
+        private void UpdateMinimumHomingTime()
+        {
+            TimeSpan minHomingTime = shapeManager.MinimumHomingTime;
+            minHomingTimeMinutesLabel.Text = ((int)Math.Floor(minHomingTime.TotalMinutes)).ToString();
+            minHomingTimeSecondsLabel.Text = minHomingTime.Seconds.ToString();
+        }
+        private void UpdateMaximumHomingTime()
+        {
+            TimeSpan maxHomingTime = shapeManager.MaximumHomingTime;
+            maxHomingTimeMinutesLabel.Text = ((int)Math.Floor(maxHomingTime.TotalMinutes)).ToString();
+            maxHomingTimeSecondsLabel.Text = maxHomingTime.Seconds.ToString();
+        }
+        private void UpdateHomeDistance()
+        {
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+            homeDistanceLabel.Text = shapeManager.HomeDistance.ToString("F2", nfi);
         }
 
         #endregion
+
+        private void UpdateBackButtonState()
+        {
+            backButton.Enabled = shapeManager.IsAtHome && shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
+        }
+
+        private void UpdateShapeButtonState()
+        {
+            bool enable = shapeManager.CanShape && shapeManager.IsValid &&
+                motorsStateManager.State == SystemState.OK &&
+                movementControllerStateManager.State == SystemState.OK &&
+                movementControllerStateManager.MovementState == MovementState.Idle;
+            if (temperatureStateManager != null)
+            {
+                if (temperatureStateManager.State != SystemState.OK)
+                {
+                    enable = false;
+                }
+            }
+            if (enable)
+            {
+                NavigationPage.EnableButton(shapeButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(shapeButton);
+            }
+        }
+        private void UpdateHomeButtonState()
+        {
+            bool enable = shapeManager.IsValid &&
+                movementControllerStateManager.State == SystemState.OK &&
+                movementControllerStateManager.MovementState == MovementState.Idle;
+            if (motorsStateManager.State != SystemState.OK)
+            {
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state
+                {
+                    enable = false;
+                }
+            }
+            if (temperatureStateManager != null)
+            {
+                if (temperatureStateManager.State != SystemState.OK && temperatureStateManager.State != SystemState.Warning)
+                {
+                    enable = false;
+                }
+            }
+            if (enable)
+            {
+                NavigationPage.EnableButton(homeButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(homeButton);
+            }
+        }
 
         #region Laser projector manager
 
@@ -250,21 +490,63 @@ namespace AdapaHMI.Pages.Projects
             projectsManager.ClearSelectedPanel();
         }
 
-        private void shapeButton_Click(object sender, EventArgs e)
+        private async void shapeButton_Click(object sender, EventArgs e)
         {
-            // TODO
-            throw new NotImplementedException();
+            if (TouchMessageBox.Show("Start shaping", "Are you sure you want to start shaping?", TouchMessageBoxButtons.OKCancel) == DialogResult.OK)
+            {
+                NavigationPage.DisableButton(homeButton);
+                try
+                {
+                    await movementControllerStateManager.StartMovementAsync(shapeManager.ShapePositions, shapeManager.ShapingVelocity);
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything. Happens if we already started the movement
+                }
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception)
+                {
+                    // Unknown exception
+                    // TODO: Log
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
+                UpdateHomeButtonState();
+            }
         }
 
-        private void homeButton_Click(object sender, EventArgs e)
+        private async void homeButton_Click(object sender, EventArgs e)
         {
-            // TODO
-            throw new NotImplementedException();
+            if (TouchMessageBox.Show("Start homing", "Are you sure you want to start homing?", TouchMessageBoxButtons.OKCancel) == DialogResult.OK)
+            {
+                NavigationPage.DisableButton(homeButton);
+                try
+                {
+                    await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.HomingVelocity);
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything. Happens if we already started the movement
+                }
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception)
+                {
+                    // Unknown exception
+                    // TODO: Log
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
+                UpdateHomeButtonState();
+            }
         }
 
         private void shapingTimeMinutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
-            HandleShapeTimeInputKeyPress(e);
+            HandleTimeInputKeyPress(e);
         }
         private void shapingTimeMinutesInputTextBox_Validating(object sender, CancelEventArgs e)
         {
@@ -272,14 +554,70 @@ namespace AdapaHMI.Pages.Projects
         }
         private void shapingTimeSecondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
         {
-            HandleShapeTimeInputKeyPress(e);
+            HandleTimeInputKeyPress(e);
         }
         private void shapingTimeSecondsInputTextBox_Validating(object sender, CancelEventArgs e)
         {
             SetShapingTime();
         }
 
-        private void HandleShapeTimeInputKeyPress(KeyPressEventArgs e)
+        private void homingTimeMinutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            HandleTimeInputKeyPress(e);
+        }
+        private void homingTimeMinutesInputTextBox_Validating(object sender, CancelEventArgs e)
+        {
+            SetHomingTime();
+        }
+        private void homingTimeSecondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            HandleTimeInputKeyPress(e);
+        }
+        private void homingTimeSecondsInputTextBox_Validating(object sender, CancelEventArgs e)
+        {
+            SetHomingTime();
+        }
+
+        private void SetShapingTime()
+        {
+            int minutes = GetMinutesInput(shapingTimeMinutesInputTextBox);
+            int seconds = GetSecondsInput(shapingTimeSecondsInputTextBox);
+            TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
+            shapeManager.SetShapingTime(shapingTime);
+            UpdateShapingTime(); // TODO: More elegant solution?
+        }
+
+        private void SetHomingTime()
+        {
+            int minutes = GetMinutesInput(homingTimeMinutesInputTextBox);
+            int seconds = GetSecondsInput(homingTimeSecondsInputTextBox);
+            TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
+            shapeManager.SetHomingTime(homingTime);
+            UpdateHomingTime(); // TODO: More elegant solution?
+        }
+
+        private int GetMinutesInput(TextBox textBox)
+        {
+            int minutes;
+            if (!int.TryParse(textBox.Text, out minutes))
+            {
+                textBox.Text = "0";
+                return 0;
+            }
+            return minutes;
+        }
+        private int GetSecondsInput(TextBox textBox)
+        {
+            int seconds;
+            if (!int.TryParse(textBox.Text, out seconds))
+            {
+                textBox.Text = "0";
+                return 0;
+            }
+            return seconds;
+        }
+
+        private void HandleTimeInputKeyPress(KeyPressEventArgs e)
         {
             if (e.KeyChar == '\r')
             {
@@ -298,33 +636,25 @@ namespace AdapaHMI.Pages.Projects
                 e.Handled = true;
             }
         }
-        private void SetShapingTime()
+
+        private async void stopButton_Click(object sender, EventArgs e)
         {
-            int minutes = GetMinutesInput();
-            int seconds = GetSecondsInput();
-            TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
-            shapeManager.SetShapingTime(shapingTime);
-            UpdateShapingTime(); // TODO: More elegant solution?
-        }
-        private int GetMinutesInput()
-        {
-            int minutes;
-            if (!int.TryParse(shapingTimeMinutesInputTextBox.Text, out minutes))
+            stopButton.Enabled = false;
+            try
             {
-                shapingTimeMinutesInputTextBox.Text = "0";
-                return 0;
+                await movementControllerStateManager.StopMovementAsync();
             }
-            return minutes;
-        }
-        private int GetSecondsInput()
-        {
-            int seconds;
-            if (!int.TryParse(shapingTimeSecondsInputTextBox.Text, out seconds))
+            catch (TimeoutException)
             {
-                shapingTimeSecondsInputTextBox.Text = "0";
-                return 0;
+                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
             }
-            return seconds;
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            stopButton.Enabled = true;
         }
     }
 }

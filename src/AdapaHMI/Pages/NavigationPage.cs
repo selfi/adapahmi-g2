@@ -114,7 +114,7 @@ namespace AdapaHMI.Pages
         private void MainPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager);
+            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);
@@ -135,7 +135,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage(movementControllerStateManager, motorsStateManager, laserProjectorStateManager, temperatureStateManager, mouldStateManager);
+            systemStatusPage = new SystemStatusPage(movementControllerStateManager, motorsStateManager, laserProjectorStateManager, temperatureStateManager, mouldStateManager, shapeManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);

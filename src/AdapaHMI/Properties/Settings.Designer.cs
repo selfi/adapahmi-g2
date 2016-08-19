@@ -381,9 +381,9 @@ namespace AdapaHMI.Properties {
         [global::System.Configuration.SettingsDescriptionAttribute("(µsteps / s) / mm")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("0.5")]
-        public double ShapingVelocityResolution {
+        public double ShapingMinimumVelocityResolution {
             get {
-                return ((double)(this["ShapingVelocityResolution"]));
+                return ((double)(this["ShapingMinimumVelocityResolution"]));
             }
         }
     }

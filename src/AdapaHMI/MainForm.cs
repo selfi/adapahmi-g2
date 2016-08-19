@@ -566,12 +566,13 @@ namespace AdapaHMI
 
                 #region Create shape manager
 
-                shapeManager = new ShapeManager(Properties.Settings.Default.MotorsCount,
+                shapeManager = new ShapeManager(positionsManager,
+                    Properties.Settings.Default.MotorsCount,
                     Properties.Settings.Default.ActuatorTravel,
                     Properties.Settings.Default.ActuatorLead,
                     Properties.Settings.Default.MotorStepsPerRevolution,
                     movementControllerConfiguration.MovementVelocity,
-                    Properties.Settings.Default.ShapingVelocityResolution,
+                    Properties.Settings.Default.ShapingMinimumVelocityResolution,
                     movementControllerConfiguration.MovementAcceleration);
 
                 #endregion

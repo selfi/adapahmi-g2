@@ -21,14 +21,25 @@ namespace AdapaHMI.Pages
         ProjectsManager projectsManager;
         ShapeManager shapeManager;
         LaserProjectorStateManager laserProjectorStateManager;
+        MotorsStateManager motorsStateManager;
+        TemperatureStateManager temperatureStateManager;
+        MovementControllerStateManager movementControllerStateManager;
 
-        public ProjectsPage(ProjectsManager projectsManager, ShapeManager shapeManager, LaserProjectorStateManager laserProjectorStateManager)
+        public ProjectsPage(ProjectsManager projectsManager, 
+            ShapeManager shapeManager, 
+            LaserProjectorStateManager laserProjectorStateManager, 
+            MotorsStateManager motorsStateManager, 
+            TemperatureStateManager temperatureStateManager, 
+            MovementControllerStateManager movementControllerStateManager)
         {
             InitializeComponent();
 
             this.projectsManager = projectsManager;
             this.shapeManager = shapeManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
+            this.motorsStateManager = motorsStateManager;
+            this.temperatureStateManager = temperatureStateManager;
+            this.movementControllerStateManager = movementControllerStateManager;
         }
 
         private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -63,7 +74,7 @@ namespace AdapaHMI.Pages
             panelSelectPage.Visible = true;
             contentPanel.Controls.Add(panelSelectPage);
 
-            panelPage = new Projects.PanelPage(projectsManager, shapeManager, laserProjectorStateManager);
+            panelPage = new Projects.PanelPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
             panelPage.Dock = DockStyle.Fill;
             panelPage.Visible = false;
             contentPanel.Controls.Add(panelPage);
