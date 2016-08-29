@@ -68,12 +68,20 @@
     <Compile Include="Controls\MessagePopup.Designer.cs">
       <DependentUpon>MessagePopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\MovementPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\MovementPopup.Designer.cs">
+      <DependentUpon>MovementPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\TemperatureDisplayItem.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Controls\TemperatureDisplayItem.Designer.cs">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="EndStopPositionsFile.cs" />
+    <Compile Include="Managers\EndStopPositionsManager.cs" />
     <Compile Include="Managers\LaserProjectorStateManager.cs" />
     <Compile Include="Managers\MotorsStateManager.cs" />
     <Compile Include="Managers\MouldStateManager.cs" />
@@ -200,6 +208,9 @@
     <Compile Include="Windows.cs" />
     <EmbeddedResource Include="Controls\MessagePopup.resx">
       <DependentUpon>MessagePopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\MovementPopup.resx">
+      <DependentUpon>MovementPopup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\TemperatureDisplayItem.resx">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>

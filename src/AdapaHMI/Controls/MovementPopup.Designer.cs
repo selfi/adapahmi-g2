@@ -1,0 +1,112 @@
+﻿namespace AdapaHMI.Controls
+{
+    partial class MovementPopup
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.titleLabel = new AdapaHMI.Controls.TitleLabel();
+            this.timeRemainingLabel = new System.Windows.Forms.Label();
+            this.progressBarPanel = new System.Windows.Forms.Panel();
+            this.stopButton = new System.Windows.Forms.Button();
+            this.SuspendLayout();
+            // 
+            // titleLabel
+            // 
+            this.titleLabel.BackColor = System.Drawing.Color.White;
+            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.titleLabel.Location = new System.Drawing.Point(0, 12);
+            this.titleLabel.Name = "titleLabel";
+            this.titleLabel.Size = new System.Drawing.Size(500, 43);
+            this.titleLabel.TabIndex = 11;
+            this.titleLabel.Title = "Shaping... 67%";
+            // 
+            // timeRemainingLabel
+            // 
+            this.timeRemainingLabel.AutoSize = true;
+            this.timeRemainingLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.timeRemainingLabel.Location = new System.Drawing.Point(12, 67);
+            this.timeRemainingLabel.MaximumSize = new System.Drawing.Size(476, 0);
+            this.timeRemainingLabel.Name = "timeRemainingLabel";
+            this.timeRemainingLabel.Size = new System.Drawing.Size(347, 25);
+            this.timeRemainingLabel.TabIndex = 12;
+            this.timeRemainingLabel.Text = "Time remaining: 15 minutes, 53 seconds";
+            // 
+            // progressBarPanel
+            // 
+            this.progressBarPanel.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.progressBarPanel.Location = new System.Drawing.Point(17, 104);
+            this.progressBarPanel.Name = "progressBarPanel";
+            this.progressBarPanel.Size = new System.Drawing.Size(464, 50);
+            this.progressBarPanel.TabIndex = 13;
+            this.progressBarPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.progressBarPanel_Paint);
+            // 
+            // stopButton
+            // 
+            this.stopButton.BackColor = System.Drawing.Color.White;
+            this.stopButton.FlatAppearance.BorderColor = System.Drawing.Color.Red;
+            this.stopButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.stopButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.stopButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.stopButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stopButton.ForeColor = System.Drawing.Color.Red;
+            this.stopButton.Location = new System.Drawing.Point(17, 171);
+            this.stopButton.Name = "stopButton";
+            this.stopButton.Size = new System.Drawing.Size(464, 50);
+            this.stopButton.TabIndex = 80;
+            this.stopButton.Text = "Stop";
+            this.stopButton.UseVisualStyleBackColor = false;
+            this.stopButton.Click += new System.EventHandler(this.stopButton_Click);
+            // 
+            // MovementPopup
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(500, 238);
+            this.Controls.Add(this.stopButton);
+            this.Controls.Add(this.progressBarPanel);
+            this.Controls.Add(this.timeRemainingLabel);
+            this.Controls.Add(this.titleLabel);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Name = "MovementPopup";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "MovementPopup";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MovementPopup_FormClosing);
+            this.Load += new System.EventHandler(this.MovementPopup_Load);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private TitleLabel titleLabel;
+        private System.Windows.Forms.Label timeRemainingLabel;
+        private System.Windows.Forms.Panel progressBarPanel;
+        private System.Windows.Forms.Button stopButton;
+    }
+}

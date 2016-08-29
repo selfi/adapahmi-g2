@@ -12,6 +12,7 @@ using AdapaHMI.Managers;
 using Adapa;
 using System.Collections.ObjectModel;
 using AdapaHMI.Controls;
+using System.IO;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
@@ -20,15 +21,17 @@ namespace AdapaHMI.Pages.SystemStatus
         private MotorsStateManager motorsStateManager;
         private MovementControllerStateManager movementControllerStateManager;
         private ShapeManager shapeManager;
+        private EndStopPositionsManager endStopPositionsManager;
         private TemperatureStateManager temperatureStateManager;
 
-        public MotorsPage(MotorsStateManager motorsStateManager, MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, TemperatureStateManager temperatureStateManager)
+        public MotorsPage(MotorsStateManager motorsStateManager, MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, EndStopPositionsManager endStopPositionsManager, TemperatureStateManager temperatureStateManager)
         {
             InitializeComponent();
 
             this.motorsStateManager = motorsStateManager;
             this.movementControllerStateManager = movementControllerStateManager;
             this.shapeManager = shapeManager;
+            this.endStopPositionsManager = endStopPositionsManager;
             this.temperatureStateManager = temperatureStateManager;
         }
 
@@ -238,7 +241,7 @@ namespace AdapaHMI.Pages.SystemStatus
         {
             motorsPositionCalibrationStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsPositionCalibrationState);
 
-            bool enable = shapeManager.IsAtHome && shapeManager.IsValid &&
+            bool enable = shapeManager.IsAtHome && shapeManager.IsValid && // TODO: Change this?
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
@@ -466,70 +469,100 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private async void drivePowerToggleButton_Click(object sender, EventArgs e)
         {
-            NavigationPage.DisableButton(drivePowerToggleButton);
+            MessagePopup popup;
+            if (motorsStateManager.DrivePowerState == SystemState.Warning)
+            {
+                popup = new MessagePopup("Turning on drive power...");
+            }
+            else
+            {
+                popup = new MessagePopup("Turning off drive power...");
+            }
+            popup.Show();
             try
             {
                 await movementControllerStateManager.SetDrivePowerAsync(motorsStateManager.DrivePowerState == SystemState.Warning);
+                popup.Close();
             }
             catch (TimeoutException)
             {
                 // Don't care
+                popup.Close();
             }
             catch (Exception)
             {
                 // Unknown exception
                 // TODO: Log
+                popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
-            UpdateDrivePowerState();
         }
 
         private async void motorsPositionCalibrateButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start position calibration", "Are you sure you want to start position calibration?", TouchMessageBoxButtons.OKCancel) == DialogResult.OK)
-            {
-                // TODO: Instead of disabling buttons, shouldn't we use a popup window?
-                NavigationPage.DisableButton(motorsPositionCalibrateButton);
-                try
-                {
-                    // TODO: Load end stop positions with ShapeManager (and ProjectsManager?)
-                    await movementControllerStateManager.StartCalibrationAsync(Enumerable.Repeat(-10000, Properties.Settings.Default.MotorsCount).ToArray());
+            if (TouchMessageBox.Show("Start position calibration", 
+                "Are you sure you want to start position calibration?", 
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
-                    // TODO: Move back to home somehow
-                }
-                catch (InvalidOperationException)
-                {
-                    // Don't do anything.
-                }
-                catch (TimeoutException)
-                {
-                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-                }
-                catch (Exception)
-                {
-                    // Unknown exception
-                    // TODO: Log
-                    TouchMessageBox.Show("Error", "An unknown error occured.");
-                }
-                UpdateMotorsPositionCalibrationState();
-            }
-        }
-
-        private async void motorsDriverCurrentClearErrorButton_Click(object sender, EventArgs e)
-        {
-            NavigationPage.DisableButton(motorsPreDriverClearErrorButton);
+            MessagePopup popup = new MessagePopup("Starting position calibration...");
+            popup.Show();
             try
             {
-                await motorsStateManager.ClearDriverOverCurrentErrorsAsync();
+                endStopPositionsManager.LoadEndStopPositions();
+                await movementControllerStateManager.StartCalibrationAsync(shapeManager.EndStopPositions);
+                popup.Close();
+            }
+            catch (IOException)
+            {
+                popup.Close();
+                TouchMessageBox.Show("Error", "Failed to load calibration file.");
+            }
+            catch (ArgumentException)
+            {
+                popup.Close();
+                TouchMessageBox.Show("Error", "Calibration file is not valid.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything.
+                popup.Close();
             }
             catch (TimeoutException)
             {
-                // Don't care
+                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                popup.Close();
             }
             catch (Exception)
             {
                 // Unknown exception
                 // TODO: Log
+                popup.Close();
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+
+            // TODO: Move back to home somehow
+            // await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, 1); // TODO: Velocity
+        }
+
+        private async void motorsDriverCurrentClearErrorButton_Click(object sender, EventArgs e)
+        {
+            MessagePopup popup = new MessagePopup("Clearing driver current errors...");
+            popup.Show();
+            try
+            {
+                await motorsStateManager.ClearDriverOverCurrentErrorsAsync();
+                popup.Close();
+            }
+            catch (TimeoutException)
+            {
+                // Don't care
+                popup.Close();
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
             UpdateMotorsDriverCurrentState();
@@ -537,22 +570,25 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private async void motorsPreDriverClearErrorButton_Click(object sender, EventArgs e)
         {
-            NavigationPage.DisableButton(motorsPreDriverClearErrorButton);
+            MessagePopup popup = new MessagePopup("Clearing pre-driver errors...");
+            popup.Show();
             try
             {
                 await motorsStateManager.ClearPreDriverFaultErrorsAsync();
+                popup.Close();
             }
             catch (TimeoutException)
             {
                 // Don't care
+                popup.Close();
             }
             catch (Exception)
             {
                 // Unknown exception
                 // TODO: Log
+                popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
-            UpdateMotorsPreDriverState();
         }
     }
 }

@@ -24,6 +24,7 @@ namespace AdapaHMI
         private PositionsManager positionsManager;
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
+        private EndStopPositionsManager endStopPositionsManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -68,7 +69,8 @@ namespace AdapaHMI
                     motorsStateManager, 
                     laserProjectorStateManager, 
                     temperatureStateManager, 
-                    mouldStateManager);
+                    mouldStateManager,
+                    endStopPositionsManager);
                 this.Controls.Add(navigationPage);
             }
             else
@@ -574,6 +576,41 @@ namespace AdapaHMI
                     movementControllerConfiguration.MovementVelocity,
                     Properties.Settings.Default.ShapingMinimumVelocityResolution,
                     movementControllerConfiguration.MovementAcceleration);
+
+                #endregion
+
+                #region Create EndStopPositions- file and manager, and load positions
+
+                EndStopPositionsFile endStopPositionsFile;
+                try
+                {
+                    endStopPositionsFile = new EndStopPositionsFile(Properties.Settings.Default.EndStopPositionsFilePath);
+                }
+                catch (FileNotFoundException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file does not exist.");
+                    TouchMessageBox.Show("Error", "Could not find calibration file. Application will exit.");
+                    return false;
+                }
+                endStopPositionsManager = new EndStopPositionsManager(endStopPositionsFile, shapeManager);
+
+                // Make sure we can load the end stop positions file
+                try
+                {
+                    endStopPositionsManager.LoadEndStopPositions();
+                }
+                catch (IOException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file could not load.");
+                    TouchMessageBox.Show("Error", "Could not load calibration file. Application will exit.");
+                    return false;
+                }
+                catch (ArgumentException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file is not valid.");
+                    TouchMessageBox.Show("Error", "Calibration file is not valid. Application will exit.");
+                    return false;
+                }
 
                 #endregion
 

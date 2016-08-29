@@ -386,5 +386,14 @@ namespace AdapaHMI.Properties {
                 return ((double)(this["ShapingMinimumVelocityResolution"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\EndStopPositions\\EndStopPositions.csv")]
+        public string EndStopPositionsFilePath {
+            get {
+                return ((string)(this["EndStopPositionsFilePath"]));
+            }
+        }
     }
 }
