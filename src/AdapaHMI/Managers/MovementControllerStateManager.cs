@@ -315,15 +315,17 @@ namespace AdapaHMI.Managers
         private MovementController movementController;
         private Motor[] motors;
         private PositionsManager positionsManager;
+        private TimeSpan drivePowerRestoreDelay;
         private byte motorsStandbyCurrent;
 
         private bool movementStarted = false;
 
-        public MovementControllerStateManager(MovementController movementController, Motor[] motors, PositionsManager positionsManager, byte motorsStandbyCurrent)
+        public MovementControllerStateManager(MovementController movementController, Motor[] motors, PositionsManager positionsManager, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
         {
             this.movementController = movementController;
             this.motors = motors;
             this.positionsManager = positionsManager;
+            this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
 
             UpdateRespondingState(); // Will also update all other state
@@ -346,8 +348,6 @@ namespace AdapaHMI.Managers
                 case "MotorDrivePowerOn":
                     UpdateMotorDrivePowerState();
                     break;
-                case "Status":
-                    // TODO: Keep empty?
                 case "LastErrorMotorAddress":
                     UpdateLastErrorMotorAddress();
                     break;
@@ -411,7 +411,7 @@ namespace AdapaHMI.Managers
                         MovementControllerWarnings warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
                         warnings &= ~(MovementControllerWarnings.EmergencyStopActivated | MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
 
-                        if (!warnings.HasFlag(MovementControllerWarnings.None))
+                        if (warnings != MovementControllerWarnings.None)
                         {
                             errorOccured = true;
 
@@ -447,7 +447,7 @@ namespace AdapaHMI.Managers
 
                         if (!movementController.MotorDrivePowerOn)
                         {
-                            await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 1);
+                            await RestoreDrivePower();
                         }
                     }
                     catch (TimeoutException)
@@ -479,6 +479,38 @@ namespace AdapaHMI.Managers
                 Motor.StartBackgroundUpdate();
             }
             UpdateMovementState();
+        }
+        private async Task RestoreDrivePower()
+        {
+            // Wait until all motors have stopped due to low voltage before restoring power 
+            bool allMotorsLowDrivePower = false;
+            do
+            {
+                allMotorsLowDrivePower = true;
+                foreach (Motor motor in motors)
+                {
+                    if (!motor.IsResponding)
+                    {
+                        await Task.Delay(drivePowerRestoreDelay);
+                        allMotorsLowDrivePower = true;
+                        break;
+                    }
+                    try
+                    {
+                        MotorErrors errors = (MotorErrors)await motor.ReadRegisterAsync(MotorRegister.Errors);
+                        allMotorsLowDrivePower &= errors.HasFlag(MotorErrors.LowMotorVoltage);
+                    }
+                    catch (TimeoutException)
+                    {
+                        await Task.Delay(drivePowerRestoreDelay);
+                        allMotorsLowDrivePower = true;
+                        break;
+                    }
+                }
+            }
+            while (!allMotorsLowDrivePower);
+            // Restore drive power
+            await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 1);
         }
         private void UpdateLastErrorMotorAddress()
         {

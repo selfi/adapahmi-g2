@@ -640,9 +640,10 @@ namespace AdapaHMI
 
                 #region Create Movement controller state manager
 
-                movementControllerStateManager = new MovementControllerStateManager(movementController, 
-                    motors, 
-                    positionsManager, 
+                movementControllerStateManager = new MovementControllerStateManager(movementController,
+                    motors,
+                    positionsManager,
+                    TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime),
                     movementControllerConfiguration.StandbyCurrent);
 
                 #endregion

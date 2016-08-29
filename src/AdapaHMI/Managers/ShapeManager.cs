@@ -334,8 +334,6 @@ namespace AdapaHMI.Managers
             switch (e.PropertyName)
             {
                 case "Positions":
-                    UpdateMouldPositions();
-                    break;
                 case "Synchronized":
                     UpdateMouldPositions();
                     break;
@@ -430,7 +428,7 @@ namespace AdapaHMI.Managers
 
             lock (positionsLock)
             {
-                if (!Enumerable.SequenceEqual(shapePositions, newShapePositions))
+                if (shapePositions == null || !Enumerable.SequenceEqual(shapePositions, newShapePositions))
                 {
                     shapePositions = newShapePositions;
                     OnPropertyChanged("ShapePositions");
@@ -442,6 +440,10 @@ namespace AdapaHMI.Managers
                         {
                             CanShape = false;
                         }
+                    }
+                    else
+                    {
+                        CanShape = true;
                     }
 
                     UpdateShapingProperties();
@@ -531,7 +533,7 @@ namespace AdapaHMI.Managers
         }
         private ushort GetMinimumVelocity(double distance)
         {
-            return (ushort)Math.Round(minVelocityResolution * distance);
+            return Math.Max((ushort)1, (ushort)Math.Round(minVelocityResolution * distance));
         }
         private TimeSpan GetMovementTime(int travel, ushort velocity)
         {

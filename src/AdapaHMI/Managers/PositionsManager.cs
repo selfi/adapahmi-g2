@@ -183,12 +183,12 @@ namespace AdapaHMI.Managers
             }
         }
 
+        // Returns whether positions[] is changed
         private async Task<bool> SynchronizePosition(int[] movementControllerPositions, Motor motor)
         {
             int motorIndex = Array.FindIndex(motors, (m) => m.Address == motor.Address);
             if (motorIndex == -1) throw new ArgumentException();
 
-            bool positionChanged = false;
             // Get position from motor (before warnings!)
             int motorPosition = await motor.ReadRegisterAsync(MotorRegister.Position);
             // Get warnings from motor
@@ -205,23 +205,31 @@ namespace AdapaHMI.Managers
                         if (positions[motorIndex] != movementControllerPositions[motorIndex])
                         {
                             positions[motorIndex] = movementControllerPositions[motorIndex];
-                            positionChanged = true;
+                            return true;
                         }
                     }
                 }
                 // Otherwise update movement controller
+                else if (motorPosition != movementControllerPositions[motorIndex])
+                {
+                    await movementController.WritePositionsAsync((ushort)motorIndex, new int[] { motorPosition });
+                    lock (positionsLock)
+                    {
+                        if (positions[motorIndex] != motorPosition)
+                        {
+                            positions[motorIndex] = motorPosition;
+                            return true;
+                        }
+                    }
+                }
                 else
                 {
-                    if (motorPosition != movementControllerPositions[motorIndex])
+                    lock (positionsLock)
                     {
-                        await movementController.WritePositionsAsync((ushort)motorIndex, new int[] { motorPosition });
-                        lock (positionsLock)
+                        if (positions[motorIndex] != movementControllerPositions[motorIndex])
                         {
-                            if (positions[motorIndex] != motorPosition)
-                            {
-                                positions[motorIndex] = motorPosition;
-                                positionChanged = true;
-                            }
+                            positions[motorIndex] = movementControllerPositions[motorIndex];
+                            return true;
                         }
                     }
                 }
@@ -233,17 +241,17 @@ namespace AdapaHMI.Managers
                 {
                     // Initialize motor if it is not at zero or if it has a InitializationNeeded warning or EncoderMisalignment warning
                     await motor.InitializeAsync(movementControllerPositions[motorIndex], movementControllerPositions[motorIndex], true);
-                    lock (positionsLock)
+                }
+                lock (positionsLock)
+                {
+                    if (positions[motorIndex] != movementControllerPositions[motorIndex])
                     {
-                        if (positions[motorIndex] != movementControllerPositions[motorIndex])
-                        {
-                            positions[motorIndex] = movementControllerPositions[motorIndex];
-                            positionChanged = true;
-                        }
+                        positions[motorIndex] = movementControllerPositions[motorIndex];
+                        return true;
                     }
                 }
             }
-            return positionChanged;
+            return false;
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
