@@ -492,55 +492,73 @@ namespace AdapaHMI.Pages.Projects
 
         private async void shapeButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start shaping", "Are you sure you want to start shaping?", TouchMessageBoxButtons.OKCancel) == DialogResult.OK)
+            if (TouchMessageBox.Show("Start shaping", 
+                "Are you sure you want to start shaping?", 
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
+
+            try
             {
-                NavigationPage.DisableButton(homeButton);
+                MessagePopup popup = new MessagePopup("Starting movement...");
                 try
                 {
+                    popup.Show();
                     await movementControllerStateManager.StartMovementAsync(shapeManager.ShapePositions, shapeManager.ShapingVelocity);
                 }
-                catch (InvalidOperationException)
+                finally
                 {
-                    // Don't do anything. Happens if we already started the movement
+                    popup.Close();
                 }
-                catch (TimeoutException)
-                {
-                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-                }
-                catch (Exception)
-                {
-                    // Unknown exception
-                    // TODO: Log
-                    TouchMessageBox.Show("Error", "An unknown error occured.");
-                }
-                UpdateHomeButtonState();
+                MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything. Happens if we already started the movement
+            }
+            catch (TimeoutException)
+            {
+                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
 
         private async void homeButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start homing", "Are you sure you want to start homing?", TouchMessageBoxButtons.OKCancel) == DialogResult.OK)
+            if (TouchMessageBox.Show("Start homing",
+                "Are you sure you want to start homing?",
+                TouchMessageBoxButtons.OKCancel) == DialogResult.OK) return;
+
+            try
             {
-                NavigationPage.DisableButton(homeButton);
+                MessagePopup popup = new MessagePopup("Starting movement...");
                 try
                 {
+                    popup.Show();
                     await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.HomingVelocity);
                 }
-                catch (InvalidOperationException)
+                finally
                 {
-                    // Don't do anything. Happens if we already started the movement
+                    popup.Close();
                 }
-                catch (TimeoutException)
-                {
-                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-                }
-                catch (Exception)
-                {
-                    // Unknown exception
-                    // TODO: Log
-                    TouchMessageBox.Show("Error", "An unknown error occured.");
-                }
-                UpdateHomeButtonState();
+                MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything. Happens if we already started the movement
+            }
+            catch (TimeoutException)
+            {
+                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
 
@@ -635,26 +653,6 @@ namespace AdapaHMI.Pages.Projects
             {
                 e.Handled = true;
             }
-        }
-
-        private async void stopButton_Click(object sender, EventArgs e)
-        {
-            stopButton.Enabled = false;
-            try
-            {
-                await movementControllerStateManager.StopMovementAsync();
-            }
-            catch (TimeoutException)
-            {
-                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-            }
-            catch (Exception)
-            {
-                // Unknown exception
-                // TODO: Log
-                TouchMessageBox.Show("Error", "An unknown error occured.");
-            }
-            stopButton.Enabled = true;
         }
     }
 }

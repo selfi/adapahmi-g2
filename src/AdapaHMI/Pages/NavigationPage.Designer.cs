@@ -32,7 +32,6 @@
             this.laserProjectorButton = new System.Windows.Forms.Button();
             this.projectsButton = new System.Windows.Forms.Button();
             this.systemStatusButton = new System.Windows.Forms.Button();
-            this.eventLogButton = new System.Windows.Forms.Button();
             this.horizontalRuleLabel = new System.Windows.Forms.Label();
             this.pagePanel = new System.Windows.Forms.Panel();
             this.powerButton = new System.Windows.Forms.Button();
@@ -93,7 +92,7 @@
             this.systemStatusButton.ForeColor = System.Drawing.Color.Black;
             this.systemStatusButton.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
             this.systemStatusButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.systemStatusButton.Location = new System.Drawing.Point(315, 0);
+            this.systemStatusButton.Location = new System.Drawing.Point(215, 0);
             this.systemStatusButton.Margin = new System.Windows.Forms.Padding(0);
             this.systemStatusButton.Name = "systemStatusButton";
             this.systemStatusButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
@@ -104,28 +103,6 @@
             this.systemStatusButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.systemStatusButton.UseVisualStyleBackColor = false;
             this.systemStatusButton.Click += new System.EventHandler(this.systemStatusButton_Click);
-            // 
-            // eventLogButton
-            // 
-            this.eventLogButton.FlatAppearance.BorderSize = 0;
-            this.eventLogButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
-            this.eventLogButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
-            this.eventLogButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.eventLogButton.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.eventLogButton.ForeColor = System.Drawing.Color.Black;
-            this.eventLogButton.Image = ((System.Drawing.Image)(resources.GetObject("eventLogButton.Image")));
-            this.eventLogButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.eventLogButton.Location = new System.Drawing.Point(215, 0);
-            this.eventLogButton.Margin = new System.Windows.Forms.Padding(0);
-            this.eventLogButton.Name = "eventLogButton";
-            this.eventLogButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.eventLogButton.Size = new System.Drawing.Size(100, 100);
-            this.eventLogButton.TabIndex = 13;
-            this.eventLogButton.TabStop = false;
-            this.eventLogButton.Text = "Event Log";
-            this.eventLogButton.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.eventLogButton.UseVisualStyleBackColor = false;
-            this.eventLogButton.Click += new System.EventHandler(this.eventLogButton_Click);
             // 
             // horizontalRuleLabel
             // 
@@ -187,7 +164,6 @@
             this.Controls.Add(this.laserProjectorButton);
             this.Controls.Add(this.projectsButton);
             this.Controls.Add(this.systemStatusButton);
-            this.Controls.Add(this.eventLogButton);
             this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "NavigationPage";
             this.Size = new System.Drawing.Size(1024, 769);
@@ -200,7 +176,6 @@
         private System.Windows.Forms.Button laserProjectorButton;
         private System.Windows.Forms.Button projectsButton;
         private System.Windows.Forms.Button systemStatusButton;
-        private System.Windows.Forms.Button eventLogButton;
         private System.Windows.Forms.Label horizontalRuleLabel;
         private System.Windows.Forms.Panel pagePanel;
         private System.Windows.Forms.Button powerButton;

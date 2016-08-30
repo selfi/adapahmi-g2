@@ -36,7 +36,9 @@ namespace AdapaHMI.Pages
                 motorsStateManager,
                 laserProjectorStateManager,
                 temperatureStateManager,
-                mouldStateManager));
+                mouldStateManager,
+                shapeManager,
+                endStopPositionsManager));
             systemStatusPages.Add(new SystemStatus.MotorsPage(motorsStateManager,
                 movementControllerStateManager,
                 shapeManager,

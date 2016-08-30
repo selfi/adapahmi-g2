@@ -16,7 +16,6 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI
 {
-    // TODO: Disallow closing application with ALT + F4
     public partial class MainForm : Form
     {
         private NavigationPage navigationPage;
@@ -776,6 +775,17 @@ namespace AdapaHMI
         private TimeSpan TimeSpanFromFractionalMilliSeconds(double value)
         {
             return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerMillisecond * value));
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            e.Cancel = true;
+        }
+
+        public void CloseForm()
+        {
+            this.FormClosing -= MainForm_FormClosing;
+            this.Close();
         }
     }
 }

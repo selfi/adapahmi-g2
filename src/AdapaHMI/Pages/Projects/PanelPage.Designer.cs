@@ -86,7 +86,6 @@
             this.projectionsTitleLabel = new AdapaHMI.Controls.TitleLabel();
             this.projectionsListBox = new AdapaHMI.Controls.MenuListBox();
             this.panelHeader = new AdapaHMI.Controls.TitleLabel();
-            this.stopButton = new System.Windows.Forms.Button();
             this.contentPanel.SuspendLayout();
             this.homingPanel.SuspendLayout();
             this.homingTimePanel.SuspendLayout();
@@ -120,7 +119,6 @@
             // 
             // contentPanel
             // 
-            this.contentPanel.Controls.Add(this.stopButton);
             this.contentPanel.Controls.Add(this.homingPanel);
             this.contentPanel.Controls.Add(this.shapingPanel);
             this.contentPanel.Location = new System.Drawing.Point(83, 74);
@@ -767,16 +765,6 @@
             this.panelHeader.TabIndex = 0;
             this.panelHeader.Title = "Panel X | Kuwait Intl Airport";
             // 
-            // stopButton
-            // 
-            this.stopButton.Location = new System.Drawing.Point(156, 530);
-            this.stopButton.Name = "stopButton";
-            this.stopButton.Size = new System.Drawing.Size(291, 40);
-            this.stopButton.TabIndex = 86;
-            this.stopButton.Text = "Temporary stop button";
-            this.stopButton.UseVisualStyleBackColor = true;
-            this.stopButton.Click += new System.EventHandler(this.stopButton_Click);
-            // 
             // PanelPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -880,6 +868,5 @@
         private System.Windows.Forms.Button homeButton;
         private System.Windows.Forms.Panel homingPanel;
         private System.Windows.Forms.Panel shapingPanel;
-        private System.Windows.Forms.Button stopButton;
     }
 }

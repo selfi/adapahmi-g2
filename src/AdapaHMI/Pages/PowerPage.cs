@@ -12,11 +12,28 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages
 {
+    // TODO: Update enabled and visibility for buttons
+    // TODO: Update text on toggleDrivePowerButton
     public partial class PowerPage : UserControl
     {
         public PowerPage()
         {
             InitializeComponent();
+        }
+
+        private void exitToWindowsButton_Click(object sender, EventArgs e)
+        {
+            // TODO
+        }
+
+        private void toggleDrivePowerButton_Click(object sender, EventArgs e)
+        {
+            // TODO
+        }
+
+        private void shutDownButton_Click(object sender, EventArgs e)
+        {
+            // TODO
         }
     }
 }

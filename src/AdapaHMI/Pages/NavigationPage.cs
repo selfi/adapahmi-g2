@@ -7,12 +7,10 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages
 {
-    // TODO: Update eventLogButton image on event.
     public partial class NavigationPage : UserControl
     {
         private ProjectsPage projectsPage;
         private LaserProjectorPage laserProjectorPage = null;
-        private EventLogPage eventLogPage;
         private SystemStatusPage systemStatusPage;
 
         private PowerPage powerPage;
@@ -62,7 +60,6 @@ namespace AdapaHMI.Pages
             if (laserProjectorStateManager == null)
             {
                 laserProjectorButton.Visible = false;
-                eventLogButton.Location = new Point(eventLogButton.Location.X - laserProjectorButton.Width, eventLogButton.Location.Y);
                 systemStatusButton.Location = new Point(systemStatusButton.Location.X - laserProjectorButton.Width, systemStatusButton.Location.Y);
             }
         }
@@ -78,12 +75,6 @@ namespace AdapaHMI.Pages
             UpdateSelectedPageIndicator(laserProjectorButton);
             // Make laserProjectorPage visible
             setVisiblePage(laserProjectorPage);
-        }
-        private void eventLogButton_Click(object sender, EventArgs e)
-        {
-            UpdateSelectedPageIndicator(eventLogButton);
-            // Make eventLogPage visible
-            setVisiblePage(eventLogPage);
         }
         private void systemStatusButton_Click(object sender, EventArgs e)
         {
@@ -103,7 +94,6 @@ namespace AdapaHMI.Pages
         {
             projectsPage.Visible = page is ProjectsPage;
             if (laserProjectorPage != null) laserProjectorPage.Visible = page is LaserProjectorPage;
-            eventLogPage.Visible = page is EventLogPage;
             systemStatusPage.Visible = page is SystemStatusPage;
 
             powerPage.Visible = page is PowerPage;
@@ -131,12 +121,6 @@ namespace AdapaHMI.Pages
                 laserProjectorPage.Visible = false;
                 pagePanel.Controls.Add(laserProjectorPage);
             }
-
-            // Add EventLog page
-            eventLogPage = new EventLogPage();
-            eventLogPage.Dock = DockStyle.Fill;
-            eventLogPage.Visible = false;
-            pagePanel.Controls.Add(eventLogPage);
 
             // Add SystemStatus page
             systemStatusPage = new SystemStatusPage(movementControllerStateManager, motorsStateManager, laserProjectorStateManager, temperatureStateManager, mouldStateManager, shapeManager, endStopPositionsManager);

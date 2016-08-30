@@ -40,7 +40,7 @@
             this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.titleLabel.Location = new System.Drawing.Point(0, 12);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(500, 43);
+            this.titleLabel.Size = new System.Drawing.Size(500, 38);
             this.titleLabel.TabIndex = 11;
             this.titleLabel.Title = "Shaping... 67%";
             // 

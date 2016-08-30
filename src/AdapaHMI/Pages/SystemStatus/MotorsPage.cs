@@ -241,7 +241,7 @@ namespace AdapaHMI.Pages.SystemStatus
         {
             motorsPositionCalibrationStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsPositionCalibrationState);
 
-            bool enable = shapeManager.IsAtHome && shapeManager.IsValid && // TODO: Change this?
+            bool enable = shapeManager.IsAtHome && shapeManager.IsValid &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
@@ -260,18 +260,18 @@ namespace AdapaHMI.Pages.SystemStatus
             }
             if (enable)
             {
-                NavigationPage.EnableButton(motorsPositionCalibrateButton);
+                NavigationPage.EnableButton(motorsPositionCalibrationButton);
             }
             else
             {
-                NavigationPage.DisableButton(motorsPositionCalibrateButton);
+                NavigationPage.DisableButton(motorsPositionCalibrationButton);
             }
         }
         private void UpdateMotorsPositionCalibrationNeeded()
         {
             if (motorsStateManager.MotorsPositionCalibrationState == SystemState.Unknown)
             {
-                motorsPositionCalibrateButton.Visible = false;
+                motorsPositionCalibrationButton.Visible = false;
                 motorsPositionCalibrationNeededLabel.Text = "";
             }
             else
@@ -279,12 +279,12 @@ namespace AdapaHMI.Pages.SystemStatus
                 ReadOnlyCollection<ushort> motorsPositionCalibrationNeeded = motorsStateManager.MotorsPositionCalibrationNeeded;
                 if (motorsPositionCalibrationNeeded.Count == 0)
                 {
-                    motorsPositionCalibrateButton.Visible = false;
+                    motorsPositionCalibrationButton.Visible = false;
                     motorsPositionCalibrationNeededLabel.Text = "";
                 }
                 else
                 {
-                    motorsPositionCalibrateButton.Visible = true;
+                    motorsPositionCalibrationButton.Visible = true;
                     motorsPositionCalibrationNeededLabel.Text = "(" + intervalStringFromSortedNumbers(motorsPositionCalibrationNeeded) + ")";
                 }
             }
@@ -498,50 +498,64 @@ namespace AdapaHMI.Pages.SystemStatus
             }
         }
 
-        private async void motorsPositionCalibrateButton_Click(object sender, EventArgs e)
+        private async void motorsPositionCalibrationButton_Click(object sender, EventArgs e)
         {
             if (TouchMessageBox.Show("Start position calibration", 
                 "Are you sure you want to start position calibration?", 
                 TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
-            MessagePopup popup = new MessagePopup("Starting position calibration...");
-            popup.Show();
             try
             {
-                endStopPositionsManager.LoadEndStopPositions();
-                await movementControllerStateManager.StartCalibrationAsync(shapeManager.EndStopPositions);
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Starting position calibration...");
+                try
+                {
+                    popup.Show();
+                    endStopPositionsManager.LoadEndStopPositions();
+                    await movementControllerStateManager.StartCalibrationAsync(shapeManager.EndStopPositions);
+                }
+                finally
+                {
+                    popup.Close();
+                }
+                
+                if (MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Calibration) == DialogResult.OK)
+                {
+                    popup = new MessagePopup("Starting homing...");
+                    try
+                    {
+                        popup.Show();
+                        await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.MaxVelocity);
+                    }
+                    finally
+                    {
+                        popup.Close();
+                    }
+                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+                }
             }
             catch (IOException)
             {
-                popup.Close();
                 TouchMessageBox.Show("Error", "Failed to load calibration file.");
+                return;
             }
             catch (ArgumentException)
             {
-                popup.Close();
                 TouchMessageBox.Show("Error", "Calibration file is not valid.");
             }
             catch (InvalidOperationException)
             {
                 // Don't do anything.
-                popup.Close();
             }
             catch (TimeoutException)
             {
                 // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-                popup.Close();
             }
             catch (Exception)
             {
                 // Unknown exception
                 // TODO: Log
-                popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
-
-            // TODO: Move back to home somehow
-            // await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, 1); // TODO: Velocity
         }
 
         private async void motorsDriverCurrentClearErrorButton_Click(object sender, EventArgs e)
@@ -565,7 +579,6 @@ namespace AdapaHMI.Pages.SystemStatus
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
-            UpdateMotorsDriverCurrentState();
         }
 
         private async void motorsPreDriverClearErrorButton_Click(object sender, EventArgs e)

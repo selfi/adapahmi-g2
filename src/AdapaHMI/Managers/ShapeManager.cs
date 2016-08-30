@@ -312,6 +312,13 @@ namespace AdapaHMI.Managers
         private double actuatorTravel; // mm
         private double actuatorLead; // mm
         private int motorStepsPerRevolution; // microsteps / rev
+        public ushort MaxVelocity
+        {
+            get
+            {
+                return maxVelocity;
+            }
+        }
         private ushort maxVelocity; // microsteps / s
         private double minVelocityResolution; // (microsteps / s) / mm
         private uint acceleration; // microsteps / s^2

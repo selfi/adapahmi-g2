@@ -156,12 +156,6 @@
     <Compile Include="Controls\MenuListBox.Designer.cs">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\EventLogPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\EventLogPage.Designer.cs">
-      <DependentUpon>EventLogPage.cs</DependentUpon>
-    </Compile>
     <Compile Include="Pages\LaserProjectorPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -229,9 +223,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\MenuListBox.resx">
       <DependentUpon>MenuListBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\EventLogPage.resx">
-      <DependentUpon>EventLogPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>
