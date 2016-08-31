@@ -339,6 +339,7 @@ namespace AdapaHMI
                     }
 
                     await movementController.ClearWarnings(MovementControllerWarnings.PrematureStopCommunicationError |
+                        MovementControllerWarnings.PrematureStopMotorStall |
                         MovementControllerWarnings.PrematureStopMotorError |
                         MovementControllerWarnings.PrematureStopMotorRestart |
                         MovementControllerWarnings.PrematureStopWrongInitialMotorState |

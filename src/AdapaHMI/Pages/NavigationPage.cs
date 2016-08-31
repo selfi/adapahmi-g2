@@ -129,7 +129,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(systemStatusPage);
 
             // Add Power page
-            powerPage = new PowerPage();
+            powerPage = new PowerPage(movementControllerStateManager);
             powerPage.Dock = DockStyle.Fill;
             powerPage.Visible = false;
             pagePanel.Controls.Add(powerPage);

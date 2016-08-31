@@ -230,7 +230,7 @@ namespace AdapaHMI.Controls
             }
             else
             {
-                progress = elapsed.Ticks / movementTime.Ticks;
+                progress = (double)elapsed.Ticks / movementTime.Ticks;
                 remaining = movementTime - elapsed;
             }
             int progressPercentage = (int)Math.Round(progress * 100);
@@ -243,6 +243,7 @@ namespace AdapaHMI.Controls
                 titleLabel.Title = "Shaping... " + progressPercentage.ToString() + "%";
             }
             timeRemainingLabel.Text = "Time remaining: " + ((int)Math.Floor(remaining.TotalMinutes)).ToString() + " minute(s), " + remaining.Seconds.ToString() + " second(s)";
+            progressBarPanel.Refresh();
         }
 
         private void progressBarPanel_Paint(object sender, PaintEventArgs e)
