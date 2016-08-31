@@ -95,6 +95,9 @@ namespace AdapaHMI.Pages.SystemStatus
                 case "MovementState":
                     UpdateMotorsPositionCalibrationState();
                     break;
+                case "EmergencyStopState":
+                    UpdateDrivePowerState();
+                    break;
             }
         }
 
@@ -198,15 +201,25 @@ namespace AdapaHMI.Pages.SystemStatus
             if (motorsStateManager.DrivePowerState == SystemState.OK)
             {
                 drivePowerToggleButton.Text = "Turn off";
+                drivePowerToggleButton.Visible = true;
                 NavigationPage.EnableButton(drivePowerToggleButton);
             }
             else if (motorsStateManager.DrivePowerState == SystemState.Warning)
             {
-                drivePowerToggleButton.Text = "Turn on";
-                NavigationPage.EnableButton(drivePowerToggleButton);
+                if (movementControllerStateManager.EmergencyStopState != SystemState.Warning)
+                {
+                    drivePowerToggleButton.Text = "Turn on";
+                    drivePowerToggleButton.Visible = true;
+                    NavigationPage.EnableButton(drivePowerToggleButton);
+                }
+                else
+                {
+                    drivePowerToggleButton.Visible = false;
+                }
             }
             else
             {
+                drivePowerToggleButton.Visible = true;
                 NavigationPage.DisableButton(drivePowerToggleButton);
             }
         }
@@ -470,7 +483,7 @@ namespace AdapaHMI.Pages.SystemStatus
         private async void drivePowerToggleButton_Click(object sender, EventArgs e)
         {
             MessagePopup popup;
-            if (motorsStateManager.DrivePowerState == SystemState.Warning)
+            if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
             {
                 popup = new MessagePopup("Turning on drive power...");
             }
@@ -481,7 +494,7 @@ namespace AdapaHMI.Pages.SystemStatus
             popup.Show();
             try
             {
-                await movementControllerStateManager.SetDrivePowerAsync(motorsStateManager.DrivePowerState == SystemState.Warning);
+                await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
                 popup.Close();
             }
             catch (TimeoutException)

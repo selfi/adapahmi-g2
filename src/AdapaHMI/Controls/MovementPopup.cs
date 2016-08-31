@@ -30,7 +30,7 @@ namespace AdapaHMI.Controls
 
         private Stopwatch movementStopwatch = new Stopwatch();
         private TimeSpan movementTime = TimeSpan.Zero;
-        private System.Windows.Forms.Timer progressUpdateTimer = null;
+        private System.Windows.Forms.Timer progressUpdateTimer = new Timer();
         private double progress = 0.0;
 
         private bool stopRequested = false;

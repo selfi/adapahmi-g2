@@ -30,7 +30,7 @@
         {
             this.panel2 = new System.Windows.Forms.Panel();
             this.shutDownButton = new System.Windows.Forms.Button();
-            this.toggleDrivePowerButton = new System.Windows.Forms.Button();
+            this.drivePowerToggleButton = new System.Windows.Forms.Button();
             this.exitToWindowsButton = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -39,7 +39,7 @@
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.Controls.Add(this.shutDownButton);
-            this.panel2.Controls.Add(this.toggleDrivePowerButton);
+            this.panel2.Controls.Add(this.drivePowerToggleButton);
             this.panel2.Controls.Add(this.exitToWindowsButton);
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
@@ -63,22 +63,22 @@
             this.shutDownButton.UseVisualStyleBackColor = false;
             this.shutDownButton.Click += new System.EventHandler(this.shutDownButton_Click);
             // 
-            // toggleDrivePowerButton
+            // drivePowerToggleButton
             // 
-            this.toggleDrivePowerButton.BackColor = System.Drawing.Color.White;
-            this.toggleDrivePowerButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
-            this.toggleDrivePowerButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.toggleDrivePowerButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
-            this.toggleDrivePowerButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.toggleDrivePowerButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.toggleDrivePowerButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.toggleDrivePowerButton.Location = new System.Drawing.Point(357, 24);
-            this.toggleDrivePowerButton.Name = "toggleDrivePowerButton";
-            this.toggleDrivePowerButton.Size = new System.Drawing.Size(309, 50);
-            this.toggleDrivePowerButton.TabIndex = 49;
-            this.toggleDrivePowerButton.Text = "Turn Off Drive Power";
-            this.toggleDrivePowerButton.UseVisualStyleBackColor = false;
-            this.toggleDrivePowerButton.Click += new System.EventHandler(this.toggleDrivePowerButton_Click);
+            this.drivePowerToggleButton.BackColor = System.Drawing.Color.White;
+            this.drivePowerToggleButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.drivePowerToggleButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.drivePowerToggleButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.drivePowerToggleButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.drivePowerToggleButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.drivePowerToggleButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.drivePowerToggleButton.Location = new System.Drawing.Point(357, 24);
+            this.drivePowerToggleButton.Name = "drivePowerToggleButton";
+            this.drivePowerToggleButton.Size = new System.Drawing.Size(309, 50);
+            this.drivePowerToggleButton.TabIndex = 49;
+            this.drivePowerToggleButton.Text = "Turn Off Drive Power";
+            this.drivePowerToggleButton.UseVisualStyleBackColor = false;
+            this.drivePowerToggleButton.Click += new System.EventHandler(this.drivePowerToggleButton_Click);
             // 
             // exitToWindowsButton
             // 
@@ -105,6 +105,7 @@
             this.Controls.Add(this.panel2);
             this.Name = "PowerPage";
             this.Size = new System.Drawing.Size(1024, 668);
+            this.Load += new System.EventHandler(this.PowerPage_Load);
             this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -114,7 +115,7 @@
 
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button shutDownButton;
-        private System.Windows.Forms.Button toggleDrivePowerButton;
+        private System.Windows.Forms.Button drivePowerToggleButton;
         private System.Windows.Forms.Button exitToWindowsButton;
     }
 }

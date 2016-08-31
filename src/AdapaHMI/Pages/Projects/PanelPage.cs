@@ -530,7 +530,7 @@ namespace AdapaHMI.Pages.Projects
         {
             if (TouchMessageBox.Show("Start homing",
                 "Are you sure you want to start homing?",
-                TouchMessageBoxButtons.OKCancel) == DialogResult.OK) return;
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
             try
             {

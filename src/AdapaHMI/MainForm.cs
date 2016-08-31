@@ -74,6 +74,7 @@ namespace AdapaHMI
             }
             else
             {
+                EnableClosing();
                 Application.Exit();
             }
         }
@@ -257,7 +258,7 @@ namespace AdapaHMI
                 #region Movement Controller configuration
 
                 MovementController.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MovementControllerProcessingDelay);
-                MovementController.OnBackgroundUpdateTaskExceptionThrown += MovementController_OnBackgroundUpdateTaskExceptionThrown; // TODO
+                MovementController.OnBackgroundUpdateTaskExceptionThrown += MovementController_OnBackgroundUpdateTaskExceptionThrown;
 
                 await MovementController.PauseBackgroundUpdateAsync();
                 movementController = new MovementController(Properties.Settings.Default.MovementControllerAddress, controlBus, motorBus);
@@ -360,7 +361,7 @@ namespace AdapaHMI
 
                 Motor.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorProcessingDelay);
                 Motor.MinimumEncoderPositionChange = Properties.Settings.Default.MotorMinimumEncoderPositionChange;
-                Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown; // TODO
+                Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown;
 
                 await Motor.PauseBackgroundUpdateAsync();
                 motors = new Motor[Properties.Settings.Default.MotorsCount];
@@ -756,8 +757,10 @@ namespace AdapaHMI
                 return;
             }
 
-            // TODO
-            throw new NotImplementedException();
+            // TODO: Log
+            TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+            EnableClosing();
+            Application.Exit();
         }
 
         private void MovementController_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
@@ -768,8 +771,10 @@ namespace AdapaHMI
                 return;
             }
 
-            // TODO
-            throw new NotImplementedException();
+            // TODO: Log
+            TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+            EnableClosing();
+            Application.Exit();
         }
 
         private TimeSpan TimeSpanFromFractionalMilliSeconds(double value)
@@ -782,10 +787,9 @@ namespace AdapaHMI
             e.Cancel = true;
         }
 
-        public void CloseForm()
+        public void EnableClosing()
         {
             this.FormClosing -= MainForm_FormClosing;
-            this.Close();
         }
     }
 }
