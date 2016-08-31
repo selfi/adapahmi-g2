@@ -9,10 +9,12 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 using AdapaHMI.Managers;
+using AdapaHMI.Controls;
+using System.IO;
+using System.Collections.ObjectModel;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
-    // TODO: Update when calibrate button is visible and enabled
     public partial class GeneralPage : UserControl
     {
         private MovementControllerStateManager movementControllerStateManager;
@@ -20,12 +22,16 @@ namespace AdapaHMI.Pages.SystemStatus
         private LaserProjectorStateManager laserProjectorStateManager;
         private TemperatureStateManager temperatureStateManager;
         private MouldStateManager mouldStateManager;
+        private ShapeManager shapeManager;
+        private EndStopPositionsManager endStopPositionsManager;
 
         public GeneralPage(MovementControllerStateManager movementControllerStateManager,
             MotorsStateManager motorsStateManager,
             LaserProjectorStateManager laserProjectorStateManager, 
             TemperatureStateManager temperatureStateManager,
-            MouldStateManager mouldStateManager)
+            MouldStateManager mouldStateManager,
+            ShapeManager shapeManager,
+            EndStopPositionsManager endStopPositionsManager)
         {
             InitializeComponent();
 
@@ -34,6 +40,8 @@ namespace AdapaHMI.Pages.SystemStatus
             this.laserProjectorStateManager = laserProjectorStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.mouldStateManager = mouldStateManager;
+            this.shapeManager = shapeManager;
+            this.endStopPositionsManager = endStopPositionsManager;
 
             if (laserProjectorStateManager == null)
             {
@@ -49,12 +57,8 @@ namespace AdapaHMI.Pages.SystemStatus
         private void GeneralPage_Load(object sender, EventArgs e)
         {
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
-            UpdateMovementControllerState();
-            UpdateEmergencyStopState();
             motorsStateManager.PropertyChanged += MotorsStateManager_PropertyChanged;
-            UpdateMotorsState();
-            UpdateMotorsPosition();
-            UpdateMotorsPositionCalibrationState();
+            shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
             if (laserProjectorStateManager != null)
             {
                 laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
@@ -66,6 +70,13 @@ namespace AdapaHMI.Pages.SystemStatus
                 UpdateTemperatureState();
             }
             mouldStateManager.PropertyChanged += MouldStateManager_PropertyChanged;
+
+            UpdateMovementControllerState();
+            UpdateEmergencyStopState();
+            UpdateMotorsState();
+            UpdateMotorsPosition();
+            UpdateMotorsPositionCalibrationState();
+            UpdateMotorsPositionCalibrationNeeded();
             UpdateMouldState();
         }
 
@@ -81,19 +92,15 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "State":
                     UpdateMovementControllerState();
+                    UpdateMotorsPositionCalibrationState();
+                    break;
+                case "MovementState":
+                    UpdateMotorsPositionCalibrationState();
                     break;
                 case "EmergencyStopState":
                     UpdateEmergencyStopState();
                     break;
             }
-        }
-        private void UpdateMovementControllerState()
-        {
-            movementControllerStatePictureBox.Image = SystemStatusPage.GetStateImage(movementControllerStateManager.State);
-        }
-        private void UpdateEmergencyStopState()
-        {
-            emergencyStopStatePictureBox.Image = SystemStatusPage.GetStateImage(movementControllerStateManager.EmergencyStopState);
         }
         private void MotorsStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -107,6 +114,10 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "State":
                     UpdateMotorsState();
+                    UpdateMotorsPositionCalibrationState();
+                    break;
+                case "DrivePowerState":
+                    UpdateMotorsPositionCalibrationState();
                     break;
                 case "MotorsPosition":
                     UpdateMotorsPosition();
@@ -114,19 +125,27 @@ namespace AdapaHMI.Pages.SystemStatus
                 case "MotorsPositionCalibrationState":
                     UpdateMotorsPositionCalibrationState();
                     break;
+                case "MotorsPositionCalibrationNeeded":
+                    UpdateMotorsPositionCalibrationNeeded();
+                    break;
             }
         }
-        private void UpdateMotorsState()
+        private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            motorsStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.State);
-        }
-        private void UpdateMotorsPosition()
-        {
-            motorsPositionLabel.Text = motorsStateManager.MotorsPosition.ToString();
-        }
-        private void UpdateMotorsPositionCalibrationState()
-        {
-            motorsPositionCalibrationStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsPositionCalibrationState);
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => ShapeManager_PropertyChanged(sender, e)));
+                return;
+            }
+            switch (e.PropertyName)
+            {
+                case "IsValid":
+                    UpdateMotorsPositionCalibrationState();
+                    break;
+                case "IsAtHome":
+                    UpdateMotorsPositionCalibrationState();
+                    break;
+            }
         }
         private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -141,11 +160,7 @@ namespace AdapaHMI.Pages.SystemStatus
                 case "State":
                     UpdateLaserProjectorState();
                     break;
-            }  
-        }
-        private void UpdateLaserProjectorState()
-        {
-            laserProjectorStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.State);
+            }
         }
         private void TemperatureStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -159,12 +174,9 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "State":
                     UpdateTemperatureState();
+                    UpdateMotorsPositionCalibrationState();
                     break;
             }
-        }
-        private void UpdateTemperatureState()
-        {
-            temperatureStatePictureBox.Image = SystemStatusPage.GetStateImage(temperatureStateManager.State);
         }
         private void MouldStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
@@ -181,15 +193,147 @@ namespace AdapaHMI.Pages.SystemStatus
                     break;
             }
         }
+
+        private void UpdateMovementControllerState()
+        {
+            movementControllerStatePictureBox.Image = SystemStatusPage.GetStateImage(movementControllerStateManager.State);
+        }
+        private void UpdateEmergencyStopState()
+        {
+            emergencyStopStatePictureBox.Image = SystemStatusPage.GetStateImage(movementControllerStateManager.EmergencyStopState);
+        }
+        
+        private void UpdateMotorsState()
+        {
+            motorsStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.State);
+        }
+        private void UpdateMotorsPosition()
+        {
+            motorsPositionLabel.Text = motorsStateManager.MotorsPosition.ToString();
+        }
+        private void UpdateMotorsPositionCalibrationState()
+        {
+            motorsPositionCalibrationStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsPositionCalibrationState);
+
+            bool enable = shapeManager.IsAtHome && shapeManager.IsValid &&
+                movementControllerStateManager.State == SystemState.OK &&
+                movementControllerStateManager.MovementState == MovementState.Idle;
+            if (motorsStateManager.State != SystemState.OK)
+            {
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state
+                {
+                    enable = false;
+                }
+            }
+            if (temperatureStateManager != null)
+            {
+                if (temperatureStateManager.State != SystemState.OK && temperatureStateManager.State != SystemState.Warning)
+                {
+                    enable = false;
+                }
+            }
+            if (enable)
+            {
+                NavigationPage.EnableButton(motorsPositionCalibrationButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(motorsPositionCalibrationButton);
+            }
+        }
+        private void UpdateMotorsPositionCalibrationNeeded()
+        {
+            if (motorsStateManager.MotorsPositionCalibrationState == SystemState.Unknown)
+            {
+                motorsPositionCalibrationButton.Visible = false;
+            }
+            else
+            {
+                ReadOnlyCollection<ushort> motorsPositionCalibrationNeeded = motorsStateManager.MotorsPositionCalibrationNeeded;
+                if (motorsPositionCalibrationNeeded.Count == 0)
+                {
+                    motorsPositionCalibrationButton.Visible = false;
+                }
+                else
+                {
+                    motorsPositionCalibrationButton.Visible = true;
+                }
+            }
+        }
+        
+        private void UpdateLaserProjectorState()
+        {
+            laserProjectorStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.State);
+        }
+
+        private void UpdateTemperatureState()
+        {
+            temperatureStatePictureBox.Image = SystemStatusPage.GetStateImage(temperatureStateManager.State);
+        }
+
         private void UpdateMouldState()
         {
             mouldStatePictureBox.Image = SystemStatusPage.GetStateImage(mouldStateManager.State);
         }
 
-        private void motorsPositionCalibrationButton_Click(object sender, EventArgs e)
+        private async void motorsPositionCalibrationButton_Click(object sender, EventArgs e)
         {
-            // TODO
-            throw new NotImplementedException();
+            if (TouchMessageBox.Show("Start position calibration",
+                "Are you sure you want to start position calibration?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
+
+            try
+            {
+                MessagePopup popup = new MessagePopup("Starting position calibration...");
+                try
+                {
+                    popup.Show();
+                    endStopPositionsManager.LoadEndStopPositions();
+                    await movementControllerStateManager.StartCalibrationAsync(shapeManager.EndStopPositions);
+                }
+                finally
+                {
+                    popup.Close();
+                }
+
+                if (MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Calibration) == DialogResult.OK)
+                {
+                    popup = new MessagePopup("Starting homing...");
+                    try
+                    {
+                        popup.Show();
+                        await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.MaxVelocity);
+                    }
+                    finally
+                    {
+                        popup.Close();
+                    }
+                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+                }
+            }
+            catch (IOException)
+            {
+                TouchMessageBox.Show("Error", "Failed to load calibration file.");
+                return;
+            }
+            catch (ArgumentException)
+            {
+                TouchMessageBox.Show("Error", "Calibration file is not valid.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Don't do anything.
+            }
+            catch (TimeoutException)
+            {
+                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
         }
     }
 }

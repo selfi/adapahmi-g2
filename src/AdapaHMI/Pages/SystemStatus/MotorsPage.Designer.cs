@@ -43,7 +43,7 @@
             this.motorsPositionCalibrationNeededLabel = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.motorsPositionCalibrationStatePictureBox = new System.Windows.Forms.PictureBox();
-            this.motorsPositionCalibrateButton = new System.Windows.Forms.Button();
+            this.motorsPositionCalibrationButton = new System.Windows.Forms.Button();
             this.motorsNotRespondingLabel = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.motorsPositionLabel = new System.Windows.Forms.Label();
@@ -204,7 +204,7 @@
             this.panel2.Controls.Add(this.motorsPositionCalibrationNeededLabel);
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.motorsPositionCalibrationStatePictureBox);
-            this.panel2.Controls.Add(this.motorsPositionCalibrateButton);
+            this.panel2.Controls.Add(this.motorsPositionCalibrationButton);
             this.panel2.Location = new System.Drawing.Point(0, 200);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(700, 50);
@@ -239,22 +239,22 @@
             this.motorsPositionCalibrationStatePictureBox.TabIndex = 39;
             this.motorsPositionCalibrationStatePictureBox.TabStop = false;
             // 
-            // motorsPositionCalibrateButton
+            // motorsPositionCalibrationButton
             // 
-            this.motorsPositionCalibrateButton.BackColor = System.Drawing.Color.White;
-            this.motorsPositionCalibrateButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
-            this.motorsPositionCalibrateButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
-            this.motorsPositionCalibrateButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
-            this.motorsPositionCalibrateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.motorsPositionCalibrateButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorsPositionCalibrateButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.motorsPositionCalibrateButton.Location = new System.Drawing.Point(532, 5);
-            this.motorsPositionCalibrateButton.Name = "motorsPositionCalibrateButton";
-            this.motorsPositionCalibrateButton.Size = new System.Drawing.Size(100, 40);
-            this.motorsPositionCalibrateButton.TabIndex = 61;
-            this.motorsPositionCalibrateButton.Text = "Calibrate";
-            this.motorsPositionCalibrateButton.UseVisualStyleBackColor = false;
-            this.motorsPositionCalibrateButton.Click += new System.EventHandler(this.motorsPositionCalibrateButton_Click);
+            this.motorsPositionCalibrationButton.BackColor = System.Drawing.Color.White;
+            this.motorsPositionCalibrationButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.motorsPositionCalibrationButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.motorsPositionCalibrationButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.motorsPositionCalibrationButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.motorsPositionCalibrationButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.motorsPositionCalibrationButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.motorsPositionCalibrationButton.Location = new System.Drawing.Point(532, 5);
+            this.motorsPositionCalibrationButton.Name = "motorsPositionCalibrationButton";
+            this.motorsPositionCalibrationButton.Size = new System.Drawing.Size(100, 40);
+            this.motorsPositionCalibrationButton.TabIndex = 61;
+            this.motorsPositionCalibrationButton.Text = "Calibrate";
+            this.motorsPositionCalibrationButton.UseVisualStyleBackColor = false;
+            this.motorsPositionCalibrationButton.Click += new System.EventHandler(this.motorsPositionCalibrationButton_Click);
             // 
             // motorsNotRespondingLabel
             // 
@@ -547,7 +547,7 @@
         private System.Windows.Forms.Label motorsPreDriverFaultLabel;
         private System.Windows.Forms.Button motorsPreDriverClearErrorButton;
         private System.Windows.Forms.Button motorsDriverCurrentClearErrorButton;
-        private System.Windows.Forms.Button motorsPositionCalibrateButton;
+        private System.Windows.Forms.Button motorsPositionCalibrationButton;
         private System.Windows.Forms.Label motorsPositionCalibrationNeededLabel;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Label title;

@@ -7,18 +7,17 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI.Pages
 {
-    // TODO: Update eventLogButton image on event and systemStatusButton image when mould state changes.
     public partial class NavigationPage : UserControl
     {
         private ProjectsPage projectsPage;
         private LaserProjectorPage laserProjectorPage = null;
-        private EventLogPage eventLogPage;
         private SystemStatusPage systemStatusPage;
 
         private PowerPage powerPage;
 
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
+        private EndStopPositionsManager endStopPositionsManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -34,7 +33,7 @@ namespace AdapaHMI.Pages
 
         public static void EnableButton(Button button)
         {
-            button.FlatAppearance.BorderColor = SystemColors.Highlight;
+            button.FlatAppearance.BorderColor = button.ForeColor;
             button.Enabled = true;
         }
 
@@ -44,7 +43,8 @@ namespace AdapaHMI.Pages
             MotorsStateManager motorsStateManager, 
             LaserProjectorStateManager laserProjectorStateManager, 
             TemperatureStateManager temperatureStateManager, 
-            MouldStateManager mouldStateManager)
+            MouldStateManager mouldStateManager,
+            EndStopPositionsManager endStopPositionsManager)
         {
             InitializeComponent();
 
@@ -55,11 +55,11 @@ namespace AdapaHMI.Pages
             this.laserProjectorStateManager = laserProjectorStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.mouldStateManager = mouldStateManager;
+            this.endStopPositionsManager = endStopPositionsManager;
 
             if (laserProjectorStateManager == null)
             {
                 laserProjectorButton.Visible = false;
-                eventLogButton.Location = new Point(eventLogButton.Location.X - laserProjectorButton.Width, eventLogButton.Location.Y);
                 systemStatusButton.Location = new Point(systemStatusButton.Location.X - laserProjectorButton.Width, systemStatusButton.Location.Y);
             }
         }
@@ -75,12 +75,6 @@ namespace AdapaHMI.Pages
             UpdateSelectedPageIndicator(laserProjectorButton);
             // Make laserProjectorPage visible
             setVisiblePage(laserProjectorPage);
-        }
-        private void eventLogButton_Click(object sender, EventArgs e)
-        {
-            UpdateSelectedPageIndicator(eventLogButton);
-            // Make eventLogPage visible
-            setVisiblePage(eventLogPage);
         }
         private void systemStatusButton_Click(object sender, EventArgs e)
         {
@@ -100,7 +94,6 @@ namespace AdapaHMI.Pages
         {
             projectsPage.Visible = page is ProjectsPage;
             if (laserProjectorPage != null) laserProjectorPage.Visible = page is LaserProjectorPage;
-            eventLogPage.Visible = page is EventLogPage;
             systemStatusPage.Visible = page is SystemStatusPage;
 
             powerPage.Visible = page is PowerPage;
@@ -129,20 +122,14 @@ namespace AdapaHMI.Pages
                 pagePanel.Controls.Add(laserProjectorPage);
             }
 
-            // Add EventLog page
-            eventLogPage = new EventLogPage();
-            eventLogPage.Dock = DockStyle.Fill;
-            eventLogPage.Visible = false;
-            pagePanel.Controls.Add(eventLogPage);
-
             // Add SystemStatus page
-            systemStatusPage = new SystemStatusPage(movementControllerStateManager, motorsStateManager, laserProjectorStateManager, temperatureStateManager, mouldStateManager, shapeManager);
+            systemStatusPage = new SystemStatusPage(movementControllerStateManager, motorsStateManager, laserProjectorStateManager, temperatureStateManager, mouldStateManager, shapeManager, endStopPositionsManager);
             systemStatusPage.Dock = DockStyle.Fill;
             systemStatusPage.Visible = false;
             pagePanel.Controls.Add(systemStatusPage);
 
             // Add Power page
-            powerPage = new PowerPage();
+            powerPage = new PowerPage(movementControllerStateManager);
             powerPage.Dock = DockStyle.Fill;
             powerPage.Visible = false;
             pagePanel.Controls.Add(powerPage);

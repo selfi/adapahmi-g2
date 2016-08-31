@@ -16,7 +16,6 @@ using AdapaHMI.Managers;
 
 namespace AdapaHMI
 {
-    // TODO: Disallow closing application with ALT + F4
     public partial class MainForm : Form
     {
         private NavigationPage navigationPage;
@@ -24,6 +23,7 @@ namespace AdapaHMI
         private PositionsManager positionsManager;
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
+        private EndStopPositionsManager endStopPositionsManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -68,11 +68,13 @@ namespace AdapaHMI
                     motorsStateManager, 
                     laserProjectorStateManager, 
                     temperatureStateManager, 
-                    mouldStateManager);
+                    mouldStateManager,
+                    endStopPositionsManager);
                 this.Controls.Add(navigationPage);
             }
             else
             {
+                EnableClosing();
                 Application.Exit();
             }
         }
@@ -256,7 +258,7 @@ namespace AdapaHMI
                 #region Movement Controller configuration
 
                 MovementController.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MovementControllerProcessingDelay);
-                MovementController.OnBackgroundUpdateTaskExceptionThrown += MovementController_OnBackgroundUpdateTaskExceptionThrown; // TODO
+                MovementController.OnBackgroundUpdateTaskExceptionThrown += MovementController_OnBackgroundUpdateTaskExceptionThrown;
 
                 await MovementController.PauseBackgroundUpdateAsync();
                 movementController = new MovementController(Properties.Settings.Default.MovementControllerAddress, controlBus, motorBus);
@@ -337,6 +339,7 @@ namespace AdapaHMI
                     }
 
                     await movementController.ClearWarnings(MovementControllerWarnings.PrematureStopCommunicationError |
+                        MovementControllerWarnings.PrematureStopMotorStall |
                         MovementControllerWarnings.PrematureStopMotorError |
                         MovementControllerWarnings.PrematureStopMotorRestart |
                         MovementControllerWarnings.PrematureStopWrongInitialMotorState |
@@ -359,7 +362,7 @@ namespace AdapaHMI
 
                 Motor.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorProcessingDelay);
                 Motor.MinimumEncoderPositionChange = Properties.Settings.Default.MotorMinimumEncoderPositionChange;
-                Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown; // TODO
+                Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown;
 
                 await Motor.PauseBackgroundUpdateAsync();
                 motors = new Motor[Properties.Settings.Default.MotorsCount];
@@ -577,6 +580,41 @@ namespace AdapaHMI
 
                 #endregion
 
+                #region Create EndStopPositions- file and manager, and load positions
+
+                EndStopPositionsFile endStopPositionsFile;
+                try
+                {
+                    endStopPositionsFile = new EndStopPositionsFile(Properties.Settings.Default.EndStopPositionsFilePath);
+                }
+                catch (FileNotFoundException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file does not exist.");
+                    TouchMessageBox.Show("Error", "Could not find calibration file. Application will exit.");
+                    return false;
+                }
+                endStopPositionsManager = new EndStopPositionsManager(endStopPositionsFile, shapeManager);
+
+                // Make sure we can load the end stop positions file
+                try
+                {
+                    endStopPositionsManager.LoadEndStopPositions();
+                }
+                catch (IOException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file could not load.");
+                    TouchMessageBox.Show("Error", "Could not load calibration file. Application will exit.");
+                    return false;
+                }
+                catch (ArgumentException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file is not valid.");
+                    TouchMessageBox.Show("Error", "Calibration file is not valid. Application will exit.");
+                    return false;
+                }
+
+                #endregion
+
                 #region Open projects folder and create ProjectsManager
 
                 ProjectsFolder projectsFolder;
@@ -720,8 +758,10 @@ namespace AdapaHMI
                 return;
             }
 
-            // TODO
-            throw new NotImplementedException();
+            // TODO: Log
+            TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+            EnableClosing();
+            Application.Exit();
         }
 
         private void MovementController_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
@@ -732,13 +772,25 @@ namespace AdapaHMI
                 return;
             }
 
-            // TODO
-            throw new NotImplementedException();
+            // TODO: Log
+            TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+            EnableClosing();
+            Application.Exit();
         }
 
         private TimeSpan TimeSpanFromFractionalMilliSeconds(double value)
         {
             return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerMillisecond * value));
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            e.Cancel = true;
+        }
+
+        public void EnableClosing()
+        {
+            this.FormClosing -= MainForm_FormClosing;
         }
     }
 }

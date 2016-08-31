@@ -29,6 +29,7 @@ namespace AdapaHMI.Managers
         MovementControllerRestarted,
         WrongInitialMotorState,
         MotorCommunicationError,
+        MotorStall,
         MotorError,
         MotorRestart,
         EndStopNotReached
@@ -397,8 +398,6 @@ namespace AdapaHMI.Managers
         {
             if (movementStarted && movementController.Status.HasFlag(MovementControllerStatus.Idle))
             {
-                await positionsManager.SynchronizeAllPositions();
-
                 bool errorOccured = false;
                 if (!movementController.IsResponding)
                 {
@@ -426,6 +425,10 @@ namespace AdapaHMI.Managers
                             else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopCommunicationError))
                             {
                                 LastMovementError = MovementError.MotorCommunicationError;
+                            }
+                            else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopMotorStall))
+                            {
+                                LastMovementError = MovementError.MotorStall;
                             }
                             else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopMotorError))
                             {
@@ -474,6 +477,8 @@ namespace AdapaHMI.Managers
                         }
                     }
                 }
+
+                await positionsManager.SynchronizeAllPositions();
 
                 movementStarted = false;
                 Motor.StartBackgroundUpdate();
@@ -611,8 +616,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                if (movementController.MotorDrivePowerOn &&
-                    !movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
+                if (movementController.MotorDrivePowerOn)
                 {
                     MotorDrivePowerState = SystemState.OK;
                 }

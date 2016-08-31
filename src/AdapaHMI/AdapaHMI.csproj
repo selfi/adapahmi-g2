@@ -68,12 +68,20 @@
     <Compile Include="Controls\MessagePopup.Designer.cs">
       <DependentUpon>MessagePopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\MovementPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\MovementPopup.Designer.cs">
+      <DependentUpon>MovementPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\TemperatureDisplayItem.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Controls\TemperatureDisplayItem.Designer.cs">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="EndStopPositionsFile.cs" />
+    <Compile Include="Managers\EndStopPositionsManager.cs" />
     <Compile Include="Managers\LaserProjectorStateManager.cs" />
     <Compile Include="Managers\MotorsStateManager.cs" />
     <Compile Include="Managers\MouldStateManager.cs" />
@@ -148,12 +156,6 @@
     <Compile Include="Controls\MenuListBox.Designer.cs">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\EventLogPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\EventLogPage.Designer.cs">
-      <DependentUpon>EventLogPage.cs</DependentUpon>
-    </Compile>
     <Compile Include="Pages\LaserProjectorPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -201,6 +203,9 @@
     <EmbeddedResource Include="Controls\MessagePopup.resx">
       <DependentUpon>MessagePopup.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Controls\MovementPopup.resx">
+      <DependentUpon>MovementPopup.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Controls\TemperatureDisplayItem.resx">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
     </EmbeddedResource>
@@ -218,9 +223,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\MenuListBox.resx">
       <DependentUpon>MenuListBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\EventLogPage.resx">
-      <DependentUpon>EventLogPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>

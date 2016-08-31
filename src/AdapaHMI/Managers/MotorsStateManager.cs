@@ -479,7 +479,6 @@ namespace AdapaHMI.Managers
         {
             switch (e.PropertyName)
             {
-                case "RespondingState":
                 case "MotorLogicPowerState":
                 case "MotorDrivePowerState":
                 case "EmergencyStopState":
@@ -993,7 +992,20 @@ namespace AdapaHMI.Managers
         private void UpdatePowerStates(MovementControllerStateManager movementControllerStateManager)
         {
             LogicPowerState = movementControllerStateManager.MotorLogicPowerState;
-            DrivePowerState = movementControllerStateManager.MotorDrivePowerState;
+            SystemState drivePowerState = movementControllerStateManager.MotorDrivePowerState;
+            SystemState emergencyStopState = movementControllerStateManager.EmergencyStopState;
+            if (drivePowerState == SystemState.Unknown || emergencyStopState == SystemState.Unknown)
+            {
+                DrivePowerState = SystemState.Unknown;
+            }
+            else if (drivePowerState == SystemState.Warning || emergencyStopState == SystemState.Warning)
+            {
+                DrivePowerState = SystemState.Warning;
+            }
+            else
+            {
+                DrivePowerState = SystemState.OK;
+            }
         }
 
         private void UpdateRespondingState()

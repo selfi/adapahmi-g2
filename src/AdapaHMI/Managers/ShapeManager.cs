@@ -112,7 +112,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private ushort shapingVelocity = 0;
+        private ushort shapingVelocity = 1;
 
         public TimeSpan MinimumShapingTime
         {
@@ -204,7 +204,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private ushort homingVelocity = 0;
+        private ushort homingVelocity = 1;
 
         public TimeSpan MinimumHomingTime
         {
@@ -286,9 +286,24 @@ namespace AdapaHMI.Managers
                 }
             }
         }
+        public int[] EndStopPositions
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    if (endStopPositions == null)
+                    {
+                        return null;
+                    }
+                    return endStopPositions.Clone() as int[];
+                }
+            }
+        }
         private int[] shapePositions = null;
         private int[] mouldPositions = null;
         private int[] homePositions;
+        private int[] endStopPositions = null;
         private object positionsLock = new object();
 
         private PositionsManager positionsManager;
@@ -297,6 +312,13 @@ namespace AdapaHMI.Managers
         private double actuatorTravel; // mm
         private double actuatorLead; // mm
         private int motorStepsPerRevolution; // microsteps / rev
+        public ushort MaxVelocity
+        {
+            get
+            {
+                return maxVelocity;
+            }
+        }
         private ushort maxVelocity; // microsteps / s
         private double minVelocityResolution; // (microsteps / s) / mm
         private uint acceleration; // microsteps / s^2
@@ -365,6 +387,7 @@ namespace AdapaHMI.Managers
                             if (mouldPositions.Any((pos) => pos < 0))
                             {
                                 CanShape = false;
+                                IsAtShape = false;
                             }
                             else if (shapePositions != null)
                             {
@@ -418,12 +441,12 @@ namespace AdapaHMI.Managers
         {
             if (positions == null) throw new ArgumentNullException();
             if (positions.Length != motorsCount) throw new ArgumentException();
-            if (positions.Any((position) => position > actuatorTravel)) throw new ArgumentException();
+            if (positions.Any((position) => position < 0.0 || position > actuatorTravel)) throw new ArgumentException();
 
             int[] newShapePositions = new int[motorsCount];
             for (int i = 0; i < motorsCount; i++)
             {
-                newShapePositions[i] = (int)TravelFromDistance(positions[i]);
+                newShapePositions[i] = TravelFromDistance(positions[i]);
             }
 
             lock (positionsLock)
@@ -448,7 +471,27 @@ namespace AdapaHMI.Managers
 
                     UpdateShapingProperties();
                 }
-                
+            }
+        }
+        public void SetEndStopPositions(double[] positions)
+        {
+            if (positions == null) throw new ArgumentNullException();
+            if (positions.Length != motorsCount) throw new ArgumentException();
+            if (positions.Any((position) => position > 0.0 || position < -actuatorTravel)) throw new ArgumentException();
+
+            int[] newEndStopPositions = new int[motorsCount];
+            for (int i = 0; i < motorsCount; i++)
+            {
+                newEndStopPositions[i] = TravelFromDistance(positions[i]);
+            }
+
+            lock (positionsLock)
+            {
+                if (endStopPositions == null || !Enumerable.SequenceEqual(endStopPositions, newEndStopPositions))
+                {
+                    endStopPositions = newEndStopPositions;
+                    OnPropertyChanged("EndStopPositions");
+                }
             }
         }
 
