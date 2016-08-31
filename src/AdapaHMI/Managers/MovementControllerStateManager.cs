@@ -174,6 +174,22 @@ namespace AdapaHMI.Managers
         }
         private ushort lastErrorMotorAddres;
 
+        public async Task SetLogicPowerAsync(bool on)
+        {
+            // Pause updating
+            await MovementController.PauseBackgroundUpdateAsync();
+            try
+            {
+                if (!movementController.IsResponding) throw new TimeoutException();
+                // Write drive power
+                await movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, on ? 1 : 0);
+            }
+            finally
+            {
+                // Resume updating
+                MovementController.StartBackgroundUpdate();
+            }
+        }
         public async Task SetDrivePowerAsync(bool on)
         {
             // Pause updating

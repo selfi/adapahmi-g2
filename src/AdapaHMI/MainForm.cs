@@ -69,7 +69,8 @@ namespace AdapaHMI
                     laserProjectorStateManager, 
                     temperatureStateManager, 
                     mouldStateManager,
-                    endStopPositionsManager);
+                    endStopPositionsManager,
+                    this);
                 this.Controls.Add(navigationPage);
             }
             else

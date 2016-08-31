@@ -10,25 +10,49 @@ using System.Windows.Forms;
 
 using AdapaHMI.Managers;
 using AdapaHMI.Controls;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages
 {
-    // TODO: Update enabled and visibility for buttons
     public partial class PowerPage : UserControl
     {
         private MovementControllerStateManager movementControllerStateManager;
+        private ShapeManager shapeManager;
+        private MainForm mainForm;
 
-        public PowerPage(MovementControllerStateManager movementControllerStateManager)
+        public PowerPage(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MainForm mainForm)
         {
             InitializeComponent();
 
             this.movementControllerStateManager = movementControllerStateManager;
+            this.shapeManager = shapeManager;
+            this.mainForm = mainForm;
         }
 
         private void PowerPage_Load(object sender, EventArgs e)
         {
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
             UpdateDrivePowerButtonState();
+            shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
+            UpdateExitToWindowsButtonAndShutDownButtonState();
+        }
+
+        private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => ShapeManager_PropertyChanged(sender, e)));
+                return;
+            }
+            switch (e.PropertyName)
+            {
+                case "IsAtHome":
+                    UpdateExitToWindowsButtonAndShutDownButtonState();
+                    break;
+                case "IsValid":
+                    UpdateExitToWindowsButtonAndShutDownButtonState();
+                    break;
+            }
         }
 
         private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -42,6 +66,9 @@ namespace AdapaHMI.Pages
             {
                 case "MotorDrivePowerState":
                     UpdateDrivePowerButtonState();
+                    break;
+                case "MovementState":
+                    UpdateExitToWindowsButtonAndShutDownButtonState();
                     break;
             }
         }
@@ -64,19 +91,27 @@ namespace AdapaHMI.Pages
             }
         }
 
-        private void UpdateExitToWindowsButtonState()
+        private void UpdateExitToWindowsButtonAndShutDownButtonState()
         {
-            // TODO
-        }
-
-        private void UpdateShutDownButtonState()
-        {
-            // TODO
+            bool enable = shapeManager.IsAtHome && shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
+            if (enable)
+            {
+                NavigationPage.EnableButton(exitToWindowsButton);
+                NavigationPage.EnableButton(shutDownButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(exitToWindowsButton);
+                NavigationPage.DisableButton(shutDownButton);
+            }
         }
 
         private void exitToWindowsButton_Click(object sender, EventArgs e)
         {
-            // TODO
+            // TODO: Clean up something? Like background tasks etc.
+
+            mainForm.EnableClosing();
+            Application.Exit();
         }
 
         private async void drivePowerToggleButton_Click(object sender, EventArgs e)
@@ -110,9 +145,37 @@ namespace AdapaHMI.Pages
             }
         }
 
-        private void shutDownButton_Click(object sender, EventArgs e)
+        private async void shutDownButton_Click(object sender, EventArgs e)
         {
-            // TODO
+            MessagePopup popup = new MessagePopup("Turning on drive power...");
+            popup.Show();
+            try
+            {
+                await movementControllerStateManager.SetDrivePowerAsync(false);
+                await movementControllerStateManager.SetLogicPowerAsync(false);
+
+                // TODO: Clean up something? Like background tasks etc.
+
+                mainForm.EnableClosing();
+
+                ProcessStartInfo processStartInfo = new ProcessStartInfo("shutdown", "/s /t 0");
+                processStartInfo.CreateNoWindow = true;
+                processStartInfo.UseShellExecute = false;
+                Process.Start(processStartInfo);
+                popup.Close();
+            }
+            catch (TimeoutException)
+            {
+                // Don't care
+                popup.Close();
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                popup.Close();
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
         }
     }
 }

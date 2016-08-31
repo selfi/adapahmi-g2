@@ -25,6 +25,8 @@ namespace AdapaHMI.Pages
         private TemperatureStateManager temperatureStateManager;
         private MouldStateManager mouldStateManager;
 
+        private MainForm mainForm;
+
         public static void DisableButton(Button button)
         {
             button.FlatAppearance.BorderColor = Color.Silver;
@@ -44,7 +46,8 @@ namespace AdapaHMI.Pages
             LaserProjectorStateManager laserProjectorStateManager, 
             TemperatureStateManager temperatureStateManager, 
             MouldStateManager mouldStateManager,
-            EndStopPositionsManager endStopPositionsManager)
+            EndStopPositionsManager endStopPositionsManager,
+            MainForm mainForm)
         {
             InitializeComponent();
 
@@ -56,6 +59,7 @@ namespace AdapaHMI.Pages
             this.temperatureStateManager = temperatureStateManager;
             this.mouldStateManager = mouldStateManager;
             this.endStopPositionsManager = endStopPositionsManager;
+            this.mainForm = mainForm;
 
             if (laserProjectorStateManager == null)
             {
@@ -129,7 +133,7 @@ namespace AdapaHMI.Pages
             pagePanel.Controls.Add(systemStatusPage);
 
             // Add Power page
-            powerPage = new PowerPage(movementControllerStateManager);
+            powerPage = new PowerPage(movementControllerStateManager, shapeManager, mainForm);
             powerPage.Dock = DockStyle.Fill;
             powerPage.Visible = false;
             pagePanel.Controls.Add(powerPage);
