@@ -562,97 +562,121 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
-        private void shapingTimeMinutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        private void shapingTimeMinutesInputTextBox_Click(object sender, EventArgs e)
         {
-            HandleTimeInputKeyPress(e);
-        }
-        private void shapingTimeMinutesInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-            SetShapingTime();
-        }
-        private void shapingTimeSecondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            HandleTimeInputKeyPress(e);
-        }
-        private void shapingTimeSecondsInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-            SetShapingTime();
-        }
-
-        private void homingTimeMinutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            HandleTimeInputKeyPress(e);
-        }
-        private void homingTimeMinutesInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-            SetHomingTime();
-        }
-        private void homingTimeSecondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            HandleTimeInputKeyPress(e);
-        }
-        private void homingTimeSecondsInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-            SetHomingTime();
-        }
-
-        private void SetShapingTime()
-        {
-            int minutes = GetMinutesInput(shapingTimeMinutesInputTextBox);
-            int seconds = GetSecondsInput(shapingTimeSecondsInputTextBox);
-            TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
-            shapeManager.SetShapingTime(shapingTime);
-            UpdateShapingTime(); // TODO: More elegant solution?
-        }
-
-        private void SetHomingTime()
-        {
-            int minutes = GetMinutesInput(homingTimeMinutesInputTextBox);
-            int seconds = GetSecondsInput(homingTimeSecondsInputTextBox);
-            TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
-            shapeManager.SetHomingTime(homingTime);
-            UpdateHomingTime(); // TODO: More elegant solution?
-        }
-
-        private int GetMinutesInput(TextBox textBox)
-        {
-            int minutes;
-            if (!int.TryParse(textBox.Text, out minutes))
+            try
             {
-                textBox.Text = "0";
-                return 0;
-            }
-            return minutes;
-        }
-        private int GetSecondsInput(TextBox textBox)
-        {
-            int seconds;
-            if (!int.TryParse(textBox.Text, out seconds))
-            {
-                textBox.Text = "0";
-                return 0;
-            }
-            return seconds;
-        }
-
-        private void HandleTimeInputKeyPress(KeyPressEventArgs e)
-        {
-            if (e.KeyChar == '\r')
-            {
-                e.Handled = true;
-                this.ActiveControl = null;
-            }
-            else if (!char.IsDigit(e.KeyChar))
-            {
-                if (e.KeyChar != '\b')
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
                 {
-                    e.Handled = true;
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = numericKeypad.Value;
+                        int seconds = GetTimeInput(shapingTimeSecondsInputTextBox);
+                        TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetShapingTime(shapingTime);
+                    }
                 }
             }
-            else if (shapingTimeSecondsInputTextBox.Text.Length >= 9)
+            catch (Exception)
             {
-                e.Handled = true;
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
+            finally
+            {
+                this.ActiveControl = null;
+            }
+        }
+        private void shapingTimeSecondsInputTextBox_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = GetTimeInput(shapingTimeMinutesInputTextBox);
+                        int seconds = numericKeypad.Value;
+                        TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetShapingTime(shapingTime);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                this.ActiveControl = null;
+            }
+        }
+
+        private void homingTimeMinutesInputTextBox_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = numericKeypad.Value;
+                        int seconds = GetTimeInput(homingTimeSecondsInputTextBox);
+                        TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetHomingTime(homingTime);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                this.ActiveControl = null;
+            }
+        }
+        private void homingTimeSecondsInputTextBox_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = GetTimeInput(homingTimeMinutesInputTextBox);
+                        int seconds = numericKeypad.Value;
+                        TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetHomingTime(homingTime);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Unknown exception
+                // TODO: Log
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                this.ActiveControl = null;
+            }
+        }
+
+        private int GetTimeInput(TextBox textBox)
+        {
+            int time;
+            if (!int.TryParse(textBox.Text, out time))
+            {
+                textBox.Text = "0";
+                return 0;
+            }
+            return time;
         }
     }
 }

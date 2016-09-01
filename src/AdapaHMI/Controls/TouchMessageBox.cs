@@ -22,14 +22,18 @@ namespace AdapaHMI.Controls
 
         public static DialogResult Show(string message, TouchMessageBoxButtons buttons = TouchMessageBoxButtons.OK)
         {
-            TouchMessageBox messageBox = new TouchMessageBox(null, message, buttons);
-            return messageBox.ShowDialog();
+            using (TouchMessageBox messageBox = new TouchMessageBox(null, message, buttons))
+            {
+                return messageBox.ShowDialog();
+            }  
         }
 
         public static DialogResult Show(string title, string message, TouchMessageBoxButtons buttons = TouchMessageBoxButtons.OK)
         {
-            TouchMessageBox messageBox = new TouchMessageBox(title, message, buttons);
-            return messageBox.ShowDialog();
+            using (TouchMessageBox messageBox = new TouchMessageBox(title, message, buttons))
+            {
+                return messageBox.ShowDialog();
+            } 
         }
 
         private TouchMessageBox(string title, string message, TouchMessageBoxButtons buttons)

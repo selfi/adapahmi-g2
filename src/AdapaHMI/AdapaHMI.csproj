@@ -80,6 +80,12 @@
     <Compile Include="Controls\TemperatureDisplayItem.Designer.cs">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\TouchNumericKeypad.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\TouchNumericKeypad.Designer.cs">
+      <DependentUpon>TouchNumericKeypad.cs</DependentUpon>
+    </Compile>
     <Compile Include="EndStopPositionsFile.cs" />
     <Compile Include="Managers\EndStopPositionsManager.cs" />
     <Compile Include="Managers\LaserProjectorStateManager.cs" />
@@ -208,6 +214,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\TemperatureDisplayItem.resx">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\TouchNumericKeypad.resx">
+      <DependentUpon>TouchNumericKeypad.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\NavigationPage.resx">
       <DependentUpon>NavigationPage.cs</DependentUpon>

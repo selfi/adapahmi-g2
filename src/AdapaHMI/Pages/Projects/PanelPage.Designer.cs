@@ -172,8 +172,7 @@
             this.homingTimeMinutesInputTextBox.TabIndex = 72;
             this.homingTimeMinutesInputTextBox.Text = "0";
             this.homingTimeMinutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.homingTimeMinutesInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.homingTimeMinutesInputTextBox_KeyPress);
-            this.homingTimeMinutesInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.homingTimeMinutesInputTextBox_Validating);
+            this.homingTimeMinutesInputTextBox.Click += new System.EventHandler(this.homingTimeMinutesInputTextBox_Click);
             // 
             // panel8
             // 
@@ -196,8 +195,7 @@
             this.homingTimeSecondsInputTextBox.TabIndex = 72;
             this.homingTimeSecondsInputTextBox.Text = "0";
             this.homingTimeSecondsInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.homingTimeSecondsInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.homingTimeSecondsInputTextBox_KeyPress);
-            this.homingTimeSecondsInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.homingTimeSecondsInputTextBox_Validating);
+            this.homingTimeSecondsInputTextBox.Click += new System.EventHandler(this.homingTimeSecondsInputTextBox_Click);
             // 
             // label25
             // 
@@ -520,8 +518,7 @@
             this.shapingTimeMinutesInputTextBox.TabIndex = 72;
             this.shapingTimeMinutesInputTextBox.Text = "0";
             this.shapingTimeMinutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.shapingTimeMinutesInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.shapingTimeMinutesInputTextBox_KeyPress);
-            this.shapingTimeMinutesInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.shapingTimeMinutesInputTextBox_Validating);
+            this.shapingTimeMinutesInputTextBox.Click += new System.EventHandler(this.shapingTimeMinutesInputTextBox_Click);
             // 
             // panel1
             // 
@@ -544,8 +541,7 @@
             this.shapingTimeSecondsInputTextBox.TabIndex = 72;
             this.shapingTimeSecondsInputTextBox.Text = "0";
             this.shapingTimeSecondsInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.shapingTimeSecondsInputTextBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.shapingTimeSecondsInputTextBox_KeyPress);
-            this.shapingTimeSecondsInputTextBox.Validating += new System.ComponentModel.CancelEventHandler(this.shapingTimeSecondsInputTextBox_Validating);
+            this.shapingTimeSecondsInputTextBox.Click += new System.EventHandler(this.shapingTimeSecondsInputTextBox_Click);
             // 
             // label6
             // 

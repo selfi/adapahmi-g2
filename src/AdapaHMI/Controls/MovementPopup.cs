@@ -37,8 +37,10 @@ namespace AdapaHMI.Controls
 
         public static DialogResult Show(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MovementType movementType)
         {
-            MovementPopup movementPopup = new MovementPopup(movementControllerStateManager, shapeManager, movementType);
-            return movementPopup.ShowDialog();
+            using (MovementPopup movementPopup = new MovementPopup(movementControllerStateManager, shapeManager, movementType))
+            {
+                return movementPopup.ShowDialog();
+            }
         }
 
         private MovementPopup(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MovementType movementType)
