@@ -206,6 +206,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Windows.cs" />
+    <Compile Include="XmlLogTraceListener.cs" />
     <EmbeddedResource Include="Controls\MessagePopup.resx">
       <DependentUpon>MessagePopup.cs</DependentUpon>
     </EmbeddedResource>

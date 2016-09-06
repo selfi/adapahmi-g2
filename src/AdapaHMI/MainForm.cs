@@ -43,8 +43,9 @@ namespace AdapaHMI
 
         private LaserProjector laserProjector = null;
 
-        private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
+        private XmlLogTraceListener xmlLogTraceListener;
 
+        private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
         public static TraceSource TraceSource
         {
             get
@@ -87,7 +88,19 @@ namespace AdapaHMI
 
             Application.DoEvents();
 
-            // TODO: Initialize TraceListener and add TraceSources?
+            try
+            {
+                // TODO: Initialize TraceListener and add to TraceSources?
+                xmlLogTraceListener = new XmlLogTraceListener(Properties.Settings.Default.LogDirectoryPath);
+                Device.TraceSource.Listeners.Add(xmlLogTraceListener);
+                TraceSource.Listeners.Add(xmlLogTraceListener);
+                TraceSource.Switch.Level = SourceLevels.All;
+            }
+            catch (Exception)
+            {
+                TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+                return false;
+            }
 
             try
             {
@@ -784,14 +797,22 @@ namespace AdapaHMI
             return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerMillisecond * value));
         }
 
+        private bool allowClosing = false;
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            e.Cancel = true;
+            if (allowClosing)
+            {
+                xmlLogTraceListener.Close();
+            }
+            else
+            {
+                e.Cancel = true;
+            }
         }
 
         public void EnableClosing()
         {
-            this.FormClosing -= MainForm_FormClosing;
+            allowClosing = true;
         }
     }
 }
