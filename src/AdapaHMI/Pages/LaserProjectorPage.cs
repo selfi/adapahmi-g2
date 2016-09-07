@@ -86,7 +86,7 @@ namespace AdapaHMI.Pages
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing on button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
@@ -114,7 +114,7 @@ namespace AdapaHMI.Pages
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing off button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
@@ -142,7 +142,7 @@ namespace AdapaHMI.Pages
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
@@ -161,7 +161,7 @@ namespace AdapaHMI.Pages
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing open LPM button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }     

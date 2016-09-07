@@ -17,7 +17,9 @@ namespace AdapaHMI
         public TemperatureSensorType TemperatureSensorType { get; set; }
         public int[] TemperatureChannels { get; set; } 
         public string[] TemperatureSensorNames { get; set; }
-        public double[] TemperatureWarningLevels { get; set; }
-        public double[] TemperatureErrorLevels { get; set; }
+        public double[] TemperatureWarningOnLevels { get; set; }
+        public double[] TemperatureWarningOffLevels { get; set; }
+        public double[] TemperatureErrorOnLevels { get; set; }
+        public double[] TemperatureErrorOffLevels { get; set; }
     }
 }

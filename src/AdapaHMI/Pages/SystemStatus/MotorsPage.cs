@@ -13,6 +13,7 @@ using Adapa;
 using System.Collections.ObjectModel;
 using AdapaHMI.Controls;
 using System.IO;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
@@ -502,10 +503,10 @@ namespace AdapaHMI.Pages.SystemStatus
                 // Don't care
                 popup.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in MotorsPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
@@ -563,10 +564,10 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in MotorsPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
@@ -585,10 +586,10 @@ namespace AdapaHMI.Pages.SystemStatus
                 // Don't care
                 popup.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing driver current clear error button in MotorsPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
@@ -608,10 +609,10 @@ namespace AdapaHMI.Pages.SystemStatus
                 // Don't care
                 popup.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing pre-driver clear error button in MotorsPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }

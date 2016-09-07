@@ -404,5 +404,23 @@ namespace AdapaHMI.Properties {
                 return ((string)(this["LogDirectoryPath"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("10485760")]
+        public long LogFileSize {
+            get {
+                return ((long)(this["LogFileSize"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1073741824")]
+        public long LogSizeLimit {
+            get {
+                return ((long)(this["LogSizeLimit"]));
+            }
+        }
     }
 }

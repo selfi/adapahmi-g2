@@ -265,10 +265,10 @@ namespace AdapaHMI.Controls
             {
                 // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing stop button in MovementPopup:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
             NavigationPage.EnableButton(stopButton);

@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using AdapaHMI.Managers;
 using System.IO;
 using AdapaHMI.Controls;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -117,7 +118,7 @@ namespace AdapaHMI.Pages.Projects
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a project in PanelSelectPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
@@ -157,7 +158,7 @@ namespace AdapaHMI.Pages.Projects
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a panel in PanelSelectPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
@@ -181,7 +182,7 @@ namespace AdapaHMI.Pages.Projects
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when showing and refreshing PanelSelectPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }

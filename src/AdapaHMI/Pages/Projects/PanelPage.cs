@@ -476,7 +476,7 @@ namespace AdapaHMI.Pages.Projects
                 catch (Exception ex)
                 {
                     // Unknown exception
-                    // TODO: Log
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a projection in PanelPage:" + Environment.NewLine + ex.ToString());
                     popup.Close();
                     TouchMessageBox.Show("Error", "An unknown error occured.");
                 }
@@ -518,10 +518,10 @@ namespace AdapaHMI.Pages.Projects
             {
                 // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shape button in PanelPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
@@ -554,10 +554,10 @@ namespace AdapaHMI.Pages.Projects
             {
                 // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing home button in PanelPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }
@@ -577,10 +577,10 @@ namespace AdapaHMI.Pages.Projects
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting shaping time minutes in PanelPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
             finally
@@ -603,10 +603,10 @@ namespace AdapaHMI.Pages.Projects
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting shaping time seconds in PanelPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
             finally
@@ -630,10 +630,10 @@ namespace AdapaHMI.Pages.Projects
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting homing time minutes in PanelPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
             finally
@@ -656,10 +656,10 @@ namespace AdapaHMI.Pages.Projects
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting homing time seconds in PanelPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
             finally

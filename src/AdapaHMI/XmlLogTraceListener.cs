@@ -66,12 +66,10 @@ namespace AdapaHMI
                 logSize = GetLogSize();
             }
             DriveInfo driveInfo = new DriveInfo(logDirectoryPath);
-            long freeSpace = driveInfo.AvailableFreeSpace;
-
             // The logSizeLimit should fit within the available space on the drive
             if (driveInfo.AvailableFreeSpace < (logSizeLimit - logSize))
             {
-                throw new IOException(); // TODO: Better exception?
+                throw new IOException();
             }
 
             // Delete old log files until there is space for two log files
@@ -79,7 +77,8 @@ namespace AdapaHMI
 
             sessionDateTime = DateTime.Now;
             fileStream = new FileStream(Path.Combine(logDirectoryPath, logFilePrefix + sessionDateTime.ToString(logFileDateTimeFormat) + "_" + sessionFileIndex.ToString() + ".xml"), FileMode.CreateNew);
-            
+
+            xmlWriterSettings = new XmlWriterSettings();
             xmlWriterSettings.Indent = true;
             xmlWriterSettings.IndentChars = "  "; // TODO: Remove indentation and newline to obfuscate log a bit?
             xmlWriterSettings.NewLineChars = Environment.NewLine;
@@ -151,10 +150,10 @@ namespace AdapaHMI
         {
             while (logSize > (logSizeLimit - 2 * logFileSize))
             {
-                long logFileSize = logFiles[0].FileInfo.Length;
+                long deletedLogFileSize = logFiles[0].FileInfo.Length;
                 logFiles[0].FileInfo.Delete();
                 logFiles.RemoveAt(0);
-                logSize -= logFileSize;
+                logSize -= deletedLogFileSize;
             }
         }
 
@@ -243,14 +242,17 @@ namespace AdapaHMI
                         logSize += fileInfo.Length;
 
                         fileStream = newFileStream;
+
                         xmlWriter = XmlWriter.Create(fileStream, xmlWriterSettings);
+                        xmlWriter.WriteStartDocument();
+                        xmlWriter.WriteStartElement("LogFile");
+                        Flush();
 
                         DeleteOldLogFiles();
                     }
                 }
                 catch (Exception)
                 {
-                    // TODO: What? :(
                 }
             }
         }

@@ -10,7 +10,6 @@ using System.Globalization;
 
 namespace AdapaHMI
 {
-    // TODO: Description with exceptions
     public class ProjectsFolder
     {
         private string projectsDirectoryPath;
