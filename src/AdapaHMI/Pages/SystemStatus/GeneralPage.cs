@@ -12,6 +12,7 @@ using AdapaHMI.Managers;
 using AdapaHMI.Controls;
 using System.IO;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
@@ -328,10 +329,10 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in GeneralPage:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }

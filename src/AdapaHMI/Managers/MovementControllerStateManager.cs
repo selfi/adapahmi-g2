@@ -37,6 +37,15 @@ namespace AdapaHMI.Managers
 
     public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged
     {
+        private static readonly TraceSource traceSource = new TraceSource("MovementControllerStateManagerTraceSource");
+        public static TraceSource TraceSource
+        {
+            get
+            {
+                return traceSource;
+            }
+        }
+
         public SystemState State
         {
             get
@@ -244,6 +253,28 @@ namespace AdapaHMI.Managers
                     await movementController.WriteRegisterAsync(MovementControllerRegister.MovementVelocity, movementVelocity);
                     await movementController.MoveAsync(targetPositions);
                     movementStarted = true;
+
+                    int[] positions = positionsManager.Positions;
+                    string positionsString = "";
+                    for (int i = 0; i < positions.Length; i++)
+                    {
+                        positionsString += positions[i].ToString();
+                        if (i != positions.Length - 1)
+                        {
+                            positionsString += ", ";
+                        }
+                    }
+                    string targetPositionsString = "";
+                    for (int i = 0; i < targetPositions.Length; i++)
+                    {
+                        targetPositionsString += targetPositions[i].ToString();
+                        if (i != targetPositions.Length - 1)
+                        {
+                            targetPositionsString += ", ";
+                        }
+                    }
+                    string logString = "Movement started from positions " + positionsString + " to target positions " + targetPositionsString + " with velocity " + movementVelocity + ".";
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "");
                 }
                 catch (Exception)
                 {
@@ -295,6 +326,17 @@ namespace AdapaHMI.Managers
                     }
                     await movementController.CalibratePositionsAsync(endStopPositions);
                     movementStarted = true;
+
+                    string endStopPositionsString = "";
+                    for (int i = 0; i < endStopPositions.Length; i++)
+                    {
+                        endStopPositionsString += endStopPositions[i].ToString();
+                        if (i != endStopPositions.Length - 1)
+                        {
+                            endStopPositionsString += ", ";
+                        }
+                    }
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Calibration started with end-stop positions " + endStopPositionsString + ".");
                 }
                 catch (Exception)
                 {
@@ -385,13 +427,19 @@ namespace AdapaHMI.Managers
         {
             if (movementController.IsResponding)
             {
+                TraceSource.TraceEvent(TraceEventType.Information, 0, "Movement Controller started responding.");
                 await positionsManager.SynchronizeAllPositions();
-            } 
+            }
+            else
+            {
+                TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement Controller stopped responding.");
+            }
         }
         private async Task HandleInitializationNeeded()
         {
             if (movementController.Warnings.HasFlag(MovementControllerWarnings.InitializationNeeded))
             {
+                TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement Controller restarted.");
                 await positionsManager.SynchronizeAllPositions();
             }
         }
@@ -497,6 +545,15 @@ namespace AdapaHMI.Managers
                 await positionsManager.SynchronizeAllPositions();
 
                 movementStarted = false;
+                if (LastMovementError == MovementError.None)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Movement finished without error.");
+                }
+                else
+                {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement stopped with error \"" + LastMovementError + "\" and last error motor address " + LastErrorMotorAddress + ".");
+                }
+
                 Motor.StartBackgroundUpdate();
             }
             UpdateMovementState();

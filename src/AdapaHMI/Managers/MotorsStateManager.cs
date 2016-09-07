@@ -21,6 +21,15 @@ namespace AdapaHMI.Managers
 
     public class MotorsStateManager : ISystemState, INotifyPropertyChanged
     {
+        private static readonly TraceSource traceSource = new TraceSource("MotorsStateManagerTraceSource");
+        public static TraceSource TraceSource
+        {
+            get
+            {
+                return traceSource;
+            }
+        }
+
         public SystemState State
         {
             get
@@ -527,6 +536,7 @@ namespace AdapaHMI.Managers
             {
                 if (AddAddressToList(motorsNotResponding, motorsNotRespondingLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Motor with address " + motor.Address + " stopped responding.");
                     OnPropertyChanged("MotorsNotResponding");
                     UpdateRespondingState();
                 }
@@ -535,6 +545,7 @@ namespace AdapaHMI.Managers
             {
                 if (RemoveAddressFromList(motorsNotResponding, motorsNotRespondingLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Motor with address " + motor.Address + " started responding.");
                     OnPropertyChanged("MotorsNotResponding");
                     UpdateRespondingState();
 
@@ -624,6 +635,7 @@ namespace AdapaHMI.Managers
         {
             if (motor.Warnings.HasFlag(MotorWarnings.InitializationNeeded))
             {
+                TraceSource.TraceEvent(TraceEventType.Error, 0, "Motor with address " + motor.Address + " restarted.");
                 await positionsManager.SynchronizePosition(motor);
             }
         }
@@ -635,6 +647,7 @@ namespace AdapaHMI.Managers
             {
                 if (AddAddressToList(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Warning, 0, "Encoder accuracy of motor with address " + motor.Address + " has been reduced.");
                     OnPropertyChanged("MotorsEncoderAccuracyReduced");
                     UpdateEncoderAlignmentState();
                 }
@@ -653,6 +666,7 @@ namespace AdapaHMI.Managers
                         // Only remove error if clearing of the warning succeeded
                         if (RemoveAddressFromList(motorsEncoderAccuracyReduced, motorsEncoderAccuracyReducedLock, motor.Address))
                         {
+                            TraceSource.TraceEvent(TraceEventType.Information, 0, "Encoder accuracy of motor with address " + motor.Address + " is no longer reduced.");
                             OnPropertyChanged("MotorsEncoderAccuracyReduced");
                             UpdateEncoderAlignmentState();
                         }
@@ -671,6 +685,7 @@ namespace AdapaHMI.Managers
             {
                 if (AddAddressToList(motorsEncoderMisaligned, motorsEncoderMisalignedLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Encoder of motor with address " + motor.Address + " has become misaligned.");
                     OnPropertyChanged("MotorsEncoderMisaligned");
                     UpdateEncoderAlignmentState();
                 }
@@ -688,6 +703,7 @@ namespace AdapaHMI.Managers
                             // Only remove warning after synchronization and clearing of warning
                             if (RemoveAddressFromList(motorsEncoderMisaligned, motorsEncoderMisalignedLock, motor.Address))
                             {
+                                TraceSource.TraceEvent(TraceEventType.Information, 0, "Encoder of motor with address " + motor.Address + " is no longer misaligned.");
                                 OnPropertyChanged("MotorsEncoderMisaligned");
                                 UpdateEncoderAlignmentState();
                             }
@@ -728,6 +744,7 @@ namespace AdapaHMI.Managers
             {
                 if (AddAddressToList(motorsDriverOverTemperature, motorsDriverOverTemperatureLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Motor with address " + motor.Address + " has experienced a driver over temperature error.");
                     OnPropertyChanged("MotorsDriverOverTemperature");
                     UpdateDriverTemperatureState();
                 }
@@ -744,6 +761,7 @@ namespace AdapaHMI.Managers
                         // Only remove from list after clearing warning
                         if (RemoveAddressFromList(motorsDriverOverTemperature, motorsDriverOverTemperatureLock, motor.Address))
                         {
+                            TraceSource.TraceEvent(TraceEventType.Information, 0, "Driver over temperature error has cleared from motor with address " + motor.Address + ".");
                             OnPropertyChanged("MotorsDriverOverTemperature");
                             UpdateDriverTemperatureState();
 
@@ -771,6 +789,7 @@ namespace AdapaHMI.Managers
             {
                 if (AddAddressToList(motorsPreDriverFault, motorsPreDriverFaultLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Motor with address " + motor.Address + " has experienced a pre-driver fault.");
                     OnPropertyChanged("MotorsPreDriverFault");
                     UpdatePreDriverState();
                 }
@@ -780,6 +799,7 @@ namespace AdapaHMI.Managers
             {
                 if (RemoveAddressFromList(motorsPreDriverFault, motorsPreDriverFaultLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Pre-driver fault has cleared from motor with address " + motor.Address + ".");
                     OnPropertyChanged("MotorsPreDriverFault");
                     UpdatePreDriverState();
 
@@ -817,6 +837,7 @@ namespace AdapaHMI.Managers
                     {
                         if (AddAddressToList(motorsDriverOverCurrent, motorsDriverOverCurrentLock, motor.Address))
                         {
+                            TraceSource.TraceEvent(TraceEventType.Error, 0, "Motor with address " + motor.Address + " has experienced a driver over current error.");
                             OnPropertyChanged("MotorsDriverOverCurrent");
                             UpdateDriverCurrentState();
                         }
@@ -827,6 +848,7 @@ namespace AdapaHMI.Managers
             {
                 if (RemoveAddressFromList(motorsDriverOverCurrent, motorsDriverOverCurrentLock, motor.Address))
                 {
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Driver over current error has cleared from motor with address " + motor.Address + ".");
                     OnPropertyChanged("MotorsDriverOverCurrent");
                     UpdateDriverCurrentState();
 

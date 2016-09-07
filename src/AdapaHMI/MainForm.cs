@@ -43,8 +43,9 @@ namespace AdapaHMI
 
         private LaserProjector laserProjector = null;
 
-        private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
+        private XmlLogTraceListener xmlLogTraceListener = null;
 
+        private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
         public static TraceSource TraceSource
         {
             get
@@ -87,10 +88,42 @@ namespace AdapaHMI
 
             Application.DoEvents();
 
-            // TODO: Initialize TraceListener and add TraceSources?
+            try
+            {
+                xmlLogTraceListener = new XmlLogTraceListener(Properties.Settings.Default.LogDirectoryPath, Properties.Settings.Default.LogFileSize, Properties.Settings.Default.LogSizeLimit);
+
+                TraceSource.Switch.Level = SourceLevels.All;
+                Device.TraceSource.Switch.Level = SourceLevels.All;
+                MotorsStateManager.TraceSource.Switch.Level = SourceLevels.All;
+                MovementControllerStateManager.TraceSource.Switch.Level = SourceLevels.All;
+                TemperatureStateManager.TraceSource.Switch.Level = SourceLevels.All;
+
+                TraceSource.Listeners.Add(xmlLogTraceListener);
+                Device.TraceSource.Listeners.Add(xmlLogTraceListener);
+                MotorsStateManager.TraceSource.Listeners.Add(xmlLogTraceListener);
+                MovementControllerStateManager.TraceSource.Listeners.Add(xmlLogTraceListener);
+                TemperatureStateManager.TraceSource.Listeners.Add(xmlLogTraceListener);
+            }
+            catch (Exception)
+            {
+                TouchMessageBox.Show("Error", "An error occured while initializing event log. Application will exit.");
+                return false;
+            }
 
             try
             {
+                TraceSource.TraceEvent(TraceEventType.Information, 0, "Initialization started.");
+
+                string configString = "Configuration:" + Environment.NewLine;
+                configString += "ActuatorLead: " + Properties.Settings.Default.ActuatorLead + Environment.NewLine;
+                configString += "ActuatorTravel: " + Properties.Settings.Default.ActuatorTravel + Environment.NewLine;
+                configString += "MotorsStartAddress: " + Properties.Settings.Default.MotorsStartAddress + Environment.NewLine;
+                configString += "MotorsCount: " + Properties.Settings.Default.MotorsCount + Environment.NewLine;
+                configString += "MotorStepsPerRevolution: " + Properties.Settings.Default.MotorStepsPerRevolution + Environment.NewLine;
+                configString += "ShapingMinimumVelocityResolution: " + Properties.Settings.Default.ShapingMinimumVelocityResolution + Environment.NewLine;
+                configString += "TemperatureSensorModuleAvailable: " + Properties.Settings.Default.TemperatureSensorModuleAvailable;
+                TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
+
                 if (Properties.Settings.Default.LaserProjectorAvailable)
                 {
                     initializationPage.SetProgressText("Initializing laser projector...");
@@ -152,13 +185,38 @@ namespace AdapaHMI
                         temperatureSensorModuleConfiguration.UpdatePeriod <= 0 ||
                         temperatureSensorModuleConfiguration.TemperatureChannels.Length == 0 ||
                         temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureSensorNames.Length ||
-                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureWarningLevels.Length ||
-                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureErrorLevels.Length)
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureWarningOffLevels.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureWarningOnLevels.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureErrorOffLevels.Length ||
+                        temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureErrorOnLevels.Length)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration file is not valid.");
                         TouchMessageBox.Show("Error", "Temperature sensor module configuration file is not valid. Application will exit.");
                         return false;
                     }
+
+                    configString = "TemperatureSensorModule configuration:" + Environment.NewLine;
+                    for (int j = 0; j < temperatureSensorModuleConfiguration.TemperatureChannels.Length; j++)
+                    {
+                        configString += "Channel " +
+                            temperatureSensorModuleConfiguration.TemperatureChannels[j] +
+                            " (" +
+                            temperatureSensorModuleConfiguration.TemperatureSensorNames[j] +
+                            "): Warning on above " +
+                            temperatureSensorModuleConfiguration.TemperatureWarningOnLevels[j] +
+                            " °C off below " +
+                            temperatureSensorModuleConfiguration.TemperatureWarningOffLevels[j] +
+                            " °C, Error on above " +
+                            temperatureSensorModuleConfiguration.TemperatureErrorOnLevels[j] +
+                            " °C off below " +
+                            temperatureSensorModuleConfiguration.TemperatureErrorOffLevels[j] +
+                            " °C.";
+                        if (j != temperatureSensorModuleConfiguration.TemperatureChannels.Length - 1)
+                        {
+                            configString += Environment.NewLine;
+                        }
+                    }
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
 
                     temperatureSensorModulePort = new TemperatureSensorModulePort(temperatureSensorModuleConfiguration.PortName,
                         temperatureSensorModuleConfiguration.Address);
@@ -246,9 +304,8 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Device communication attempts and trace listener
+                #region Device communication attempts
 
-                // TODO: Device.TraceSource.Listeners.Add(?);
                 Device.CommunicationAttempts = Properties.Settings.Default.DeviceCommunicationAttempts;
 
                 #endregion
@@ -321,7 +378,20 @@ namespace AdapaHMI
                     TouchMessageBox.Show("Error", "Could not find Movement Controller configuration file. Application will exit.");
                     return false;
                 }
-                
+
+                configString = "Movement Controller configuration:" + Environment.NewLine;
+                configString += "PositionReadPeriod: " + movementControllerConfiguration.PositionReadPeriod + Environment.NewLine;
+                configString += "MovementVelocity: " + movementControllerConfiguration.MovementVelocity + Environment.NewLine;
+                configString += "CalibrationVelocity: " + movementControllerConfiguration.CalibrationVelocity + Environment.NewLine;
+                configString += "MovementAcceleration: " + movementControllerConfiguration.MovementAcceleration + Environment.NewLine;
+                configString += "CalibrationAcceleration: " + movementControllerConfiguration.CalibrationAcceleration + Environment.NewLine;
+                configString += "MovementCurrent: " + movementControllerConfiguration.MovementCurrent + Environment.NewLine;
+                configString += "CalibrationCurrent: " + movementControllerConfiguration.CalibrationCurrent + Environment.NewLine;
+                configString += "StandbyCurrent: " + movementControllerConfiguration.StandbyCurrent + Environment.NewLine;
+                configString += "MovementMaxFollowError: " + movementControllerConfiguration.MovementMaxFollowError + Environment.NewLine;
+                configString += "CalibrationMaxFollowError: " + movementControllerConfiguration.CalibrationMaxFollowError;
+                TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
+
                 try
                 {
                     // Upload configuration to Movement Controller
@@ -391,6 +461,38 @@ namespace AdapaHMI
                     TouchMessageBox.Show("Error", "Could not find motor configuration file. Application will exit.");
                     return false;
                 }
+
+                configString = "Motor configuration:" + Environment.NewLine;
+
+                configString += "Mode: " + motorConfiguration.Mode + Environment.NewLine;
+
+                configString += "InvertMotorDirection: " + motorConfiguration.InvertMotorDirection + Environment.NewLine;
+                configString += "InvertEncoderDirection: " + motorConfiguration.InvertEncoderDirection + Environment.NewLine;
+                configString += "Velocity: " + motorConfiguration.Velocity + Environment.NewLine;
+                configString += "Acceleration: " + motorConfiguration.Acceleration + Environment.NewLine;
+                configString += "CurrentScale: " + motorConfiguration.CurrentScale + Environment.NewLine;
+                configString += "RunCurrent: " + motorConfiguration.RunCurrent + Environment.NewLine;
+                configString += "StandbyCurrent: " + motorConfiguration.StandbyCurrent + Environment.NewLine;
+                configString += "FullStepsPerRevolution: " + motorConfiguration.FullStepsPerRevolution + Environment.NewLine;
+                configString += "MaxFollowError: " + motorConfiguration.MaxFollowError + Environment.NewLine;
+                configString += "FreewheelModeOnError: " + motorConfiguration.FreewheelModeOnError + Environment.NewLine;
+
+                configString += "DriverDeadTime: " + motorConfiguration.DriverDeadTime + Environment.NewLine;
+                configString += "DriverOffTime: " + motorConfiguration.DriverOffTime + Environment.NewLine;
+                configString += "DriverBlankingTime: " + motorConfiguration.DriverBlankingTime + Environment.NewLine;
+                configString += "DriverAdaptiveBlankingTime: " + motorConfiguration.DriverAdaptiveBlankingTime + Environment.NewLine;
+                configString += "DriverDecayTime: " + motorConfiguration.DriverDecayTime + Environment.NewLine;
+                configString += "DriverDecayMode: " + motorConfiguration.DriverDecayMode + Environment.NewLine;
+                configString += "DriverOverCurrentProtectionThreshold: " + motorConfiguration.DriverOverCurrentProtectionThreshold + Environment.NewLine;
+                configString += "DriverOverCurrentProtectionDeglitchTime: " + motorConfiguration.DriverOverCurrentProtectionDeglitchTime + Environment.NewLine;
+                configString += "DriverLowSideGateDriveTime: " + motorConfiguration.DriverLowSideGateDriveTime + Environment.NewLine;
+                configString += "DriverHighSideGateDriveTime: " + motorConfiguration.DriverHighSideGateDriveTime + Environment.NewLine;
+                configString += "DriverLowSideGateDriveCurrent: " + motorConfiguration.DriverLowSideGateDriveCurrent + Environment.NewLine;
+                configString += "DriverHighSideGateDriveCurrent: " + motorConfiguration.DriverHighSideGateDriveCurrent + Environment.NewLine;
+
+                configString += "GroupBroadcastAddress: " + motorConfiguration.Mode;
+
+                TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
 
                 try
                 {
@@ -737,10 +839,12 @@ namespace AdapaHMI
                 temperatureSensorModule?.EnableBackgroundUpdate();
 
                 #endregion
+
+                TraceSource.TraceEvent(TraceEventType.Information, 0, "Initialization finished successfully.");
             }
             catch (Exception ex)
             {
-                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occured while initializing: " + Environment.NewLine + ex.ToString());
+                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occured while initializing:" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
                 return false;
             }
@@ -759,7 +863,7 @@ namespace AdapaHMI
                 return;
             }
 
-            // TODO: Log
+            TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
             TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
             EnableClosing();
             Application.Exit();
@@ -773,7 +877,7 @@ namespace AdapaHMI
                 return;
             }
 
-            // TODO: Log
+            TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
             TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
             EnableClosing();
             Application.Exit();
@@ -784,14 +888,25 @@ namespace AdapaHMI
             return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerMillisecond * value));
         }
 
+        private bool allowClosing = false;
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            e.Cancel = true;
+            if (allowClosing)
+            {
+                if (xmlLogTraceListener != null)
+                {
+                    xmlLogTraceListener.Close();
+                }
+            }
+            else
+            {
+                e.Cancel = true;
+            }
         }
 
         public void EnableClosing()
         {
-            this.FormClosing -= MainForm_FormClosing;
+            allowClosing = true;
         }
     }
 }

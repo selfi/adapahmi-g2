@@ -10,6 +10,7 @@ using System.Windows.Forms;
 
 using AdapaHMI.Controls;
 using AdapaHMI.Managers;
+using System.Diagnostics;
 
 namespace AdapaHMI.Pages.SystemStatus
 {
@@ -79,7 +80,7 @@ namespace AdapaHMI.Pages.SystemStatus
             catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing check responding button in LaserProjectorPage (under SystemStatus):" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }

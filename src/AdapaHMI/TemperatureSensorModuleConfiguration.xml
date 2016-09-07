@@ -10,10 +10,16 @@
   <TemperatureSensorNames>
     <string>Motors</string>
   </TemperatureSensorNames>
-  <TemperatureWarningLevels>
+  <TemperatureWarningOnLevels>
     <double>40</double>
-  </TemperatureWarningLevels>
-  <TemperatureErrorLevels>
+  </TemperatureWarningOnLevels>
+  <TemperatureWarningOffLevels>
+    <double>38</double>
+  </TemperatureWarningOffLevels>
+  <TemperatureErrorOnLevels>
     <double>50</double>
-  </TemperatureErrorLevels>
+  </TemperatureErrorOnLevels>
+  <TemperatureErrorOffLevels>
+    <double>48</double>
+  </TemperatureErrorOffLevels>
 </TemperatureSensorModuleConfiguration>

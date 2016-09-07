@@ -136,10 +136,10 @@ namespace AdapaHMI.Pages
                 // Don't care
                 popup.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in PowerPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
@@ -163,16 +163,18 @@ namespace AdapaHMI.Pages
                 processStartInfo.UseShellExecute = false;
                 Process.Start(processStartInfo);
                 popup.Close();
+
+                Application.Exit();
             }
             catch (TimeoutException)
             {
                 // Don't care
                 popup.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 // Unknown exception
-                // TODO: Log
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shut down button in PowerPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }

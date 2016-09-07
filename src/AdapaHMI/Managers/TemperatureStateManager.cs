@@ -7,11 +7,22 @@ using System.Text;
 using System.Threading.Tasks;
 
 using Adapa.Mould;
+using System.Diagnostics;
+using System.Globalization;
 
 namespace AdapaHMI.Managers
 {
     public class TemperatureStateManager : ISystemState, INotifyPropertyChanged
     {
+        private static readonly TraceSource traceSource = new TraceSource("TemperatureStateManagerTraceSource");
+        public static TraceSource TraceSource
+        {
+            get
+            {
+                return traceSource;
+            }
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
@@ -90,6 +101,14 @@ namespace AdapaHMI.Managers
                     UpdateState(sender as TemperatureSensorModule);
                     break;
                 case "IsResponding":
+                    if (temperatureSensorModule.IsResponding)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Temperature sensor module started responding.");
+                    }
+                    else
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Error, 0, "Temperature sensor module stopped responding.");
+                    }
                     OnPropertyChanged("IsResponding");
                     UpdateState(sender as TemperatureSensorModule);
                     break;
@@ -105,32 +124,85 @@ namespace AdapaHMI.Managers
                     temperatureStates[i] = SystemState.Unknown;
                 }
                 OnPropertyChanged("TemperatureStates");
-                State = SystemState.Unknown;
+                State = SystemState.Error;
                 return;
             }
+
+            ReadOnlyCollection<double> temperatures = temperatureSensorModule.Temperatures;
 
             SystemState worstState = SystemState.OK;
             for (int i = 0; i < temperatureStates.Length; i++)
             {
-                if (temperatureSensorModule.Temperatures[i] == double.NaN)
+                if (temperatures[i] == double.NaN)
                 {
-                    temperatureStates[i] = SystemState.Error;
+                    if (temperatureStates[i] != SystemState.Unknown)
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Error, 0, "Temperature read from channel " + temperatureSensorModuleConfiguration.TemperatureChannels[i] + " (" + temperatureSensorModuleConfiguration.TemperatureSensorNames[i] + ") failed.");
+                        temperatureStates[i] = SystemState.Unknown;
+                    }
                     if (worstState < SystemState.Error) worstState = SystemState.Error;
+                    continue;
                 }
-                else if (temperatureSensorModule.Temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureErrorLevels[i])
+
+                SystemState temperatureState = temperatureStates[i];
+                if (temperatureState == SystemState.Unknown)
                 {
-                    temperatureStates[i] = SystemState.Error;
-                    if (worstState < SystemState.Error) worstState = SystemState.Error;
+                    temperatureState = SystemState.Error; // Assume the worst if it was previously not responding
                 }
-                else if (temperatureSensorModule.Temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureWarningLevels[i])
+
+                if (temperatureState == SystemState.OK)
                 {
-                    temperatureStates[i] = SystemState.Warning;
-                    if (worstState < SystemState.Warning) worstState = SystemState.Warning;
+                    if (temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureErrorOnLevels[i])
+                    {
+                        temperatureState = SystemState.Error;
+                    }
+                    else if (temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureWarningOnLevels[i])
+                    {
+                        temperatureState = SystemState.Warning;
+                    }
                 }
-                else
+                else if (temperatureState == SystemState.Warning)
                 {
-                    temperatureStates[i] = SystemState.OK;
+                    if (temperatures[i] <= temperatureSensorModuleConfiguration.TemperatureWarningOffLevels[i])
+                    {
+                        temperatureState = SystemState.OK;
+                    }
+                    else if (temperatures[i] >= temperatureSensorModuleConfiguration.TemperatureErrorOnLevels[i])
+                    {
+                        temperatureState = SystemState.Error;
+                    }
                 }
+                else if (temperatureState == SystemState.Error)
+                {
+                    if (temperatures[i] <= temperatureSensorModuleConfiguration.TemperatureWarningOffLevels[i])
+                    {
+                        temperatureState = SystemState.OK;
+                    }
+                    else if (temperatures[i] <= temperatureSensorModuleConfiguration.TemperatureErrorOffLevels[i])
+                    {
+                        temperatureState = SystemState.Warning;
+                    }
+                }
+
+                if (temperatureStates[i] != temperatureState)
+                {
+                    TraceEventType eventType = TraceEventType.Information;
+                    if (temperatureState == SystemState.Warning)
+                    {
+                        eventType = TraceEventType.Warning;
+                    }
+                    else if (temperatureState == SystemState.Error)
+                    {
+                        eventType = TraceEventType.Error;
+                    }
+                    NumberFormatInfo nfi = new NumberFormatInfo();
+                    nfi.NumberDecimalSeparator = ".";
+                    nfi.NumberGroupSeparator = "";
+                    nfi.NumberDecimalDigits = 1;
+                    TraceSource.TraceEvent(eventType, 0, "Temperature level on channel " + temperatureSensorModuleConfiguration.TemperatureChannels[i] + " (" + temperatureSensorModuleConfiguration.TemperatureSensorNames[i] + ") changed to " + temperatureState + " with a temperature of " + temperatures[i].ToString("F1", nfi) + " °C.");
+                    temperatureStates[i] = temperatureState;
+                }
+                if (worstState < temperatureStates[i]) worstState = temperatureStates[i];
             }
             OnPropertyChanged("TemperatureStates");
             State = worstState;
