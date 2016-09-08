@@ -25,7 +25,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM10")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM7")]
         public string ControlBusComPort {
             get {
                 return ((string)(this["ControlBusComPort"]));
@@ -34,7 +34,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM8")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));

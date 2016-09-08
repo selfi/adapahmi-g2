@@ -427,36 +427,45 @@ namespace AdapaHMI.Managers
 
         private async Task HandleIsResponding()
         {
-            if (movementController.IsResponding)
+            if (movementState == MovementState.Idle)
             {
-                TraceSource.TraceEvent(TraceEventType.Information, 0, "Movement Controller started responding.");
-                await positionsManager.SynchronizeAllPositions();
-            }
-            else
-            {
-                TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement Controller stopped responding.");
+                if (movementController.IsResponding)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Movement Controller started responding.");
+                    await positionsManager.SynchronizeAllPositions();
+                }
+                else
+                {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement Controller stopped responding.");
+                }
             }
         }
         private async Task HandleInitializationNeeded()
         {
-            if (movementController.Warnings.HasFlag(MovementControllerWarnings.InitializationNeeded))
+            if (movementState == MovementState.Idle)
             {
-                TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement Controller restarted.");
-                await positionsManager.SynchronizeAllPositions();
+                if (movementController.Warnings.HasFlag(MovementControllerWarnings.InitializationNeeded))
+                {
+                    TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement Controller restarted.");
+                    await positionsManager.SynchronizeAllPositions();
+                }
             }
         }
         private async Task HandleEmergencyStop()
         {
-            if (!movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated) && 
-                movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
+            if (movementState == MovementState.Idle)
             {
-                if (!movementController.IsResponding) return;
-                try
+                if (!movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated) &&
+                movementController.Warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred))
                 {
-                    await movementController.ClearWarnings(MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
-                }
-                catch (TimeoutException)
-                {
+                    if (!movementController.IsResponding) return;
+                    try
+                    {
+                        await movementController.ClearWarnings(MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
                 }
             }
         }
@@ -475,7 +484,7 @@ namespace AdapaHMI.Managers
                     try
                     {
                         MovementControllerWarnings warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
-                        bool emergencyStopPressed = warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated | MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
+                        bool emergencyStopPressed = warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated) || warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
                         warnings &= ~(MovementControllerWarnings.EmergencyStopActivated | MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
 
                         if (warnings != MovementControllerWarnings.None)
@@ -641,7 +650,7 @@ namespace AdapaHMI.Managers
             }
             else
             {
-                if (movementController.Status.HasFlag(MovementControllerStatus.Idle))
+                if (movementController.Status.HasFlag(MovementControllerStatus.Idle) && !movementStarted) // use movementStarted to make sure that we don't switch to idle before it has been handled
                 {
                     MovementState = MovementState.Idle;
                 }

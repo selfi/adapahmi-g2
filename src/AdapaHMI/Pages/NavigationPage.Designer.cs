@@ -96,7 +96,7 @@
             this.systemStatusButton.Margin = new System.Windows.Forms.Padding(0);
             this.systemStatusButton.Name = "systemStatusButton";
             this.systemStatusButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
-            this.systemStatusButton.Size = new System.Drawing.Size(125, 100);
+            this.systemStatusButton.Size = new System.Drawing.Size(126, 100);
             this.systemStatusButton.TabIndex = 12;
             this.systemStatusButton.TabStop = false;
             this.systemStatusButton.Text = "System Status";

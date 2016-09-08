@@ -148,6 +148,9 @@ namespace AdapaHMI.Controls
                             case MovementError.EndStopNotReached:
                                 TouchMessageBox.Show("Error", "Calibration failed because motor " + lastErrorMotorAddress + " did not reach its mechanical end-stop.");
                                 break;
+                            case MovementError.EmergencyStopButtonPressed:
+                                TouchMessageBox.Show("Warning", "Movement stopped because the emergency stop button was pressed.");
+                                break;
                         }
 
                         DialogResult = DialogResult.Abort;
@@ -245,7 +248,7 @@ namespace AdapaHMI.Controls
                 titleLabel.Title = "Shaping... " + progressPercentage.ToString() + "%";
             }
             timeRemainingLabel.Text = "Time remaining: " + ((int)Math.Floor(remaining.TotalMinutes)).ToString() + " minute(s), " + remaining.Seconds.ToString() + " second(s)";
-            progressBarPanel.Refresh();
+            progressBarPanel.Invalidate();
         }
 
         private void progressBarPanel_Paint(object sender, PaintEventArgs e)

@@ -108,8 +108,6 @@ namespace AdapaHMI.Pages
 
         private void exitToWindowsButton_Click(object sender, EventArgs e)
         {
-            // TODO: Clean up something? Like background tasks etc.
-
             mainForm.EnableClosing();
             Application.Exit();
         }
@@ -147,14 +145,12 @@ namespace AdapaHMI.Pages
 
         private async void shutDownButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Turning on drive power...");
+            MessagePopup popup = new MessagePopup("Shutting down...");
             popup.Show();
             try
             {
                 await movementControllerStateManager.SetDrivePowerAsync(false);
                 await movementControllerStateManager.SetLogicPowerAsync(false);
-
-                // TODO: Clean up something? Like background tasks etc.
 
                 mainForm.EnableClosing();
 
@@ -162,9 +158,6 @@ namespace AdapaHMI.Pages
                 processStartInfo.CreateNoWindow = true;
                 processStartInfo.UseShellExecute = false;
                 Process.Start(processStartInfo);
-                popup.Close();
-
-                Application.Exit();
             }
             catch (TimeoutException)
             {

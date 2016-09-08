@@ -1,14 +1,14 @@
 <?xml version="1.0"?>
 <TemperatureSensorModuleConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <PortName>COM1</PortName>
-  <Address>0</Address>
+  <PortName>COM2</PortName>
+  <Address>1</Address>
   <UpdatePeriod>500.0</UpdatePeriod>
-  <TemperatureSensorType>TypeJThermocouple</TemperatureSensorType>
+  <TemperatureSensorType>TypeTThermocouple</TemperatureSensorType>
   <TemperatureChannels>
       <int>1</int>
   </TemperatureChannels>
   <TemperatureSensorNames>
-    <string>Motors</string>
+    <string>Cabinet</string>
   </TemperatureSensorNames>
   <TemperatureWarningOnLevels>
     <double>40</double>
