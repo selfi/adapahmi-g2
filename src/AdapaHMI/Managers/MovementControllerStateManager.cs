@@ -32,7 +32,9 @@ namespace AdapaHMI.Managers
         MotorStall,
         MotorError,
         MotorRestart,
-        EndStopNotReached
+        EndStopNotReached,
+        EmergencyStopButtonPressed,
+        Unknown
     }
 
     public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged
@@ -466,12 +468,14 @@ namespace AdapaHMI.Managers
                 if (!movementController.IsResponding)
                 {
                     errorOccured = true;
+                    LastMovementError = MovementError.Unknown;
                 }
                 else
                 {
                     try
                     {
                         MovementControllerWarnings warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
+                        bool emergencyStopPressed = warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated | MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
                         warnings &= ~(MovementControllerWarnings.EmergencyStopActivated | MovementControllerWarnings.EmergencyStopActivatedHasOccurred);
 
                         if (warnings != MovementControllerWarnings.None)
@@ -496,7 +500,14 @@ namespace AdapaHMI.Managers
                             }
                             else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopMotorError))
                             {
-                                LastMovementError = MovementError.MotorError;
+                                if (emergencyStopPressed)
+                                {
+                                    LastMovementError = MovementError.EmergencyStopButtonPressed;
+                                }
+                                else
+                                {
+                                    LastMovementError = MovementError.MotorError;
+                                }
                             }
                             else if (warnings.HasFlag(MovementControllerWarnings.PrematureStopMotorRestart))
                             {
@@ -520,6 +531,7 @@ namespace AdapaHMI.Managers
                     catch (TimeoutException)
                     {
                         errorOccured = true;
+                        LastMovementError = MovementError.Unknown;
                     } 
                 }
 

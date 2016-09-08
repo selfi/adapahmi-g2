@@ -77,12 +77,12 @@ namespace AdapaHMI.Pages
         {
             if (movementControllerStateManager.MotorDrivePowerState == SystemState.OK)
             {
-                drivePowerToggleButton.Text = "Turn off";
+                drivePowerToggleButton.Text = "Turn off drive power";
                 NavigationPage.EnableButton(drivePowerToggleButton);
             }
             else if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
             {
-                drivePowerToggleButton.Text = "Turn on";
+                drivePowerToggleButton.Text = "Turn on drive power";
                 NavigationPage.EnableButton(drivePowerToggleButton);
             }
             else

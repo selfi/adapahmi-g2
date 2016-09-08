@@ -74,9 +74,11 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "IsValid":
                     UpdateMotorsPositionCalibrationState();
+                    UpdateMotorsPositionCalibrationNeeded();
                     break;
                 case "IsAtHome":
                     UpdateMotorsPositionCalibrationState();
+                    UpdateMotorsPositionCalibrationNeeded();
                     break;
             }
         }
@@ -132,6 +134,7 @@ namespace AdapaHMI.Pages.SystemStatus
                     break;
                 case "MotorsPositionCalibrationState":
                     UpdateMotorsPositionCalibrationState();
+                    UpdateMotorsPositionCalibrationNeeded();
                     break;
                 case "MotorsPositionCalibrationNeeded":
                     UpdateMotorsPositionCalibrationNeeded();
@@ -283,9 +286,10 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsPositionCalibrationNeeded()
         {
+            motorsPositionCalibrationButton.Visible = shapeManager.IsAtHome && shapeManager.IsValid;
+
             if (motorsStateManager.MotorsPositionCalibrationState == SystemState.Unknown)
             {
-                motorsPositionCalibrationButton.Visible = false;
                 motorsPositionCalibrationNeededLabel.Text = "";
             }
             else
@@ -293,12 +297,10 @@ namespace AdapaHMI.Pages.SystemStatus
                 ReadOnlyCollection<ushort> motorsPositionCalibrationNeeded = motorsStateManager.MotorsPositionCalibrationNeeded;
                 if (motorsPositionCalibrationNeeded.Count == 0)
                 {
-                    motorsPositionCalibrationButton.Visible = false;
                     motorsPositionCalibrationNeededLabel.Text = "";
                 }
                 else
                 {
-                    motorsPositionCalibrationButton.Visible = true;
                     motorsPositionCalibrationNeededLabel.Text = "(" + intervalStringFromSortedNumbers(motorsPositionCalibrationNeeded) + ")";
                 }
             }

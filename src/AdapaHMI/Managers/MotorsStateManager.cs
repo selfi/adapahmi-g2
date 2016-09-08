@@ -451,10 +451,7 @@ namespace AdapaHMI.Managers
             this.motorsStandbyCurrent = motorsStandbyCurrent;
             this.motorStandbyCurrentRampUpStepPeriod = motorStandbyCurrentRampUpStepPeriod;
             this.motorStandbyCurrentRampUpSteps = motorStandbyCurrentRampUpSteps;
-            foreach (Motor motor in motors)
-            {
-                motorsPositions.Add(motor.Position);
-            }
+            motorsPositions = Enumerable.Repeat(0, motors.Count()).ToList();
         }
 
         public async Task Initialize()

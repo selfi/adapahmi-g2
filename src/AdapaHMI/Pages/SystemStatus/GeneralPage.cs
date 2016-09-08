@@ -77,7 +77,7 @@ namespace AdapaHMI.Pages.SystemStatus
             UpdateMotorsState();
             UpdateMotorsPosition();
             UpdateMotorsPositionCalibrationState();
-            UpdateMotorsPositionCalibrationNeeded();
+            UpdateMotorsPositionCalibrationButton();
             UpdateMouldState();
         }
 
@@ -126,9 +126,6 @@ namespace AdapaHMI.Pages.SystemStatus
                 case "MotorsPositionCalibrationState":
                     UpdateMotorsPositionCalibrationState();
                     break;
-                case "MotorsPositionCalibrationNeeded":
-                    UpdateMotorsPositionCalibrationNeeded();
-                    break;
             }
         }
         private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -142,9 +139,11 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "IsValid":
                     UpdateMotorsPositionCalibrationState();
+                    UpdateMotorsPositionCalibrationButton();
                     break;
                 case "IsAtHome":
                     UpdateMotorsPositionCalibrationState();
+                    UpdateMotorsPositionCalibrationButton();
                     break;
             }
         }
@@ -242,24 +241,9 @@ namespace AdapaHMI.Pages.SystemStatus
                 NavigationPage.DisableButton(motorsPositionCalibrationButton);
             }
         }
-        private void UpdateMotorsPositionCalibrationNeeded()
+        private void UpdateMotorsPositionCalibrationButton()
         {
-            if (motorsStateManager.MotorsPositionCalibrationState == SystemState.Unknown)
-            {
-                motorsPositionCalibrationButton.Visible = false;
-            }
-            else
-            {
-                ReadOnlyCollection<ushort> motorsPositionCalibrationNeeded = motorsStateManager.MotorsPositionCalibrationNeeded;
-                if (motorsPositionCalibrationNeeded.Count == 0)
-                {
-                    motorsPositionCalibrationButton.Visible = false;
-                }
-                else
-                {
-                    motorsPositionCalibrationButton.Visible = true;
-                }
-            }
+            motorsPositionCalibrationButton.Visible = shapeManager.IsAtHome && shapeManager.IsValid;
         }
         
         private void UpdateLaserProjectorState()
