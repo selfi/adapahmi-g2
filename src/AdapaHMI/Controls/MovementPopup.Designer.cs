@@ -30,8 +30,10 @@
         {
             this.titleLabel = new AdapaHMI.Controls.TitleLabel();
             this.timeRemainingLabel = new System.Windows.Forms.Label();
-            this.progressBarPanel = new System.Windows.Forms.Panel();
+            this.progressBarBackgroundPanel = new System.Windows.Forms.Panel();
             this.stopButton = new System.Windows.Forms.Button();
+            this.progressBarPanel = new System.Windows.Forms.Panel();
+            this.progressBarBackgroundPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // titleLabel
@@ -55,14 +57,14 @@
             this.timeRemainingLabel.TabIndex = 12;
             this.timeRemainingLabel.Text = "Time remaining: 15 minutes, 53 seconds";
             // 
-            // progressBarPanel
+            // progressBarBackgroundPanel
             // 
-            this.progressBarPanel.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.progressBarPanel.Location = new System.Drawing.Point(17, 104);
-            this.progressBarPanel.Name = "progressBarPanel";
-            this.progressBarPanel.Size = new System.Drawing.Size(464, 50);
-            this.progressBarPanel.TabIndex = 13;
-            this.progressBarPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.progressBarPanel_Paint);
+            this.progressBarBackgroundPanel.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.progressBarBackgroundPanel.Controls.Add(this.progressBarPanel);
+            this.progressBarBackgroundPanel.Location = new System.Drawing.Point(17, 104);
+            this.progressBarBackgroundPanel.Name = "progressBarBackgroundPanel";
+            this.progressBarBackgroundPanel.Size = new System.Drawing.Size(464, 50);
+            this.progressBarBackgroundPanel.TabIndex = 13;
             // 
             // stopButton
             // 
@@ -81,22 +83,35 @@
             this.stopButton.UseVisualStyleBackColor = false;
             this.stopButton.Click += new System.EventHandler(this.stopButton_Click);
             // 
+            // progressBarPanel
+            // 
+            this.progressBarPanel.BackColor = System.Drawing.SystemColors.Highlight;
+            this.progressBarPanel.Location = new System.Drawing.Point(0, 0);
+            this.progressBarPanel.Name = "progressBarPanel";
+            this.progressBarPanel.Size = new System.Drawing.Size(0, 50);
+            this.progressBarPanel.TabIndex = 14;
+            // 
             // MovementPopup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(500, 238);
             this.Controls.Add(this.stopButton);
-            this.Controls.Add(this.progressBarPanel);
+            this.Controls.Add(this.progressBarBackgroundPanel);
             this.Controls.Add(this.timeRemainingLabel);
             this.Controls.Add(this.titleLabel);
+            this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "MovementPopup";
+            this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MovementPopup";
+            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MovementPopup_FormClosing);
             this.Load += new System.EventHandler(this.MovementPopup_Load);
+            this.progressBarBackgroundPanel.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -106,7 +121,8 @@
 
         private TitleLabel titleLabel;
         private System.Windows.Forms.Label timeRemainingLabel;
-        private System.Windows.Forms.Panel progressBarPanel;
+        private System.Windows.Forms.Panel progressBarBackgroundPanel;
         private System.Windows.Forms.Button stopButton;
+        private System.Windows.Forms.Panel progressBarPanel;
     }
 }

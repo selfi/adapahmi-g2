@@ -54,14 +54,12 @@ namespace AdapaHMI.Controls
             if (movementType == MovementType.Calibration)
             {
                 timeRemainingLabel.Visible = false;
-                progressBarPanel.Visible = false;
+                progressBarBackgroundPanel.Visible = false;
                 stopButton.Location = new Point(stopButton.Location.X, timeRemainingLabel.Location.Y);
                 this.Height = stopButton.Location.Y + stopButton.Height + 17;
             }
 
             currentFormSize = this.Size;
-
-            this.TopMost = true;
         }
 
         private void MovementPopup_Load(object sender, EventArgs e)
@@ -191,7 +189,7 @@ namespace AdapaHMI.Controls
                         }
                         movementStopwatch.Start();
                         UpdateProgress();
-                        progressUpdateTimer.Interval = Math.Max(1, (int)Math.Floor(movementTime.TotalMilliseconds / progressBarPanel.Width));
+                        progressUpdateTimer.Interval = Math.Max(1, (int)Math.Floor(movementTime.TotalMilliseconds / progressBarBackgroundPanel.Width));
                         progressUpdateTimer.Tick += Timer_Tick;
                         progressUpdateTimer.Start();
                     }
@@ -242,6 +240,7 @@ namespace AdapaHMI.Controls
                 disableForm.WindowState = FormWindowState.Normal;
                 disableForm.StartPosition = FormStartPosition.CenterScreen;
                 disableForm.Size = currentFormSize;
+                disableForm.ShowInTaskbar = false;
                 disableForm.TopMost = true;
                 disableForm.Show();
             }
@@ -285,12 +284,7 @@ namespace AdapaHMI.Controls
                 titleLabel.Title = "Shaping... " + progressPercentage.ToString() + "%";
             }
             timeRemainingLabel.Text = "Time remaining: " + ((int)Math.Floor(remaining.TotalMinutes)).ToString() + " minute(s), " + remaining.Seconds.ToString() + " second(s)";
-            progressBarPanel.Invalidate();
-        }
-
-        private void progressBarPanel_Paint(object sender, PaintEventArgs e)
-        {
-            e.Graphics.FillRectangle(SystemBrushes.Highlight, 0, 0, (float)progress * ((Panel)sender).Width, ((Panel)sender).Height);
+            progressBarPanel.Width = (int)Math.Round(progress * progressBarBackgroundPanel.Width);
         }
 
         private async void stopButton_Click(object sender, EventArgs e)

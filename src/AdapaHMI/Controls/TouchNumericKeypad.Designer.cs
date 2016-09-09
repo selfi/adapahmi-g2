@@ -245,6 +245,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(500, 507);
             this.Controls.Add(this.valueLabel);
             this.Controls.Add(this.okButton);
@@ -260,10 +261,12 @@
             this.Controls.Add(this.threeButton);
             this.Controls.Add(this.twoButton);
             this.Controls.Add(this.oneButton);
+            this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "TouchNumericKeypad";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "TouchNumericKeypad";
+            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.TouchNumericKeypad_FormClosing);
             this.ResumeLayout(false);
 

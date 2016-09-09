@@ -35,8 +35,6 @@ namespace AdapaHMI.Controls
                 titleLabel.Title = title;
                 this.Height += titleLabel.Height + 12;
             }
-
-            this.TopMost = true;
         }
     }
 }

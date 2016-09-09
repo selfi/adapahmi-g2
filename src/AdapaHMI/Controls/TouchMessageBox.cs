@@ -39,8 +39,6 @@ namespace AdapaHMI.Controls
             if (message == null) throw new ArgumentNullException();
             if (message.Length == 0) throw new ArgumentException();
 
-            this.Visible = false;
-
             InitializeComponent();
 
             textLabel.Text = message;
@@ -62,18 +60,11 @@ namespace AdapaHMI.Controls
                 cancelButton.Visible = false;
                 okButton.Location = new Point(200, okButton.Location.Y);
             }
-
-            this.TopMost = true;
         }
 
         private void TouchMessageBox_FormClosing(object sender, FormClosingEventArgs e)
         {
             e.Cancel = true;
-        }
-
-        private void TouchMessageBox_Load(object sender, EventArgs e)
-        {
-            this.Visible = true;
         }
 
         private void okButton_Click(object sender, EventArgs e)

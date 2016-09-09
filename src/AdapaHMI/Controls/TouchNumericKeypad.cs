@@ -34,8 +34,6 @@ namespace AdapaHMI.Controls
             InitializeComponent();
 
             Value = initialValue;
-
-            this.TopMost = true;
         }
 
         private int GetDigits(int val)

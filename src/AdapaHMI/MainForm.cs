@@ -408,16 +408,6 @@ namespace AdapaHMI
                     // Make sure motor logic power is enabled on Movement Controller
                     await movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, 1);
 
-                    // Disable motor drive power on Movement Controller if needed
-                    // TODO: Remove if it works
-                    /*if (1 == await movementController.ReadRegisterAsync(MovementControllerRegister.MotorDrivePowerOn))
-                    {
-                        await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 0);
-
-                        // Wait to make sure drive power is off
-                        await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime)); // TODO: Replace with check for low motor voltage?
-                    }*/
-
                     await movementController.ClearWarnings(MovementControllerWarnings.PrematureStopCommunicationError |
                         MovementControllerWarnings.PrematureStopMotorStall |
                         MovementControllerWarnings.PrematureStopMotorError |
@@ -928,6 +918,7 @@ namespace AdapaHMI
                 disableForm.BackColor = Color.Black;
                 disableForm.Opacity = 0.5;
                 disableForm.WindowState = FormWindowState.Maximized;
+                disableForm.ShowInTaskbar = false;
                 disableForm.TopMost = true;
                 disableForm.Show();
             }
