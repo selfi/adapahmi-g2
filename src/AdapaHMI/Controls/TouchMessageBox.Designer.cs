@@ -98,6 +98,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MessageBox";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.TouchMessageBox_FormClosing);
+            this.Load += new System.EventHandler(this.TouchMessageBox_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

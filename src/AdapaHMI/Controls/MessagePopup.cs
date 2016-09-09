@@ -12,8 +12,6 @@ namespace AdapaHMI.Controls
 {
     public partial class MessagePopup : Form
     {
-        Form backgroundForm;
-
         public MessagePopup(string message) : this(null, message)
         {
         }
@@ -38,21 +36,7 @@ namespace AdapaHMI.Controls
                 this.Height += titleLabel.Height + 12;
             }
 
-            backgroundForm = new Form();
-            backgroundForm.FormBorderStyle = FormBorderStyle.None;
-            backgroundForm.BackColor = Color.Black;
-            backgroundForm.Opacity = 0.5;
-            backgroundForm.WindowState = FormWindowState.Maximized;
-            backgroundForm.TopMost = true;
-            backgroundForm.Show();
-
             this.TopMost = true;
-        }
-
-        private void MessagePopup_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            backgroundForm.Hide();
-            backgroundForm.Close();
         }
     }
 }

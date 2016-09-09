@@ -114,62 +114,78 @@ namespace AdapaHMI.Pages
 
         private async void drivePowerToggleButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup;
-            if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
-            {
-                popup = new MessagePopup("Turning on drive power...");
-            }
-            else
-            {
-                popup = new MessagePopup("Turning off drive power...");
-            }
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
-                popup.Close();
+                MessagePopup popup;
+                if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
+                {
+                    popup = new MessagePopup("Turning on drive power...");
+                }
+                else
+                {
+                    popup = new MessagePopup("Turning off drive power...");
+                }
+                popup.Show();
+                try
+                {
+                    await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    // Don't care
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in PowerPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                // Don't care
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in PowerPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private async void shutDownButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Shutting down...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                await movementControllerStateManager.SetDrivePowerAsync(false);
-                await movementControllerStateManager.SetLogicPowerAsync(false);
+                MessagePopup popup = new MessagePopup("Shutting down...");
+                popup.Show();
+                try
+                {
+                    await movementControllerStateManager.SetDrivePowerAsync(false);
+                    await movementControllerStateManager.SetLogicPowerAsync(false);
 
-                mainForm.EnableClosing();
+                    mainForm.EnableClosing();
 
-                ProcessStartInfo processStartInfo = new ProcessStartInfo("shutdown", "/s /t 0");
-                processStartInfo.CreateNoWindow = true;
-                processStartInfo.UseShellExecute = false;
-                Process.Start(processStartInfo);
+                    ProcessStartInfo processStartInfo = new ProcessStartInfo("shutdown", "/s /t 0");
+                    processStartInfo.CreateNoWindow = true;
+                    processStartInfo.UseShellExecute = false;
+                    Process.Start(processStartInfo);
+                }
+                catch (TimeoutException)
+                {
+                    // Don't care
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shut down button in PowerPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                // Don't care
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shut down button in PowerPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
     }

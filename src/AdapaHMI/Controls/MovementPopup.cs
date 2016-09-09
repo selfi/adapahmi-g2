@@ -22,8 +22,6 @@ namespace AdapaHMI.Controls
 
     public partial class MovementPopup : Form
     {
-        private Form backgroundForm;
-
         private MovementControllerStateManager movementControllerStateManager;
         private ShapeManager shapeManager;
         private MovementType movementType;
@@ -43,6 +41,8 @@ namespace AdapaHMI.Controls
             }
         }
 
+        private static Size currentFormSize;
+
         private MovementPopup(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MovementType movementType)
         {
             InitializeComponent();
@@ -58,13 +58,10 @@ namespace AdapaHMI.Controls
                 stopButton.Location = new Point(stopButton.Location.X, timeRemainingLabel.Location.Y);
                 this.Height = stopButton.Location.Y + stopButton.Height + 17;
             }
-            
-            backgroundForm = new Form();
-            backgroundForm.FormBorderStyle = FormBorderStyle.None;
-            backgroundForm.BackColor = Color.Black;
-            backgroundForm.Opacity = 0.5;
-            backgroundForm.WindowState = FormWindowState.Maximized;
-            backgroundForm.Show();
+
+            currentFormSize = this.Size;
+
+            this.TopMost = true;
         }
 
         private void MovementPopup_Load(object sender, EventArgs e)
@@ -105,51 +102,51 @@ namespace AdapaHMI.Controls
                             case MovementError.MovementControllerRestarted:
                                 if (movementType == MovementType.Calibration)
                                 {
-                                    TouchMessageBox.Show("Error", "Calibration stopped because the Movement controller restarted.");
+                                    ShowErrorMessage("Calibration stopped because the Movement controller restarted.");
                                 }
                                 else
                                 {
-                                    TouchMessageBox.Show("Error", "Movement stopped because the Movement controller restarted.");
+                                    ShowErrorMessage("Movement stopped because the Movement controller restarted.");
                                 }
                                 break;
                             case MovementError.MotorRestart:
                                 if (movementType == MovementType.Calibration)
                                 {
-                                    TouchMessageBox.Show("Error", "Calibration stopped because motor " + lastErrorMotorAddress + " restarted.");
+                                    ShowErrorMessage("Calibration stopped because motor " + lastErrorMotorAddress + " restarted.");
                                 }
                                 else
                                 {
-                                    TouchMessageBox.Show("Error", "Movement stopped because motor " + lastErrorMotorAddress + " restarted.");
+                                    ShowErrorMessage("Movement stopped because motor " + lastErrorMotorAddress + " restarted.");
                                 }
                                 break;
                             case MovementError.MotorStall:
-                                TouchMessageBox.Show("Error", "Movement stopped because motor " + lastErrorMotorAddress + " stalled.");
+                                ShowErrorMessage("Movement stopped because motor " + lastErrorMotorAddress + " stalled.");
                                 break;
                             case MovementError.MotorError:
                                 if (movementType == MovementType.Calibration)
                                 {
-                                    TouchMessageBox.Show("Error", "Calibration stopped because of an error on motor " + lastErrorMotorAddress + ".");
+                                    ShowErrorMessage("Calibration stopped because of an error on motor " + lastErrorMotorAddress + ".");
                                 }
                                 else
                                 {
-                                    TouchMessageBox.Show("Error", "Movement stopped because of an error on motor " + lastErrorMotorAddress + ".");
+                                    ShowErrorMessage("Movement stopped because of an error on motor " + lastErrorMotorAddress + ".");
                                 }
                                 break;
                             case MovementError.MotorCommunicationError:
                                 if (movementType == MovementType.Calibration)
                                 {
-                                    TouchMessageBox.Show("Error", "Calibration stopped because of a communication error with motor " + lastErrorMotorAddress + ".");
+                                    ShowErrorMessage("Calibration stopped because of a communication error with motor " + lastErrorMotorAddress + ".");
                                 }
                                 else
                                 {
-                                    TouchMessageBox.Show("Error", "Movement stopped because of a communication error with motor " + lastErrorMotorAddress + ".");
+                                    ShowErrorMessage("Movement stopped because of a communication error with motor " + lastErrorMotorAddress + ".");
                                 }
                                 break;
                             case MovementError.EndStopNotReached:
-                                TouchMessageBox.Show("Error", "Calibration failed because motor " + lastErrorMotorAddress + " did not reach its mechanical end-stop.");
+                                ShowErrorMessage("Calibration failed because motor " + lastErrorMotorAddress + " did not reach its mechanical end-stop.");
                                 break;
                             case MovementError.EmergencyStopButtonPressed:
-                                TouchMessageBox.Show("Warning", "Movement stopped because the emergency stop button was pressed.");
+                                ShowWarningMessage("Movement stopped because the emergency stop button was pressed.");
                                 break;
                         }
 
@@ -219,6 +216,46 @@ namespace AdapaHMI.Controls
             }
         }
 
+        private void ShowErrorMessage(string message)
+        {
+            DisableForm();
+            TouchMessageBox.Show("Error", message);
+            EnableForm();
+        }
+
+        private void ShowWarningMessage(string message)
+        {
+            DisableForm();
+            TouchMessageBox.Show("Warning", message);
+            EnableForm();
+        }
+
+        private static Form disableForm = null;
+        public static void DisableForm()
+        {
+            if (disableForm == null)
+            {
+                disableForm = new Form();
+                disableForm.FormBorderStyle = FormBorderStyle.None;
+                disableForm.BackColor = Color.Black;
+                disableForm.Opacity = 0.5;
+                disableForm.WindowState = FormWindowState.Normal;
+                disableForm.StartPosition = FormStartPosition.CenterScreen;
+                disableForm.Size = currentFormSize;
+                disableForm.TopMost = true;
+                disableForm.Show();
+            }
+        }
+
+        public static void EnableForm()
+        {
+            if (disableForm != null)
+            {
+                disableForm.Close();
+                disableForm = null;
+            }
+        }
+
         private void Timer_Tick(object sender, EventArgs e)
         {
             UpdateProgress();
@@ -272,7 +309,7 @@ namespace AdapaHMI.Controls
             {
                 // Unknown exception
                 MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing stop button in MovementPopup:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                ShowErrorMessage("An unknown error occured.");
             }
             NavigationPage.EnableButton(stopButton);
         }
@@ -286,7 +323,6 @@ namespace AdapaHMI.Controls
         {
             movementControllerStateManager.PropertyChanged -= MovementControllerStateManager_PropertyChanged;
             this.FormClosing -= MovementPopup_FormClosing;
-            backgroundForm.Hide();
             this.Close();
         }
     }
