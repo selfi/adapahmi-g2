@@ -74,11 +74,9 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "IsValid":
                     UpdateMotorsPositionCalibrationState();
-                    UpdateMotorsPositionCalibrationNeeded();
                     break;
                 case "IsAtHome":
                     UpdateMotorsPositionCalibrationState();
-                    UpdateMotorsPositionCalibrationNeeded();
                     break;
             }
         }
@@ -286,8 +284,6 @@ namespace AdapaHMI.Pages.SystemStatus
         }
         private void UpdateMotorsPositionCalibrationNeeded()
         {
-            motorsPositionCalibrationButton.Visible = shapeManager.IsAtHome && shapeManager.IsValid;
-
             if (motorsStateManager.MotorsPositionCalibrationState == SystemState.Unknown)
             {
                 motorsPositionCalibrationNeededLabel.Text = "";
