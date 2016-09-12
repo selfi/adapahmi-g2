@@ -60,7 +60,7 @@ namespace AdapaHMI.Pages.SystemStatus
         private void UpdateRespondingState()
         {
             respondingStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.RespondingState);
-            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState == SystemState.Error;
+            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState != SystemState.OK;
         }
 
         private void checkRespondingButton_Click(object sender, EventArgs e)
