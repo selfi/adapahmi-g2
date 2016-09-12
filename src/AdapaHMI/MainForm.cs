@@ -501,11 +501,9 @@ namespace AdapaHMI
                         await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Freewheel);
 
                         // Upload configuration without writing mode register.
-                        bool resetNeeded = await motors[i].UploadConfigurationAsync(motorConfiguration, false);
-
-                        // Reset motor if needed
-                        if (resetNeeded)
+                        if (!await motors[i].UploadConfigurationAsync(motorConfiguration, false))
                         {
+                            // Reset motor if needed
                             await motors[i].ResetAsync();
                             await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorResetTime));
                         }

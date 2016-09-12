@@ -31,8 +31,8 @@
             this.titleLabel = new AdapaHMI.Controls.TitleLabel();
             this.timeRemainingLabel = new System.Windows.Forms.Label();
             this.progressBarBackgroundPanel = new System.Windows.Forms.Panel();
-            this.stopButton = new System.Windows.Forms.Button();
             this.progressBarPanel = new System.Windows.Forms.Panel();
+            this.stopButton = new System.Windows.Forms.Button();
             this.progressBarBackgroundPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -66,6 +66,14 @@
             this.progressBarBackgroundPanel.Size = new System.Drawing.Size(464, 50);
             this.progressBarBackgroundPanel.TabIndex = 13;
             // 
+            // progressBarPanel
+            // 
+            this.progressBarPanel.BackColor = System.Drawing.SystemColors.Highlight;
+            this.progressBarPanel.Location = new System.Drawing.Point(0, 0);
+            this.progressBarPanel.Name = "progressBarPanel";
+            this.progressBarPanel.Size = new System.Drawing.Size(0, 50);
+            this.progressBarPanel.TabIndex = 14;
+            // 
             // stopButton
             // 
             this.stopButton.BackColor = System.Drawing.Color.White;
@@ -82,14 +90,6 @@
             this.stopButton.Text = "Stop";
             this.stopButton.UseVisualStyleBackColor = false;
             this.stopButton.Click += new System.EventHandler(this.stopButton_Click);
-            // 
-            // progressBarPanel
-            // 
-            this.progressBarPanel.BackColor = System.Drawing.SystemColors.Highlight;
-            this.progressBarPanel.Location = new System.Drawing.Point(0, 0);
-            this.progressBarPanel.Name = "progressBarPanel";
-            this.progressBarPanel.Size = new System.Drawing.Size(0, 50);
-            this.progressBarPanel.TabIndex = 14;
             // 
             // MovementPopup
             // 

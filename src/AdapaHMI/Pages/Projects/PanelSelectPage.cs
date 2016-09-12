@@ -153,6 +153,12 @@ namespace AdapaHMI.Pages.Projects
                             MainForm.EnableForm();
                         }
                     }
+                    catch (FileNotFoundException)
+                    {
+                        MainForm.DisableForm();
+                        TouchMessageBox.Show("Error", "Panel file not found.");
+                        MainForm.EnableForm();
+                    }
                     catch (IOException)
                     {
                         MainForm.DisableForm();

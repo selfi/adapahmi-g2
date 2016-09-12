@@ -193,6 +193,10 @@ namespace AdapaHMI.Managers
                     panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
                     panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
                 }
+                catch (FileNotFoundException)
+                {
+                    throw;
+                }
                 catch (Exception ex)
                 {
                     throw new IOException("", ex);
