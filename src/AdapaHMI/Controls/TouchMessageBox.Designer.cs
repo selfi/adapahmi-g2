@@ -37,6 +37,7 @@
             // okButton
             // 
             this.okButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.okButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.okButton.FlatAppearance.BorderSize = 0;
             this.okButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.okButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
@@ -51,6 +52,7 @@
             // cancelButton
             // 
             this.cancelButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.cancelButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.cancelButton.FlatAppearance.BorderSize = 0;
             this.cancelButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.cancelButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
@@ -88,6 +90,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(500, 204);
             this.Controls.Add(this.textLabel);
             this.Controls.Add(this.titleLabel);
@@ -95,8 +98,10 @@
             this.Controls.Add(this.okButton);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "TouchMessageBox";
+            this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MessageBox";
+            this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.TouchMessageBox_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();

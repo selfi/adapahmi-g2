@@ -106,12 +106,16 @@ namespace AdapaHMI.Pages.Projects
                         }
                         catch (IOException)
                         {
+                            MainForm.DisableForm();
                             TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                            MainForm.EnableForm();
                         }
                     }
                     catch (IOException)
                     {
+                        MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                        MainForm.EnableForm();
                     }
                 }
             }
@@ -119,7 +123,9 @@ namespace AdapaHMI.Pages.Projects
             {
                 // Unknown exception
                 MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a project in PanelSelectPage:" + Environment.NewLine + ex.ToString());
+                MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
@@ -142,16 +148,28 @@ namespace AdapaHMI.Pages.Projects
                         }
                         catch (IOException)
                         {
+                            MainForm.DisableForm();
                             TouchMessageBox.Show("Error", "Failed to access panels folder.");
+                            MainForm.EnableForm();
                         }
+                    }
+                    catch (FileNotFoundException)
+                    {
+                        MainForm.DisableForm();
+                        TouchMessageBox.Show("Error", "Panel file not found.");
+                        MainForm.EnableForm();
                     }
                     catch (IOException)
                     {
+                        MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Failed to access panel folder.");
+                        MainForm.EnableForm();
                     }
                     catch (ArgumentException)
                     {
+                        MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Panel is not valid.");
+                        MainForm.EnableForm();
                     }
                 }
             }
@@ -159,7 +177,9 @@ namespace AdapaHMI.Pages.Projects
             {
                 // Unknown exception
                 MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a panel in PanelSelectPage:" + Environment.NewLine + ex.ToString());
+                MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
@@ -175,7 +195,9 @@ namespace AdapaHMI.Pages.Projects
                     }
                     catch (IOException)
                     {
+                        MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                        MainForm.EnableForm();
                     }
                 }
             }
@@ -183,7 +205,9 @@ namespace AdapaHMI.Pages.Projects
             {
                 // Unknown exception
                 MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when showing and refreshing PanelSelectPage:" + Environment.NewLine + ex.ToString());
+                MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
     }

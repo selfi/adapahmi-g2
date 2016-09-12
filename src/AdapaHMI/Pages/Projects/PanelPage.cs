@@ -451,34 +451,42 @@ namespace AdapaHMI.Pages.Projects
             {
                 string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem);
 
-                MessagePopup popup = new MessagePopup("Starting projection...");
-                popup.Show();
+                MainForm.DisableForm();
                 try
                 {
-                    await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
-                    popup.Close();
+                    MessagePopup popup = new MessagePopup("Starting projection...");
+                    popup.Show();
+                    try
+                    {
+                        await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                        popup.Close();
+                    }
+                    catch (TimeoutException)
+                    {
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                    }
+                    catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException)
+                    {
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "Failed to access projection file from storage.");
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // Don't do anything
+                        popup.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        // Unknown exception
+                        MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a projection in PanelPage:" + Environment.NewLine + ex.ToString());
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "An unknown error occured.");
+                    }
                 }
-                catch (TimeoutException)
+                finally
                 {
-                    popup.Close();
-                    TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
-                }
-                catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException)
-                {
-                    popup.Close();
-                    TouchMessageBox.Show("Error", "Failed to access projection file from storage.");
-                }
-                catch (InvalidOperationException)
-                {
-                    // Don't do anything
-                    popup.Close();
-                }
-                catch (Exception ex)
-                {
-                    // Unknown exception
-                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a projection in PanelPage:" + Environment.NewLine + ex.ToString());
-                    popup.Close();
-                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                    MainForm.EnableForm();
                 }
             }
         }
@@ -492,78 +500,77 @@ namespace AdapaHMI.Pages.Projects
 
         private async void shapeButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start shaping", 
-                "Are you sure you want to start shaping?", 
-                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
-
+            MainForm.DisableForm();
             try
             {
-                MessagePopup popup = new MessagePopup("Starting movement...");
+                if (TouchMessageBox.Show("Start shaping",
+                "Are you sure you want to start shaping?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
+
                 try
                 {
-                    popup.Show();
                     await movementControllerStateManager.StartMovementAsync(shapeManager.ShapePositions, shapeManager.ShapingVelocity);
+                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
                 }
-                finally
+                catch (InvalidOperationException)
                 {
-                    popup.Close();
+                    // Don't do anything. Happens if we already started the movement
                 }
-                MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shape button in PanelPage:" + Environment.NewLine + ex.ToString());
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (InvalidOperationException)
+            finally
             {
-                // Don't do anything. Happens if we already started the movement
-            }
-            catch (TimeoutException)
-            {
-                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shape button in PanelPage:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured.");
-            }
+                MainForm.EnableForm();
+            } 
         }
 
         private async void homeButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start homing",
+            MainForm.DisableForm();
+            try
+            {
+                if (TouchMessageBox.Show("Start homing",
                 "Are you sure you want to start homing?",
                 TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
-            try
-            {
-                MessagePopup popup = new MessagePopup("Starting movement...");
                 try
                 {
-                    popup.Show();
                     await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.HomingVelocity);
+                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
                 }
-                finally
+                catch (InvalidOperationException)
                 {
-                    popup.Close();
+                    // Don't do anything. Happens if we already started the movement
                 }
-                MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing home button in PanelPage:" + Environment.NewLine + ex.ToString());
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (InvalidOperationException)
+            finally
             {
-                // Don't do anything. Happens if we already started the movement
-            }
-            catch (TimeoutException)
-            {
-                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing home button in PanelPage:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private void shapingTimeMinutesInputTextBox_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
             try
             {
                 using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
@@ -585,11 +592,13 @@ namespace AdapaHMI.Pages.Projects
             }
             finally
             {
+                MainForm.EnableForm();
                 this.ActiveControl = null;
             }
         }
         private void shapingTimeSecondsInputTextBox_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
             try
             {
                 using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
@@ -611,12 +620,14 @@ namespace AdapaHMI.Pages.Projects
             }
             finally
             {
+                MainForm.EnableForm();
                 this.ActiveControl = null;
             }
         }
 
         private void homingTimeMinutesInputTextBox_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
             try
             {
                 using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
@@ -638,11 +649,13 @@ namespace AdapaHMI.Pages.Projects
             }
             finally
             {
+                MainForm.EnableForm();
                 this.ActiveControl = null;
             }
         }
         private void homingTimeSecondsInputTextBox_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
             try
             {
                 using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
@@ -664,6 +677,7 @@ namespace AdapaHMI.Pages.Projects
             }
             finally
             {
+                MainForm.EnableForm();
                 this.ActiveControl = null;
             }
         }

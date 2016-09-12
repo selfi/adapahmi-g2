@@ -60,29 +60,37 @@ namespace AdapaHMI.Pages.SystemStatus
         private void UpdateRespondingState()
         {
             respondingStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.RespondingState);
-            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState == SystemState.Error;
+            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState != SystemState.OK;
         }
 
         private void checkRespondingButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Checking connection to laser projector...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                laserProjectorStateManager.DisableProjection();
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Checking connection to laser projector...");
+                popup.Show();
+                try
+                {
+                    laserProjectorStateManager.DisableProjection();
+                    popup.Close();
+                }
+                catch (Exception ex) when (ex is InvalidOperationException || ex is TimeoutException)
+                {
+                    // These are expected
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing check responding button in LaserProjectorPage (under SystemStatus):" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (Exception ex) when (ex is InvalidOperationException || ex is TimeoutException)
+            finally
             {
-                // These are expected
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing check responding button in LaserProjectorPage (under SystemStatus):" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
     }

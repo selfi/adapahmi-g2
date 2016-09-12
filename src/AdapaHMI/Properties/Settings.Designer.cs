@@ -61,7 +61,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double ControlBusReceiveInterCharacterTimeoutConstant {
             get {
                 return ((double)(this["ControlBusReceiveInterCharacterTimeoutConstant"]));
@@ -70,7 +70,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double ControlBusReceiveTimeoutConstant {
             get {
                 return ((double)(this["ControlBusReceiveTimeoutConstant"]));
@@ -79,7 +79,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double ControlBusTransmitTimeoutConstant {
             get {
                 return ((double)(this["ControlBusTransmitTimeoutConstant"]));
@@ -115,7 +115,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
         public double ControlBusPropagationDelay {
             get {
                 return ((double)(this["ControlBusPropagationDelay"]));
@@ -124,7 +124,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double MotorBusReceiveInterCharacterTimeoutConstant {
             get {
                 return ((double)(this["MotorBusReceiveInterCharacterTimeoutConstant"]));
@@ -133,7 +133,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double MotorBusReceiveTimeoutConstant {
             get {
                 return ((double)(this["MotorBusReceiveTimeoutConstant"]));
@@ -142,7 +142,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double MotorBusTransmitTimeoutConstant {
             get {
                 return ((double)(this["MotorBusTransmitTimeoutConstant"]));
@@ -151,7 +151,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
         public double MotorBusPropagationDelay {
             get {
                 return ((double)(this["MotorBusPropagationDelay"]));

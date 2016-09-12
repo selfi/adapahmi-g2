@@ -18,8 +18,6 @@ namespace AdapaHMI.Controls
 
     public partial class TouchMessageBox : Form
     {
-        private Form backgroundForm;
-
         public static DialogResult Show(string message, TouchMessageBoxButtons buttons = TouchMessageBoxButtons.OK)
         {
             using (TouchMessageBox messageBox = new TouchMessageBox(null, message, buttons))
@@ -62,13 +60,6 @@ namespace AdapaHMI.Controls
                 cancelButton.Visible = false;
                 okButton.Location = new Point(200, okButton.Location.Y);
             }
-
-            backgroundForm = new Form();
-            backgroundForm.FormBorderStyle = FormBorderStyle.None;
-            backgroundForm.BackColor = Color.Black;
-            backgroundForm.Opacity = 0.5;
-            backgroundForm.WindowState = FormWindowState.Maximized;
-            backgroundForm.Show();
         }
 
         private void TouchMessageBox_FormClosing(object sender, FormClosingEventArgs e)
@@ -91,7 +82,6 @@ namespace AdapaHMI.Controls
         private void CloseDialog()
         {
             this.FormClosing -= TouchMessageBox_FormClosing;
-            backgroundForm.Hide();
             this.Close();
         }
     }

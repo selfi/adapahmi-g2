@@ -276,7 +276,7 @@ namespace AdapaHMI.Managers
                         }
                     }
                     string logString = "Movement started from positions " + positionsString + " to target positions " + targetPositionsString + " with velocity " + movementVelocity + ".";
-                    TraceSource.TraceEvent(TraceEventType.Information, 0, "");
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                 }
                 catch (Exception)
                 {

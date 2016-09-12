@@ -485,138 +485,150 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private async void drivePowerToggleButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup;
-            if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
-            {
-                popup = new MessagePopup("Turning on drive power...");
-            }
-            else
-            {
-                popup = new MessagePopup("Turning off drive power...");
-            }
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
-                popup.Close();
+                MessagePopup popup;
+                if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
+                {
+                    popup = new MessagePopup("Turning on drive power...");
+                }
+                else
+                {
+                    popup = new MessagePopup("Turning off drive power...");
+                }
+                popup.Show();
+                try
+                {
+                    await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    // Don't care
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in MotorsPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                // Don't care
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in MotorsPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private async void motorsPositionCalibrationButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start position calibration", 
-                "Are you sure you want to start position calibration?", 
-                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
-
+            MainForm.DisableForm();
             try
             {
-                MessagePopup popup = new MessagePopup("Starting position calibration...");
+                if (TouchMessageBox.Show("Start position calibration",
+                "Are you sure you want to start position calibration?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
+
                 try
                 {
-                    popup.Show();
                     endStopPositionsManager.LoadEndStopPositions();
                     await movementControllerStateManager.StartCalibrationAsync(shapeManager.EndStopPositions);
-                }
-                finally
-                {
-                    popup.Close();
-                }
-                
-                if (MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Calibration) == DialogResult.OK)
-                {
-                    popup = new MessagePopup("Starting homing...");
-                    try
+                    if (MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Calibration) == DialogResult.OK)
                     {
-                        popup.Show();
                         await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.MaxVelocity);
+                        MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
                     }
-                    finally
-                    {
-                        popup.Close();
-                    }
-                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+                }
+                catch (IOException)
+                {
+                    TouchMessageBox.Show("Error", "Failed to load calibration file.");
+                }
+                catch (ArgumentException)
+                {
+                    TouchMessageBox.Show("Error", "Calibration file is not valid.");
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything.
+                }
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in MotorsPage:" + Environment.NewLine + ex.ToString());
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
                 }
             }
-            catch (IOException)
+            finally
             {
-                TouchMessageBox.Show("Error", "Failed to load calibration file.");
-                return;
-            }
-            catch (ArgumentException)
-            {
-                TouchMessageBox.Show("Error", "Calibration file is not valid.");
-            }
-            catch (InvalidOperationException)
-            {
-                // Don't do anything.
-            }
-            catch (TimeoutException)
-            {
-                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in MotorsPage:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private async void motorsDriverCurrentClearErrorButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Clearing driver current errors...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                await motorsStateManager.ClearDriverOverCurrentErrorsAsync();
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Clearing driver current errors...");
+                popup.Show();
+                try
+                {
+                    await motorsStateManager.ClearDriverOverCurrentErrorsAsync();
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    // Don't care
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing driver current clear error button in MotorsPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                // Don't care
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing driver current clear error button in MotorsPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private async void motorsPreDriverClearErrorButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Clearing pre-driver errors...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                await motorsStateManager.ClearPreDriverFaultErrorsAsync();
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Clearing pre-driver errors...");
+                popup.Show();
+                try
+                {
+                    await motorsStateManager.ClearPreDriverFaultErrorsAsync();
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    // Don't care
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing pre-driver clear error button in MotorsPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                // Don't care
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing pre-driver clear error button in MotorsPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
     }

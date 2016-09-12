@@ -108,43 +108,69 @@ namespace AdapaHMI.Pages
 
         private void exitToWindowsButton_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
+            if (TouchMessageBox.Show("Exit to windows",
+                "Are you sure you want to exit to windows?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK)
+            {
+                MainForm.EnableForm();
+                return;
+            }
+            MainForm.EnableForm();
+
             mainForm.EnableClosing();
             Application.Exit();
         }
 
         private async void drivePowerToggleButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup;
-            if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
-            {
-                popup = new MessagePopup("Turning on drive power...");
-            }
-            else
-            {
-                popup = new MessagePopup("Turning off drive power...");
-            }
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
-                popup.Close();
+                MessagePopup popup;
+                if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
+                {
+                    popup = new MessagePopup("Turning on drive power...");
+                }
+                else
+                {
+                    popup = new MessagePopup("Turning off drive power...");
+                }
+                popup.Show();
+                try
+                {
+                    await movementControllerStateManager.SetDrivePowerAsync(movementControllerStateManager.MotorDrivePowerState == SystemState.Warning);
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    // Don't care
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in PowerPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                // Don't care
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing drive power toggle button in PowerPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private async void shutDownButton_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
+            if (TouchMessageBox.Show("Shut down",
+                "Are you sure you want to shut down?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK)
+            {
+                MainForm.EnableForm();
+                return;
+            }
             MessagePopup popup = new MessagePopup("Shutting down...");
             popup.Show();
             try
@@ -163,6 +189,7 @@ namespace AdapaHMI.Pages
             {
                 // Don't care
                 popup.Close();
+                MainForm.EnableForm();
             }
             catch (Exception ex)
             {
@@ -170,6 +197,7 @@ namespace AdapaHMI.Pages
                 MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shut down button in PowerPage:" + Environment.NewLine + ex.ToString());
                 popup.Close();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
     }

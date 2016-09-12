@@ -13,6 +13,7 @@ using Adapa.Mould.Serial;
 using AdapaHMI.Pages;
 using AdapaHMI.Controls;
 using AdapaHMI.Managers;
+using System.Drawing;
 
 namespace AdapaHMI
 {
@@ -81,6 +82,13 @@ namespace AdapaHMI
             }
         }
 
+        private void ShowErrorMessage(string message)
+        {
+            DisableForm();
+            TouchMessageBox.Show("Error", message);
+            EnableForm();
+        }
+
         private async Task<bool> InitializeAsync()
         {
             InitializationPage initializationPage = new InitializationPage();
@@ -106,7 +114,7 @@ namespace AdapaHMI
             }
             catch (Exception)
             {
-                TouchMessageBox.Show("Error", "An error occured while initializing event log. Application will exit.");
+                ShowErrorMessage("An error occured while initializing event log. Application will exit.");
                 return false;
             }
 
@@ -138,7 +146,7 @@ namespace AdapaHMI
                     if (!System.Net.IPAddress.TryParse(Properties.Settings.Default.LaserProjectorIP, out lpIpAddress))
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Laser projector IP address is not valid.");
-                        TouchMessageBox.Show("Error", "Laser projector IP address is not valid. Application will exit.");
+                        ShowErrorMessage("Laser projector IP address is not valid. Application will exit.");
                         return false;
                     }
 
@@ -170,13 +178,13 @@ namespace AdapaHMI
                     catch (InvalidOperationException)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration file is not valid.");
-                        TouchMessageBox.Show("Error", "Temperature sensor module configuration file is not valid. Application will exit.");
+                        ShowErrorMessage("Temperature sensor module configuration file is not valid. Application will exit.");
                         return false;
                     }
                     catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration not found in path " + Properties.Settings.Default.TemperatureSensorModuleConfigurationFilePath + ".");
-                        TouchMessageBox.Show("Error", "Could not find temperature sensor module configuration file. Application will exit.");
+                        ShowErrorMessage("Could not find temperature sensor module configuration file. Application will exit.");
                         return false;
                     }
 
@@ -191,7 +199,7 @@ namespace AdapaHMI
                         temperatureSensorModuleConfiguration.TemperatureChannels.Length != temperatureSensorModuleConfiguration.TemperatureErrorOnLevels.Length)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration file is not valid.");
-                        TouchMessageBox.Show("Error", "Temperature sensor module configuration file is not valid. Application will exit.");
+                        ShowErrorMessage("Temperature sensor module configuration file is not valid. Application will exit.");
                         return false;
                     }
 
@@ -228,7 +236,7 @@ namespace AdapaHMI
                     catch (IOException)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening temperature sensor module port with port name " + temperatureSensorModuleConfiguration.PortName + " and address " + temperatureSensorModuleConfiguration.Address + ".");
-                        TouchMessageBox.Show("Error", "Failed to connect to temperature sensor module. Application will exit.");
+                        ShowErrorMessage("Failed to connect to temperature sensor module. Application will exit.");
                         return false;
                     }
 
@@ -244,7 +252,7 @@ namespace AdapaHMI
                     catch (IOException)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Initialization of temperature module failed.");
-                        TouchMessageBox.Show("Error", "Failed to initialize temperature sensor module. Application will exit.");
+                        ShowErrorMessage("Failed to initialize temperature sensor module. Application will exit.");
                         return false;
                     }
                 }
@@ -267,13 +275,13 @@ namespace AdapaHMI
                 catch (IOException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening control bus port with port name " + Properties.Settings.Default.ControlBusComPort + " and baud rate " + Properties.Settings.Default.ControlBusBaudRate.ToString() + ".");
-                    TouchMessageBox.Show("Error", "Failed to open control bus port. Application will exit.");
+                    ShowErrorMessage("Failed to open control bus port. Application will exit.");
                     return false;
                 }
                 catch (UnauthorizedAccessException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening control bus port with port name " + Properties.Settings.Default.ControlBusComPort + " and baud rate " + Properties.Settings.Default.ControlBusBaudRate.ToString() + ".");
-                    TouchMessageBox.Show("Error", "Failed to access control bus port. Application will exit.");
+                    ShowErrorMessage("Failed to access control bus port. Application will exit.");
                     return false;
                 }
                 controlBus = new Bus(controlBusPort);
@@ -290,13 +298,13 @@ namespace AdapaHMI
                 catch (IOException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening motor bus port with port name " + Properties.Settings.Default.MotorBusComPort + " and baud rate " + Properties.Settings.Default.MotorBusBaudRate.ToString() + ".");
-                    TouchMessageBox.Show("Error", "Failed to open motor bus port. Application will exit.");
+                    ShowErrorMessage("Failed to open motor bus port. Application will exit.");
                     return false;
                 }
                 catch (UnauthorizedAccessException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening motor bus port with port name " + Properties.Settings.Default.MotorBusComPort + " and baud rate " + Properties.Settings.Default.MotorBusBaudRate.ToString() + ".");
-                    TouchMessageBox.Show("Error", "Failed to access motor bus port. Application will exit.");
+                    ShowErrorMessage("Failed to access motor bus port. Application will exit.");
                     return false;
                 }
                 motorBus = new Bus(motorBusPort);
@@ -340,7 +348,7 @@ namespace AdapaHMI
                     if (motorsStartAddress != Properties.Settings.Default.MotorsStartAddress)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors start address on Movement Controller (" + motorsStartAddress + ") is not equal to value from settings file (" + Properties.Settings.Default.MotorsStartAddress + ")");
-                        TouchMessageBox.Show("Error", "Movement Controller is not configured correctly. Application will exit.");
+                        ShowErrorMessage("Movement Controller is not configured correctly. Application will exit.");
                         return false;
                     }
 
@@ -349,14 +357,14 @@ namespace AdapaHMI
                     if (motorsCount != Properties.Settings.Default.MotorsCount)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors count on Movement Controller (" + motorsCount + ") is not equal to value from settings file (" + Properties.Settings.Default.MotorsCount + ")");
-                        TouchMessageBox.Show("Error", "Movement Controller is not configured correctly. Application will exit.");
+                        ShowErrorMessage("Movement Controller is not configured correctly. Application will exit.");
                         return false;
                     }
                 }
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    ShowErrorMessage("Connection to Movement Controller failed. Application will exit.");
                     return false;
                 }
 
@@ -369,13 +377,13 @@ namespace AdapaHMI
                 catch (InvalidOperationException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration file is not valid.");
-                    TouchMessageBox.Show("Error", "Movement Controller configuration file is not valid. Application will exit.");
+                    ShowErrorMessage("Movement Controller configuration file is not valid. Application will exit.");
                     return false;
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration not found in path " + Properties.Settings.Default.MovementControllerConfigurationFilePath + ".");
-                    TouchMessageBox.Show("Error", "Could not find Movement Controller configuration file. Application will exit.");
+                    ShowErrorMessage("Could not find Movement Controller configuration file. Application will exit.");
                     return false;
                 }
 
@@ -400,15 +408,6 @@ namespace AdapaHMI
                     // Make sure motor logic power is enabled on Movement Controller
                     await movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, 1);
 
-                    // Disable motor drive power on Movement Controller if needed
-                    if (1 == await movementController.ReadRegisterAsync(MovementControllerRegister.MotorDrivePowerOn))
-                    {
-                        await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, 0);
-
-                        // Wait to make sure drive power is off
-                        await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime)); // TODO: Replace with check for low motor voltage?
-                    }
-
                     await movementController.ClearWarnings(MovementControllerWarnings.PrematureStopCommunicationError |
                         MovementControllerWarnings.PrematureStopMotorStall |
                         MovementControllerWarnings.PrematureStopMotorError |
@@ -420,7 +419,7 @@ namespace AdapaHMI
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    ShowErrorMessage("Connection to Movement Controller failed. Application will exit.");
                     return false;
                 }
 
@@ -452,13 +451,13 @@ namespace AdapaHMI
                 catch (InvalidOperationException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration file is not valid.");
-                    TouchMessageBox.Show("Error", "Motor configuration file is not valid. Application will exit.");
+                    ShowErrorMessage("Motor configuration file is not valid. Application will exit.");
                     return false;
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration not found in path " + Properties.Settings.Default.MotorConfigurationFilePath + ".");
-                    TouchMessageBox.Show("Error", "Could not find motor configuration file. Application will exit.");
+                    ShowErrorMessage("Could not find motor configuration file. Application will exit.");
                     return false;
                 }
 
@@ -498,12 +497,13 @@ namespace AdapaHMI
                 {
                     for (i = 0; i < motors.Length; i++)
                     {
-                        // Upload configuration without writing mode register.
-                        bool resetNeeded = await motors[i].UploadConfigurationAsync(motorConfiguration, false);
+                        // Put motor into freewheel mode
+                        await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Freewheel);
 
-                        // Reset motor if needed
-                        if (resetNeeded)
+                        // Upload configuration without writing mode register.
+                        if (!await motors[i].UploadConfigurationAsync(motorConfiguration, false))
                         {
+                            // Reset motor if needed
                             await motors[i].ResetAsync();
                             await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorResetTime));
                         }
@@ -512,7 +512,7 @@ namespace AdapaHMI
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Motor " + motors[i].Address + " failed. Application will exit.");
+                    ShowErrorMessage("Connection to Motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -532,6 +532,7 @@ namespace AdapaHMI
                     MovementControllerWarnings warnings = (MovementControllerWarnings)await movementController.ReadRegisterAsync(MovementControllerRegister.Warnings);
                     if (warnings.HasFlag(MovementControllerWarnings.EmergencyStopActivated))
                     {
+                        DisableForm();
                         MessagePopup popup = new MessagePopup("Disengage emergency stop button to continue.");
                         popup.Show();
                         try
@@ -545,13 +546,14 @@ namespace AdapaHMI
                         finally
                         {
                             popup.Close();
+                            EnableForm();
                         }
                     }
                 }
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    ShowErrorMessage("Connection to Movement Controller failed. Application will exit.");
                     return false;
                 }
 
@@ -570,13 +572,13 @@ namespace AdapaHMI
                 catch (CommandUnavailableException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Going to passive mode with motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Failed to turn on power for motor " + motors[i].Address + ". Application will exit.");
+                    ShowErrorMessage("Failed to turn on power for motor " + motors[i].Address + ". Application will exit.");
                     return false;
                 }
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
+                    ShowErrorMessage("Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -600,7 +602,7 @@ namespace AdapaHMI
                 catch (TransmissionTimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Transmission failed during current ramp up in initialization.");
-                    TouchMessageBox.Show("Error", "A communication error occured while powering motors. Application will exit.");
+                    ShowErrorMessage("A communication error occured while powering motors. Application will exit.");
                     return false;
                 }
 
@@ -615,7 +617,7 @@ namespace AdapaHMI
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
+                    ShowErrorMessage("Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -630,7 +632,7 @@ namespace AdapaHMI
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
+                    ShowErrorMessage("Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -648,7 +650,7 @@ namespace AdapaHMI
                     if (!movementController.IsResponding)
                     {
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                        TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                        ShowErrorMessage("Connection to Movement Controller failed. Application will exit.");
                         return false;
                     }
                     for (i = 0; i < motors.Length; i++)
@@ -656,12 +658,12 @@ namespace AdapaHMI
                         if (!motors[i].IsResponding)
                         {
                             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                            TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
+                            ShowErrorMessage("Connection to motor " + motors[i].Address + " failed. Application will exit.");
                             return false;
                         }
                     }
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to unknown device failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller or motors failed. Application will exit.");
+                    ShowErrorMessage("Connection to Movement Controller or motors failed. Application will exit.");
                     return false;
                 }
 
@@ -693,7 +695,7 @@ namespace AdapaHMI
                 catch (FileNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file does not exist.");
-                    TouchMessageBox.Show("Error", "Could not find calibration file. Application will exit.");
+                    ShowErrorMessage("Could not find calibration file. Application will exit.");
                     return false;
                 }
                 endStopPositionsManager = new EndStopPositionsManager(endStopPositionsFile, shapeManager);
@@ -706,13 +708,13 @@ namespace AdapaHMI
                 catch (IOException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file could not load.");
-                    TouchMessageBox.Show("Error", "Could not load calibration file. Application will exit.");
+                    ShowErrorMessage("Could not load calibration file. Application will exit.");
                     return false;
                 }
                 catch (ArgumentException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file is not valid.");
-                    TouchMessageBox.Show("Error", "Calibration file is not valid. Application will exit.");
+                    ShowErrorMessage("Calibration file is not valid. Application will exit.");
                     return false;
                 }
 
@@ -728,7 +730,7 @@ namespace AdapaHMI
                 catch (DirectoryNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Projects directory does not exist.");
-                    TouchMessageBox.Show("Error", "Could not find Projects directory. Application will exit.");
+                    ShowErrorMessage("Could not find Projects directory. Application will exit.");
                     return false;
                 }
                 projectsManager = new ProjectsManager(projectsFolder, shapeManager);
@@ -747,7 +749,7 @@ namespace AdapaHMI
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to Movement Controller failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to Movement Controller failed. Application will exit.");
+                    ShowErrorMessage("Connection to Movement Controller failed. Application will exit.");
                     Application.Exit();
                     return false;
                 }
@@ -762,7 +764,7 @@ namespace AdapaHMI
                 catch (TimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to motor " + motors[i].Address + " failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to motor " + motors[i].Address + " failed. Application will exit.");
+                    ShowErrorMessage("Connection to motor " + motors[i].Address + " failed. Application will exit.");
                     return false;
                 }
 
@@ -773,7 +775,7 @@ namespace AdapaHMI
                 catch (IOException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Connection to temperature sensor module failed during initialization.");
-                    TouchMessageBox.Show("Error", "Connection to temperature sensor module failed. Application will exit.");
+                    ShowErrorMessage("Connection to temperature sensor module failed. Application will exit.");
                     return false;
                 }
 
@@ -845,7 +847,7 @@ namespace AdapaHMI
             catch (Exception ex)
             {
                 TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occured while initializing:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+                ShowErrorMessage("An unknown error occured. Application will exit.");
                 return false;
             }
             finally
@@ -864,7 +866,7 @@ namespace AdapaHMI
             }
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
-            TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+            ShowErrorMessage("An unknown error occured. Application will exit.");
             EnableClosing();
             Application.Exit();
         }
@@ -878,7 +880,7 @@ namespace AdapaHMI
             }
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
-            TouchMessageBox.Show("Error", "An unknown error occured. Application will exit.");
+            ShowErrorMessage("An unknown error occured. Application will exit.");
             EnableClosing();
             Application.Exit();
         }
@@ -901,6 +903,31 @@ namespace AdapaHMI
             else
             {
                 e.Cancel = true;
+            }
+        }
+
+        private static Form disableForm = null;
+        public static void DisableForm()
+        {
+            if (disableForm == null)
+            {
+                disableForm = new Form();
+                disableForm.FormBorderStyle = FormBorderStyle.None;
+                disableForm.BackColor = Color.Black;
+                disableForm.Opacity = 0.5;
+                disableForm.WindowState = FormWindowState.Maximized;
+                disableForm.ShowInTaskbar = false;
+                disableForm.TopMost = true;
+                disableForm.Show();
+            }
+        }
+
+        public static void EnableForm()
+        {
+            if (disableForm != null)
+            {
+                disableForm.Close();
+                disableForm = null;
             }
         }
 

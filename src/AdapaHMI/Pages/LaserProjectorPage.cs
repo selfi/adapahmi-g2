@@ -66,85 +66,109 @@ namespace AdapaHMI.Pages
 
         private void laserProjectorOnButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Turning on projection...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                laserProjectorStateManager.EnableProjection();
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Turning on projection...");
+                popup.Show();
+                try
+                {
+                    laserProjectorStateManager.EnableProjection();
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing on button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                popup.Close();
-                TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
-            }
-            catch (InvalidOperationException)
-            {
-                // Don't do anything
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing on button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private void laserProjectorOffButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Turning off projection...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                laserProjectorStateManager.DisableProjection();
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Turning off projection...");
+                popup.Show();
+                try
+                {
+                    laserProjectorStateManager.DisableProjection();
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing off button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                popup.Close();
-                TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
-            }
-            catch (InvalidOperationException)
-            {
-                // Don't do anything
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing off button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
         private void laserProjectorCalibrateButton_Click(object sender, EventArgs e)
         {
-            MessagePopup popup = new MessagePopup("Starting laser projector calibration...");
-            popup.Show();
+            MainForm.DisableForm();
             try
             {
-                laserProjectorStateManager.Calibrate();
-                popup.Close();
+                MessagePopup popup = new MessagePopup("Starting laser projector calibration...");
+                popup.Show();
+                try
+                {
+                    laserProjectorStateManager.Calibrate();
+                    popup.Close();
+                }
+                catch (TimeoutException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything
+                    popup.Close();
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                }
             }
-            catch (TimeoutException)
+            finally
             {
-                popup.Close();
-                TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
-            }
-            catch (InvalidOperationException)
-            {
-                // Don't do anything
-                popup.Close();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
-                popup.Close();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
 
@@ -156,13 +180,17 @@ namespace AdapaHMI.Pages
             }
             catch (FileNotFoundException)
             {
+                MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "Could not find LPM.");
+                MainForm.EnableForm();
             }
             catch (Exception ex)
             {
                 // Unknown exception
                 MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing open LPM button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
+                MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }     
     }

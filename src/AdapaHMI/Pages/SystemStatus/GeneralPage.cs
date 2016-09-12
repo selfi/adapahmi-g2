@@ -263,61 +263,49 @@ namespace AdapaHMI.Pages.SystemStatus
 
         private async void motorsPositionCalibrationButton_Click(object sender, EventArgs e)
         {
-            if (TouchMessageBox.Show("Start position calibration",
+            MainForm.DisableForm();
+            try
+            {
+                if (TouchMessageBox.Show("Start position calibration",
                 "Are you sure you want to start position calibration?",
                 TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
-            try
-            {
-                MessagePopup popup = new MessagePopup("Starting position calibration...");
                 try
                 {
-                    popup.Show();
                     endStopPositionsManager.LoadEndStopPositions();
                     await movementControllerStateManager.StartCalibrationAsync(shapeManager.EndStopPositions);
-                }
-                finally
-                {
-                    popup.Close();
-                }
-
-                if (MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Calibration) == DialogResult.OK)
-                {
-                    popup = new MessagePopup("Starting homing...");
-                    try
+                    if (MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Calibration) == DialogResult.OK)
                     {
-                        popup.Show();
                         await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.MaxVelocity);
+                        MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
                     }
-                    finally
-                    {
-                        popup.Close();
-                    }
-                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+                }
+                catch (IOException)
+                {
+                    TouchMessageBox.Show("Error", "Failed to load calibration file.");
+                }
+                catch (ArgumentException)
+                {
+                    TouchMessageBox.Show("Error", "Calibration file is not valid.");
+                }
+                catch (InvalidOperationException)
+                {
+                    // Don't do anything.
+                }
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in GeneralPage:" + Environment.NewLine + ex.ToString());
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
                 }
             }
-            catch (IOException)
+            finally
             {
-                TouchMessageBox.Show("Error", "Failed to load calibration file.");
-                return;
-            }
-            catch (ArgumentException)
-            {
-                TouchMessageBox.Show("Error", "Calibration file is not valid.");
-            }
-            catch (InvalidOperationException)
-            {
-                // Don't do anything.
-            }
-            catch (TimeoutException)
-            {
-                // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in GeneralPage:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
             }
         }
     }

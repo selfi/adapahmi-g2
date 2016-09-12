@@ -12,8 +12,6 @@ namespace AdapaHMI.Controls
 {
     public partial class TouchNumericKeypad : Form
     {
-        private Form backgroundForm;
-
         public int Value
         {
             get
@@ -36,13 +34,6 @@ namespace AdapaHMI.Controls
             InitializeComponent();
 
             Value = initialValue;
-
-            backgroundForm = new Form();
-            backgroundForm.FormBorderStyle = FormBorderStyle.None;
-            backgroundForm.BackColor = Color.Black;
-            backgroundForm.Opacity = 0.5;
-            backgroundForm.WindowState = FormWindowState.Maximized;
-            backgroundForm.Show();
         }
 
         private int GetDigits(int val)
@@ -75,7 +66,6 @@ namespace AdapaHMI.Controls
         private void CloseDialog()
         {
             this.FormClosing -= TouchNumericKeypad_FormClosing;
-            backgroundForm.Hide();
             this.Close();
         }
 
