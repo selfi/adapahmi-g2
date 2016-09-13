@@ -33,9 +33,9 @@
             this.contentPanel = new System.Windows.Forms.Panel();
             this.homingPanel = new System.Windows.Forms.Panel();
             this.homingTimePanel = new System.Windows.Forms.Panel();
-            this.panel7 = new System.Windows.Forms.Panel();
+            this.homingTimeMinutesInputPanel = new System.Windows.Forms.Panel();
             this.homingTimeMinutesInputTextBox = new System.Windows.Forms.TextBox();
-            this.panel8 = new System.Windows.Forms.Panel();
+            this.homingTimeSecondsInputPanel = new System.Windows.Forms.Panel();
             this.homingTimeSecondsInputTextBox = new System.Windows.Forms.TextBox();
             this.label25 = new System.Windows.Forms.Label();
             this.label26 = new System.Windows.Forms.Label();
@@ -63,9 +63,9 @@
             this.label23 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
             this.shapingTimePanel = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.shapingTimeMinutesInputPanel = new System.Windows.Forms.Panel();
             this.shapingTimeMinutesInputTextBox = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.shapingTimeSecondsInputPanel = new System.Windows.Forms.Panel();
             this.shapingTimeSecondsInputTextBox = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
@@ -89,16 +89,16 @@
             this.contentPanel.SuspendLayout();
             this.homingPanel.SuspendLayout();
             this.homingTimePanel.SuspendLayout();
-            this.panel7.SuspendLayout();
-            this.panel8.SuspendLayout();
+            this.homingTimeMinutesInputPanel.SuspendLayout();
+            this.homingTimeSecondsInputPanel.SuspendLayout();
             this.homeDistancePanel.SuspendLayout();
             this.minHomingTimePanel.SuspendLayout();
             this.maxHomingTimePanel.SuspendLayout();
             this.shapingPanel.SuspendLayout();
             this.shapeDistancePanel.SuspendLayout();
             this.shapingTimePanel.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel1.SuspendLayout();
+            this.shapingTimeMinutesInputPanel.SuspendLayout();
+            this.shapingTimeSecondsInputPanel.SuspendLayout();
             this.maxShapingTimePanel.SuspendLayout();
             this.minShapingTimePanel.SuspendLayout();
             this.SuspendLayout();
@@ -141,8 +141,8 @@
             // homingTimePanel
             // 
             this.homingTimePanel.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.homingTimePanel.Controls.Add(this.panel7);
-            this.homingTimePanel.Controls.Add(this.panel8);
+            this.homingTimePanel.Controls.Add(this.homingTimeMinutesInputPanel);
+            this.homingTimePanel.Controls.Add(this.homingTimeSecondsInputPanel);
             this.homingTimePanel.Controls.Add(this.label25);
             this.homingTimePanel.Controls.Add(this.label26);
             this.homingTimePanel.Controls.Add(this.label27);
@@ -151,15 +151,15 @@
             this.homingTimePanel.Size = new System.Drawing.Size(617, 50);
             this.homingTimePanel.TabIndex = 80;
             // 
-            // panel7
+            // homingTimeMinutesInputPanel
             // 
-            this.panel7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel7.BackColor = System.Drawing.Color.White;
-            this.panel7.Controls.Add(this.homingTimeMinutesInputTextBox);
-            this.panel7.Location = new System.Drawing.Point(219, 9);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(100, 32);
-            this.panel7.TabIndex = 73;
+            this.homingTimeMinutesInputPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.homingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
+            this.homingTimeMinutesInputPanel.Controls.Add(this.homingTimeMinutesInputTextBox);
+            this.homingTimeMinutesInputPanel.Location = new System.Drawing.Point(219, 9);
+            this.homingTimeMinutesInputPanel.Name = "homingTimeMinutesInputPanel";
+            this.homingTimeMinutesInputPanel.Size = new System.Drawing.Size(100, 32);
+            this.homingTimeMinutesInputPanel.TabIndex = 73;
             // 
             // homingTimeMinutesInputTextBox
             // 
@@ -174,15 +174,15 @@
             this.homingTimeMinutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.homingTimeMinutesInputTextBox.Click += new System.EventHandler(this.homingTimeMinutesInputTextBox_Click);
             // 
-            // panel8
+            // homingTimeSecondsInputPanel
             // 
-            this.panel8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel8.BackColor = System.Drawing.Color.White;
-            this.panel8.Controls.Add(this.homingTimeSecondsInputTextBox);
-            this.panel8.Location = new System.Drawing.Point(417, 9);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(100, 32);
-            this.panel8.TabIndex = 69;
+            this.homingTimeSecondsInputPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.homingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
+            this.homingTimeSecondsInputPanel.Controls.Add(this.homingTimeSecondsInputTextBox);
+            this.homingTimeSecondsInputPanel.Location = new System.Drawing.Point(417, 9);
+            this.homingTimeSecondsInputPanel.Name = "homingTimeSecondsInputPanel";
+            this.homingTimeSecondsInputPanel.Size = new System.Drawing.Size(100, 32);
+            this.homingTimeSecondsInputPanel.TabIndex = 69;
             // 
             // homingTimeSecondsInputTextBox
             // 
@@ -487,8 +487,8 @@
             // shapingTimePanel
             // 
             this.shapingTimePanel.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.shapingTimePanel.Controls.Add(this.panel2);
-            this.shapingTimePanel.Controls.Add(this.panel1);
+            this.shapingTimePanel.Controls.Add(this.shapingTimeMinutesInputPanel);
+            this.shapingTimePanel.Controls.Add(this.shapingTimeSecondsInputPanel);
             this.shapingTimePanel.Controls.Add(this.label6);
             this.shapingTimePanel.Controls.Add(this.label16);
             this.shapingTimePanel.Controls.Add(this.label17);
@@ -497,15 +497,15 @@
             this.shapingTimePanel.Size = new System.Drawing.Size(617, 50);
             this.shapingTimePanel.TabIndex = 68;
             // 
-            // panel2
+            // shapingTimeMinutesInputPanel
             // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.shapingTimeMinutesInputTextBox);
-            this.panel2.Location = new System.Drawing.Point(219, 9);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(100, 32);
-            this.panel2.TabIndex = 73;
+            this.shapingTimeMinutesInputPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.shapingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
+            this.shapingTimeMinutesInputPanel.Controls.Add(this.shapingTimeMinutesInputTextBox);
+            this.shapingTimeMinutesInputPanel.Location = new System.Drawing.Point(219, 9);
+            this.shapingTimeMinutesInputPanel.Name = "shapingTimeMinutesInputPanel";
+            this.shapingTimeMinutesInputPanel.Size = new System.Drawing.Size(100, 32);
+            this.shapingTimeMinutesInputPanel.TabIndex = 73;
             // 
             // shapingTimeMinutesInputTextBox
             // 
@@ -520,15 +520,15 @@
             this.shapingTimeMinutesInputTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.shapingTimeMinutesInputTextBox.Click += new System.EventHandler(this.shapingTimeMinutesInputTextBox_Click);
             // 
-            // panel1
+            // shapingTimeSecondsInputPanel
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.shapingTimeSecondsInputTextBox);
-            this.panel1.Location = new System.Drawing.Point(417, 9);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(100, 32);
-            this.panel1.TabIndex = 69;
+            this.shapingTimeSecondsInputPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.shapingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
+            this.shapingTimeSecondsInputPanel.Controls.Add(this.shapingTimeSecondsInputTextBox);
+            this.shapingTimeSecondsInputPanel.Location = new System.Drawing.Point(417, 9);
+            this.shapingTimeSecondsInputPanel.Name = "shapingTimeSecondsInputPanel";
+            this.shapingTimeSecondsInputPanel.Size = new System.Drawing.Size(100, 32);
+            this.shapingTimeSecondsInputPanel.TabIndex = 69;
             // 
             // shapingTimeSecondsInputTextBox
             // 
@@ -778,10 +778,10 @@
             this.homingPanel.ResumeLayout(false);
             this.homingTimePanel.ResumeLayout(false);
             this.homingTimePanel.PerformLayout();
-            this.panel7.ResumeLayout(false);
-            this.panel7.PerformLayout();
-            this.panel8.ResumeLayout(false);
-            this.panel8.PerformLayout();
+            this.homingTimeMinutesInputPanel.ResumeLayout(false);
+            this.homingTimeMinutesInputPanel.PerformLayout();
+            this.homingTimeSecondsInputPanel.ResumeLayout(false);
+            this.homingTimeSecondsInputPanel.PerformLayout();
             this.homeDistancePanel.ResumeLayout(false);
             this.homeDistancePanel.PerformLayout();
             this.minHomingTimePanel.ResumeLayout(false);
@@ -793,10 +793,10 @@
             this.shapeDistancePanel.PerformLayout();
             this.shapingTimePanel.ResumeLayout(false);
             this.shapingTimePanel.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.shapingTimeMinutesInputPanel.ResumeLayout(false);
+            this.shapingTimeMinutesInputPanel.PerformLayout();
+            this.shapingTimeSecondsInputPanel.ResumeLayout(false);
+            this.shapingTimeSecondsInputPanel.PerformLayout();
             this.maxShapingTimePanel.ResumeLayout(false);
             this.maxShapingTimePanel.PerformLayout();
             this.minShapingTimePanel.ResumeLayout(false);
@@ -818,8 +818,8 @@
         private System.Windows.Forms.TextBox shapingTimeSecondsInputTextBox;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel shapingTimeSecondsInputPanel;
+        private System.Windows.Forms.Panel shapingTimeMinutesInputPanel;
         private System.Windows.Forms.TextBox shapingTimeMinutesInputTextBox;
         private System.Windows.Forms.Panel minShapingTimePanel;
         private System.Windows.Forms.Label label18;
@@ -854,9 +854,9 @@
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Panel homingTimePanel;
-        private System.Windows.Forms.Panel panel7;
+        private System.Windows.Forms.Panel homingTimeMinutesInputPanel;
         private System.Windows.Forms.TextBox homingTimeMinutesInputTextBox;
-        private System.Windows.Forms.Panel panel8;
+        private System.Windows.Forms.Panel homingTimeSecondsInputPanel;
         private System.Windows.Forms.TextBox homingTimeSecondsInputTextBox;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label26;

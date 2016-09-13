@@ -36,8 +36,8 @@ namespace AdapaHMI
         private BusPort motorBusPort;
         private Bus controlBus;
         private Bus motorBus;
-        private MovementController movementController;
-        private Motor[] motors;
+        private MovementController movementController = null;
+        private Motor[] motors = null;
 
         private TemperatureSensorModulePort temperatureSensorModulePort = null;
         private TemperatureSensorModule temperatureSensorModule = null;
@@ -77,7 +77,7 @@ namespace AdapaHMI
             }
             else
             {
-                EnableClosing();
+                await EnableClosing();
                 Application.Exit();
             }
         }
@@ -857,7 +857,7 @@ namespace AdapaHMI
             return true;
         }
 
-        private void Motor_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
+        private async void Motor_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
         {
             if (InvokeRequired)
             {
@@ -867,11 +867,11 @@ namespace AdapaHMI
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
             ShowErrorMessage("An unknown error occured. Application will exit.");
-            EnableClosing();
+            await EnableClosing();
             Application.Exit();
         }
 
-        private void MovementController_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
+        private async void MovementController_OnBackgroundUpdateTaskExceptionThrown(Exception taskException)
         {
             if (InvokeRequired)
             {
@@ -881,7 +881,7 @@ namespace AdapaHMI
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
             ShowErrorMessage("An unknown error occured. Application will exit.");
-            EnableClosing();
+            await EnableClosing();
             Application.Exit();
         }
 
@@ -931,8 +931,26 @@ namespace AdapaHMI
             }
         }
 
-        public void EnableClosing()
+        public async Task EnableClosing()
         {
+            await MovementController.PauseBackgroundUpdateAsync();
+            await Motor.PauseBackgroundUpdateAsync();
+
+            if (movementController != null)
+            {
+                await movementController.DisableBackgroundUpdate();
+            }
+            if (motors != null)
+            {
+                for (int i = 0; i < motors.Length; i++)
+                {
+                    await motors[i].DisableBackgroundUpdate();
+                }
+            }
+
+            MovementController.StartBackgroundUpdate();
+            Motor.StartBackgroundUpdate();
+
             allowClosing = true;
         }
     }

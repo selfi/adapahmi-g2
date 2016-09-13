@@ -3,9 +3,9 @@
   <PortName>COM2</PortName>
   <Address>1</Address>
   <UpdatePeriod>500.0</UpdatePeriod>
-  <TemperatureSensorType>TypeTThermocouple</TemperatureSensorType>
+  <TemperatureSensorType>TypeJThermocouple</TemperatureSensorType>
   <TemperatureChannels>
-      <int>1</int>
+      <int>0</int>
   </TemperatureChannels>
   <TemperatureSensorNames>
     <string>Cabinet</string>

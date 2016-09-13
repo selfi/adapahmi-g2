@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using AdapaHMI.Managers;
 using AdapaHMI.Controls;
 using System.Diagnostics;
+using Adapa.Mould;
 
 namespace AdapaHMI.Pages
 {
@@ -106,7 +107,7 @@ namespace AdapaHMI.Pages
             }
         }
 
-        private void exitToWindowsButton_Click(object sender, EventArgs e)
+        private async void exitToWindowsButton_Click(object sender, EventArgs e)
         {
             MainForm.DisableForm();
             if (TouchMessageBox.Show("Exit to windows",
@@ -116,9 +117,8 @@ namespace AdapaHMI.Pages
                 MainForm.EnableForm();
                 return;
             }
-            MainForm.EnableForm();
-
-            mainForm.EnableClosing();
+            await mainForm.EnableClosing();
+            
             Application.Exit();
         }
 
@@ -175,10 +175,10 @@ namespace AdapaHMI.Pages
             popup.Show();
             try
             {
+                await mainForm.EnableClosing();
+
                 await movementControllerStateManager.SetDrivePowerAsync(false);
                 await movementControllerStateManager.SetLogicPowerAsync(false);
-
-                mainForm.EnableClosing();
 
                 ProcessStartInfo processStartInfo = new ProcessStartInfo("shutdown", "/s /t 0");
                 processStartInfo.CreateNoWindow = true;

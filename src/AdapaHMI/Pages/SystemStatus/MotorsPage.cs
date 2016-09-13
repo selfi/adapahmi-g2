@@ -268,7 +268,7 @@ namespace AdapaHMI.Pages.SystemStatus
             }
             if (temperatureStateManager != null)
             {
-                if (temperatureStateManager.State != SystemState.OK && temperatureStateManager.State != SystemState.Warning)
+                if (temperatureStateManager.State != SystemState.OK)
                 {
                     enable = false;
                 }
