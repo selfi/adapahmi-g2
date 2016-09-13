@@ -55,12 +55,14 @@ namespace AdapaHMI.Pages
                 NavigationPage.DisableButton(laserProjectorOnButton);
                 NavigationPage.DisableButton(laserProjectorOffButton);
                 NavigationPage.DisableButton(laserProjectorCalibrateButton);
+                NavigationPage.DisableButton(laserProjectorOpenLpmButton);
             }
             else
             {
                 NavigationPage.EnableButton(laserProjectorOnButton);
                 NavigationPage.EnableButton(laserProjectorOffButton);
                 NavigationPage.EnableButton(laserProjectorCalibrateButton);
+                NavigationPage.EnableButton(laserProjectorOpenLpmButton);
             }
         }
 

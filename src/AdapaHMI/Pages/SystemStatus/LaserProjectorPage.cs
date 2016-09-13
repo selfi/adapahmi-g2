@@ -45,6 +45,7 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "PowerState":
                     UpdatePowerState();
+                    UpdateRespondingState();
                     break;
                 case "RespondingState":
                     UpdateRespondingState();
@@ -60,7 +61,7 @@ namespace AdapaHMI.Pages.SystemStatus
         private void UpdateRespondingState()
         {
             respondingStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.RespondingState);
-            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState != SystemState.OK;
+            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState != SystemState.OK && laserProjectorStateManager.PowerState == SystemState.OK;
         }
 
         private void checkRespondingButton_Click(object sender, EventArgs e)

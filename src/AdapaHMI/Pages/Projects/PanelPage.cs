@@ -307,7 +307,9 @@ namespace AdapaHMI.Pages.Projects
         private void UpdateShapingTime()
         {
             shapingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            shapingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
             shapingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+            shapingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
 
             TimeSpan shapingTime = shapeManager.ShapingTime;
             shapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
@@ -337,7 +339,9 @@ namespace AdapaHMI.Pages.Projects
         private void UpdateHomingTime()
         {
             homingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            homingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
             homingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+            homingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
 
             TimeSpan homingTime = shapeManager.HomingTime;
             homingTimeMinutesInputTextBox.Text = ((int)Math.Floor(homingTime.TotalMinutes)).ToString();

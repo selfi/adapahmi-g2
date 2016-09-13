@@ -77,7 +77,6 @@ namespace AdapaHMI.Pages.SystemStatus
             UpdateMotorsState();
             UpdateMotorsPosition();
             UpdateMotorsPositionCalibrationState();
-            UpdateMotorsPositionCalibrationButton();
             UpdateMouldState();
         }
 
@@ -139,11 +138,9 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "IsValid":
                     UpdateMotorsPositionCalibrationState();
-                    UpdateMotorsPositionCalibrationButton();
                     break;
                 case "IsAtHome":
                     UpdateMotorsPositionCalibrationState();
-                    UpdateMotorsPositionCalibrationButton();
                     break;
             }
         }
@@ -227,7 +224,7 @@ namespace AdapaHMI.Pages.SystemStatus
             }
             if (temperatureStateManager != null)
             {
-                if (temperatureStateManager.State != SystemState.OK && temperatureStateManager.State != SystemState.Warning)
+                if (temperatureStateManager.State != SystemState.OK)
                 {
                     enable = false;
                 }
@@ -241,11 +238,7 @@ namespace AdapaHMI.Pages.SystemStatus
                 NavigationPage.DisableButton(motorsPositionCalibrationButton);
             }
         }
-        private void UpdateMotorsPositionCalibrationButton()
-        {
-            motorsPositionCalibrationButton.Visible = shapeManager.IsAtHome && shapeManager.IsValid;
-        }
-        
+
         private void UpdateLaserProjectorState()
         {
             laserProjectorStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.State);
