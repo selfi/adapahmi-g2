@@ -824,6 +824,7 @@ namespace AdapaHMI.Managers
                         if (!motor.IsResponding) return;
                         try
                         {
+                            TraceSource.TraceEvent(TraceEventType.Information, 0, "A driver over current error due to drive power loss has been cleared from motor with address " + motor.Address + ".");
                             await motor.ClearErrors(MotorErrors.DriverOverCurrent);
                         }
                         catch (TimeoutException)
