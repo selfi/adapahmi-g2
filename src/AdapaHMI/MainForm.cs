@@ -933,8 +933,14 @@ namespace AdapaHMI
 
         public async Task EnableClosing()
         {
-            await MovementController.PauseBackgroundUpdateAsync();
-            await Motor.PauseBackgroundUpdateAsync();
+            if (MovementController.IsBackgroundUpdateStarted)
+            {
+                await MovementController.PauseBackgroundUpdateAsync();
+            }
+            if (Motor.IsBackgroundUpdateStarted)
+            {
+                await Motor.PauseBackgroundUpdateAsync();
+            }
 
             if (movementController != null)
             {
