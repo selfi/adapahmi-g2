@@ -19,23 +19,44 @@ namespace AdapaHMI.Pages
     {
         private MovementControllerStateManager movementControllerStateManager;
         private ShapeManager shapeManager;
+        private TemperatureStateManager temperatureStateManager;
         private MainForm mainForm;
 
-        public PowerPage(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MainForm mainForm)
+        public PowerPage(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, TemperatureStateManager temperatureStateManager, MainForm mainForm)
         {
             InitializeComponent();
 
             this.movementControllerStateManager = movementControllerStateManager;
             this.shapeManager = shapeManager;
+            this.temperatureStateManager = temperatureStateManager;
             this.mainForm = mainForm;
         }
 
         private void PowerPage_Load(object sender, EventArgs e)
         {
+            if (temperatureStateManager != null)
+            {
+                temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
+            }
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
             UpdateDrivePowerButtonState();
             shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
             UpdateExitToWindowsButtonAndShutDownButtonState();
+        }
+
+        private void TemperatureStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => TemperatureStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateDrivePowerButtonState();
+                    break;
+            }
         }
 
         private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -76,15 +97,28 @@ namespace AdapaHMI.Pages
 
         private void UpdateDrivePowerButtonState()
         {
-            if (movementControllerStateManager.MotorDrivePowerState == SystemState.OK)
+            bool allowDrivePowerToggling = true;
+            if (temperatureStateManager != null && temperatureStateManager.State == SystemState.Error)
             {
-                drivePowerToggleButton.Text = "Turn off drive power";
-                NavigationPage.EnableButton(drivePowerToggleButton);
+                allowDrivePowerToggling = false;
             }
-            else if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
+
+            if (allowDrivePowerToggling)
             {
-                drivePowerToggleButton.Text = "Turn on drive power";
-                NavigationPage.EnableButton(drivePowerToggleButton);
+                if (movementControllerStateManager.MotorDrivePowerState == SystemState.OK)
+                {
+                    drivePowerToggleButton.Text = "Turn off drive power";
+                    NavigationPage.EnableButton(drivePowerToggleButton);
+                }
+                else if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
+                {
+                    drivePowerToggleButton.Text = "Turn on drive power";
+                    NavigationPage.EnableButton(drivePowerToggleButton);
+                }
+                else
+                {
+                    NavigationPage.DisableButton(drivePowerToggleButton);
+                }
             }
             else
             {
