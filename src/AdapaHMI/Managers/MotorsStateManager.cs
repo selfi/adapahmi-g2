@@ -762,8 +762,9 @@ namespace AdapaHMI.Managers
                             OnPropertyChanged("MotorsDriverOverTemperature");
                             UpdateDriverTemperatureState();
 
-                            // Ramp up current if all driver errors from all motors have cleared
-                            if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                            // Ramp up current if all driver errors from all motors have cleared and all motors are responding
+                            if (ListCount(motorsNotResponding, motorsNotRespondingLock) == 0 &&
+                                ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
                                 ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
                                 ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
                                 ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
@@ -800,8 +801,9 @@ namespace AdapaHMI.Managers
                     OnPropertyChanged("MotorsPreDriverFault");
                     UpdatePreDriverState();
 
-                    // Ramp up current if all driver errors from all motors have cleared
-                    if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                    // Ramp up current if all driver errors from all motors have cleared and all motors are responding
+                    if (ListCount(motorsNotResponding, motorsNotRespondingLock) == 0 &&
+                        ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
                         ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
                         ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
                         ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
@@ -824,6 +826,7 @@ namespace AdapaHMI.Managers
                         if (!motor.IsResponding) return;
                         try
                         {
+                            TraceSource.TraceEvent(TraceEventType.Information, 0, "A driver over current error due to drive power loss has been cleared from motor with address " + motor.Address + ".");
                             await motor.ClearErrors(MotorErrors.DriverOverCurrent);
                         }
                         catch (TimeoutException)
@@ -849,8 +852,9 @@ namespace AdapaHMI.Managers
                     OnPropertyChanged("MotorsDriverOverCurrent");
                     UpdateDriverCurrentState();
 
-                    // Ramp up current if all driver errors from all motors have cleared
-                    if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                    // Ramp up current if all driver errors from all motors have cleared and all motors are responding
+                    if (ListCount(motorsNotResponding, motorsNotRespondingLock) == 0 &&
+                        ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
                         ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
                         ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
                         ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)
@@ -888,8 +892,9 @@ namespace AdapaHMI.Managers
                             OnPropertyChanged("MotorsLowDriveVoltage");
                             UpdateDriveVoltageState();
 
-                            // Ramp up current if all driver errors from all motors have cleared
-                            if (ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
+                            // Ramp up current if all driver errors from all motors have cleared and all motors are responding
+                            if (ListCount(motorsNotResponding, motorsNotRespondingLock) == 0 &&
+                                ListCount(motorsDriverOverTemperature, motorsDriverOverTemperatureLock) == 0 &&
                                 ListCount(motorsPreDriverFault, motorsPreDriverFaultLock) == 0 &&
                                 ListCount(motorsDriverOverCurrent, motorsDriverOverCurrentLock) == 0 &&
                                 ListCount(motorsLowDriveVoltage, motorsLowDriveVoltageLock) == 0)

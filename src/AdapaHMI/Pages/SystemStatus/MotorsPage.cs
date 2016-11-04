@@ -59,6 +59,7 @@ namespace AdapaHMI.Pages.SystemStatus
             {
                 case "State":
                     UpdateMotorsPositionCalibrationState();
+                    UpdateDrivePowerState();
                     break;
             }
         }
@@ -203,25 +204,33 @@ namespace AdapaHMI.Pages.SystemStatus
             if (motorsStateManager.DrivePowerState == SystemState.OK)
             {
                 drivePowerToggleButton.Text = "Turn off";
-                drivePowerToggleButton.Visible = true;
                 NavigationPage.EnableButton(drivePowerToggleButton);
             }
             else if (motorsStateManager.DrivePowerState == SystemState.Warning)
             {
-                if (movementControllerStateManager.EmergencyStopState != SystemState.Warning)
+                drivePowerToggleButton.Text = "Turn on";
+
+                bool allowDrivePowerTurnOn = true;
+                if (temperatureStateManager != null && temperatureStateManager.State == SystemState.Error)
                 {
-                    drivePowerToggleButton.Text = "Turn on";
-                    drivePowerToggleButton.Visible = true;
+                    allowDrivePowerTurnOn = false;
+                }
+                if (movementControllerStateManager.EmergencyStopState == SystemState.Warning)
+                {
+                    allowDrivePowerTurnOn = false;
+                }
+
+                if (allowDrivePowerTurnOn)
+                {
                     NavigationPage.EnableButton(drivePowerToggleButton);
                 }
                 else
                 {
-                    drivePowerToggleButton.Visible = false;
+                    NavigationPage.DisableButton(drivePowerToggleButton);
                 }
             }
             else
             {
-                drivePowerToggleButton.Visible = true;
                 NavigationPage.DisableButton(drivePowerToggleButton);
             }
         }

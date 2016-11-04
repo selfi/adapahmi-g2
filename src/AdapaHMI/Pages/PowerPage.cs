@@ -19,23 +19,62 @@ namespace AdapaHMI.Pages
     {
         private MovementControllerStateManager movementControllerStateManager;
         private ShapeManager shapeManager;
+        private MotorsStateManager motorsStateManager;
+        private TemperatureStateManager temperatureStateManager;
         private MainForm mainForm;
 
-        public PowerPage(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MainForm mainForm)
+        public PowerPage(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MotorsStateManager motorsStateManager, TemperatureStateManager temperatureStateManager, MainForm mainForm)
         {
             InitializeComponent();
 
             this.movementControllerStateManager = movementControllerStateManager;
             this.shapeManager = shapeManager;
+            this.motorsStateManager = motorsStateManager;
+            this.temperatureStateManager = temperatureStateManager;
             this.mainForm = mainForm;
         }
 
         private void PowerPage_Load(object sender, EventArgs e)
         {
+            if (temperatureStateManager != null)
+            {
+                temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
+            }
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
+            motorsStateManager.PropertyChanged += MotorsStateManager_PropertyChanged;
             UpdateDrivePowerButtonState();
             shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
             UpdateExitToWindowsButtonAndShutDownButtonState();
+        }
+
+        private void MotorsStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => MotorsStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+            switch (e.PropertyName)
+            {
+                case "DrivePowerState":
+                    UpdateDrivePowerButtonState();
+                    break;
+            }
+        }
+
+        private void TemperatureStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => TemperatureStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateDrivePowerButtonState();
+                    break;
+            }
         }
 
         private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -65,7 +104,7 @@ namespace AdapaHMI.Pages
             }
             switch (e.PropertyName)
             {
-                case "MotorDrivePowerState":
+                case "EmergencyStopState":
                     UpdateDrivePowerButtonState();
                     break;
                 case "MovementState":
@@ -76,15 +115,33 @@ namespace AdapaHMI.Pages
 
         private void UpdateDrivePowerButtonState()
         {
-            if (movementControllerStateManager.MotorDrivePowerState == SystemState.OK)
+            if (motorsStateManager.DrivePowerState == SystemState.OK)
             {
                 drivePowerToggleButton.Text = "Turn off drive power";
                 NavigationPage.EnableButton(drivePowerToggleButton);
             }
-            else if (movementControllerStateManager.MotorDrivePowerState == SystemState.Warning)
+            else if (motorsStateManager.DrivePowerState == SystemState.Warning)
             {
                 drivePowerToggleButton.Text = "Turn on drive power";
-                NavigationPage.EnableButton(drivePowerToggleButton);
+
+                bool allowDrivePowerTurnOn = true;
+                if (temperatureStateManager != null && temperatureStateManager.State == SystemState.Error)
+                {
+                    allowDrivePowerTurnOn = false;
+                }
+                if (movementControllerStateManager.EmergencyStopState == SystemState.Warning)
+                {
+                    allowDrivePowerTurnOn = false;
+                }
+
+                if (allowDrivePowerTurnOn)
+                {
+                    NavigationPage.EnableButton(drivePowerToggleButton);
+                }
+                else
+                {
+                    NavigationPage.DisableButton(drivePowerToggleButton);
+                }
             }
             else
             {

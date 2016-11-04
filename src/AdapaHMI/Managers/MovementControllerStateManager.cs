@@ -8,6 +8,7 @@ using System.Diagnostics;
 
 using Adapa.Mould;
 using Adapa.Mould.Serial;
+using System.Threading;
 
 namespace AdapaHMI.Managers
 {
@@ -37,7 +38,7 @@ namespace AdapaHMI.Managers
         Unknown
     }
 
-    public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged
+    public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged, IDisposable
     {
         private static readonly TraceSource traceSource = new TraceSource("MovementControllerStateManagerTraceSource");
         public static TraceSource TraceSource
@@ -185,36 +186,54 @@ namespace AdapaHMI.Managers
         }
         private ushort lastErrorMotorAddres;
 
+        SemaphoreSlim movementControllerLock = new SemaphoreSlim(1, 1);
+
         public async Task SetLogicPowerAsync(bool on)
         {
-            // Pause updating
-            await MovementController.PauseBackgroundUpdateAsync();
+            await movementControllerLock.WaitAsync();
             try
             {
-                if (!movementController.IsResponding) throw new TimeoutException();
-                // Write drive power
-                await movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, on ? 1 : 0);
+                // Pause updating
+                await MovementController.PauseBackgroundUpdateAsync();
+                try
+                {
+                    if (!movementController.IsResponding) throw new TimeoutException();
+                    // Write drive power
+                    await movementController.WriteRegisterAsync(MovementControllerRegister.MotorLogicPowerOn, on ? 1 : 0);
+                }
+                finally
+                {
+                    // Resume updating
+                    MovementController.StartBackgroundUpdate();
+                }
             }
             finally
             {
-                // Resume updating
-                MovementController.StartBackgroundUpdate();
+                movementControllerLock.Release();
             }
         }
         public async Task SetDrivePowerAsync(bool on)
         {
-            // Pause updating
-            await MovementController.PauseBackgroundUpdateAsync();
+            await movementControllerLock.WaitAsync();
             try
             {
-                if (!movementController.IsResponding) throw new TimeoutException();
-                // Write drive power
-                await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, on ? 1 : 0);
+                // Pause updating
+                await MovementController.PauseBackgroundUpdateAsync();
+                try
+                {
+                    if (!movementController.IsResponding) throw new TimeoutException();
+                    // Write drive power
+                    await movementController.WriteRegisterAsync(MovementControllerRegister.MotorDrivePowerOn, on ? 1 : 0);
+                }
+                finally
+                {
+                    // Resume updating
+                    MovementController.StartBackgroundUpdate();
+                }
             }
             finally
             {
-                // Resume updating
-                MovementController.StartBackgroundUpdate();
+                movementControllerLock.Release();
             }
         }
 
@@ -225,70 +244,78 @@ namespace AdapaHMI.Managers
 
             if (movementStarted) throw new InvalidOperationException();
 
-            // Pause updating
-            await MovementController.PauseBackgroundUpdateAsync();
+            await movementControllerLock.WaitAsync();
             try
             {
-                if (!movementController.IsResponding)
-                {
-                    throw new TimeoutException();
-                }
-
-                // Pause motor updating
-                await Motor.PauseBackgroundUpdateAsync();
+                // Pause updating
+                await MovementController.PauseBackgroundUpdateAsync();
                 try
                 {
-                    foreach (Motor motor in motors)
+                    if (!movementController.IsResponding)
                     {
-                        if (!motor.IsResponding) throw new TimeoutException();
+                        throw new TimeoutException();
                     }
 
-                    MotorWarnings[] motorWarnings = new MotorWarnings[motors.Length];
-                    for (int i = 0; i < motors.Length; i++)
+                    // Pause motor updating
+                    await Motor.PauseBackgroundUpdateAsync();
+                    try
                     {
-                        motorWarnings[i] = (MotorWarnings)await motors[i].ReadRegisterAsync(MotorRegister.Warnings);
-                    }
-                    if (targetPositions.Any((targetPos) => targetPos != 0) && motorWarnings.Any((warning) => warning.HasFlag(MotorWarnings.PositionCalibrationNeeded)))
-                    {
-                        throw new InvalidOperationException();
-                    }
-                    await movementController.WriteRegisterAsync(MovementControllerRegister.MovementVelocity, movementVelocity);
-                    await movementController.MoveAsync(targetPositions);
-                    movementStarted = true;
+                        foreach (Motor motor in motors)
+                        {
+                            if (!motor.IsResponding) throw new TimeoutException();
+                        }
 
-                    int[] positions = positionsManager.Positions;
-                    string positionsString = "";
-                    for (int i = 0; i < positions.Length; i++)
-                    {
-                        positionsString += positions[i].ToString();
-                        if (i != positions.Length - 1)
+                        MotorWarnings[] motorWarnings = new MotorWarnings[motors.Length];
+                        for (int i = 0; i < motors.Length; i++)
                         {
-                            positionsString += ", ";
+                            motorWarnings[i] = (MotorWarnings)await motors[i].ReadRegisterAsync(MotorRegister.Warnings);
                         }
-                    }
-                    string targetPositionsString = "";
-                    for (int i = 0; i < targetPositions.Length; i++)
-                    {
-                        targetPositionsString += targetPositions[i].ToString();
-                        if (i != targetPositions.Length - 1)
+                        if (targetPositions.Any((targetPos) => targetPos != 0) && motorWarnings.Any((warning) => warning.HasFlag(MotorWarnings.PositionCalibrationNeeded)))
                         {
-                            targetPositionsString += ", ";
+                            throw new InvalidOperationException();
                         }
+                        await movementController.WriteRegisterAsync(MovementControllerRegister.MovementVelocity, movementVelocity);
+                        await movementController.MoveAsync(targetPositions);
+                        movementStarted = true;
+
+                        int[] positions = positionsManager.Positions;
+                        string positionsString = "";
+                        for (int i = 0; i < positions.Length; i++)
+                        {
+                            positionsString += positions[i].ToString();
+                            if (i != positions.Length - 1)
+                            {
+                                positionsString += ", ";
+                            }
+                        }
+                        string targetPositionsString = "";
+                        for (int i = 0; i < targetPositions.Length; i++)
+                        {
+                            targetPositionsString += targetPositions[i].ToString();
+                            if (i != targetPositions.Length - 1)
+                            {
+                                targetPositionsString += ", ";
+                            }
+                        }
+                        string logString = "Movement started from positions " + positionsString + " to target positions " + targetPositionsString + " with velocity " + movementVelocity + ".";
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                     }
-                    string logString = "Movement started from positions " + positionsString + " to target positions " + targetPositionsString + " with velocity " + movementVelocity + ".";
-                    TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                    catch (Exception)
+                    {
+                        // Resume motor updating if starting movement fails
+                        Motor.StartBackgroundUpdate();
+                        throw;
+                    }
                 }
-                catch (Exception)
+                finally
                 {
-                    // Resume motor updating if starting movement fails
-                    Motor.StartBackgroundUpdate();
-                    throw;
+                    // Resume updating
+                    MovementController.StartBackgroundUpdate();
                 }
             }
             finally
             {
-                // Resume updating
-                MovementController.StartBackgroundUpdate();
+                movementControllerLock.Release();
             }
         }
 
@@ -299,77 +326,93 @@ namespace AdapaHMI.Managers
 
             if (movementStarted) throw new InvalidOperationException();
 
-            // Pause updating
-            await MovementController.PauseBackgroundUpdateAsync();
+            await movementControllerLock.WaitAsync();
             try
             {
-                if (!movementController.IsResponding)
-                {
-                    throw new TimeoutException();
-                }
-
-                // Pause motor updating
-                await Motor.PauseBackgroundUpdateAsync();
+                // Pause updating
+                await MovementController.PauseBackgroundUpdateAsync();
                 try
                 {
-                    foreach (Motor motor in motors)
+                    if (!movementController.IsResponding)
                     {
-                        if (!motor.IsResponding) throw new TimeoutException();
+                        throw new TimeoutException();
                     }
 
-                    int[] movementControllerPositions = await movementController.ReadPositionsAsync(0, (ushort)motors.Length);
-                    if (movementControllerPositions.Any((pos) => pos != 0))
+                    // Pause motor updating
+                    await Motor.PauseBackgroundUpdateAsync();
+                    try
                     {
-                        throw new InvalidOperationException();
-                    }
-                    for (int i = 0; i < motors.Length; i++)
-                    {
-                        await motors[i].InitializeAsync(0, 0, true);
-                    }
-                    await movementController.CalibratePositionsAsync(endStopPositions);
-                    movementStarted = true;
-
-                    string endStopPositionsString = "";
-                    for (int i = 0; i < endStopPositions.Length; i++)
-                    {
-                        endStopPositionsString += endStopPositions[i].ToString();
-                        if (i != endStopPositions.Length - 1)
+                        foreach (Motor motor in motors)
                         {
-                            endStopPositionsString += ", ";
+                            if (!motor.IsResponding) throw new TimeoutException();
                         }
+
+                        int[] movementControllerPositions = await movementController.ReadPositionsAsync(0, (ushort)motors.Length);
+                        if (movementControllerPositions.Any((pos) => pos != 0))
+                        {
+                            throw new InvalidOperationException();
+                        }
+                        for (int i = 0; i < motors.Length; i++)
+                        {
+                            await motors[i].InitializeAsync(0, 0, true);
+                        }
+                        await movementController.CalibratePositionsAsync(endStopPositions);
+                        movementStarted = true;
+
+                        string endStopPositionsString = "";
+                        for (int i = 0; i < endStopPositions.Length; i++)
+                        {
+                            endStopPositionsString += endStopPositions[i].ToString();
+                            if (i != endStopPositions.Length - 1)
+                            {
+                                endStopPositionsString += ", ";
+                            }
+                        }
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Calibration started with end-stop positions " + endStopPositionsString + ".");
                     }
-                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Calibration started with end-stop positions " + endStopPositionsString + ".");
+                    catch (Exception)
+                    {
+                        // Resume motor updating if starting movement fails
+                        Motor.StartBackgroundUpdate();
+                        throw;
+                    }
                 }
-                catch (Exception)
+                finally
                 {
-                    // Resume motor updating if starting movement fails
-                    Motor.StartBackgroundUpdate();
-                    throw;
+                    // Resume updating
+                    MovementController.StartBackgroundUpdate();
                 }
             }
             finally
             {
-                // Resume updating
-                MovementController.StartBackgroundUpdate();
+                movementControllerLock.Release();
             }
         }
 
         public async Task StopMovementAsync()
         {
-            // Pause updating
-            await MovementController.PauseBackgroundUpdateAsync();
+            await movementControllerLock.WaitAsync();
             try
             {
-                if (!movementController.IsResponding)
+                // Pause updating
+                await MovementController.PauseBackgroundUpdateAsync();
+                try
                 {
-                    throw new TimeoutException();
+                    if (!movementController.IsResponding)
+                    {
+                        throw new TimeoutException();
+                    }
+                    await movementController.StopAsync();
                 }
-                await movementController.StopAsync();
+                finally
+                {
+                    // Resume updating
+                    MovementController.StartBackgroundUpdate();
+                }
             }
             finally
             {
-                // Resume updating
-                MovementController.StartBackgroundUpdate();
+                movementControllerLock.Release();
             }
         }
 
@@ -747,5 +790,27 @@ namespace AdapaHMI.Managers
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
+
+        #region IDisposable Support
+        private bool disposedValue = false; // To detect redundant calls
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+                    movementControllerLock.Dispose();
+                }
+                disposedValue = true;
+            }
+        }
+
+        // This code added to correctly implement the disposable pattern.
+        public void Dispose()
+        {
+            Dispose(true);
+        }
+        #endregion
     }
 }

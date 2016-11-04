@@ -28,11 +28,15 @@ namespace AdapaHMI.Managers
 
         private List<ISystemState> systemStates;
 
+        MovementControllerStateManager movementControllerStateManager;
+
         public MouldStateManager(MovementControllerStateManager movementControllerStateManager,
             MotorsStateManager motorsStateManager,
             LaserProjectorStateManager laserProjectorStateManager,
             TemperatureStateManager temperatureStateManager)
         {
+            this.movementControllerStateManager = movementControllerStateManager;
+
             systemStates = new List<ISystemState>();
             systemStates.Add(movementControllerStateManager);
             systemStates.Add(motorsStateManager);
@@ -57,6 +61,7 @@ namespace AdapaHMI.Managers
             if (temperatureStateManager != null)
             {
                 temperatureStateManager.PropertyChanged += StateChanged;
+                temperatureStateManager.PropertyChanged += TemperatureStateManagerStateChanged;
             }
         }
 
@@ -83,6 +88,43 @@ namespace AdapaHMI.Managers
             else
             {
                 State = SystemState.OK;
+            }
+        }
+
+        private void TemperatureStateManagerStateChanged(object sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case "TemperatureStates":
+                    HandleTemperatureState(sender as TemperatureStateManager);
+                    break;
+            }
+        }
+
+        private async void HandleTemperatureState(TemperatureStateManager temperatureStateManager)
+        {
+            if (temperatureStateManager.State == SystemState.Error)
+            {
+                if (movementControllerStateManager.MovementState != MovementState.Idle && movementControllerStateManager.RespondingState == SystemState.OK)
+                {
+                    try
+                    {
+                        await movementControllerStateManager.StopMovementAsync();
+                    }
+                    catch (TimeoutException)
+                    {
+                    } 
+                }
+                else if (movementControllerStateManager.MotorDrivePowerState == SystemState.OK && movementControllerStateManager.RespondingState == SystemState.OK)
+                {
+                    try
+                    {
+                        await movementControllerStateManager.SetDrivePowerAsync(false);
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
+                }
             }
         }
 
