@@ -95,7 +95,7 @@ namespace AdapaHMI.Managers
         {
             switch (e.PropertyName)
             {
-                case "State":
+                case "TemperatureStates":
                     HandleTemperatureState(sender as TemperatureStateManager);
                     break;
             }

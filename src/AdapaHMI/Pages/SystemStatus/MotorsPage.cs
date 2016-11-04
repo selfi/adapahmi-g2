@@ -201,36 +201,31 @@ namespace AdapaHMI.Pages.SystemStatus
         {
             drivePowerStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.DrivePowerState);
 
-            bool allowDrivePowerToggling = true;
-            if (temperatureStateManager != null && temperatureStateManager.State == SystemState.Error)
+            if (motorsStateManager.DrivePowerState == SystemState.OK)
             {
-                allowDrivePowerToggling = false;
+                drivePowerToggleButton.Text = "Turn off";
+                NavigationPage.EnableButton(drivePowerToggleButton);
             }
-
-            if (allowDrivePowerToggling)
+            else if (motorsStateManager.DrivePowerState == SystemState.Warning)
             {
-                if (motorsStateManager.DrivePowerState == SystemState.OK)
+                drivePowerToggleButton.Text = "Turn on";
+
+                bool allowDrivePowerTurnOn = true;
+                if (temperatureStateManager != null && temperatureStateManager.State == SystemState.Error)
                 {
-                    drivePowerToggleButton.Text = "Turn off";
-                    drivePowerToggleButton.Visible = true;
-                    NavigationPage.EnableButton(drivePowerToggleButton);
+                    allowDrivePowerTurnOn = false;
                 }
-                else if (motorsStateManager.DrivePowerState == SystemState.Warning)
+                if (movementControllerStateManager.EmergencyStopState == SystemState.Warning)
                 {
-                    if (movementControllerStateManager.EmergencyStopState != SystemState.Warning)
-                    {
-                        drivePowerToggleButton.Text = "Turn on";
-                        drivePowerToggleButton.Visible = true;
-                        NavigationPage.EnableButton(drivePowerToggleButton);
-                    }
-                    else
-                    {
-                        drivePowerToggleButton.Visible = false;
-                    }
+                    allowDrivePowerTurnOn = false;
+                }
+
+                if (allowDrivePowerTurnOn)
+                {
+                    NavigationPage.EnableButton(drivePowerToggleButton);
                 }
                 else
                 {
-                    drivePowerToggleButton.Visible = true;
                     NavigationPage.DisableButton(drivePowerToggleButton);
                 }
             }
