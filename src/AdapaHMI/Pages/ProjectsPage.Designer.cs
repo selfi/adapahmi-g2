@@ -36,7 +36,7 @@
             this.contentPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentPanel.Location = new System.Drawing.Point(0, 0);
             this.contentPanel.Name = "contentPanel";
-            this.contentPanel.Size = new System.Drawing.Size(1024, 648);
+            this.contentPanel.Size = new System.Drawing.Size(1024, 668);
             this.contentPanel.TabIndex = 0;
             // 
             // ProjectsPage
@@ -46,7 +46,8 @@
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.contentPanel);
             this.Name = "ProjectsPage";
-            this.Size = new System.Drawing.Size(1024, 648);
+            this.Size = new System.Drawing.Size(1024, 668);
+            this.Load += new System.EventHandler(this.ProjectsPage_Load);
             this.ResumeLayout(false);
 
         }

@@ -28,26 +28,52 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panelsListBox = new AdapaHMI.MenuListBox();
-            this.projectsListBox = new AdapaHMI.MenuListBox();
+            this.titleLabel2 = new AdapaHMI.Controls.TitleLabel();
+            this.titleLabel1 = new AdapaHMI.Controls.TitleLabel();
+            this.panelsListBox = new AdapaHMI.Controls.MenuListBox();
+            this.projectsListBox = new AdapaHMI.Controls.MenuListBox();
             this.SuspendLayout();
+            // 
+            // titleLabel2
+            // 
+            this.titleLabel2.BackColor = System.Drawing.Color.White;
+            this.titleLabel2.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.titleLabel2.Location = new System.Drawing.Point(724, 24);
+            this.titleLabel2.Name = "titleLabel2";
+            this.titleLabel2.Size = new System.Drawing.Size(300, 38);
+            this.titleLabel2.TabIndex = 4;
+            this.titleLabel2.Title = "Panels";
+            // 
+            // titleLabel1
+            // 
+            this.titleLabel1.BackColor = System.Drawing.Color.White;
+            this.titleLabel1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.titleLabel1.Location = new System.Drawing.Point(0, 24);
+            this.titleLabel1.Name = "titleLabel1";
+            this.titleLabel1.Size = new System.Drawing.Size(724, 38);
+            this.titleLabel1.TabIndex = 3;
+            this.titleLabel1.Title = "Projects";
             // 
             // panelsListBox
             // 
             this.panelsListBox.BackColor = System.Drawing.Color.White;
             this.panelsListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panelsListBox.Location = new System.Drawing.Point(824, 0);
+            this.panelsListBox.Location = new System.Drawing.Point(724, 74);
             this.panelsListBox.Name = "panelsListBox";
-            this.panelsListBox.Size = new System.Drawing.Size(200, 648);
+            this.panelsListBox.ScrollButtonsAnchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.panelsListBox.ScrollButtonsVisible = true;
+            this.panelsListBox.Size = new System.Drawing.Size(300, 594);
             this.panelsListBox.TabIndex = 2;
             // 
             // projectsListBox
             // 
             this.projectsListBox.BackColor = System.Drawing.Color.White;
             this.projectsListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.projectsListBox.Location = new System.Drawing.Point(0, 0);
+            this.projectsListBox.Location = new System.Drawing.Point(0, 74);
             this.projectsListBox.Name = "projectsListBox";
-            this.projectsListBox.Size = new System.Drawing.Size(824, 648);
+            this.projectsListBox.ScrollButtonsAnchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.projectsListBox.ScrollButtonsVisible = true;
+            this.projectsListBox.Size = new System.Drawing.Size(724, 594);
             this.projectsListBox.TabIndex = 1;
             // 
             // PanelSelectPage
@@ -55,10 +81,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.titleLabel2);
+            this.Controls.Add(this.titleLabel1);
             this.Controls.Add(this.panelsListBox);
             this.Controls.Add(this.projectsListBox);
             this.Name = "PanelSelectPage";
-            this.Size = new System.Drawing.Size(1024, 648);
+            this.Size = new System.Drawing.Size(1024, 668);
             this.Load += new System.EventHandler(this.PanelSelectPage_Load);
             this.VisibleChanged += new System.EventHandler(this.PanelSelectPage_VisibleChanged);
             this.ResumeLayout(false);
@@ -67,7 +95,9 @@
 
         #endregion
 
-        private MenuListBox projectsListBox;
-        private MenuListBox panelsListBox;
+        private Controls.MenuListBox projectsListBox;
+        private Controls.MenuListBox panelsListBox;
+        private Controls.TitleLabel titleLabel1;
+        private Controls.TitleLabel titleLabel2;
     }
 }

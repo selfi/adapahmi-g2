@@ -1,0 +1,3 @@
+[submodule "ext/adapalib"]
+	path = ext/adapalib
+	url = https://bitbucket.org/adapaaps/adapalib

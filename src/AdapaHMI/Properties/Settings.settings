@@ -2,132 +2,137 @@
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="AdapaHMI.Properties" GeneratedClassName="Settings">
   <Profiles />
   <Settings>
-    <Setting Name="ProjectsPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\Mould\Projects</Value>
+    <Setting Name="ControlBusComPort" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">COM7</Value>
     </Setting>
-    <Setting Name="HomeOffsetsPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\Mould\HomeOffsets\homeoffsets.csv</Value>
-    </Setting>
-    <Setting Name="ZLaserProjectorIP" Type="System.String" Scope="User">
-      <Value Profile="(Default)">192.168.1.101</Value>
-    </Setting>
-    <Setting Name="MotorBusBaudRate" Description="bits / s" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">115200</Value>
-    </Setting>
-    <Setting Name="MotorBusCommunicationAttempts" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">5</Value>
-    </Setting>
-    <Setting Name="MotorCount" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">1</Value>
-    </Setting>
-    <Setting Name="MotorMaxCurrent" Description="A" Type="System.Byte" Scope="Application">
-      <Value Profile="(Default)">120</Value>
-    </Setting>
-    <Setting Name="MotorMinCurrent" Description="A" Type="System.Byte" Scope="Application">
-      <Value Profile="(Default)">60</Value>
-    </Setting>
-    <Setting Name="MotorStepsPerRevolution" Description="microsteps / rev" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">1600</Value>
-    </Setting>
-    <Setting Name="MotorStandbyCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">60</Value>
-    </Setting>
-    <Setting Name="MotorStandbyDelay" Description="ms" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">500</Value>
-    </Setting>
-    <Setting Name="MotorFreeWheelModeOnError" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
-    </Setting>
-    <Setting Name="ActuatorTravel" Description="mm" Type="System.Double" Scope="Application">
-      <Value Profile="(Default)">700</Value>
-    </Setting>
-    <Setting Name="ActuatorLead" Description="mm / rev" Type="System.Double" Scope="Application">
-      <Value Profile="(Default)">4</Value>
-    </Setting>
-    <Setting Name="ShapingCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">120</Value>
-    </Setting>
-    <Setting Name="ShapingMaxFollowError" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">100</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationSpeed" Description="microsteps / s" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">500</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationAcceleration" Description="microsteps / s^2" Type="System.UInt32" Scope="User">
-      <Value Profile="(Default)">200</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationCurrent" Description="A" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">120</Value>
-    </Setting>
-    <Setting Name="HomeCalibrationMaxFollowError" Description="microsteps" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">50</Value>
-    </Setting>
-    <Setting Name="PositioningAttempts" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">3</Value>
-    </Setting>
-    <Setting Name="AtPositionWindow" Description="microsteps" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">5</Value>
-    </Setting>
-    <Setting Name="ShapingAcceleration" Description="microsteps / s^2" Type="System.UInt32" Scope="User">
-      <Value Profile="(Default)">200</Value>
-    </Setting>
-    <Setting Name="ShapingMinSpeedResolution" Description="(microsteps/s)/mm" Type="System.Double" Scope="User">
-      <Value Profile="(Default)">0.2</Value>
-    </Setting>
-    <Setting Name="ShapingMaxSpeed" Description="microsteps / s" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">2000</Value>
-    </Setting>
-    <Setting Name="ZLaserLPMPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\Z-LASER\LPM 9.0\LPM.exe</Value>
-    </Setting>
-    <Setting Name="MotorBusComPort" Type="System.String" Scope="User">
+    <Setting Name="MotorBusComPort" Type="System.String" Scope="Application">
       <Value Profile="(Default)">COM8</Value>
     </Setting>
-    <Setting Name="StoredPositionsFolder" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">StoredPositions</Value>
+    <Setting Name="ControlBusBaudRate" Type="Adapa.Mould.Serial.BaudRate" Scope="Application">
+      <Value Profile="(Default)">Baud115200</Value>
     </Setting>
-    <Setting Name="HomeCalibrationReturnSpeed" Type="System.UInt16" Scope="User">
-      <Value Profile="(Default)">1000</Value>
+    <Setting Name="MotorBusBaudRate" Type="Adapa.Mould.Serial.BaudRate" Scope="Application">
+      <Value Profile="(Default)">Baud115200</Value>
     </Setting>
-    <Setting Name="GPIOAvailable" Type="System.Boolean" Scope="Application">
-      <Value Profile="(Default)">False</Value>
+    <Setting Name="ControlBusReceiveInterCharacterTimeoutConstant" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
     </Setting>
-    <Setting Name="GPIOPins" Type="System.Collections.Specialized.StringCollection" Scope="Application">
-      <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
-&lt;ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
-  &lt;string&gt;SystemPower&lt;/string&gt;
-  &lt;string&gt;Alarm&lt;/string&gt;
-&lt;/ArrayOfString&gt;</Value>
+    <Setting Name="ControlBusReceiveTimeoutConstant" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
     </Setting>
-    <Setting Name="AlarmDuration" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">3</Value>
+    <Setting Name="ControlBusTransmitTimeoutConstant" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
     </Setting>
-    <Setting Name="TemperatureSensorCount" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">0</Value>
+    <Setting Name="ProjectsPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Mould\Projects\</Value>
     </Setting>
-    <Setting Name="TemperatureSensorModuleComPortNumber" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">3</Value>
+    <Setting Name="LaserProjectorIP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">192.168.1.101</Value>
     </Setting>
-    <Setting Name="TemperatureSensorRangeCode" Type="System.Byte" Scope="User">
-      <Value Profile="(Default)">17</Value>
+    <Setting Name="LaserProjectorLPMPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Z-LASER\LPM 9.0\LPM.exe</Value>
     </Setting>
-    <Setting Name="TemperatureSensorModuleAvailable" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">True</Value>
-    </Setting>
-    <Setting Name="TemperatureSensorWarningLevel" Type="System.Single" Scope="User">
-      <Value Profile="(Default)">40</Value>
-    </Setting>
-    <Setting Name="TemperatureSensorErrorLevel" Type="System.Single" Scope="User">
-      <Value Profile="(Default)">50</Value>
-    </Setting>
-    <Setting Name="MotorCurrentScale" Type="System.Byte" Scope="User">
+    <Setting Name="ControlBusPropagationDelay" Type="System.Double" Scope="Application">
       <Value Profile="(Default)">1</Value>
     </Setting>
-    <Setting Name="ReadTimeout" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">15</Value>
+    <Setting Name="MotorBusReceiveInterCharacterTimeoutConstant" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
     </Setting>
-    <Setting Name="WriteTimeout" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">15</Value>
+    <Setting Name="MotorBusReceiveTimeoutConstant" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
+    </Setting>
+    <Setting Name="MotorBusTransmitTimeoutConstant" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
+    </Setting>
+    <Setting Name="MotorBusPropagationDelay" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="DeviceCommunicationAttempts" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">5</Value>
+    </Setting>
+    <Setting Name="MovementControllerProcessingDelay" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">0.5</Value>
+    </Setting>
+    <Setting Name="MovementControllerAddress" Type="System.UInt16" Scope="Application">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="MotorsStartAddress" Type="System.UInt16" Scope="Application">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="MotorsCount" Type="System.UInt16" Scope="Application">
+      <Value Profile="(Default)">5</Value>
+    </Setting>
+    <Setting Name="MovementControllerConfigurationFilePath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">MovementControllerConfiguration.xml</Value>
+    </Setting>
+    <Setting Name="MotorProcessingDelay" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">0.5</Value>
+    </Setting>
+    <Setting Name="MotorMinimumEncoderPositionChange" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">3</Value>
+    </Setting>
+    <Setting Name="MotorConfigurationFilePath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">MotorConfiguration.xml</Value>
+    </Setting>
+    <Setting Name="MotorResetTime" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="DrivePowerTurnOffTime" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">4000</Value>
+    </Setting>
+    <Setting Name="DrivePowerTurnOnTime" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">1000</Value>
+    </Setting>
+    <Setting Name="MotorStandbyCurrentRampUpSteps" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">250</Value>
+    </Setting>
+    <Setting Name="MotorStandbyCurrentRampUpStepPeriod" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">8</Value>
+    </Setting>
+    <Setting Name="TemperatureSensorModuleConfigurationFilePath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">TemperatureSensorModuleConfiguration.xml</Value>
+    </Setting>
+    <Setting Name="TemperatureSensorModuleAvailable" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="LaserProjectorAvailable" Type="System.Boolean" Scope="Application">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="LaserProjectorFtpUserName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">plot</Value>
+    </Setting>
+    <Setting Name="LaserProjectorFtpPassword" Type="System.String" Scope="Application">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="LaserProjectorConnectionTimeout" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">2000</Value>
+    </Setting>
+    <Setting Name="LaserProjectorSocketLingerTime" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">1000</Value>
+    </Setting>
+    <Setting Name="ActuatorTravel" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">1000</Value>
+    </Setting>
+    <Setting Name="ActuatorLead" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">3</Value>
+    </Setting>
+    <Setting Name="MotorStepsPerRevolution" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">1600</Value>
+    </Setting>
+    <Setting Name="ShapingMinimumVelocityResolution" Description="(µsteps / s) / mm" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">0.5</Value>
+    </Setting>
+    <Setting Name="EndStopPositionsFilePath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Mould\EndStopPositions\EndStopPositions.csv</Value>
+    </Setting>
+    <Setting Name="LogDirectoryPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Adapa\Log</Value>
+    </Setting>
+    <Setting Name="LogFileSize" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">10485760</Value>
+    </Setting>
+    <Setting Name="LogSizeLimit" Type="System.Int64" Scope="Application">
+      <Value Profile="(Default)">1073741824</Value>
     </Setting>
   </Settings>
 </SettingsFile>

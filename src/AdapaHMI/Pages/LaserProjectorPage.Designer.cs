@@ -28,157 +28,128 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pageHeader = new AdapaHMI.TitleLabel();
-            this.projectorOnButton = new System.Windows.Forms.Button();
-            this.projectorOffButton = new System.Windows.Forms.Button();
-            this.openLPMButton = new System.Windows.Forms.Button();
-            this.calibrateProjectorLabel = new System.Windows.Forms.Label();
-            this.toggleProjectorLabel = new System.Windows.Forms.Label();
+            this.laserProjectorCalibrateButton = new System.Windows.Forms.Button();
+            this.laserProjectorOpenLpmButton = new System.Windows.Forms.Button();
+            this.laserProjectorOnButton = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.calibrateButton = new System.Windows.Forms.Button();
-            this.openLPMLabel = new System.Windows.Forms.Label();
+            this.laserProjectorOffButton = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // pageHeader
+            // laserProjectorCalibrateButton
             // 
-            this.pageHeader.BackColor = System.Drawing.Color.White;
-            this.pageHeader.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pageHeader.Location = new System.Drawing.Point(0, 0);
-            this.pageHeader.Name = "pageHeader";
-            this.pageHeader.Size = new System.Drawing.Size(1024, 43);
-            this.pageHeader.TabIndex = 0;
-            this.pageHeader.Title = "Laser Projector";
+            this.laserProjectorCalibrateButton.BackColor = System.Drawing.Color.White;
+            this.laserProjectorCalibrateButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorCalibrateButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.laserProjectorCalibrateButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.laserProjectorCalibrateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.laserProjectorCalibrateButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laserProjectorCalibrateButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorCalibrateButton.Location = new System.Drawing.Point(370, 24);
+            this.laserProjectorCalibrateButton.Name = "laserProjectorCalibrateButton";
+            this.laserProjectorCalibrateButton.Size = new System.Drawing.Size(303, 50);
+            this.laserProjectorCalibrateButton.TabIndex = 50;
+            this.laserProjectorCalibrateButton.Text = "Calibrate";
+            this.laserProjectorCalibrateButton.UseVisualStyleBackColor = false;
+            this.laserProjectorCalibrateButton.Click += new System.EventHandler(this.laserProjectorCalibrateButton_Click);
             // 
-            // projectorOnButton
+            // laserProjectorOpenLpmButton
             // 
-            this.projectorOnButton.BackColor = System.Drawing.SystemColors.Highlight;
-            this.projectorOnButton.FlatAppearance.BorderSize = 0;
-            this.projectorOnButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.projectorOnButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.projectorOnButton.ForeColor = System.Drawing.Color.White;
-            this.projectorOnButton.Location = new System.Drawing.Point(356, 237);
-            this.projectorOnButton.Name = "projectorOnButton";
-            this.projectorOnButton.Size = new System.Drawing.Size(150, 50);
-            this.projectorOnButton.TabIndex = 21;
-            this.projectorOnButton.Text = "On";
-            this.projectorOnButton.UseVisualStyleBackColor = false;
-            this.projectorOnButton.Click += new System.EventHandler(this.projectorOnButton_Click);
+            this.laserProjectorOpenLpmButton.BackColor = System.Drawing.Color.White;
+            this.laserProjectorOpenLpmButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorOpenLpmButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.laserProjectorOpenLpmButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.laserProjectorOpenLpmButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.laserProjectorOpenLpmButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laserProjectorOpenLpmButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorOpenLpmButton.Location = new System.Drawing.Point(697, 24);
+            this.laserProjectorOpenLpmButton.Name = "laserProjectorOpenLpmButton";
+            this.laserProjectorOpenLpmButton.Size = new System.Drawing.Size(303, 50);
+            this.laserProjectorOpenLpmButton.TabIndex = 51;
+            this.laserProjectorOpenLpmButton.Text = "Open LPM";
+            this.laserProjectorOpenLpmButton.UseVisualStyleBackColor = false;
+            this.laserProjectorOpenLpmButton.Click += new System.EventHandler(this.laserProjectorOpenLpmButton_Click);
             // 
-            // projectorOffButton
+            // laserProjectorOnButton
             // 
-            this.projectorOffButton.BackColor = System.Drawing.SystemColors.Highlight;
-            this.projectorOffButton.FlatAppearance.BorderSize = 0;
-            this.projectorOffButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.projectorOffButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.projectorOffButton.ForeColor = System.Drawing.Color.White;
-            this.projectorOffButton.Location = new System.Drawing.Point(518, 237);
-            this.projectorOffButton.Name = "projectorOffButton";
-            this.projectorOffButton.Size = new System.Drawing.Size(150, 50);
-            this.projectorOffButton.TabIndex = 22;
-            this.projectorOffButton.Text = "Off";
-            this.projectorOffButton.UseVisualStyleBackColor = false;
-            this.projectorOffButton.Click += new System.EventHandler(this.projectorOffButton_Click);
-            // 
-            // openLPMButton
-            // 
-            this.openLPMButton.BackColor = System.Drawing.SystemColors.Highlight;
-            this.openLPMButton.FlatAppearance.BorderSize = 0;
-            this.openLPMButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.openLPMButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.openLPMButton.ForeColor = System.Drawing.Color.White;
-            this.openLPMButton.Location = new System.Drawing.Point(359, 407);
-            this.openLPMButton.Name = "openLPMButton";
-            this.openLPMButton.Size = new System.Drawing.Size(312, 50);
-            this.openLPMButton.TabIndex = 23;
-            this.openLPMButton.Text = "Open LPM";
-            this.openLPMButton.UseVisualStyleBackColor = false;
-            this.openLPMButton.Click += new System.EventHandler(this.openLPMButton_Click);
-            // 
-            // calibrateProjectorLabel
-            // 
-            this.calibrateProjectorLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.calibrateProjectorLabel.Location = new System.Drawing.Point(0, 55);
-            this.calibrateProjectorLabel.Name = "calibrateProjectorLabel";
-            this.calibrateProjectorLabel.Size = new System.Drawing.Size(1024, 30);
-            this.calibrateProjectorLabel.TabIndex = 24;
-            this.calibrateProjectorLabel.Text = "Calibrate Projector";
-            this.calibrateProjectorLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // toggleProjectorLabel
-            // 
-            this.toggleProjectorLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.toggleProjectorLabel.Location = new System.Drawing.Point(0, 183);
-            this.toggleProjectorLabel.Name = "toggleProjectorLabel";
-            this.toggleProjectorLabel.Size = new System.Drawing.Size(1024, 30);
-            this.toggleProjectorLabel.TabIndex = 25;
-            this.toggleProjectorLabel.Text = "Toggle Projector";
-            this.toggleProjectorLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.laserProjectorOnButton.BackColor = System.Drawing.Color.White;
+            this.laserProjectorOnButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorOnButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.laserProjectorOnButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.laserProjectorOnButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.laserProjectorOnButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laserProjectorOnButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorOnButton.Location = new System.Drawing.Point(134, 24);
+            this.laserProjectorOnButton.Name = "laserProjectorOnButton";
+            this.laserProjectorOnButton.Size = new System.Drawing.Size(100, 50);
+            this.laserProjectorOnButton.TabIndex = 48;
+            this.laserProjectorOnButton.Text = "On";
+            this.laserProjectorOnButton.UseVisualStyleBackColor = false;
+            this.laserProjectorOnButton.Click += new System.EventHandler(this.laserProjectorOnButton_Click);
             // 
             // label1
             // 
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(0, 365);
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(24, 37);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1024, 30);
-            this.label1.TabIndex = 26;
-            this.label1.Text = "Will open calibration software in new window.";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.label1.Size = new System.Drawing.Size(98, 25);
+            this.label1.TabIndex = 47;
+            this.label1.Text = "Projection";
             // 
-            // calibrateButton
+            // laserProjectorOffButton
             // 
-            this.calibrateButton.BackColor = System.Drawing.SystemColors.Highlight;
-            this.calibrateButton.FlatAppearance.BorderSize = 0;
-            this.calibrateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.calibrateButton.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.calibrateButton.ForeColor = System.Drawing.Color.White;
-            this.calibrateButton.Location = new System.Drawing.Point(359, 109);
-            this.calibrateButton.Name = "calibrateButton";
-            this.calibrateButton.Size = new System.Drawing.Size(312, 50);
-            this.calibrateButton.TabIndex = 27;
-            this.calibrateButton.Text = "Calibrate";
-            this.calibrateButton.UseVisualStyleBackColor = false;
-            this.calibrateButton.Click += new System.EventHandler(this.calibrateButton_Click);
+            this.laserProjectorOffButton.BackColor = System.Drawing.Color.White;
+            this.laserProjectorOffButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorOffButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            this.laserProjectorOffButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            this.laserProjectorOffButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.laserProjectorOffButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.laserProjectorOffButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.laserProjectorOffButton.Location = new System.Drawing.Point(246, 24);
+            this.laserProjectorOffButton.Name = "laserProjectorOffButton";
+            this.laserProjectorOffButton.Size = new System.Drawing.Size(100, 50);
+            this.laserProjectorOffButton.TabIndex = 49;
+            this.laserProjectorOffButton.Text = "Off";
+            this.laserProjectorOffButton.UseVisualStyleBackColor = false;
+            this.laserProjectorOffButton.Click += new System.EventHandler(this.laserProjectorOffButton_Click);
             // 
-            // openLPMLabel
+            // panel1
             // 
-            this.openLPMLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.openLPMLabel.Location = new System.Drawing.Point(0, 311);
-            this.openLPMLabel.Name = "openLPMLabel";
-            this.openLPMLabel.Size = new System.Drawing.Size(1024, 30);
-            this.openLPMLabel.TabIndex = 28;
-            this.openLPMLabel.Text = "Open LPM";
-            this.openLPMLabel.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.Controls.Add(this.laserProjectorCalibrateButton);
+            this.panel1.Controls.Add(this.laserProjectorOnButton);
+            this.panel1.Controls.Add(this.laserProjectorOpenLpmButton);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.laserProjectorOffButton);
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(1024, 98);
+            this.panel1.TabIndex = 52;
             // 
             // LaserProjectorPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.openLPMLabel);
-            this.Controls.Add(this.calibrateButton);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.toggleProjectorLabel);
-            this.Controls.Add(this.calibrateProjectorLabel);
-            this.Controls.Add(this.openLPMButton);
-            this.Controls.Add(this.projectorOffButton);
-            this.Controls.Add(this.projectorOnButton);
-            this.Controls.Add(this.pageHeader);
+            this.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.Controls.Add(this.panel1);
             this.Name = "LaserProjectorPage";
-            this.Size = new System.Drawing.Size(1024, 648);
+            this.Size = new System.Drawing.Size(1024, 668);
+            this.Load += new System.EventHandler(this.LaserProjectorPage_Load);
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private TitleLabel pageHeader;
-        private System.Windows.Forms.Button projectorOnButton;
-        private System.Windows.Forms.Button projectorOffButton;
-        private System.Windows.Forms.Button openLPMButton;
-        private System.Windows.Forms.Label calibrateProjectorLabel;
-        private System.Windows.Forms.Label toggleProjectorLabel;
+        private System.Windows.Forms.Button laserProjectorCalibrateButton;
+        private System.Windows.Forms.Button laserProjectorOpenLpmButton;
+        private System.Windows.Forms.Button laserProjectorOnButton;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button calibrateButton;
-        private System.Windows.Forms.Label openLPMLabel;
+        private System.Windows.Forms.Button laserProjectorOffButton;
+        private System.Windows.Forms.Panel panel1;
     }
 }

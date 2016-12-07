@@ -1,0 +1,622 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AdapaHMI.Managers
+{
+    public class ShapeManager : INotifyPropertyChanged
+    {
+        public bool IsAtShape
+        {
+            get
+            {
+                return isAtShape;
+            }
+            private set
+            {
+                if (value != isAtShape)
+                {
+                    isAtShape = value;
+                    OnPropertyChanged("IsAtShape");
+                }
+            }
+        }
+        private bool isAtShape = false;
+
+        public bool IsAtHome
+        {
+            get
+            {
+                return isAtHome;
+            }
+            private set
+            {
+                if (value != isAtHome)
+                {
+                    isAtHome = value;
+                    OnPropertyChanged("IsAtHome");
+                }
+            }
+        }
+        private bool isAtHome = false;
+
+        public bool CanShape
+        {
+            get
+            {
+                return canShape;
+            }
+            private set
+            {
+                if (value != canShape)
+                {
+                    canShape = value;
+                    OnPropertyChanged("CanShape");
+                }
+            }
+        }
+        private bool canShape = false;
+
+        public bool IsValid
+        {
+            get
+            {
+                return isValid;
+            }
+            private set
+            {
+                if (value != isValid)
+                {
+                    isValid = value;
+                    OnPropertyChanged("IsValid");
+                }
+            }
+        }
+        private bool isValid = false;
+
+        #region Shaping
+
+        public TimeSpan ShapingTime
+        {
+            get
+            {
+                return shapingTime;
+            }
+            private set
+            {
+                if (value != shapingTime)
+                {
+                    shapingTime = value;
+                    OnPropertyChanged("ShapingTime");
+                }
+            }
+        }
+        private TimeSpan shapingTime = TimeSpan.Zero;
+
+        public ushort ShapingVelocity
+        {
+            get
+            {
+                return shapingVelocity;
+            }
+            private set
+            {
+                if (value != shapingVelocity)
+                {
+                    shapingVelocity = value;
+                    OnPropertyChanged("ShapingVelocity");
+                }
+            }
+        }
+        private ushort shapingVelocity = 1;
+
+        public TimeSpan MinimumShapingTime
+        {
+            get
+            {
+                return minimumShapingTime;
+            }
+            private set
+            {
+                if (value != minimumShapingTime)
+                {
+                    minimumShapingTime = value;
+                    OnPropertyChanged("MinimumShapingTime");
+                }
+            }
+        }
+        private TimeSpan minimumShapingTime = TimeSpan.Zero;
+
+        public TimeSpan MaximumShapingTime
+        {
+            get
+            {
+                return maximumShapingTime;
+            }
+            private set
+            {
+                if (value != maximumShapingTime)
+                {
+                    maximumShapingTime = value;
+                    OnPropertyChanged("MaximumShapingTime");
+                }
+            }
+        }
+        private TimeSpan maximumShapingTime = TimeSpan.Zero;
+
+        public double ShapeDistance
+        {
+            get
+            {
+                return shapeDistance;
+            }
+            private set
+            {
+                if (value != shapeDistance)
+                {
+                    shapeDistance = value;
+                    OnPropertyChanged("ShapeDistance");
+                }
+            }
+        }
+        private double shapeDistance = 0.0;
+
+        private int shapeTravel;
+        private ushort minShapingVelocity;
+
+        #endregion
+
+        #region Homing
+
+        public TimeSpan HomingTime
+        {
+            get
+            {
+                return homingTime;
+            }
+            private set
+            {
+                if (value != homingTime)
+                {
+                    homingTime = value;
+                    OnPropertyChanged("HomingTime");
+                }
+            }
+        }
+        private TimeSpan homingTime = TimeSpan.Zero;
+
+        public ushort HomingVelocity
+        {
+            get
+            {
+                return homingVelocity;
+            }
+            private set
+            {
+                if (value != homingVelocity)
+                {
+                    homingVelocity = value;
+                    OnPropertyChanged("HomingVelocity");
+                }
+            }
+        }
+        private ushort homingVelocity = 1;
+
+        public TimeSpan MinimumHomingTime
+        {
+            get
+            {
+                return minimumHomingTime;
+            }
+            private set
+            {
+                if (value != minimumHomingTime)
+                {
+                    minimumHomingTime = value;
+                    OnPropertyChanged("MinimumHomingTime");
+                }
+            }
+        }
+        private TimeSpan minimumHomingTime = TimeSpan.Zero;
+
+        public TimeSpan MaximumHomingTime
+        {
+            get
+            {
+                return maximumHomingTime;
+            }
+            private set
+            {
+                if (value != maximumHomingTime)
+                {
+                    maximumHomingTime = value;
+                    OnPropertyChanged("MaximumHomingTime");
+                }
+            }
+        }
+        private TimeSpan maximumHomingTime = TimeSpan.Zero;
+
+        public double HomeDistance
+        {
+            get
+            {
+                return homeDistance;
+            }
+            private set
+            {
+                if (value != homeDistance)
+                {
+                    homeDistance = value;
+                    OnPropertyChanged("HomeDistance");
+                }
+            }
+        }
+        private double homeDistance = 0.0;
+
+        private int homeTravel;
+        private ushort minHomingVelocity;
+
+        #endregion
+
+        public int[] ShapePositions
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    if (shapePositions == null)
+                    {
+                        return null;
+                    }
+                    return shapePositions.Clone() as int[];
+                }
+            }
+        }
+        public int[] HomePositions
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    return homePositions.Clone() as int[];
+                }
+            }
+        }
+        public int[] EndStopPositions
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    if (endStopPositions == null)
+                    {
+                        return null;
+                    }
+                    return endStopPositions.Clone() as int[];
+                }
+            }
+        }
+        private int[] shapePositions = null;
+        private int[] mouldPositions = null;
+        private int[] homePositions;
+        private int[] endStopPositions = null;
+        private object positionsLock = new object();
+
+        private PositionsManager positionsManager;
+
+        private ushort motorsCount;
+        private double actuatorTravel; // mm
+        private double actuatorLead; // mm
+        private int motorStepsPerRevolution; // microsteps / rev
+        public ushort MaxVelocity
+        {
+            get
+            {
+                return maxVelocity;
+            }
+        }
+        private ushort maxVelocity; // microsteps / s
+        private double minVelocityResolution; // (microsteps / s) / mm
+        private uint acceleration; // microsteps / s^2
+
+        public ShapeManager(PositionsManager positionsManager,
+            ushort motorsCount, 
+            double actuatorTravel, 
+            double actuatorLead, 
+            int motorStepsPerRevolution, 
+            ushort maxVelocity, 
+            double minVelocityResolution,
+            uint acceleration)
+        {
+            if (positionsManager == null) throw new ArgumentNullException();
+            if (!positionsManager.Synchronized) throw new ArgumentException();
+
+            this.positionsManager = positionsManager;
+
+            this.motorsCount = motorsCount;
+            this.actuatorTravel = actuatorTravel;
+            this.actuatorLead = actuatorLead;
+            this.motorStepsPerRevolution = motorStepsPerRevolution;
+            this.maxVelocity = maxVelocity;
+            this.minVelocityResolution = minVelocityResolution;
+            this.acceleration = acceleration;
+
+            this.homePositions = Enumerable.Repeat(0, motorsCount).ToArray();
+
+            UpdateMouldPositions();
+            positionsManager.PropertyChanged += PositionsManager_PropertyChanged;
+        }
+
+        private void PositionsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case "Positions":
+                case "Synchronized":
+                    UpdateMouldPositions();
+                    break;
+            }
+        }
+
+        private void UpdateMouldPositions()
+        {
+            lock (positionsLock)
+            {
+                if (positionsManager.Synchronized)
+                {
+                    int[] positions = positionsManager.Positions;
+                    if (mouldPositions == null || !Enumerable.SequenceEqual(mouldPositions, positions))
+                    {
+                        mouldPositions = positions;
+
+                        IsAtHome = mouldPositions.All((pos) => pos == 0);
+                        if (IsAtHome)
+                        {
+                            IsAtShape = false;
+                            if (shapePositions != null)
+                            {
+                                CanShape = true;
+                            }
+                        }
+                        else
+                        {
+                            if (mouldPositions.Any((pos) => pos < 0))
+                            {
+                                CanShape = false;
+                                IsAtShape = false;
+                            }
+                            else if (shapePositions != null)
+                            {
+                                IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
+                            }
+                        }
+
+                        UpdateProperties();
+                    }
+                    IsValid = true;
+                }
+                else
+                {
+                    IsValid = false;
+                }
+            } 
+        }
+
+        private void UpdateProperties()
+        {
+            UpdateShapingProperties();
+            UpdateHomingProperties();           
+        }
+        private void UpdateShapingProperties()
+        {
+            if (shapePositions != null)
+            {
+                shapeTravel = GetMaximumTravel(mouldPositions, shapePositions);
+                ShapeDistance = DistanceFromTravel(shapeTravel);
+                MinimumShapingTime = GetMovementTime(shapeTravel, maxVelocity);
+                minShapingVelocity = GetMinimumVelocity(ShapeDistance);
+                MaximumShapingTime = GetMovementTime(shapeTravel, minShapingVelocity);
+
+                TimeSpan shapingTime = ShapingTime;
+                SetShapingTime(shapingTime);
+            }
+        }
+        private void UpdateHomingProperties()
+        {
+            homeTravel = GetMaximumTravel(mouldPositions, homePositions);
+            HomeDistance = DistanceFromTravel(homeTravel);
+            MinimumHomingTime = GetMovementTime(homeTravel, maxVelocity);
+            minHomingVelocity = GetMinimumVelocity(HomeDistance);
+            MaximumHomingTime = GetMovementTime(homeTravel, minHomingVelocity);
+
+            TimeSpan homingTime = HomingTime;
+            SetHomingTime(homingTime);
+        }
+
+        public void SetShapePositions(double[] positions)
+        {
+            if (positions == null) throw new ArgumentNullException();
+            if (positions.Length != motorsCount) throw new ArgumentException();
+            if (positions.Any((position) => position < 0.0 || position > actuatorTravel)) throw new ArgumentException();
+
+            int[] newShapePositions = new int[motorsCount];
+            for (int i = 0; i < motorsCount; i++)
+            {
+                newShapePositions[i] = TravelFromDistance(positions[i]);
+            }
+
+            lock (positionsLock)
+            {
+                if (shapePositions == null || !Enumerable.SequenceEqual(shapePositions, newShapePositions))
+                {
+                    shapePositions = newShapePositions;
+                    OnPropertyChanged("ShapePositions");
+
+                    if (!IsAtHome)
+                    {
+                        IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
+                        if (!IsAtShape)
+                        {
+                            CanShape = false;
+                        }
+                    }
+                    else
+                    {
+                        CanShape = true;
+                    }
+
+                    UpdateShapingProperties();
+                }
+            }
+        }
+        public void SetEndStopPositions(double[] positions)
+        {
+            if (positions == null) throw new ArgumentNullException();
+            if (positions.Length != motorsCount) throw new ArgumentException();
+            if (positions.Any((position) => position > 0.0 || position < -actuatorTravel)) throw new ArgumentException();
+
+            int[] newEndStopPositions = new int[motorsCount];
+            for (int i = 0; i < motorsCount; i++)
+            {
+                newEndStopPositions[i] = TravelFromDistance(positions[i]);
+            }
+
+            lock (positionsLock)
+            {
+                if (endStopPositions == null || !Enumerable.SequenceEqual(endStopPositions, newEndStopPositions))
+                {
+                    endStopPositions = newEndStopPositions;
+                    OnPropertyChanged("EndStopPositions");
+                }
+            }
+        }
+
+        public void SetShapingTime(TimeSpan shapingTime)
+        {
+            // Limit the time
+            if (shapingTime < MinimumShapingTime)
+            {
+                shapingTime = MinimumShapingTime;
+            }
+            else if (shapingTime > MaximumShapingTime)
+            {
+                shapingTime = MaximumShapingTime;
+            }
+            // Get velocity
+            ushort shapingVelocity = GetMovementVelocity(shapeTravel, shapingTime);
+            // Limit the velocity
+            if (shapingVelocity < minShapingVelocity)
+            {
+                shapingVelocity = minShapingVelocity;
+            }
+            else if (shapingVelocity > maxVelocity)
+            {
+                shapingVelocity = maxVelocity;
+            }
+            shapingTime = GetMovementTime(shapeTravel, shapingVelocity);
+
+            ShapingVelocity = shapingVelocity;
+            ShapingTime = shapingTime;
+        }
+
+        public void SetHomingTime(TimeSpan homingTime)
+        {
+            // Limit the time
+            if (homingTime < MinimumHomingTime)
+            {
+                homingTime = MinimumHomingTime;
+            }
+            else if (homingTime > MaximumHomingTime)
+            {
+                homingTime = MaximumHomingTime;
+            }
+            // Get velocity
+            ushort homingVelocity = GetMovementVelocity(homeTravel, homingTime);
+            // Limit the velocity
+            if (homingVelocity < minHomingVelocity)
+            {
+                homingVelocity = minHomingVelocity;
+            }
+            else if (homingVelocity > maxVelocity)
+            {
+                homingVelocity = maxVelocity;
+            }
+            homingTime = GetMovementTime(homeTravel, homingVelocity);
+
+            HomingVelocity = homingVelocity;
+            HomingTime = homingTime;
+        }
+
+        #region Math functions
+        
+        private int TravelFromDistance(double distance)
+        {
+            return (int)Math.Round((distance / actuatorLead) * motorStepsPerRevolution);
+        }
+        private double DistanceFromTravel(int travel)
+        {
+            return ((double)travel / motorStepsPerRevolution) * actuatorLead;
+        }
+        private int GetMaximumTravel(int[] positions, int[] otherPositions)
+        {
+            int maxTravel = 0;
+            for (int i = 0; i < positions.Length; i++)
+            {
+                int travel = Math.Abs(positions[i] - otherPositions[i]);
+                if (travel > maxTravel)
+                {
+                    maxTravel = travel;
+                }
+            }
+            return maxTravel;
+        }
+        private ushort GetMinimumVelocity(double distance)
+        {
+            return Math.Max((ushort)1, (ushort)Math.Round(minVelocityResolution * distance));
+        }
+        private TimeSpan GetMovementTime(int travel, ushort velocity)
+        {
+            double accelerationTime = (double)velocity / acceleration;
+            double accelerationSteps = 0.5 * acceleration * accelerationTime * accelerationTime;
+            if (2 * accelerationSteps > travel)
+            {
+                return TimeSpanFromFractionalSeconds(2 * Math.Sqrt(travel / acceleration));
+            }
+            else
+            {
+                return TimeSpanFromFractionalSeconds(2 * accelerationTime + (travel - 2 * accelerationSteps) / velocity);
+            }
+        }
+        private ushort GetMovementVelocity(int travel, TimeSpan movementTime)
+        {
+            double movementTimeSeconds = movementTime.TotalSeconds;
+            double discriminant = movementTimeSeconds * movementTimeSeconds - (4 * (double)travel) / acceleration;
+            if (discriminant < 0)
+            {
+                return ushort.MaxValue;
+            }
+            return (ushort)Math.Round(-0.5 * acceleration * (Math.Sqrt(discriminant) - movementTimeSeconds));
+        }
+        private TimeSpan TimeSpanFromFractionalSeconds(double seconds)
+        {
+            return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerSecond * seconds));
+        }
+
+        #endregion
+
+        #region INotifyPropertyChanged interface
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        #endregion
+    }
+}

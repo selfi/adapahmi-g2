@@ -15,772 +15,686 @@ using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Net;
 
+using Adapa;
+
+using AdapaHMI.Controls;
+using AdapaHMI.Managers;
+
 namespace AdapaHMI.Pages.Projects
 {
     public partial class PanelPage : UserControl
     {
-        private PanelSelectPage panelSelectPage;
-        //private OnScreenKeyboard osk;
+        ProjectsManager projectsManager;
+        ShapeManager shapeManager;
+        LaserProjectorStateManager laserProjectorStateManager;
+        MotorsStateManager motorsStateManager;
+        TemperatureStateManager temperatureStateManager;
+        MovementControllerStateManager movementControllerStateManager;
 
-        private string selectedProjection = "";
-        private string SelectedProjection
-        {
-            get
-            {
-                return selectedProjection;
-            }
-            set
-            {
-                selectedProjection = value;
-            }
-        }
-
-        int[] motorPositions = null;
-        private int[] MotorPositions
-        {
-            get
-            {
-                return motorPositions;
-            }
-            set
-            {
-                motorPositions = value;
-            }
-        }
-
-        private int shapingSpeed = 0;
-        private int ShapingSpeed
-        {
-            get
-            {
-                return shapingSpeed;
-            }
-            set
-            {
-                shapingSpeed = value;
-            }
-        }
-
-        private int minShapingTime = 0;
-        private int MinShapingTime
-        {
-            get
-            {
-                return minShapingTime;
-            }
-            set
-            {
-                minShapingTime = value;
-            }
-        }
-
-        private int maxShapingTime = 0;
-        private int MaxShapingTime
-        {
-            get
-            {
-                return maxShapingTime;
-            }
-            set
-            {
-                maxShapingTime = value;
-            }
-        }
-
-        private int maxPosition = 0;
-        private int MaxPosition
-        {
-            get
-            {
-                return maxPosition;
-            }
-            set
-            {
-                maxPosition = value;
-            }
-        }
-
-        private bool isTargetShape = false;
-        private bool IsTargetShape
-        {
-            get
-            {
-                return isTargetShape;
-            }
-            set
-            {
-                isTargetShape = value;
-            }
-        }
-
-        private bool inShape = false;
-        private bool InShape
-        {
-            get
-            {
-                return inShape;
-            }
-            set
-            {
-                inShape = value;
-            }
-        }
-
-        public PanelPage(PanelSelectPage panelSelectPage)
+        public PanelPage(ProjectsManager projectsManager, 
+            ShapeManager shapeManager, 
+            LaserProjectorStateManager laserProjectorStateManager, 
+            MotorsStateManager motorsStateManager, 
+            TemperatureStateManager temperatureStateManager,
+            MovementControllerStateManager movementControllerStateManager)
         {
             InitializeComponent();
 
-            this.panelSelectPage = panelSelectPage;
-            Program.MainForm.MotorController.PropertyChanged += MotorController_PropertyChanged;
-            projectionsListBox.TitleLabel.Title = "Projections";
-            projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
+            this.projectsManager = projectsManager;
+            this.shapeManager = shapeManager;
+            this.laserProjectorStateManager = laserProjectorStateManager;
+            this.motorsStateManager = motorsStateManager;
+            this.temperatureStateManager = temperatureStateManager;
+            this.movementControllerStateManager = movementControllerStateManager;
+
+            if (laserProjectorStateManager == null)
+            {
+                projectionsListBox.Visible = false;
+                projectionsTitleLabel.Title = "";
+                contentPanel.Width = this.Width - backButton.Width;
+
+                shapingPanel.Width = contentPanel.Width;
+                shapeButton.Width = contentPanel.Width;
+                shapingTimePanel.Width = contentPanel.Width;
+                minShapingTimePanel.Width = contentPanel.Width;
+                maxShapingTimePanel.Width = contentPanel.Width;
+                shapeDistancePanel.Width = contentPanel.Width;
+
+                homingPanel.Width = contentPanel.Width;
+                homeButton.Width = contentPanel.Width;
+                homingTimePanel.Width = contentPanel.Width;
+                minHomingTimePanel.Width = contentPanel.Width;
+                maxHomingTimePanel.Width = contentPanel.Width;
+                homeDistancePanel.Width = contentPanel.Width;
+            }
         }
 
-        void MotorController_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void PanelPage_Load(object sender, EventArgs e)
+        {
+            projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
+
+            UpdatePanelHeader();
+            UpdatePanelProjections();
+
+            movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
+            motorsStateManager.PropertyChanged += MotorsStateManager_PropertyChanged;
+            if (temperatureStateManager != null)
+            {
+                temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
+            }
+            shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
+
+            UpdateBackButtonState();
+
+            UpdateShapingPanelState();
+            UpdateHomingPanelState();
+
+            UpdateShapeButtonState();
+            UpdateHomeButtonState();
+
+            UpdateShapingTime();
+            UpdateMinimumShapingTime();
+            UpdateMaximumShapingTime();
+            UpdateShapeDistance();
+
+            UpdateHomingTime();
+            UpdateMinimumHomingTime();
+            UpdateMaximumHomingTime();
+            UpdateHomeDistance();
+
+            if (laserProjectorStateManager != null)
+            {
+                laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
+                UpdateProjectionsListBoxState();
+                projectionsListBox.ListBox.SelectedIndexChanged += projectionsListBox_SelectedIndexChanged;
+            }
+        }
+
+        #region Projects manager
+
+        private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (InvokeRequired)
             {
-                BeginInvoke((Action)(() => MotorController_PropertyChanged(sender, e)));
+                BeginInvoke((Action)(() => ProjectsManager_PropertyChanged(sender, e)));
                 return;
             }
 
-            UpdateState(e);
-            UpdateButtons();
-        }
-
-        private int GetMinutesInput()
-        {
-            try
+            switch (e.PropertyName)
             {
-                return int.Parse(minutesInputTextBox.Text);
-            }
-            catch
-            {
-                minutesInputTextBox.Text = "0";
-                return 0;
+                case "SelectedPanel":
+                    UpdatePanelHeader();
+                    break;
+                case "PanelProjections":
+                    UpdatePanelProjections();
+                    break;
             }
         }
 
-        private int GetSecondsInput()
+        private void UpdatePanelHeader()
         {
-            try
+            panelHeader.Title = "Panel " + projectsManager.SelectedPanel + " | " + projectsManager.SelectedProject;
+        }
+        private void UpdatePanelProjections()
+        {
+            if (laserProjectorStateManager != null)
             {
-                return int.Parse(secondsInputTextBox.Text);
-            }
-            catch
-            {
-                secondsInputTextBox.Text = "0";
-                return 0;
+                UpdateProjectionsListBoxState();
+                projectionsListBox.ListBox.BeginUpdate();
+                projectionsListBox.ListBox.Items.Clear();
+                if (projectsManager.PanelProjections.Length == 0)
+                {
+                    projectionsListBox.ListBox.Items.Add("No projections found");
+                }
+                else
+                {
+                    projectionsListBox.ListBox.Items.AddRange(projectsManager.PanelProjections);
+                }
+                projectionsListBox.ListBox.EndUpdate();
             }
         }
 
-        private void UpdateShapingSpeedAndTime()
+        #endregion
+
+        #region MovementController state manager
+
+        private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            // Get minutes and seconds input
-            int shapingTime = GetSecondsInput() + GetMinutesInput() * 60;
-            // Limit the time
-            if (shapingTime < MinShapingTime)
+            if (InvokeRequired)
             {
-                shapingTime = MinShapingTime;
+                BeginInvoke((Action)(() => MovementControllerStateManager_PropertyChanged(sender, e)));
+                return;
             }
-            else if (shapingTime > MaxShapingTime)
+
+            switch (e.PropertyName)
             {
-                shapingTime = MaxShapingTime;
+                case "State":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+                case "MovementState":
+                    UpdateBackButtonState();
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
             }
-            // Get the corresponding speed
-            ShapingSpeed = GetShapingSpeed(MaxPosition, shapingTime);
-            int minSpeed = GetMinimumSpeed(MaxPosition);
-            // Limit the speed
-            if (ShapingSpeed < minSpeed)
-            {
-                ShapingSpeed = minSpeed;
-            }
-            else if (ShapingSpeed > Properties.Settings.Default.ShapingMaxSpeed)
-            {
-                ShapingSpeed = Properties.Settings.Default.ShapingMaxSpeed;
-            }
-            // Recalculate seconds and minutes input
-            shapingTime = GetShapingTime(MaxPosition, ShapingSpeed);
-            minutesInputTextBox.Text = (shapingTime / 60).ToString();
-            secondsInputTextBox.Text = (shapingTime % 60).ToString();
         }
 
-        private int GetShapingSpeed(int maxPosition, int shapingTime)
+        #endregion
+
+        #region Motors state manager
+
+        private void MotorsStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            double discriminant = shapingTime * shapingTime - (4 * (double)maxPosition) / Properties.Settings.Default.ShapingAcceleration;
-            if (discriminant < 0)
+            if (InvokeRequired)
             {
-                return int.MaxValue;
+                BeginInvoke((Action)(() => MotorsStateManager_PropertyChanged(sender, e)));
+                return;
             }
-            return (int)Math.Round(-0.5 * Properties.Settings.Default.ShapingAcceleration * (Math.Sqrt(discriminant) - shapingTime));
+
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+                case "DrivePowerState":
+                    UpdateHomeButtonState();
+                    break;
+            }
         }
 
-        private int GetShapingTime(int maxPosition, int shapingSpeed)
-        {
-            double accelerationTime = (double)shapingSpeed / Properties.Settings.Default.ShapingAcceleration;
-            double accelerationSteps = 0.5 * Properties.Settings.Default.ShapingAcceleration * accelerationTime * accelerationTime;
+        #endregion
 
-            if (2 * accelerationSteps > maxPosition)
+        #region Temperature state manager
+
+        private void TemperatureStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
             {
-                return (int)Math.Round(2 * Math.Sqrt(maxPosition / Properties.Settings.Default.ShapingAcceleration));
+                BeginInvoke((Action)(() => TemperatureStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "State":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
+            }
+        }
+
+        #endregion
+
+        #region Shape manager
+
+        private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => ShapeManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "IsAtShape":
+                    UpdateShapingPanelState();
+                    break;
+                case "IsAtHome":
+                    UpdateBackButtonState();
+                    UpdateHomingPanelState();
+                    break;
+                case "CanShape":
+                    UpdateShapingPanelState();
+                    UpdateShapeButtonState();
+                    break;
+                case "IsValid":
+                    UpdateBackButtonState();
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    UpdateShapingTime();
+                    UpdateHomingTime();
+                    break;
+
+                case "ShapingTime":
+                    UpdateShapingTime();
+                    break;
+                case "MinimumShapingTime":
+                    UpdateMinimumShapingTime();
+                    break;
+                case "MaximumShapingTime":
+                    UpdateMaximumShapingTime();
+                    break;
+                case "ShapeDistance":
+                    UpdateShapeDistance();
+                    break;
+
+                case "HomingTime":
+                    UpdateHomingTime();
+                    break;
+                case "MinimumHomingTime":
+                    UpdateMinimumHomingTime();
+                    break;
+                case "MaximumHomingTime":
+                    UpdateMaximumHomingTime();
+                    break;
+                case "HomeDistance":
+                    UpdateHomeDistance();
+                    break;
+            }
+        }
+
+        private void UpdateShapingPanelState()
+        {
+            if (shapeManager.IsAtShape || !shapeManager.CanShape)
+            {
+                shapingPanel.Visible = false;
+                homingPanel.Location = shapingPanel.Location;
             }
             else
             {
-                return (int)Math.Round(2 * accelerationTime + (maxPosition - 2 * accelerationSteps) / shapingSpeed);
+                shapingPanel.Visible = true;
+                homingPanel.Location = new Point(0, 250);
+            }
+        }
+        private void UpdateHomingPanelState()
+        {
+            homingPanel.Visible = !shapeManager.IsAtHome;
+        }
+
+        private void UpdateShapingTime()
+        {
+            shapingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            shapingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+            shapingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+            shapingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+
+            TimeSpan shapingTime = shapeManager.ShapingTime;
+            shapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
+            shapingTimeSecondsInputTextBox.Text = shapingTime.Seconds.ToString();
+        }
+        private void UpdateMinimumShapingTime()
+        {
+            TimeSpan minShapingTime = shapeManager.MinimumShapingTime;
+            minShapingTimeMinutesLabel.Text = ((int)Math.Floor(minShapingTime.TotalMinutes)).ToString();
+            minShapingTimeSecondsLabel.Text = minShapingTime.Seconds.ToString();
+        }
+        private void UpdateMaximumShapingTime()
+        {
+            TimeSpan maxShapingTime = shapeManager.MaximumShapingTime;
+            maxShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
+            maxShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
+        }
+        private void UpdateShapeDistance()
+        {
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+            shapeDistanceLabel.Text = shapeManager.ShapeDistance.ToString("F2", nfi);
+        }
+
+        private void UpdateHomingTime()
+        {
+            homingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            homingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+            homingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+            homingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+
+            TimeSpan homingTime = shapeManager.HomingTime;
+            homingTimeMinutesInputTextBox.Text = ((int)Math.Floor(homingTime.TotalMinutes)).ToString();
+            homingTimeSecondsInputTextBox.Text = homingTime.Seconds.ToString();
+        }
+        private void UpdateMinimumHomingTime()
+        {
+            TimeSpan minHomingTime = shapeManager.MinimumHomingTime;
+            minHomingTimeMinutesLabel.Text = ((int)Math.Floor(minHomingTime.TotalMinutes)).ToString();
+            minHomingTimeSecondsLabel.Text = minHomingTime.Seconds.ToString();
+        }
+        private void UpdateMaximumHomingTime()
+        {
+            TimeSpan maxHomingTime = shapeManager.MaximumHomingTime;
+            maxHomingTimeMinutesLabel.Text = ((int)Math.Floor(maxHomingTime.TotalMinutes)).ToString();
+            maxHomingTimeSecondsLabel.Text = maxHomingTime.Seconds.ToString();
+        }
+        private void UpdateHomeDistance()
+        {
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+            homeDistanceLabel.Text = shapeManager.HomeDistance.ToString("F2", nfi);
+        }
+
+        #endregion
+
+        private void UpdateBackButtonState()
+        {
+            backButton.Enabled = shapeManager.IsAtHome && shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
+        }
+
+        private void UpdateShapeButtonState()
+        {
+            bool enable = shapeManager.CanShape && shapeManager.IsValid &&
+                motorsStateManager.State == SystemState.OK &&
+                movementControllerStateManager.State == SystemState.OK &&
+                movementControllerStateManager.MovementState == MovementState.Idle;
+            if (temperatureStateManager != null)
+            {
+                if (temperatureStateManager.State != SystemState.OK)
+                {
+                    enable = false;
+                }
+            }
+            if (enable)
+            {
+                NavigationPage.EnableButton(shapeButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(shapeButton);
+            }
+        }
+        private void UpdateHomeButtonState()
+        {
+            bool enable = shapeManager.IsValid &&
+                movementControllerStateManager.State == SystemState.OK &&
+                movementControllerStateManager.MovementState == MovementState.Idle;
+            if (motorsStateManager.State != SystemState.OK)
+            {
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state
+                {
+                    enable = false;
+                }
+            }
+            if (temperatureStateManager != null)
+            {
+                if (temperatureStateManager.State != SystemState.OK && temperatureStateManager.State != SystemState.Warning)
+                {
+                    enable = false;
+                }
+            }
+            if (enable)
+            {
+                NavigationPage.EnableButton(homeButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(homeButton);
             }
         }
 
-        private int GetMinimumShapingTime(int maxPosition)
+        #region Laser projector manager
+
+        private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            return GetShapingTime(maxPosition, Properties.Settings.Default.ShapingMaxSpeed);
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => LaserProjectorStateManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "PowerState":
+                    UpdateProjectionsListBoxState();
+                    break;
+            }
         }
 
-        private int GetMaximumShapingTime(int maxPosition)
+        private void UpdateProjectionsListBoxState()
         {
-            return GetShapingTime(maxPosition, GetMinimumSpeed(maxPosition));
+            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
         }
 
-        private int GetMinimumSpeed(int maxPosition)
+        private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            return (int)Math.Round(Properties.Settings.Default.ShapingMinSpeedResolution * ((double)maxPosition / Properties.Settings.Default.MotorStepsPerRevolution) * Properties.Settings.Default.ActuatorLead);
+            if (projectionsListBox.ListBox.SelectedItem != null)
+            {
+                string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem);
+
+                MainForm.DisableForm();
+                try
+                {
+                    MessagePopup popup = new MessagePopup("Starting projection...");
+                    popup.Show();
+                    try
+                    {
+                        await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                        popup.Close();
+                    }
+                    catch (TimeoutException)
+                    {
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                    }
+                    catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException)
+                    {
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "Failed to access projection file from storage.");
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // Don't do anything
+                        popup.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        // Unknown exception
+                        MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a projection in PanelPage:" + Environment.NewLine + ex.ToString());
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "An unknown error occured.");
+                    }
+                }
+                finally
+                {
+                    MainForm.EnableForm();
+                }
+            }
         }
+
+        #endregion
 
         private void backButton_Click(object sender, EventArgs e)
         {
-            panelSelectPage.SelectedPanel = "";
+            projectsManager.ClearSelectedPanel();
         }
 
-        private void LoadMotorPositions()
+        private async void shapeButton_Click(object sender, EventArgs e)
         {
-            string positionsPath = Path.Combine(Properties.Settings.Default.ProjectsPath, panelSelectPage.SelectedProject);
-            positionsPath = Path.Combine(positionsPath, panelSelectPage.SelectedPanel);
-            positionsPath = Path.Combine(positionsPath, panelSelectPage.SelectedPanel + ".csv");
-
+            MainForm.DisableForm();
             try
             {
-                string positionsString;
-                using (StreamReader positionsReader = new StreamReader(positionsPath))
-                {
-                    positionsString = positionsReader.ReadToEnd();
-                }
-                string[] positionsStringArray = positionsString.Split(',');
-                if (positionsStringArray.Length != Properties.Settings.Default.MotorCount)
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Shaping file not valid.");
-                    messageBox.ShowDialog();
-                    MotorPositions = null;
-                    return;
-                }
-                int[] positions = new int[positionsStringArray.Length];
-                for (int i = 0; i < positions.Length; i++)
-                {
-                    double positionMM;
-                    NumberFormatInfo nfi = new NumberFormatInfo();
-                    nfi.NumberDecimalSeparator = ".";
-                    nfi.NumberGroupSeparator = "";
-                    nfi.NumberDecimalDigits = 2;
-                    if (!double.TryParse(positionsStringArray[i], System.Globalization.NumberStyles.Float, nfi, out positionMM) || positionMM > Properties.Settings.Default.ActuatorTravel)
-                    {
-                        TouchMessageBox messageBox = new TouchMessageBox("Shaping file not valid.");
-                        messageBox.ShowDialog();
-                        MotorPositions = null;
-                        return;
-                    }
-
-                    positions[i] = (int)Math.Round((positionMM / Properties.Settings.Default.ActuatorLead) * Properties.Settings.Default.MotorStepsPerRevolution);
-                }
-                MotorPositions = positions;
-            }
-            catch
-            {
-                TouchMessageBox messageBox = new TouchMessageBox("An error occured while accessing shaping file.");
-                messageBox.ShowDialog();
-                MotorPositions = null;
-                return;
-            }
-        }
-
-        private void LoadProjections()
-        {
-            // Show to user that we are loading projections
-            projectionsListBox.ListBox.BeginUpdate();
-            projectionsListBox.ListBox.Items.Clear();
-            projectionsListBox.ListBox.Items.Add("Loading...");
-            projectionsListBox.ListBox.EndUpdate();
-            Application.DoEvents();
-
-            // Get directory info
-            string panelsPath = Path.Combine(Properties.Settings.Default.ProjectsPath, panelSelectPage.SelectedProject);
-            string panelPath = Path.Combine(panelsPath, panelSelectPage.SelectedPanel);
-            DirectoryInfo panelDirInfo;
-            FileInfo[] projectionFiles;
-            try
-            {
-                panelDirInfo = new DirectoryInfo(panelPath);
-                projectionFiles = panelDirInfo.GetFiles("*.las");
-            }
-            catch
-            {
-                projectionsListBox.ListBox.BeginUpdate();
-                projectionsListBox.ListBox.Enabled = false;
-                projectionsListBox.ListBox.Items.Clear();
-                projectionsListBox.ListBox.Items.Add("No projections found");
-                projectionsListBox.ListBox.EndUpdate();
-                return;
-            }
-
-            if (projectionFiles.Length == 0)
-            {
-                projectionsListBox.ListBox.BeginUpdate();
-                projectionsListBox.ListBox.Enabled = false;
-                projectionsListBox.ListBox.Items.Clear();
-                projectionsListBox.ListBox.Items.Add("No projections found");
-                projectionsListBox.ListBox.EndUpdate();
-            }
-            else
-            {
-                string[] files = new string[projectionFiles.Length];
-                for (int i = 0; i < files.Length; i++)
-                {
-                    files[i] = projectionFiles[i].Name;
-                }
-                NumericComparer comparer = new NumericComparer();
-                Array.Sort(files, comparer);
-
-                projectionsListBox.ListBox.BeginUpdate();
-                projectionsListBox.ListBox.Enabled = true;
-                projectionsListBox.ListBox.Items.Clear();
-                for (int i = 0; i < files.Length; i++)
-                {
-                    projectionsListBox.ListBox.Items.Add(files[i]);
-                }
-                projectionsListBox.ListBox.EndUpdate();
-            }
-        }
-
-        void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (projectionsListBox.ListBox.SelectedItem != null && (string)projectionsListBox.ListBox.SelectedItem != SelectedProjection)
-            {
-                SelectedProjection = (string)projectionsListBox.ListBox.SelectedItem;
+                if (TouchMessageBox.Show("Start shaping",
+                "Are you sure you want to start shaping?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
                 try
                 {
-                    string lasFilePath = Path.Combine(Properties.Settings.Default.ProjectsPath, panelSelectPage.SelectedProject);
-                    lasFilePath = Path.Combine(lasFilePath, panelSelectPage.SelectedPanel);
-                    lasFilePath = Path.Combine(lasFilePath, SelectedProjection);
-
-                    using (WebClient client = new WebClient())
-                    {
-                        client.Credentials = new NetworkCredential("plot", "");
-                        client.UploadFile("ftp://" + Properties.Settings.Default.ZLaserProjectorIP + "/" + SelectedProjection, "STOR", lasFilePath);
-                    }
+                    await movementControllerStateManager.StartMovementAsync(shapeManager.ShapePositions, shapeManager.ShapingVelocity);
+                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
                 }
-                catch
+                catch (InvalidOperationException)
                 {
-                    TouchMessageBox messageBox = new TouchMessageBox("An error occured while starting the projection. Please check the connection to the laser projector.");
-                    messageBox.ShowDialog();
+                    // Don't do anything. Happens if we already started the movement
+                }
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing shape button in PanelPage:" + Environment.NewLine + ex.ToString());
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
                 }
             }
+            finally
+            {
+                MainForm.EnableForm();
+            } 
         }
 
-        /*private void minutesInputTextBox_Click(object sender, EventArgs e)
+        private async void homeButton_Click(object sender, EventArgs e)
         {
-            osk = new OnScreenKeyboard();
-            do
-            {
-                osk.WaitForIdle();
-            }
-            while (!osk.SetPositionAndSize(0, 384, 1024, 384)); // TODO: Will loop infinitely in Windows 10
-
-            minutesInputTextBox.SelectAll();
-            minutesInputTextBox.Focus();
-        }*/
-
-        private void minutesInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (e.KeyChar == '\r')
-            {
-                e.Handled = true;
-                //osk.Kill();
-                this.ActiveControl = null;
-            }
-            else if (!char.IsDigit(e.KeyChar))
-            {
-                if (e.KeyChar != '\b')
-                {
-                    e.Handled = true;
-                }
-            }
-            else if (minutesInputTextBox.Text.Length >= 9)
-            {
-                e.Handled = true;
-            }
-        }
-
-        private void minutesInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-            UpdateShapingSpeedAndTime();
-        }
-
-        /*private void secondsInputTextBox_Click(object sender, EventArgs e)
-        {
-            osk = new OnScreenKeyboard();
-            do
-            {
-                osk.WaitForIdle();
-            }
-            while (!osk.SetPositionAndSize(0, 384, 1024, 384));
-
-            secondsInputTextBox.SelectAll();
-            secondsInputTextBox.Focus();
-        }*/
-
-        private void secondsInputTextBox_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (e.KeyChar == '\r')
-            {
-                e.Handled = true;
-                //osk.Kill();
-                this.ActiveControl = null;
-            }
-            else if (!char.IsDigit(e.KeyChar))
-            {
-                if (e.KeyChar != '\b')
-                {
-                    e.Handled = true;
-                }
-            }
-            else if (secondsInputTextBox.Text.Length >= 9)
-            {
-                e.Handled = true;
-            }
-        }
-
-        private void secondsInputTextBox_Validating(object sender, CancelEventArgs e)
-        {
-            // Add to minutes if 60 seconds or more
-            int seconds = GetSecondsInput();
-
-            if (seconds >= 60)
-            {
-                int minutes = GetMinutesInput();
-
-                minutes += seconds / 60;
-                minutesInputTextBox.Text = minutes.ToString();
-                seconds = seconds % 60;
-                secondsInputTextBox.Text = seconds.ToString();
-            }
-
-            UpdateShapingSpeedAndTime();
-        }
-
-        private void PanelPage_VisibleChanged(object sender, EventArgs e)
-        {
-            if (this.Visible)
-            {
-                panelHeader.Title = panelSelectPage.SelectedPanel + " | " + panelSelectPage.SelectedProject;
-
-                // Load panel motor positions
-                Application.DoEvents();
-                LoadMotorPositions();
-                Application.DoEvents();
-
-                if (MotorPositions == null)
-                {
-                    // Set minutes and seconds to 0
-                    minutesInputTextBox.Text = "0";
-                    secondsInputTextBox.Text = "0";
-
-                    membraneTravelLabel.Text = "-";
-                    minShapingTimeLabel.Text = "-";
-                    maxShapingTimeLabel.Text = "-";
-
-                    IsTargetShape = false;
-                }
-                else
-                {
-                    // Update max position
-                    MaxPosition = 0;
-                    foreach (int position in MotorPositions)
-                    {
-                        if (position > MaxPosition)
-                        {
-                            MaxPosition = position;
-                        }
-                    }
-
-                    // Update membrane travel
-                    NumberFormatInfo nfi = new NumberFormatInfo();
-                    nfi.NumberDecimalSeparator = ".";
-                    nfi.NumberGroupSeparator = "";
-                    nfi.NumberDecimalDigits = 2;
-                    membraneTravelLabel.Text = (((double)maxPosition / Properties.Settings.Default.MotorStepsPerRevolution) * Properties.Settings.Default.ActuatorLead).ToString("F2", nfi) + " mm";
-
-                    // Update minimum shaping time
-                    MinShapingTime = GetMinimumShapingTime(maxPosition);
-                    minShapingTimeLabel.Text = MinShapingTime / 60 + " Minutes, " + MinShapingTime % 60 + " Seconds";
-
-                    // Update maximum shaping time
-                    MaxShapingTime = GetMaximumShapingTime(maxPosition);
-                    maxShapingTimeLabel.Text = MaxShapingTime / 60 + " Minutes, " + MaxShapingTime % 60 + " Seconds";
-
-                    // Update actual shaping speed and time
-                    UpdateShapingSpeedAndTime();
-
-                    if (Program.MainForm.MotorController.AtPosition)
-                    {
-                        int[] targetPositions;
-                        if (Program.MainForm.MotorController.ReadMotorRegister(Motors.Motor.Register.TargetPosition, out targetPositions))
-                        {
-                            IsTargetShape = true;
-                            for (int i = 0; i < motorPositions.Length; i++)
-                            {
-                                if (motorPositions[i] != targetPositions[i] - Motors.MotorController.HomePosition)
-                                {
-                                    IsTargetShape = false;
-                                    break;
-                                }
-                            }
-
-                            int[] positions;
-                            if (Program.MainForm.MotorController.ReadMotorRegister(Motors.Motor.Register.Position, out positions))
-                            {
-                                InShape = true;
-                                for (int i = 0; i < positions.Length; i++)
-                                {
-                                    if (positions[i] != targetPositions[i])
-                                    {
-                                        InShape = false;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                InShape = false;
-                            }
-                        }
-                        else
-                        {
-                            IsTargetShape = false;
-                        }
-                    }
-                    else if (Program.MainForm.MotorController.AtHome)
-                    {
-                        IsTargetShape = true;
-                    }
-                    else
-                    {
-                        IsTargetShape = false;
-                    }
-                }
-
-                // Load available projections and populate listbox with them
-                LoadProjections();
-
-                UpdateButtons();
-            }
-        }
-
-        private void UpdateState(PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == "AtHome")
-            {
-                if (Program.MainForm.MotorController.AtHome)
-                {
-                    IsTargetShape = true;
-                    InShape = false;
-                }
-            }
-            else if (e.PropertyName == "AtPosition")
-            {
-                if (this.Visible)
-                {
-                    if (Program.MainForm.MotorController.AtPosition)
-                    {
-                        while (!Program.MainForm.MotorController.IsIdle) ;
-
-                        if (Properties.Settings.Default.GPIOAvailable)
-                        {
-                            OutputPins.SetPin("Alarm", true);
-                            Thread alarmOffThread = new Thread(() =>
-                            {
-                                Thread.Sleep(1000 * Properties.Settings.Default.AlarmDuration);
-                                OutputPins.SetPin("Alarm", false);
-                            });
-                            alarmOffThread.Start();
-                        }
-
-                        if (Program.MainForm.MotorController.PositionReached)
-                        {
-                            InShape = true;
-                            TouchMessageBox messageBox = new TouchMessageBox("Shaping finished.");
-                            messageBox.ShowDialog();
-                        }
-                        else
-                        {
-                            InShape = false;
-                            if (Program.MainForm.MotorController.Stalled)
-                            {
-                                TouchMessageBox messageBox = new TouchMessageBox("Movement stopped prematurely due to a stall.");
-                                messageBox.ShowDialog();
-                            }
-                            else
-                            {
-                                TouchMessageBox messageBox = new TouchMessageBox("Movement stopped prematurely.");
-                                messageBox.ShowDialog();
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        private void UpdateButtons()
-        {
-            shapeButton.Visible = Program.MainForm.MotorController.IsConnected &
-                Program.MainForm.MotorController.IsInitialized &
-                !Program.MainForm.MotorController.HasErrors &
-                !Program.MainForm.MotorController.SafetyStopEngaged &
-                !Program.MainForm.MotorController.HomeCalibrationNeeded &
-                !Program.MainForm.MotorController.Moving &
-                motorPositions != null &
-                !InShape &
-                IsTargetShape;
-
-            homeButton.Visible = Program.MainForm.MotorController.IsConnected &
-                Program.MainForm.MotorController.IsInitialized &
-                Program.MainForm.MotorController.AtPosition &
-                !Program.MainForm.MotorController.HasErrors &
-                !Program.MainForm.MotorController.SafetyStopEngaged;
-
-            backButton.Enabled = Program.MainForm.MotorController.AtHome | !IsTargetShape;
-
-            stopButton.Visible = Program.MainForm.MotorController.IsConnected &
-                Program.MainForm.MotorController.IsInitialized &
-                Program.MainForm.MotorController.Moving;
-        }
-
-        private void shapeButton_Click(object sender, EventArgs e)
-        {
-            TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Start shaping", "Are you sure you want to start shaping?");
-            confirmShapingDialog.ShowDialog();
-            if (confirmShapingDialog.DialogResult == DialogResult.OK)
-            {
-                // Store shape positions
-                if (!StoreShapePositions())
-                {
-                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
-                    return;
-                }
-
-                // Delete any stored positions
-                if (!DeleteStoredPositions())
-                {
-                    Program.MainForm.StorePositionsNeeded = true;
-                    Program.MainForm.UpdateStorePositionsNeeded(new PropertyChangedEventArgs(""));
-                    TouchMessageBox messageBox = new TouchMessageBox("Storing shape positions failed. Shaping will not start.");
-                    return;
-                }
-
-                Program.MainForm.MotorController.StartMovement(motorPositions, (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
-            }
-        }
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        static extern bool FlushFileBuffers(SafeFileHandle hFile);
-
-        private bool StoreShapePositions()
-        {
-            string shapePositionsOutput = "";
-            foreach (int position in motorPositions)
-            {
-                shapePositionsOutput += (position + Motors.MotorController.HomePosition).ToString() + ",";
-            }
-
-            shapePositionsOutput = shapePositionsOutput.Substring(0, shapePositionsOutput.Length - 1);
-
+            MainForm.DisableForm();
             try
             {
-                if (!Directory.Exists(Program.MainForm.StoredPositionsPath))
-                {
-                    Directory.CreateDirectory(Program.MainForm.StoredPositionsPath);
-                }
+                if (TouchMessageBox.Show("Start homing",
+                "Are you sure you want to start homing?",
+                TouchMessageBoxButtons.OKCancel) != DialogResult.OK) return;
 
-                string shapePositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "shapePositions.csv");
-
-                if (File.Exists(shapePositionsPath))
+                try
                 {
-                    File.Delete(shapePositionsPath);
+                    await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.HomingVelocity);
+                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
                 }
-                File.WriteAllText(shapePositionsPath, shapePositionsOutput);
-                using (FileStream fileStream = File.Open(shapePositionsPath, FileMode.Open))
+                catch (InvalidOperationException)
                 {
-                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
-                    Debug.Assert(result);
+                    // Don't do anything. Happens if we already started the movement
+                }
+                catch (TimeoutException)
+                {
+                    // Don't do anything. Happens if motors or movement controller stopped responding between pressing button and selecting ok
+                }
+                catch (Exception ex)
+                {
+                    // Unknown exception
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing home button in PanelPage:" + Environment.NewLine + ex.ToString());
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
                 }
             }
-            catch
+            finally
             {
-                return false;
+                MainForm.EnableForm();
             }
-            return true;
         }
 
-        private bool DeleteStoredPositions()
+        private void shapingTimeMinutesInputTextBox_Click(object sender, EventArgs e)
         {
+            MainForm.DisableForm();
             try
             {
-                string positionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "positions.csv");
-                if (File.Exists(positionsPath))
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
                 {
-                    File.Delete(positionsPath);
-                }
-                File.WriteAllText(positionsPath, "");
-                using (FileStream fileStream = File.Open(positionsPath, FileMode.Open))
-                {
-                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
-                    Debug.Assert(result);
-                }
-                string encoderPositionsPath = Path.Combine(Program.MainForm.StoredPositionsPath, "encoderpositions.csv");
-                if (File.Exists(encoderPositionsPath))
-                {
-                    File.Delete(encoderPositionsPath);
-                }
-                File.WriteAllText(encoderPositionsPath, "");
-                using (FileStream fileStream = File.Open(encoderPositionsPath, FileMode.Open))
-                {
-                    bool result = FlushFileBuffers(fileStream.SafeFileHandle);
-                    Debug.Assert(result);
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = numericKeypad.Value;
+                        int seconds = GetTimeInput(shapingTimeSecondsInputTextBox);
+                        TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetShapingTime(shapingTime);
+                    }
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                return false;
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting shaping time minutes in PanelPage:" + Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
             }
-            return true;
-        }
-
-        private void homeButton_Click(object sender, EventArgs e)
-        {
-            TouchConfirmDialog confirmShapingDialog = new TouchConfirmDialog("Move to home", "Are you sure you want to move to home?");
-            confirmShapingDialog.ShowDialog();
-            if (confirmShapingDialog.DialogResult == DialogResult.OK)
+            finally
             {
-                if (IsTargetShape)
-                {
-                    Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), (ushort)ShapingSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
-                }
-                else
-                {
-                    Program.MainForm.MotorController.StartMovement(Enumerable.Repeat(0, Properties.Settings.Default.MotorCount).ToArray(), Properties.Settings.Default.ShapingMaxSpeed, Properties.Settings.Default.ShapingAcceleration, Properties.Settings.Default.ShapingCurrent, Properties.Settings.Default.ShapingMaxFollowError);
-                }
+                MainForm.EnableForm();
+                this.ActiveControl = null;
             }
         }
-
-        private void stopButton_Click(object sender, EventArgs e)
+        private void shapingTimeSecondsInputTextBox_Click(object sender, EventArgs e)
         {
-            Program.MainForm.MotorController.StopMovement();
+            MainForm.DisableForm();
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = GetTimeInput(shapingTimeMinutesInputTextBox);
+                        int seconds = numericKeypad.Value;
+                        TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetShapingTime(shapingTime);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting shaping time seconds in PanelPage:" + Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                MainForm.EnableForm();
+                this.ActiveControl = null;
+            }
+        }
+
+        private void homingTimeMinutesInputTextBox_Click(object sender, EventArgs e)
+        {
+            MainForm.DisableForm();
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = numericKeypad.Value;
+                        int seconds = GetTimeInput(homingTimeSecondsInputTextBox);
+                        TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetHomingTime(homingTime);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting homing time minutes in PanelPage:" + Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                MainForm.EnableForm();
+                this.ActiveControl = null;
+            }
+        }
+        private void homingTimeSecondsInputTextBox_Click(object sender, EventArgs e)
+        {
+            MainForm.DisableForm();
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        int minutes = GetTimeInput(homingTimeMinutesInputTextBox);
+                        int seconds = numericKeypad.Value;
+                        TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
+                        shapeManager.SetHomingTime(homingTime);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting homing time seconds in PanelPage:" + Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                MainForm.EnableForm();
+                this.ActiveControl = null;
+            }
+        }
+
+        private int GetTimeInput(TextBox textBox)
+        {
+            int time;
+            if (!int.TryParse(textBox.Text, out time))
+            {
+                textBox.Text = "0";
+                return 0;
+            }
+            return time;
         }
     }
 }

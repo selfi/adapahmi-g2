@@ -117,4 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="backButton.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        EwAACxMBAJqcGAAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAGLSURBVFhHxZYN
+        bQMxDIUPQiEMQqEMwiAMwpgMQiEMQiEMQiF0/k7y6TXKj5NmzZOeej3H9ovjuN06cDZ+GX+M9wKxsYa1
+        0/BhvBpzCWvEB99hvBlLu/01YlPyLrcWG7G68G68GTUQCT6NtWDYWJOKIRYxQ6BsqfNIKfFJN9GMg0p1
+        oHwn4yjwJYbGLFaC8qnib+MsEMvjkiN7jKqU59moxtdzR+EzZS+BmFrhh37Qe97bcAwduj4yfHSj5NyB
+        o78kUA/w9V3xGRGhV3Rfz+j0F9zhKDQ5jAogh/uQ+6E5ohNrNDkgh/vtzehfouV/JrlDj+F4iFy9GcmB
+        Vv14aAmYlRxkBVz4UsG/C1h+BMuaUNUsuYbLBxFO/iJ6DA4VERWg5T/WL/0xAmpgJy//OQbajJEr2Ytm
+        fLpTFb78LxlY+qfUof0AUdzbmAAfrSgMx0Fl6kync4drwwoba/SqQWI1d56CYGn5nCTApkyTOrHVRDdB
+        2XRORInPyNEVwaBhdLKjXEKIjTWRoWTYtj+/6DfQRa8uUQAAAABJRU5ErkJggg==
+</value>
+  </data>
 </root>
