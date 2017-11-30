@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace AdapaHMI.Managers
 {
+    /// <summary>
+    /// handles the state of the mould
+    /// </summary>
     public class MouldStateManager : ISystemState, INotifyPropertyChanged
     {
         public SystemState State

@@ -19,6 +19,10 @@ namespace AdapaHMI.Managers
         AtPosition
     }
 
+    /// <summary>
+    /// gets/sets the motors state
+    /// handles errors in the individual drivers
+    /// </summary>
     public class MotorsStateManager : ISystemState, INotifyPropertyChanged
     {
         private static readonly TraceSource traceSource = new TraceSource("MotorsStateManagerTraceSource");

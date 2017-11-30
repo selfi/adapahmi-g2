@@ -69,6 +69,11 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
+        /// <summary>
+        /// set the event handlers
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void PanelPage_Load(object sender, EventArgs e)
         {
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
@@ -695,6 +700,13 @@ namespace AdapaHMI.Pages.Projects
                 return 0;
             }
             return time;
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+            RadioButton button = sender as RadioButton;
+            //notify the shapeManager
+            movementControllerStateManager.startChangingHomePosition(button.Text.ToString());
         }
     }
 }

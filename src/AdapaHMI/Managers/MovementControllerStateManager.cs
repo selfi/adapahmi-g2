@@ -38,6 +38,10 @@ namespace AdapaHMI.Managers
         Unknown
     }
 
+    /// <summary>
+    /// handles the state of the MovementController
+    /// checks if the movement happened with errors
+    /// </summary>
     public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged, IDisposable
     {
         private static readonly TraceSource traceSource = new TraceSource("MovementControllerStateManagerTraceSource");
