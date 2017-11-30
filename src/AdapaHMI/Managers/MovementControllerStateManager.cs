@@ -38,6 +38,12 @@ namespace AdapaHMI.Managers
         Unknown
     }
 
+    public enum HomePosValue
+    {
+        zero = 0,
+        middleMould = 5000
+    }
+
     /// <summary>
     /// handles the state of the MovementController
     /// checks if the movement happened with errors
@@ -190,6 +196,11 @@ namespace AdapaHMI.Managers
         }
         private ushort lastErrorMotorAddres;
 
+        public int[] HomePosition { get { return homePosition; } private set { homePosition = value; } }
+        private int[] homePosition;
+        public bool IsDefaultHomePosition { get { return isDefaultHomePosition; } private set { isDefaultHomePosition = value; } }
+        private bool isDefaultHomePosition;
+        
         SemaphoreSlim movementControllerLock = new SemaphoreSlim(1, 1);
 
         public async Task SetLogicPowerAsync(bool on)
@@ -248,6 +259,7 @@ namespace AdapaHMI.Managers
 
             if (movementStarted) throw new InvalidOperationException();
 
+            OnPropertyChanged("ChangingHomeIsNotAllowed");
             await movementControllerLock.WaitAsync();
             try
             {
@@ -320,6 +332,7 @@ namespace AdapaHMI.Managers
             finally
             {
                 movementControllerLock.Release();
+                OnPropertyChanged("ChangingHomeIsNotAllowed");
             }
         }
 
@@ -435,11 +448,17 @@ namespace AdapaHMI.Managers
             this.positionsManager = positionsManager;
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
+            this.homePosition = Enumerable.Repeat((int)(HomePosValue.zero), motors.Length).ToArray();//at the beginning home is always at zero
+            IsDefaultHomePosition = true;
 
             UpdateRespondingState(); // Will also update all other state
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
             movementController.Updated += MovementController_Updated;
+            if (movementStarted == false)
+            {
+                OnPropertyChanged("ChangingHomeIsAllowed");
+            }
         }
 
         private async Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -661,6 +680,36 @@ namespace AdapaHMI.Managers
         private void UpdateLastErrorMotorAddress()
         {
             LastErrorMotorAddress = movementController.LastErrorMotorAddress;
+        }
+
+        public void startChangingHomePosition(Tuple<string, string> button)
+        {
+            //semaphore? validation of the button press?
+            string logString = "The " + button.Item1 + " radio button has been set to: " + button.Item2 + ".";
+            TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+            OnPropertyChanged("ChangingHomeIsNotAllowed");
+            if (movementStarted == false)
+            {
+                if (IsDefaultHomePosition == true)
+                {
+                    int[] logValue = HomePosition;
+                    HomePosition = Enumerable.Repeat((int)(HomePosValue.middleMould), motors.Length).ToArray();//get it from the config file, very ugly placeholder
+                    IsDefaultHomePosition = false;
+                    logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ "+ string.Join(",",HomePosition) + " ].";
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                    OnPropertyChanged("NewHomePosition");
+                }
+                else
+                {
+                    int[] logValue = HomePosition;
+                    HomePosition = Enumerable.Repeat(0, motors.Length).ToArray();
+                    IsDefaultHomePosition = true;
+                    logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ " + string.Join(",",HomePosition) + " ].";
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                    OnPropertyChanged("NewHomePosition");
+                }
+            }
+            else throw new InvalidOperationException(); //if movement started
         }
 
         #region State updating

@@ -182,6 +182,14 @@ namespace AdapaHMI.Pages.Projects
                     UpdateShapeButtonState();
                     UpdateHomeButtonState();
                     break;
+                case "ChangingHomeIsNotAllowed":
+                    //disable radiobuttons
+                    panel1.Enabled = false;
+                    break;
+                case "ChangingHomeIsAllowed":
+                    //enable radiobuttons
+                    panel1.Enabled = true;
+                    break;
             }
         }
 
@@ -288,6 +296,10 @@ namespace AdapaHMI.Pages.Projects
                 case "HomeDistance":
                     UpdateHomeDistance();
                     break;
+                case "UpdatedProperties":
+                    //tell the MovementControllerStateManager I finished updating the view
+                    panel1.Enabled = true;
+                    break;
             }
         }
 
@@ -306,7 +318,7 @@ namespace AdapaHMI.Pages.Projects
         }
         private void UpdateHomingPanelState()
         {
-            homingPanel.Visible = !shapeManager.IsAtHome;
+            homingPanel.Visible = true;//!shapeManager.IsAtHome;
         }
 
         private void UpdateShapingTime()
@@ -706,7 +718,8 @@ namespace AdapaHMI.Pages.Projects
         {
             RadioButton button = sender as RadioButton;
             //notify the shapeManager
-            movementControllerStateManager.startChangingHomePosition(button.Text.ToString());
+            movementControllerStateManager.startChangingHomePosition(
+                new Tuple<string, string> (button.Text.ToString(),button.Checked.ToString()));
         }
     }
 }

@@ -672,9 +672,20 @@ namespace AdapaHMI
                 initializationPage.SetProgressText("Opening projects folder...");
                 Application.DoEvents();
 
+                #region Create Movement controller state manager
+
+                movementControllerStateManager = new MovementControllerStateManager(movementController,
+                    motors,
+                    positionsManager,
+                    TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime),
+                    movementControllerConfiguration.StandbyCurrent);
+
+                #endregion
+
                 #region Create shape manager
 
-                shapeManager = new ShapeManager(positionsManager,
+                shapeManager = new ShapeManager(movementControllerStateManager,
+                    positionsManager,
                     Properties.Settings.Default.MotorsCount,
                     Properties.Settings.Default.ActuatorTravel,
                     Properties.Settings.Default.ActuatorLead,
@@ -781,15 +792,7 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Create Movement controller state manager
-
-                movementControllerStateManager = new MovementControllerStateManager(movementController,
-                    motors,
-                    positionsManager,
-                    TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime),
-                    movementControllerConfiguration.StandbyCurrent);
-
-                #endregion
+                
 
                 #region Create motors state manager
 
