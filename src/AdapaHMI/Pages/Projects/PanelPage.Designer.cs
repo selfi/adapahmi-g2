@@ -32,6 +32,9 @@
             this.backButton = new System.Windows.Forms.Button();
             this.contentPanel = new System.Windows.Forms.Panel();
             this.homingPanel = new System.Windows.Forms.Panel();
+            this.homePositionSelectPanel = new System.Windows.Forms.Panel();
+            this.radioButton2 = new System.Windows.Forms.RadioButton();
+            this.radioButton1 = new System.Windows.Forms.RadioButton();
             this.homingTimePanel = new System.Windows.Forms.Panel();
             this.homingTimeMinutesInputPanel = new System.Windows.Forms.Panel();
             this.homingTimeMinutesInputTextBox = new System.Windows.Forms.TextBox();
@@ -86,11 +89,9 @@
             this.projectionsTitleLabel = new AdapaHMI.Controls.TitleLabel();
             this.projectionsListBox = new AdapaHMI.Controls.MenuListBox();
             this.panelHeader = new AdapaHMI.Controls.TitleLabel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.radioButton1 = new System.Windows.Forms.RadioButton();
-            this.radioButton2 = new System.Windows.Forms.RadioButton();
             this.contentPanel.SuspendLayout();
             this.homingPanel.SuspendLayout();
+            this.homePositionSelectPanel.SuspendLayout();
             this.homingTimePanel.SuspendLayout();
             this.homingTimeMinutesInputPanel.SuspendLayout();
             this.homingTimeSecondsInputPanel.SuspendLayout();
@@ -104,7 +105,6 @@
             this.shapingTimeSecondsInputPanel.SuspendLayout();
             this.maxShapingTimePanel.SuspendLayout();
             this.minShapingTimePanel.SuspendLayout();
-            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // backButton
@@ -115,7 +115,7 @@
             this.backButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.backButton.Image = ((System.Drawing.Image)(resources.GetObject("backButton.Image")));
             this.backButton.Location = new System.Drawing.Point(0, 76);
-            this.backButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.backButton.Margin = new System.Windows.Forms.Padding(4);
             this.backButton.Name = "backButton";
             this.backButton.Size = new System.Drawing.Size(111, 92);
             this.backButton.TabIndex = 18;
@@ -127,24 +127,61 @@
             this.contentPanel.Controls.Add(this.homingPanel);
             this.contentPanel.Controls.Add(this.shapingPanel);
             this.contentPanel.Location = new System.Drawing.Point(111, 91);
-            this.contentPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.contentPanel.Margin = new System.Windows.Forms.Padding(4);
             this.contentPanel.Name = "contentPanel";
             this.contentPanel.Size = new System.Drawing.Size(823, 731);
             this.contentPanel.TabIndex = 35;
             // 
             // homingPanel
             // 
-            this.homingPanel.Controls.Add(this.panel1);
+            this.homingPanel.Controls.Add(this.homePositionSelectPanel);
             this.homingPanel.Controls.Add(this.homingTimePanel);
             this.homingPanel.Controls.Add(this.homeDistancePanel);
             this.homingPanel.Controls.Add(this.homeButton);
             this.homingPanel.Controls.Add(this.minHomingTimePanel);
             this.homingPanel.Controls.Add(this.maxHomingTimePanel);
             this.homingPanel.Location = new System.Drawing.Point(0, 308);
-            this.homingPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homingPanel.Margin = new System.Windows.Forms.Padding(4);
             this.homingPanel.Name = "homingPanel";
             this.homingPanel.Size = new System.Drawing.Size(823, 370);
             this.homingPanel.TabIndex = 84;
+            // 
+            // homePositionSelectPanel
+            // 
+            this.homePositionSelectPanel.BackColor = System.Drawing.Color.White;
+            this.homePositionSelectPanel.Controls.Add(this.radioButton2);
+            this.homePositionSelectPanel.Controls.Add(this.radioButton1);
+            this.homePositionSelectPanel.Font = new System.Drawing.Font("Segoe UI", 14.25F);
+            this.homePositionSelectPanel.Location = new System.Drawing.Point(0, 62);
+            this.homePositionSelectPanel.Margin = new System.Windows.Forms.Padding(4);
+            this.homePositionSelectPanel.Name = "homePositionSelectPanel";
+            this.homePositionSelectPanel.Size = new System.Drawing.Size(823, 62);
+            this.homePositionSelectPanel.TabIndex = 84;
+            // 
+            // radioButton2
+            // 
+            this.radioButton2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.radioButton2.AutoSize = true;
+            this.radioButton2.Location = new System.Drawing.Point(433, 15);
+            this.radioButton2.Margin = new System.Windows.Forms.Padding(4);
+            this.radioButton2.Name = "radioButton2";
+            this.radioButton2.Size = new System.Drawing.Size(314, 36);
+            this.radioButton2.TabIndex = 1;
+            this.radioButton2.Text = "Alternative Home Position";
+            this.radioButton2.UseVisualStyleBackColor = true;
+            // 
+            // radioButton1
+            // 
+            this.radioButton1.AutoSize = true;
+            this.radioButton1.Checked = true;
+            this.radioButton1.Location = new System.Drawing.Point(82, 15);
+            this.radioButton1.Margin = new System.Windows.Forms.Padding(4);
+            this.radioButton1.Name = "radioButton1";
+            this.radioButton1.Size = new System.Drawing.Size(277, 36);
+            this.radioButton1.TabIndex = 0;
+            this.radioButton1.Text = "Default Home Position";
+            this.radioButton1.UseVisualStyleBackColor = true;
+            this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
             // homingTimePanel
             // 
@@ -154,8 +191,8 @@
             this.homingTimePanel.Controls.Add(this.label25);
             this.homingTimePanel.Controls.Add(this.label26);
             this.homingTimePanel.Controls.Add(this.label27);
-            this.homingTimePanel.Location = new System.Drawing.Point(0, 62);
-            this.homingTimePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homingTimePanel.Location = new System.Drawing.Point(0, 123);
+            this.homingTimePanel.Margin = new System.Windows.Forms.Padding(4);
             this.homingTimePanel.Name = "homingTimePanel";
             this.homingTimePanel.Size = new System.Drawing.Size(823, 62);
             this.homingTimePanel.TabIndex = 80;
@@ -166,7 +203,7 @@
             this.homingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
             this.homingTimeMinutesInputPanel.Controls.Add(this.homingTimeMinutesInputTextBox);
             this.homingTimeMinutesInputPanel.Location = new System.Drawing.Point(292, 11);
-            this.homingTimeMinutesInputPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homingTimeMinutesInputPanel.Margin = new System.Windows.Forms.Padding(4);
             this.homingTimeMinutesInputPanel.Name = "homingTimeMinutesInputPanel";
             this.homingTimeMinutesInputPanel.Size = new System.Drawing.Size(133, 39);
             this.homingTimeMinutesInputPanel.TabIndex = 73;
@@ -177,7 +214,7 @@
             this.homingTimeMinutesInputTextBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.homingTimeMinutesInputTextBox.ForeColor = System.Drawing.SystemColors.Highlight;
             this.homingTimeMinutesInputTextBox.Location = new System.Drawing.Point(8, 4);
-            this.homingTimeMinutesInputTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homingTimeMinutesInputTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.homingTimeMinutesInputTextBox.Name = "homingTimeMinutesInputTextBox";
             this.homingTimeMinutesInputTextBox.Size = new System.Drawing.Size(117, 32);
             this.homingTimeMinutesInputTextBox.TabIndex = 72;
@@ -191,7 +228,7 @@
             this.homingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
             this.homingTimeSecondsInputPanel.Controls.Add(this.homingTimeSecondsInputTextBox);
             this.homingTimeSecondsInputPanel.Location = new System.Drawing.Point(556, 11);
-            this.homingTimeSecondsInputPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homingTimeSecondsInputPanel.Margin = new System.Windows.Forms.Padding(4);
             this.homingTimeSecondsInputPanel.Name = "homingTimeSecondsInputPanel";
             this.homingTimeSecondsInputPanel.Size = new System.Drawing.Size(133, 39);
             this.homingTimeSecondsInputPanel.TabIndex = 69;
@@ -202,7 +239,7 @@
             this.homingTimeSecondsInputTextBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.homingTimeSecondsInputTextBox.ForeColor = System.Drawing.SystemColors.Highlight;
             this.homingTimeSecondsInputTextBox.Location = new System.Drawing.Point(8, 4);
-            this.homingTimeSecondsInputTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homingTimeSecondsInputTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.homingTimeSecondsInputTextBox.Name = "homingTimeSecondsInputTextBox";
             this.homingTimeSecondsInputTextBox.Size = new System.Drawing.Size(117, 32);
             this.homingTimeSecondsInputTextBox.TabIndex = 72;
@@ -251,8 +288,8 @@
             this.homeDistancePanel.Controls.Add(this.homeDistanceLabel);
             this.homeDistancePanel.Controls.Add(this.label2);
             this.homeDistancePanel.Controls.Add(this.label3);
-            this.homeDistancePanel.Location = new System.Drawing.Point(0, 246);
-            this.homeDistancePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homeDistancePanel.Location = new System.Drawing.Point(0, 308);
+            this.homeDistancePanel.Margin = new System.Windows.Forms.Padding(4);
             this.homeDistancePanel.Name = "homeDistancePanel";
             this.homeDistancePanel.Size = new System.Drawing.Size(823, 62);
             this.homeDistancePanel.TabIndex = 83;
@@ -302,7 +339,7 @@
             this.homeButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.homeButton.ForeColor = System.Drawing.SystemColors.Highlight;
             this.homeButton.Location = new System.Drawing.Point(0, 0);
-            this.homeButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.homeButton.Margin = new System.Windows.Forms.Padding(4);
             this.homeButton.Name = "homeButton";
             this.homeButton.Size = new System.Drawing.Size(823, 62);
             this.homeButton.TabIndex = 79;
@@ -318,8 +355,8 @@
             this.minHomingTimePanel.Controls.Add(this.label13);
             this.minHomingTimePanel.Controls.Add(this.label14);
             this.minHomingTimePanel.Controls.Add(this.label15);
-            this.minHomingTimePanel.Location = new System.Drawing.Point(0, 123);
-            this.minHomingTimePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.minHomingTimePanel.Location = new System.Drawing.Point(0, 185);
+            this.minHomingTimePanel.Margin = new System.Windows.Forms.Padding(4);
             this.minHomingTimePanel.Name = "minHomingTimePanel";
             this.minHomingTimePanel.Size = new System.Drawing.Size(823, 62);
             this.minHomingTimePanel.TabIndex = 82;
@@ -391,8 +428,8 @@
             this.maxHomingTimePanel.Controls.Add(this.label8);
             this.maxHomingTimePanel.Controls.Add(this.label9);
             this.maxHomingTimePanel.Controls.Add(this.label10);
-            this.maxHomingTimePanel.Location = new System.Drawing.Point(0, 185);
-            this.maxHomingTimePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.maxHomingTimePanel.Location = new System.Drawing.Point(0, 246);
+            this.maxHomingTimePanel.Margin = new System.Windows.Forms.Padding(4);
             this.maxHomingTimePanel.Name = "maxHomingTimePanel";
             this.maxHomingTimePanel.Size = new System.Drawing.Size(823, 62);
             this.maxHomingTimePanel.TabIndex = 81;
@@ -464,7 +501,7 @@
             this.shapingPanel.Controls.Add(this.shapeButton);
             this.shapingPanel.Controls.Add(this.minShapingTimePanel);
             this.shapingPanel.Location = new System.Drawing.Point(0, 0);
-            this.shapingPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapingPanel.Margin = new System.Windows.Forms.Padding(4);
             this.shapingPanel.Name = "shapingPanel";
             this.shapingPanel.Size = new System.Drawing.Size(823, 308);
             this.shapingPanel.TabIndex = 85;
@@ -476,7 +513,7 @@
             this.shapeDistancePanel.Controls.Add(this.label23);
             this.shapeDistancePanel.Controls.Add(this.label24);
             this.shapeDistancePanel.Location = new System.Drawing.Point(0, 246);
-            this.shapeDistancePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapeDistancePanel.Margin = new System.Windows.Forms.Padding(4);
             this.shapeDistancePanel.Name = "shapeDistancePanel";
             this.shapeDistancePanel.Size = new System.Drawing.Size(823, 62);
             this.shapeDistancePanel.TabIndex = 75;
@@ -525,7 +562,7 @@
             this.shapingTimePanel.Controls.Add(this.label16);
             this.shapingTimePanel.Controls.Add(this.label17);
             this.shapingTimePanel.Location = new System.Drawing.Point(0, 62);
-            this.shapingTimePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapingTimePanel.Margin = new System.Windows.Forms.Padding(4);
             this.shapingTimePanel.Name = "shapingTimePanel";
             this.shapingTimePanel.Size = new System.Drawing.Size(823, 62);
             this.shapingTimePanel.TabIndex = 68;
@@ -536,7 +573,7 @@
             this.shapingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
             this.shapingTimeMinutesInputPanel.Controls.Add(this.shapingTimeMinutesInputTextBox);
             this.shapingTimeMinutesInputPanel.Location = new System.Drawing.Point(292, 11);
-            this.shapingTimeMinutesInputPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapingTimeMinutesInputPanel.Margin = new System.Windows.Forms.Padding(4);
             this.shapingTimeMinutesInputPanel.Name = "shapingTimeMinutesInputPanel";
             this.shapingTimeMinutesInputPanel.Size = new System.Drawing.Size(133, 39);
             this.shapingTimeMinutesInputPanel.TabIndex = 73;
@@ -547,7 +584,7 @@
             this.shapingTimeMinutesInputTextBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.shapingTimeMinutesInputTextBox.ForeColor = System.Drawing.SystemColors.Highlight;
             this.shapingTimeMinutesInputTextBox.Location = new System.Drawing.Point(8, 4);
-            this.shapingTimeMinutesInputTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapingTimeMinutesInputTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.shapingTimeMinutesInputTextBox.Name = "shapingTimeMinutesInputTextBox";
             this.shapingTimeMinutesInputTextBox.Size = new System.Drawing.Size(117, 32);
             this.shapingTimeMinutesInputTextBox.TabIndex = 72;
@@ -561,7 +598,7 @@
             this.shapingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
             this.shapingTimeSecondsInputPanel.Controls.Add(this.shapingTimeSecondsInputTextBox);
             this.shapingTimeSecondsInputPanel.Location = new System.Drawing.Point(556, 11);
-            this.shapingTimeSecondsInputPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapingTimeSecondsInputPanel.Margin = new System.Windows.Forms.Padding(4);
             this.shapingTimeSecondsInputPanel.Name = "shapingTimeSecondsInputPanel";
             this.shapingTimeSecondsInputPanel.Size = new System.Drawing.Size(133, 39);
             this.shapingTimeSecondsInputPanel.TabIndex = 69;
@@ -572,7 +609,7 @@
             this.shapingTimeSecondsInputTextBox.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.shapingTimeSecondsInputTextBox.ForeColor = System.Drawing.SystemColors.Highlight;
             this.shapingTimeSecondsInputTextBox.Location = new System.Drawing.Point(8, 4);
-            this.shapingTimeSecondsInputTextBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapingTimeSecondsInputTextBox.Margin = new System.Windows.Forms.Padding(4);
             this.shapingTimeSecondsInputTextBox.Name = "shapingTimeSecondsInputTextBox";
             this.shapingTimeSecondsInputTextBox.Size = new System.Drawing.Size(117, 32);
             this.shapingTimeSecondsInputTextBox.TabIndex = 72;
@@ -624,7 +661,7 @@
             this.maxShapingTimePanel.Controls.Add(this.label21);
             this.maxShapingTimePanel.Controls.Add(this.label22);
             this.maxShapingTimePanel.Location = new System.Drawing.Point(0, 185);
-            this.maxShapingTimePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.maxShapingTimePanel.Margin = new System.Windows.Forms.Padding(4);
             this.maxShapingTimePanel.Name = "maxShapingTimePanel";
             this.maxShapingTimePanel.Size = new System.Drawing.Size(823, 62);
             this.maxShapingTimePanel.TabIndex = 74;
@@ -698,7 +735,7 @@
             this.shapeButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.shapeButton.ForeColor = System.Drawing.SystemColors.Highlight;
             this.shapeButton.Location = new System.Drawing.Point(0, 0);
-            this.shapeButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.shapeButton.Margin = new System.Windows.Forms.Padding(4);
             this.shapeButton.Name = "shapeButton";
             this.shapeButton.Size = new System.Drawing.Size(823, 62);
             this.shapeButton.TabIndex = 51;
@@ -715,7 +752,7 @@
             this.minShapingTimePanel.Controls.Add(this.label19);
             this.minShapingTimePanel.Controls.Add(this.label20);
             this.minShapingTimePanel.Location = new System.Drawing.Point(0, 123);
-            this.minShapingTimePanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.minShapingTimePanel.Margin = new System.Windows.Forms.Padding(4);
             this.minShapingTimePanel.Name = "minShapingTimePanel";
             this.minShapingTimePanel.Size = new System.Drawing.Size(823, 62);
             this.minShapingTimePanel.TabIndex = 74;
@@ -784,7 +821,7 @@
             this.projectionsTitleLabel.BackColor = System.Drawing.Color.White;
             this.projectionsTitleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.projectionsTitleLabel.Location = new System.Drawing.Point(965, 30);
-            this.projectionsTitleLabel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.projectionsTitleLabel.Margin = new System.Windows.Forms.Padding(4);
             this.projectionsTitleLabel.Name = "projectionsTitleLabel";
             this.projectionsTitleLabel.Size = new System.Drawing.Size(400, 47);
             this.projectionsTitleLabel.TabIndex = 36;
@@ -795,7 +832,7 @@
             this.projectionsListBox.BackColor = System.Drawing.Color.White;
             this.projectionsListBox.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.projectionsListBox.Location = new System.Drawing.Point(965, 91);
-            this.projectionsListBox.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.projectionsListBox.Margin = new System.Windows.Forms.Padding(4);
             this.projectionsListBox.Name = "projectionsListBox";
             this.projectionsListBox.ScrollButtonsAnchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.projectionsListBox.ScrollButtonsVisible = true;
@@ -807,46 +844,11 @@
             this.panelHeader.BackColor = System.Drawing.Color.White;
             this.panelHeader.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panelHeader.Location = new System.Drawing.Point(0, 30);
-            this.panelHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelHeader.Margin = new System.Windows.Forms.Padding(4);
             this.panelHeader.Name = "panelHeader";
             this.panelHeader.Size = new System.Drawing.Size(965, 47);
             this.panelHeader.TabIndex = 0;
             this.panelHeader.Title = "Panel X | Kuwait Intl Airport";
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.radioButton2);
-            this.panel1.Controls.Add(this.radioButton1);
-            this.panel1.Font = new System.Drawing.Font("Segoe UI", 14.25F);
-            this.panel1.Location = new System.Drawing.Point(0, 308);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(823, 62);
-            this.panel1.TabIndex = 84;
-            // 
-            // radioButton1
-            // 
-            this.radioButton1.AutoSize = true;
-            this.radioButton1.Checked = true;
-            this.radioButton1.Location = new System.Drawing.Point(82, 14);
-            this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(277, 36);
-            this.radioButton1.TabIndex = 0;
-            this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "Default Home Position";
-            this.radioButton1.UseVisualStyleBackColor = true;
-            this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
-            // 
-            // radioButton2
-            // 
-            this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(430, 14);
-            this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(314, 36);
-            this.radioButton2.TabIndex = 1;
-            this.radioButton2.Text = "Alternative Home Position";
-            this.radioButton2.UseVisualStyleBackColor = true;
             // 
             // PanelPage
             // 
@@ -858,12 +860,14 @@
             this.Controls.Add(this.projectionsListBox);
             this.Controls.Add(this.backButton);
             this.Controls.Add(this.panelHeader);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "PanelPage";
             this.Size = new System.Drawing.Size(1365, 822);
             this.Load += new System.EventHandler(this.PanelPage_Load);
             this.contentPanel.ResumeLayout(false);
             this.homingPanel.ResumeLayout(false);
+            this.homePositionSelectPanel.ResumeLayout(false);
+            this.homePositionSelectPanel.PerformLayout();
             this.homingTimePanel.ResumeLayout(false);
             this.homingTimePanel.PerformLayout();
             this.homingTimeMinutesInputPanel.ResumeLayout(false);
@@ -889,8 +893,6 @@
             this.maxShapingTimePanel.PerformLayout();
             this.minShapingTimePanel.ResumeLayout(false);
             this.minShapingTimePanel.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -954,7 +956,7 @@
         private System.Windows.Forms.Button homeButton;
         private System.Windows.Forms.Panel homingPanel;
         private System.Windows.Forms.Panel shapingPanel;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel homePositionSelectPanel;
         private System.Windows.Forms.RadioButton radioButton2;
         private System.Windows.Forms.RadioButton radioButton1;
     }

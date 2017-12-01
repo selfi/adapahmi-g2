@@ -62,6 +62,7 @@ namespace AdapaHMI.Pages.Projects
 
                 homingPanel.Width = contentPanel.Width;
                 homeButton.Width = contentPanel.Width;
+                homePositionSelectPanel.Width = contentPanel.Width;
                 homingTimePanel.Width = contentPanel.Width;
                 minHomingTimePanel.Width = contentPanel.Width;
                 maxHomingTimePanel.Width = contentPanel.Width;
@@ -184,11 +185,11 @@ namespace AdapaHMI.Pages.Projects
                     break;
                 case "ChangingHomeIsNotAllowed":
                     //disable radiobuttons
-                    panel1.Enabled = false;
+                    homePositionSelectPanel.Enabled = false;
                     break;
                 case "ChangingHomeIsAllowed":
                     //enable radiobuttons
-                    panel1.Enabled = true;
+                    homePositionSelectPanel.Enabled = true;
                     break;
             }
         }
@@ -296,10 +297,6 @@ namespace AdapaHMI.Pages.Projects
                 case "HomeDistance":
                     UpdateHomeDistance();
                     break;
-                case "UpdatedProperties":
-                    //tell the MovementControllerStateManager I finished updating the view
-                    panel1.Enabled = true;
-                    break;
             }
         }
 
@@ -319,6 +316,7 @@ namespace AdapaHMI.Pages.Projects
         private void UpdateHomingPanelState()
         {
             homingPanel.Visible = true;//!shapeManager.IsAtHome;
+            homeButton.Visible = !shapeManager.IsAtHome;
         }
 
         private void UpdateShapingTime()

@@ -367,9 +367,12 @@ namespace AdapaHMI.Managers
                 case "ChangingHomeIsNotAllowed":
                     break;
                 case "NewHomePosition":
-                    homePositions = movementControllerStateManager.HomePosition;
-                    hasNewHomePosition = true;
-                    UpdateMouldPositions();
+                    if (homePositions != movementControllerStateManager.HomePosition && !hasNewHomePosition)
+                    { 
+                        homePositions = movementControllerStateManager.HomePosition;
+                        hasNewHomePosition = true;                        
+                        UpdateMouldPositions();
+                    }
                     break;
             }
         }
@@ -405,7 +408,7 @@ namespace AdapaHMI.Managers
                             {
                                 CanShape = true;
                             }
-                        }
+                        }                        
                         //if not home
                         else
                         {
@@ -420,14 +423,16 @@ namespace AdapaHMI.Managers
                             {
                                 //could have not reached the target shape position
                                 IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
-                            }
+                                //because I have a NEW home
+                                if (hasNewHomePosition)
+                                {
+                                    CanShape = false;
+                                }
+                            }                            
                         }
-
+                        hasNewHomePosition = false;
                         UpdateProperties();
-                        if (hasNewHomePosition)
-                        {
-                            hasNewHomePosition = false;
-                        }
+                        
                     }
                     IsValid = true;
                 }
@@ -441,9 +446,7 @@ namespace AdapaHMI.Managers
         private void UpdateProperties()
         {
             UpdateShapingProperties();
-            UpdateHomingProperties();
-            //signal PanelPage I finished
-            OnPropertyChanged("UpdatedProperties");
+            UpdateHomingProperties();            
         }
         private void UpdateShapingProperties()
         {

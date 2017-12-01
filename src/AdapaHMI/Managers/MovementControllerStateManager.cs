@@ -202,6 +202,36 @@ namespace AdapaHMI.Managers
         private bool isDefaultHomePosition;
         
         SemaphoreSlim movementControllerLock = new SemaphoreSlim(1, 1);
+        private readonly string m_Locker = "THREAD_LOCKER";
+
+        public bool ChangingHomeIsAllowed
+        {
+            get
+            {
+                if (changingHomeIsAllowed == true)
+                {
+                    OnPropertyChanged("ChangingHomeIsAllowed");
+                }
+                else
+                {
+                    OnPropertyChanged("ChangingHomeIsNotAllowed");
+                }
+                return changingHomeIsAllowed;
+            }
+            private set
+            {
+                changingHomeIsAllowed = value;
+                if (value == true)
+                {
+                    OnPropertyChanged("ChangingHomeIsAllowed");
+                }
+                else
+                {
+                    OnPropertyChanged("ChangingHomeIsNotAllowed");
+                }
+            }
+        }
+        private bool changingHomeIsAllowed;
 
         public async Task SetLogicPowerAsync(bool on)
         {
@@ -259,7 +289,7 @@ namespace AdapaHMI.Managers
 
             if (movementStarted) throw new InvalidOperationException();
 
-            OnPropertyChanged("ChangingHomeIsNotAllowed");
+            ChangingHomeIsAllowed = false;
             await movementControllerLock.WaitAsync();
             try
             {
@@ -332,7 +362,7 @@ namespace AdapaHMI.Managers
             finally
             {
                 movementControllerLock.Release();
-                OnPropertyChanged("ChangingHomeIsNotAllowed");
+                ChangingHomeIsAllowed = true;
             }
         }
 
@@ -439,7 +469,7 @@ namespace AdapaHMI.Managers
         private TimeSpan drivePowerRestoreDelay;
         private byte motorsStandbyCurrent;
 
-        private bool movementStarted = false;
+        private bool movementStarted = false;        
 
         public MovementControllerStateManager(MovementController movementController, Motor[] motors, PositionsManager positionsManager, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
         {
@@ -455,10 +485,7 @@ namespace AdapaHMI.Managers
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
             movementController.Updated += MovementController_Updated;
-            if (movementStarted == false)
-            {
-                OnPropertyChanged("ChangingHomeIsAllowed");
-            }
+            ChangingHomeIsAllowed = true;            
         }
 
         private async Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -684,32 +711,49 @@ namespace AdapaHMI.Managers
 
         public void startChangingHomePosition(Tuple<string, string> button)
         {
-            //semaphore? validation of the button press?
+            //validation of the button press?
             string logString = "The " + button.Item1 + " radio button has been set to: " + button.Item2 + ".";
             TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
-            OnPropertyChanged("ChangingHomeIsNotAllowed");
-            if (movementStarted == false)
+            ChangingHomeIsAllowed = false;
+            Monitor.TryEnter(m_Locker);             
+            if (IsDefaultHomePosition == true)
             {
-                if (IsDefaultHomePosition == true)
-                {
-                    int[] logValue = HomePosition;
-                    HomePosition = Enumerable.Repeat((int)(HomePosValue.middleMould), motors.Length).ToArray();//get it from the config file, very ugly placeholder
-                    IsDefaultHomePosition = false;
-                    logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ "+ string.Join(",",HomePosition) + " ].";
-                    TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
-                    OnPropertyChanged("NewHomePosition");
-                }
-                else
-                {
-                    int[] logValue = HomePosition;
-                    HomePosition = Enumerable.Repeat(0, motors.Length).ToArray();
-                    IsDefaultHomePosition = true;
-                    logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ " + string.Join(",",HomePosition) + " ].";
-                    TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
-                    OnPropertyChanged("NewHomePosition");
-                }
+                int[] logValue = HomePosition;
+                HomePosition = Enumerable.Repeat((int)(HomePosValue.middleMould), motors.Length).ToArray();//get it from the config file, very ugly placeholder
+                IsDefaultHomePosition = false;
+                logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ "+ string.Join(",",HomePosition) + " ].";
+                TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                OnPropertyChanged("NewHomePosition");
             }
-            else throw new InvalidOperationException(); //if movement started
+            else
+            {
+                int[] logValue = HomePosition;
+                HomePosition = Enumerable.Repeat(0, motors.Length).ToArray();
+                IsDefaultHomePosition = true;
+                logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ " + string.Join(",",HomePosition) + " ].";
+                TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                OnPropertyChanged("NewHomePosition");
+            }
+            Monitor.Exit(m_Locker);
+            ChangingHomeIsAllowed = (true); //this is to inform the view
+            
+            //else throw new InvalidOperationException(); //if movement started or I already received a new home request
+        }
+
+        public bool CheckIfChangingHomeIsAllowed()
+        {
+            if (!movementController.Status.HasFlag(MovementControllerStatus.StartingCalibration) &&
+                !movementController.Status.HasFlag(MovementControllerStatus.Calibrating) &&
+                !movementStarted)
+            {
+                
+                return changingHomeIsAllowed = true;//this is to inform the caller (it might also be the view)                
+            }
+            else
+            {
+                
+                return changingHomeIsAllowed = false;
+            }
         }
 
         #region State updating
