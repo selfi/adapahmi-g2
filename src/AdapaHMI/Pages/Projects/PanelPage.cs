@@ -297,6 +297,10 @@ namespace AdapaHMI.Pages.Projects
                 case "HomeDistance":
                     UpdateHomeDistance();
                     break;
+                case "UpdateProperties":
+                    UpdateShapeButtonState();
+                    UpdateHomeButtonState();
+                    break;
             }
         }
 
@@ -419,9 +423,11 @@ namespace AdapaHMI.Pages.Projects
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
             {
-                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state
-                {
-                    enable = false;
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK||
+                    motorsStateManager.MotorsPositionCalibrationState == SystemState.Warning||
+                    motorsStateManager.MotorsPositionCalibrationNeeded.Any(el => el != 0))  // Allow only if PositionCalibration has warning state
+                {      
+                    enable = false;                    
                 }
             }
             if (temperatureStateManager != null)

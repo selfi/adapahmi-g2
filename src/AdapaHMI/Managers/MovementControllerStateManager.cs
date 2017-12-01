@@ -479,7 +479,14 @@ namespace AdapaHMI.Managers
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
             this.homePosition = Enumerable.Repeat((int)(HomePosValue.zero), motors.Length).ToArray();//at the beginning home is always at zero
-            IsDefaultHomePosition = true;
+            if (HomePosition.All(el => el == (int) HomePosValue.zero))
+            {
+                IsDefaultHomePosition = true;
+            }
+            else
+            {
+                IsDefaultHomePosition = false;
+            }
 
             UpdateRespondingState(); // Will also update all other state
 

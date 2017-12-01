@@ -214,7 +214,8 @@ namespace AdapaHMI.Pages.SystemStatus
 
             bool enable = shapeManager.IsAtHome && shapeManager.IsValid &&
                 movementControllerStateManager.State == SystemState.OK &&
-                movementControllerStateManager.MovementState == MovementState.Idle;
+                movementControllerStateManager.MovementState == MovementState.Idle &&
+                movementControllerStateManager.IsDefaultHomePosition;
             if (motorsStateManager.State != SystemState.OK)
             {
                 if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state

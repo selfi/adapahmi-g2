@@ -446,7 +446,8 @@ namespace AdapaHMI.Managers
         private void UpdateProperties()
         {
             UpdateShapingProperties();
-            UpdateHomingProperties();            
+            UpdateHomingProperties();
+            OnPropertyChanged("UpdateProperties");
         }
         private void UpdateShapingProperties()
         {
