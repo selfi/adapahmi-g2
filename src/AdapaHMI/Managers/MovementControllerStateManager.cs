@@ -38,11 +38,11 @@ namespace AdapaHMI.Managers
         Unknown
     }
 
-    public enum HomePosValue
+    /*public enum HomePosValue
     {
         zero = 0,
         middleMould = 5000
-    }
+    }*/
 
     /// <summary>
     /// handles the state of the MovementController
@@ -469,17 +469,25 @@ namespace AdapaHMI.Managers
         private TimeSpan drivePowerRestoreDelay;
         private byte motorsStandbyCurrent;
 
+        private readonly int ZERO;
+        private readonly int MIDDLEMOULD; 
+
         private bool movementStarted = false;        
 
-        public MovementControllerStateManager(MovementController movementController, Motor[] motors, PositionsManager positionsManager, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
+        public MovementControllerStateManager(MovementController movementController, Motor[] motors,
+            PositionsManager positionsManager, int actuatorTravel, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
         {
             this.movementController = movementController;
             this.motors = motors;
             this.positionsManager = positionsManager;
+
+            ZERO = 0;
+            MIDDLEMOULD = actuatorTravel / 2;
+
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
-            this.homePosition = Enumerable.Repeat((int)(HomePosValue.zero), motors.Length).ToArray();//at the beginning home is always at zero
-            if (HomePosition.All(el => el == (int) HomePosValue.zero))
+            this.homePosition = Enumerable.Repeat(ZERO, motors.Length).ToArray();//at the beginning home is always at zero
+            if (HomePosition.All(el => el == ZERO))
             {
                 IsDefaultHomePosition = true;
             }
@@ -726,7 +734,7 @@ namespace AdapaHMI.Managers
             if (IsDefaultHomePosition == true && Convert.ToBoolean(button.Item2) == false)
             {
                 int[] logValue = HomePosition;
-                HomePosition = Enumerable.Repeat((int)(HomePosValue.middleMould), motors.Length).ToArray();//get it from the config file, very ugly placeholder
+                HomePosition = Enumerable.Repeat(MIDDLEMOULD, motors.Length).ToArray();//get it from the config file, very ugly placeholder
                 IsDefaultHomePosition = false;
                 logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
                 TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
@@ -735,7 +743,7 @@ namespace AdapaHMI.Managers
             else if (IsDefaultHomePosition == false && Convert.ToBoolean(button.Item2) == true)
             {
                 int[] logValue = HomePosition;
-                HomePosition = Enumerable.Repeat((int)(HomePosValue.zero), motors.Length).ToArray();
+                HomePosition = Enumerable.Repeat(ZERO, motors.Length).ToArray();
                 IsDefaultHomePosition = true;
                 logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
                 TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
