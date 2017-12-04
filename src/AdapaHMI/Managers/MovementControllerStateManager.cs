@@ -717,52 +717,38 @@ namespace AdapaHMI.Managers
         }
 
         public void startChangingHomePosition(Tuple<string, string> button)
-        {
-            //validation of the button press?
+        {            
             string logString = "The " + button.Item1 + " radio button has been set to: " + button.Item2 + ".";
             TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
             ChangingHomeIsAllowed = false;
-            Monitor.TryEnter(m_Locker);             
-            if (IsDefaultHomePosition == true)
+            //changing home position is an atomic operation, also the input is validated
+            Monitor.TryEnter(m_Locker);
+            if (IsDefaultHomePosition == true && Convert.ToBoolean(button.Item2) == false)
             {
                 int[] logValue = HomePosition;
                 HomePosition = Enumerable.Repeat((int)(HomePosValue.middleMould), motors.Length).ToArray();//get it from the config file, very ugly placeholder
                 IsDefaultHomePosition = false;
-                logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ "+ string.Join(",",HomePosition) + " ].";
+                logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
+                TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                OnPropertyChanged("NewHomePosition");
+            }
+            else if (IsDefaultHomePosition == false && Convert.ToBoolean(button.Item2) == true)
+            {
+                int[] logValue = HomePosition;
+                HomePosition = Enumerable.Repeat((int)(HomePosValue.zero), motors.Length).ToArray();
+                IsDefaultHomePosition = true;
+                logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
                 TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                 OnPropertyChanged("NewHomePosition");
             }
             else
             {
-                int[] logValue = HomePosition;
-                HomePosition = Enumerable.Repeat(0, motors.Length).ToArray();
-                IsDefaultHomePosition = true;
-                logString = "Home position changed from [ " + string.Join(",",logValue) + " ] to [ " + string.Join(",",HomePosition) + " ].";
-                TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
-                OnPropertyChanged("NewHomePosition");
+                throw new InvalidOperationException();
             }
             Monitor.Exit(m_Locker);
             ChangingHomeIsAllowed = (true); //this is to inform the view
-            
-            //else throw new InvalidOperationException(); //if movement started or I already received a new home request
         }
-
-        public bool CheckIfChangingHomeIsAllowed()
-        {
-            if (!movementController.Status.HasFlag(MovementControllerStatus.StartingCalibration) &&
-                !movementController.Status.HasFlag(MovementControllerStatus.Calibrating) &&
-                !movementStarted)
-            {
-                
-                return changingHomeIsAllowed = true;//this is to inform the caller (it might also be the view)                
-            }
-            else
-            {
-                
-                return changingHomeIsAllowed = false;
-            }
-        }
-
+        
         #region State updating
 
         private void UpdateState()

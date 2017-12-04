@@ -722,8 +722,17 @@ namespace AdapaHMI.Pages.Projects
         {
             RadioButton button = sender as RadioButton;
             //notify the shapeManager
-            movementControllerStateManager.startChangingHomePosition(
-                new Tuple<string, string> (button.Text.ToString(),button.Checked.ToString()));
+            try
+            {
+                movementControllerStateManager.startChangingHomePosition(
+                    new Tuple<string, string>(button.Text.ToString(), button.Checked.ToString()));
+            }
+            catch (InvalidOperationException ex)
+            {
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, 
+                    "Exception occured when changing home position, unknown state"+ Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
         }
     }
 }
