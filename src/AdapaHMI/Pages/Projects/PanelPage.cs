@@ -297,8 +297,10 @@ namespace AdapaHMI.Pages.Projects
                 case "HomeDistance":
                     UpdateHomeDistance();
                     break;
-                case "UpdateProperties":
+                case "UpdateProperties"://at the end of a change in home position
+                    UpdateShapingPanelState();
                     UpdateShapeButtonState();
+                    UpdateHomingPanelState();
                     UpdateHomeButtonState();
                     break;
             }

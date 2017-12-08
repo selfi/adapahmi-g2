@@ -265,7 +265,7 @@ namespace AdapaHMI.Pages.SystemStatus
         {
             motorsPositionCalibrationStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsPositionCalibrationState);
 
-            bool enable = shapeManager.IsAtHome && shapeManager.IsValid &&
+            bool enable = shapeManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && shapeManager.IsValid &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)

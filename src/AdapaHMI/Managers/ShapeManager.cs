@@ -417,8 +417,12 @@ namespace AdapaHMI.Managers
                             {
                                 CanShape = false;
                                 IsAtShape = false;
-                            }
+                            }                           
                             //because is in a shape
+                            //shape position is assigned when a panel is clicked,
+                            //and the alternate home position can be selected only when in the "PanelPage" view,
+                            //this means that the alternateHome flag can be selected only inside here,
+                            //after the shapePosition has been set
                             else if (shapePositions != null)
                             {
                                 //could have not reached the target shape position

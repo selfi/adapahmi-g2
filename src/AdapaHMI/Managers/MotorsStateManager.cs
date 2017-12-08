@@ -16,7 +16,8 @@ namespace AdapaHMI.Managers
     public enum MotorsPosition
     {
         AtHome = 0,
-        AtPosition
+        AtPosition,
+        AtAlternateHome
     }
 
     /// <summary>
@@ -605,11 +606,35 @@ namespace AdapaHMI.Managers
 
                     OnPropertyChanged("MotorsPositions");
 
-                    if (MotorsPosition == MotorsPosition.AtHome)
+                    if (MotorsPosition == MotorsPosition.AtHome || MotorsPosition == MotorsPosition.AtAlternateHome)
                     {
-                        if (motor.Position != 0)
+                        //if the motors are not at zero, but not because the home position has been changed
+                        if (motor.Position != 0 && movementControllerStateManager.IsDefaultHomePosition)
                         {
-                            MotorsPosition = MotorsPosition.AtPosition;
+                            MotorsPosition = MotorsPosition.AtPosition;//then I'm at position
+                        }
+                        else
+                        {                            
+                            //the default home position has changed
+                            if ((motor.Position == movementControllerStateManager.HomePosition[index]))//if the current motor position corresponds to the house position
+                            {
+                                if (!movementControllerStateManager.IsDefaultHomePosition && motor.Position == movementControllerStateManager.HomePosition[index])
+                                {//in the rare case position==alternateHome in need to check which of the two is the correct state
+                                    bool allAtAlternate;
+                                    lock (motorsPositionsLock)
+                                    {
+                                        allAtAlternate = motorsPositions.All((position) => position == movementControllerStateManager.HomePosition[index]);
+                                    }
+                                    if (allAtAlternate)
+                                    {
+                                        MotorsPosition = MotorsPosition.AtAlternateHome;//then I'm at alternate home
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                MotorsPosition = MotorsPosition.AtPosition;//then I'm at position                                
+                            }
                         }
                     }
                     else
@@ -624,6 +649,18 @@ namespace AdapaHMI.Managers
                             if (allAtZero)
                             {
                                 MotorsPosition = MotorsPosition.AtHome;
+                            }
+                        }
+                        if (!movementControllerStateManager.IsDefaultHomePosition)
+                        {
+                            bool allAtAlternate;
+                            lock (motorsPositionsLock)
+                            {
+                                allAtAlternate = motorsPositions.All((position) => position == movementControllerStateManager.HomePosition[index]);
+                            }
+                            if (allAtAlternate)
+                            {
+                                MotorsPosition = MotorsPosition.AtAlternateHome;//then I'm at alternate home
                             }
                         }
                     }
