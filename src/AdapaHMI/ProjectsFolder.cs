@@ -4,9 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using System.Xml;
 using Adapa;
+using Adapa.Serialization;
 using System.Globalization;
+using Adapa.Cryptography;
+using System.Security.Cryptography;
 
 namespace AdapaHMI
 {
@@ -42,6 +45,7 @@ namespace AdapaHMI
             return directoryNames;
         }
 
+        [System.Obsolete("GetPanelPositions is deprecated, please use GetPanelPositionsXml instead.")]
         public double[] GetPanelPositions(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".csv");
@@ -62,6 +66,33 @@ namespace AdapaHMI
                 positions[i] = position;
             }
             return positions;
+        }
+        /// <summary>
+        /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
+        /// </summary>
+        /// <param name="projectName"></param>
+        /// <param name="panelName"></param>
+        /// <returns></returns>
+        public Actuators GetPanelPositionsXml(string projectName, string panelName)
+        {            
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");
+            
+            XmlDocument xmlDocument = new XmlDocument();
+            xmlDocument.Load(panelPositionsFilePath);
+
+            CspParameters cspParams = new CspParameters();
+            cspParams.KeyContainerName = "ADAPA_KEY";
+            RSACryptoServiceProvider rsaKey = new RSACryptoServiceProvider(cspParams);
+
+            if (SecureXml.VerifyXml(xmlDocument, rsaKey))
+            {
+                XmlSerializableActuatorPositions serializer = XmlSerializableActuatorPositions.Load(panelPositionsFilePath);
+                return serializer.Actuators;
+            }
+            else
+            {
+                throw (new FileLoadException());
+            }            
         }
 
         public string[] GetPanelProjectionNames(string projectName, string panelName)

@@ -159,16 +159,22 @@ namespace AdapaHMI.Pages.Projects
                         TouchMessageBox.Show("Error", "Panel file not found.");
                         MainForm.EnableForm();
                     }
-                    catch (IOException)
+                    /*catch (IOException)
                     {
                         MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Failed to access panel folder.");
                         MainForm.EnableForm();
-                    }
+                    }*/
                     catch (ArgumentException)
                     {
                         MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Panel is not valid.");
+                        MainForm.EnableForm();
+                    }
+                    catch (FileLoadException)
+                    {
+                        MainForm.DisableForm();
+                        TouchMessageBox.Show("Error", "Found an invalid signature for the XML file.");
                         MainForm.EnableForm();
                     }
                 }
