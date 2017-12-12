@@ -12,6 +12,7 @@ using AdapaHMI.Managers;
 using System.IO;
 using AdapaHMI.Controls;
 using System.Diagnostics;
+using System.Security.Cryptography;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -174,7 +175,13 @@ namespace AdapaHMI.Pages.Projects
                     catch (FileLoadException)
                     {
                         MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "Found an invalid signature for the XML file.");
+                        TouchMessageBox.Show("Error", "Found an invalid signature in the XML file.");
+                        MainForm.EnableForm();
+                    }
+                    catch (CryptographicException)
+                    {
+                        MainForm.DisableForm();
+                        TouchMessageBox.Show("Error", "The XML signature is missing from the selected file.");
                         MainForm.EnableForm();
                     }
                 }
