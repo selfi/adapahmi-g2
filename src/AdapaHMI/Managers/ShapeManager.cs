@@ -306,7 +306,7 @@ namespace AdapaHMI.Managers
         private int[] homePositions;
         private int[] endStopPositions = null;
         private object positionsLock = new object();
-        private bool hasNewHomePosition = false;
+        private bool hasNewHomePosition = false; //used when the HomePositions vector has to be changed
 
         private PositionsManager positionsManager;
         private MovementControllerStateManager movementControllerStateManager;
@@ -400,7 +400,7 @@ namespace AdapaHMI.Managers
                     {
                         mouldPositions = positions;
 
-                        IsAtHome = Enumerable.SequenceEqual(mouldPositions, movementControllerStateManager.HomePosition);
+                        IsAtHome = Enumerable.SequenceEqual(mouldPositions, homePositions);
                         if (IsAtHome)
                         {
                             IsAtShape = false;
@@ -430,7 +430,10 @@ namespace AdapaHMI.Managers
                                 //because I have a NEW home
                                 if (hasNewHomePosition)
                                 {
+                                    //essentially I'm neither AtHome nor AtShape right how
+                                    //I need to go Home (the new one) first
                                     CanShape = false;
+                                    IsAtShape = false;
                                 }
                             }                            
                         }
@@ -451,7 +454,7 @@ namespace AdapaHMI.Managers
         {
             UpdateShapingProperties();
             UpdateHomingProperties();
-            OnPropertyChanged("UpdateProperties");
+            OnPropertyChanged("UpdateProperties"); //notify the view
         }
         private void UpdateShapingProperties()
         {

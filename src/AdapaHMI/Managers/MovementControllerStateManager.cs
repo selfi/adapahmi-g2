@@ -196,9 +196,30 @@ namespace AdapaHMI.Managers
         }
         private ushort lastErrorMotorAddres;
 
-        public int[] HomePosition { get { return homePosition; } private set { homePosition = value; } }
+        public int[] HomePosition
+        {
+            get
+            {
+                return homePosition;
+            }
+            private set
+            {
+                homePosition = value;
+            }
+        }
         private int[] homePosition;
-        public bool IsDefaultHomePosition { get { return isDefaultHomePosition; } private set { isDefaultHomePosition = value; } }
+
+        public bool IsDefaultHomePosition
+        {
+            get
+            {
+                return isDefaultHomePosition;
+            }
+            private set
+            {
+                isDefaultHomePosition = value;
+            }
+        }
         private bool isDefaultHomePosition;
         
         SemaphoreSlim movementControllerLock = new SemaphoreSlim(1, 1);
@@ -487,14 +508,15 @@ namespace AdapaHMI.Managers
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
             this.homePosition = Enumerable.Repeat(ZERO, motors.Length).ToArray();//at the beginning home is always at zero
-            if (HomePosition.All(el => el == ZERO))
+            IsDefaultHomePosition = true;
+            /*if (HomePosition.All(el => el == ZERO))
             {
                 IsDefaultHomePosition = true;
             }
             else
             {
                 IsDefaultHomePosition = false;
-            }
+            }*/
 
             UpdateRespondingState(); // Will also update all other state
 
@@ -734,7 +756,7 @@ namespace AdapaHMI.Managers
             if (IsDefaultHomePosition == true && Convert.ToBoolean(button.Item2) == false)
             {
                 int[] logValue = HomePosition;
-                HomePosition = Enumerable.Repeat(MIDDLEMOULD, motors.Length).ToArray();//get it from the config file, very ugly placeholder
+                HomePosition = Enumerable.Repeat(MIDDLEMOULD, motors.Length).ToArray();
                 IsDefaultHomePosition = false;
                 logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
                 TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
