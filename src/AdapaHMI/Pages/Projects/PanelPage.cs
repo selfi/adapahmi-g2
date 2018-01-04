@@ -426,8 +426,7 @@ namespace AdapaHMI.Pages.Projects
             if (motorsStateManager.State != SystemState.OK)
             {
                 if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK||
-                    motorsStateManager.MotorsPositionCalibrationState == SystemState.Warning||
-                    motorsStateManager.MotorsPositionCalibrationNeeded.Any(el => el != 0))  // Allow only if PositionCalibration has warning state
+                    !movementControllerStateManager.IsDefaultHomePosition)  // Allow only if PositionCalibration has warning state
                 {      
                     enable = false;                    
                 }
