@@ -221,7 +221,7 @@ namespace AdapaHMI.Managers
             }
         }
         private bool isDefaultHomePosition;
-        
+
         SemaphoreSlim movementControllerLock = new SemaphoreSlim(1, 1);
         private readonly string m_Locker = "THREAD_LOCKER";
 
@@ -491,9 +491,41 @@ namespace AdapaHMI.Managers
         private byte motorsStandbyCurrent;
 
         private readonly int ZERO;
-        private readonly int MIDDLEMOULD; 
+        private int? middleMould; //steps
+        public int GetMiddleMould()
+        {
+            if (middleMould == null)
+            {
+                throw new ArgumentNullException();
+            }
+            return (int)middleMould;
+        }
+        public void SetMiddleMouldForAlternateHome(int[] shapePositions)
+        {
+            int tmp = 0;
+            int actuatorTravelInSteps = (int)Math.Round(
+                (Properties.Settings.Default.ActuatorTravel/ Properties.Settings.Default.ActuatorLead)
+                * Properties.Settings.Default.MotorStepsPerRevolution);
 
-        private bool movementStarted = false;        
+            foreach (var act in shapePositions)
+            {
+                
+                if (act < 0 || act >= actuatorTravelInSteps)
+                {
+                    throw new ArgumentOutOfRangeException();
+                }
+                else
+                {
+                    tmp += act;
+                }
+            }
+
+            middleMould = tmp / 2;
+
+        }
+
+
+        private bool movementStarted = false;
 
         public MovementControllerStateManager(MovementController movementController, Motor[] motors,
             PositionsManager positionsManager, int actuatorTravel, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
@@ -503,7 +535,7 @@ namespace AdapaHMI.Managers
             this.positionsManager = positionsManager;
 
             ZERO = 0;
-            MIDDLEMOULD = actuatorTravel / 2;
+            middleMould = null; // actuatorTravel / 2;
 
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
@@ -522,7 +554,7 @@ namespace AdapaHMI.Managers
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
             movementController.Updated += MovementController_Updated;
-            ChangingHomeIsAllowed = true;            
+            ChangingHomeIsAllowed = true;
         }
 
         private async Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -671,7 +703,7 @@ namespace AdapaHMI.Managers
                     {
                         errorOccured = true;
                         LastMovementError = MovementError.Unknown;
-                    } 
+                    }
                 }
 
                 if (errorOccured)
@@ -747,7 +779,7 @@ namespace AdapaHMI.Managers
         }
 
         public void startChangingHomePosition(Tuple<string, string> button)
-        {            
+        {
             string logString = "The " + button.Item1 + " radio button has been set to: " + button.Item2 + ".";
             TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
             ChangingHomeIsAllowed = false;
@@ -756,7 +788,7 @@ namespace AdapaHMI.Managers
             if (IsDefaultHomePosition == true && Convert.ToBoolean(button.Item2) == false)
             {
                 int[] logValue = HomePosition;
-                HomePosition = Enumerable.Repeat(MIDDLEMOULD, motors.Length).ToArray();
+                HomePosition = Enumerable.Repeat(GetMiddleMould(), motors.Length).ToArray();
                 IsDefaultHomePosition = false;
                 logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
                 TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
@@ -778,7 +810,7 @@ namespace AdapaHMI.Managers
             Monitor.Exit(m_Locker);
             ChangingHomeIsAllowed = (true); //this is to inform the view
         }
-        
+
         #region State updating
 
         private void UpdateState()

@@ -351,6 +351,7 @@ namespace AdapaHMI.Managers
             this.minVelocityResolution = minVelocityResolution;
             this.acceleration = acceleration;
 
+            //movementControllerStateManager.SetMiddleMouldForAlternateHome(shapePositions); it's still a null here
             this.homePositions = movementControllerStateManager.HomePosition; //Enumerable.Repeat(0, motorsCount).ToArray();
 
             UpdateMouldPositions();

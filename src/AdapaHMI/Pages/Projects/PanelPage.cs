@@ -725,6 +725,11 @@ namespace AdapaHMI.Pages.Projects
             //notify the shapeManager
             try
             {
+                if (button.Checked == false) //inject the middleMould position
+                {
+                    movementControllerStateManager.SetMiddleMouldForAlternateHome(shapeManager.ShapePositions);//Should I set the altHome value everytime
+                                                                                                               //I'm about to set the new home???
+                }
                 movementControllerStateManager.startChangingHomePosition(
                     new Tuple<string, string>(button.Text.ToString(), button.Checked.ToString()));
             }
