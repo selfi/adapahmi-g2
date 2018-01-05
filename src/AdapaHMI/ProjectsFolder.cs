@@ -73,10 +73,10 @@ namespace AdapaHMI
         /// <param name="projectName"></param>
         /// <param name="panelName"></param>
         /// <returns></returns>
-        public Actuators GetPanelPositionsXml(string projectName, string panelName)
-        {            
+        public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
+        {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");
-            
+
             XmlDocument xmlDocument = new XmlDocument();
             xmlDocument.Load(panelPositionsFilePath);
 
@@ -87,12 +87,30 @@ namespace AdapaHMI
             if (SecureXml.VerifyXml(xmlDocument, rsaKey))
             {
                 XmlSerializableActuatorPositions serializer = XmlSerializableActuatorPositions.Load(panelPositionsFilePath);
-                return serializer.Actuators;
+                return serializer;
             }
             else
             {
                 throw (new FileLoadException());
-            }            
+            }
+        }
+
+        public bool VerifyPanelMouldID(string mouldID)
+        {
+            return string.Equals(mouldID, Properties.Settings.Default.MouldID);
+        }
+
+        public bool VerifyPanelPositions(Actuators actuatorsList)
+        {
+            bool valid = true;
+            foreach (var act in actuatorsList)
+            {
+                if (act.Position > Properties.Settings.Default.ActuatorTravel)
+                {
+                    valid = false;
+                }
+            }
+            return valid;
         }
 
         public string[] GetPanelProjectionNames(string projectName, string panelName)

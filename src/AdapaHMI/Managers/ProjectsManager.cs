@@ -127,7 +127,7 @@ namespace AdapaHMI.Managers
                     ClearSelectedProject();
                 }
             }
-            Projects = projectNames; 
+            Projects = projectNames;
         }
 
         public void RefreshPanels()
@@ -192,7 +192,7 @@ namespace AdapaHMI.Managers
                 string[] panelProjectionNames;
                 try
                 {
-                    panelPositions = ValidateSelectedPanel(SelectedProject,panelName);
+                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
                     //the commented function is the one that was used when the import file was a csv
                     //panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
 
@@ -200,7 +200,7 @@ namespace AdapaHMI.Managers
                 }
                 catch (FileNotFoundException ex)
                 {
-                    throw new FileNotFoundException("",ex);
+                    throw new FileNotFoundException("", ex);
                 }
                 //catch (Exception ex)
                 //{
@@ -222,24 +222,28 @@ namespace AdapaHMI.Managers
         public double[] ValidateSelectedPanel(string SelectedProject, string panelName)
         {
             double[] panelPositions;
-
             try
             {
-                Actuators panelPositionsList = projectsFolder.GetPanelPositionsXml(SelectedProject, panelName);
-                //panelPositions = new double[panelPositionsList.Count];
-                panelPositions = new double[2];
-                //for (int i = 0; i < panelPositionsList.Count; i++)
-                for (int i = 0; i < 2; i++)
-                {
-                    panelPositions[i] = panelPositionsList[i].Position;
-                }
+                XmlSerializableActuatorPositions serializer = projectsFolder.GetXmlElements(SelectedProject, panelName);
 
+                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString()) ||
+                !projectsFolder.VerifyPanelPositions(serializer.Actuators))
+                {
+                    throw new FileLoadException();
+                }
+                panelPositions = new double[serializer.Actuators.Count];
+                //panelPositions = new double[2];
+                for (int i = 0; i < serializer.Actuators.Count; i++)
+                //for (int i = 0; i < 2; i++)
+                {
+                    panelPositions[i] = serializer.Actuators[i].Position;
+                }
             }
             catch (FileLoadException ex)
             {
-                throw new FileLoadException("", ex);                
-            }            
-            return panelPositions;            
+                throw new FileLoadException("", ex);
+            }
+            return panelPositions;
         }
 
 
