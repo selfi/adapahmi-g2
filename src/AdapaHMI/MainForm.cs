@@ -673,14 +673,10 @@ namespace AdapaHMI
                 Application.DoEvents();
 
                 #region Create Movement controller state manager
-                int travelInSteps = (int)Math.Round(
-                    (Properties.Settings.Default.ActuatorTravel / Properties.Settings.Default.ActuatorLead)
-                    * Properties.Settings.Default.MotorStepsPerRevolution);
-                                
+                             
                 movementControllerStateManager = new MovementControllerStateManager(movementController,
                     motors,
                     positionsManager,
-                    travelInSteps,
                     TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime),
                     movementControllerConfiguration.StandbyCurrent);
 

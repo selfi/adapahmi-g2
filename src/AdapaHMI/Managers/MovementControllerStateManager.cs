@@ -528,27 +528,19 @@ namespace AdapaHMI.Managers
         private bool movementStarted = false;
 
         public MovementControllerStateManager(MovementController movementController, Motor[] motors,
-            PositionsManager positionsManager, int actuatorTravel, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
+            PositionsManager positionsManager, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
         {
             this.movementController = movementController;
             this.motors = motors;
             this.positionsManager = positionsManager;
 
             ZERO = 0;
-            middleMould = null; // actuatorTravel / 2;
+            middleMould = null;
 
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
             this.homePosition = Enumerable.Repeat(ZERO, motors.Length).ToArray();//at the beginning home is always at zero
             IsDefaultHomePosition = true;
-            /*if (HomePosition.All(el => el == ZERO))
-            {
-                IsDefaultHomePosition = true;
-            }
-            else
-            {
-                IsDefaultHomePosition = false;
-            }*/
 
             UpdateRespondingState(); // Will also update all other state
 
