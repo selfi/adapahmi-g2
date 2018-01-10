@@ -520,7 +520,7 @@ namespace AdapaHMI.Managers
                 }
             }
 
-            middleMould = tmp / 2;
+            middleMould = tmp / shapePositions.Length;
 
         }
 
