@@ -192,9 +192,9 @@ namespace AdapaHMI.Managers
                 string[] panelProjectionNames;
                 try
                 {
-                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
-                    //the commented function is the one that was used when the import file was a csv
-                    //panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+                    //panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+                    
+                    panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
 
                     panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
                 }
