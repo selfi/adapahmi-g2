@@ -501,30 +501,19 @@ namespace AdapaHMI.Managers
             return (int)middleMould;
         }
         public void SetMiddleMouldForAlternateHome(int[] shapePositions)
-        {
-            int tmp = 0;
+        {            
             int actuatorTravelInSteps = (int)Math.Round(
-                (Properties.Settings.Default.ActuatorTravel/ Properties.Settings.Default.ActuatorLead)
+                (Properties.Settings.Default.ActuatorTravel / Properties.Settings.Default.ActuatorLead)
                 * Properties.Settings.Default.MotorStepsPerRevolution);
 
-            foreach (var act in shapePositions)
+            if (shapePositions.Select(elem => elem < 0).Any() ||
+                shapePositions.Select(elem => elem >= actuatorTravelInSteps).Any())
             {
-                
-                if (act < 0 || act >= actuatorTravelInSteps)
-                {
-                    throw new ArgumentOutOfRangeException();
-                }
-                else
-                {
-                    tmp += act;
-                }
+                throw new ArgumentOutOfRangeException();
             }
-
-            middleMould = tmp / shapePositions.Length;
-
+            middleMould = (shapePositions.Max() - shapePositions.Min()) / 2;
         }
-
-
+        
         private bool movementStarted = false;
 
         public MovementControllerStateManager(MovementController movementController, Motor[] motors,
