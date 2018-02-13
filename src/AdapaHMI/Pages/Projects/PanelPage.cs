@@ -393,7 +393,10 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateBackButtonState()
         {
-            backButton.Enabled = shapeManager.IsAtHome && shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
+            backButton.Enabled = shapeManager.IsAtHome
+                && movementControllerStateManager.IsDefaultHomePosition
+                && shapeManager.IsValid
+                && movementControllerStateManager.MovementState == MovementState.Idle;
         }
 
         private void UpdateShapeButtonState()

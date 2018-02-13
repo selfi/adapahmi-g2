@@ -37,13 +37,7 @@ namespace AdapaHMI.Managers
         EmergencyStopButtonPressed,
         Unknown
     }
-
-    /*public enum HomePosValue
-    {
-        zero = 0,
-        middleMould = 5000
-    }*/
-
+    
     /// <summary>
     /// handles the state of the MovementController
     /// checks if the movement happened with errors
@@ -506,8 +500,8 @@ namespace AdapaHMI.Managers
                 (Properties.Settings.Default.ActuatorTravel / Properties.Settings.Default.ActuatorLead)
                 * Properties.Settings.Default.MotorStepsPerRevolution);
 
-            if (shapePositions.Select(elem => elem < 0).Any() ||
-                shapePositions.Select(elem => elem >= actuatorTravelInSteps).Any())
+            if (shapePositions.Any(elem => elem < 0) ||
+                shapePositions.Any(elem => elem > actuatorTravelInSteps))
             {
                 throw new ArgumentOutOfRangeException();
             }

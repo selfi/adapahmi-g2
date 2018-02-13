@@ -232,7 +232,7 @@ namespace AdapaHMI.Managers
                     throw new FileLoadException();
                 }
                 panelPositions = new double[serializer.Actuators.Count];
-                //panelPositions = new double[2];
+                //panelPositions = new double[2];//only for testing with the bench power supply
                 for (int i = 0; i < serializer.Actuators.Count; i++)
                 //for (int i = 0; i < 2; i++)
                 {
