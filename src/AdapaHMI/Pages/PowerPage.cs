@@ -151,7 +151,10 @@ namespace AdapaHMI.Pages
 
         private void UpdateExitToWindowsButtonAndShutDownButtonState()
         {
-            bool enable = shapeManager.IsAtHome && shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
+            bool enable = shapeManager.IsAtHome
+                && movementControllerStateManager.IsDefaultHomePosition
+                && shapeManager.IsValid 
+                && movementControllerStateManager.MovementState == MovementState.Idle;
             if (enable)
             {
                 NavigationPage.EnableButton(exitToWindowsButton);
