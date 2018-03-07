@@ -325,7 +325,7 @@ namespace AdapaHMI.Managers
         private ushort maxVelocity; // microsteps / s
         private double minVelocityResolution; // (microsteps / s) / mm
         private uint acceleration; // microsteps / s^2
-
+        
         public ShapeManager(
             MovementControllerStateManager movementControllerStateManager, //needed to know the "home" position
             PositionsManager positionsManager,
@@ -368,10 +368,9 @@ namespace AdapaHMI.Managers
                 case "ChangingHomeIsNotAllowed":
                     break;
                 case "NewHomePosition":
-                    if (homePositions != movementControllerStateManager.HomePosition && !hasNewHomePosition)
+                    if (!homePositions.SequenceEqual(movementControllerStateManager.HomePosition) && !hasNewHomePosition)
                     { 
-                        homePositions = movementControllerStateManager.HomePosition;
-                        hasNewHomePosition = true;                        
+                        hasNewHomePosition = true;         //lock?               
                         UpdateMouldPositions();
                     }
                     break;
@@ -393,6 +392,7 @@ namespace AdapaHMI.Managers
         {
             lock (positionsLock)
             {
+            homePositions = movementControllerStateManager.HomePosition;
                 if (positionsManager.Synchronized)
                 {
                     int[] positions = positionsManager.Positions; //current position

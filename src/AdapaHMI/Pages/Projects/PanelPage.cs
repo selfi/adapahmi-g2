@@ -722,19 +722,22 @@ namespace AdapaHMI.Pages.Projects
             return time;
         }
 
-        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        private void radioButtons_CheckedChanged(object sender, EventArgs e)
         {
             RadioButton button = sender as RadioButton;
             //notify the shapeManager
             try
             {
-                if (button.Checked == false) //inject the middleMould position
+                if (button.Text.SequenceEqual(radioButton2.Text) && button.Checked == true ||
+                    button.Text.SequenceEqual(radioButton3.Text) && button.Checked == true ) //inject the middleMould position
                 {
-                    movementControllerStateManager.SetMiddleMouldForAlternateHome(shapeManager.ShapePositions);//Should I set the altHome value everytime
-                                                                                                               //I'm about to set the new home???
+                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
+                    
                 }
+
                 movementControllerStateManager.startChangingHomePosition(
                     new Tuple<string, string>(button.Text.ToString(), button.Checked.ToString()));
+
             }
             catch (InvalidOperationException ex)
             {
