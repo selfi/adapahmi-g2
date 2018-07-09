@@ -192,10 +192,11 @@ namespace AdapaHMI.Managers
                 string[] panelProjectionNames;
                 try
                 {
-                    //panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
-                    
+#if XML
+                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+#elif CSV
                     panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
-
+#endif
                     panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
                 }
                 catch (FileNotFoundException ex)

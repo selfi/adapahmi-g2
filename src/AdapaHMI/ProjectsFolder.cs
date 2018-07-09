@@ -48,6 +48,9 @@ namespace AdapaHMI
         //[System.Obsolete("GetPanelPositions is deprecated, please use GetXmlElements instead.")]
         public double[] GetPanelPositions(string projectName, string panelName)
         {
+#if XML
+#error XML is defined
+#endif
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".csv");
 
             string positionsString = File.ReadAllText(panelPositionsFilePath);
