@@ -16,9 +16,14 @@ namespace AdapaHMI.Managers
     public enum MotorsPosition
     {
         AtHome = 0,
-        AtPosition
+        AtPosition,
+        AtAlternateHome
     }
 
+    /// <summary>
+    /// gets/sets the motors state
+    /// handles errors in the individual drivers
+    /// </summary>
     public class MotorsStateManager : ISystemState, INotifyPropertyChanged
     {
         private static readonly TraceSource traceSource = new TraceSource("MotorsStateManagerTraceSource");
@@ -146,7 +151,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private MotorsPosition motorsPosition = MotorsPosition.AtHome;
+        private MotorsPosition motorsPosition;
 
         public ReadOnlyCollection<int> MotorsPositions
         {
@@ -451,7 +456,8 @@ namespace AdapaHMI.Managers
             this.motorsStandbyCurrent = motorsStandbyCurrent;
             this.motorStandbyCurrentRampUpStepPeriod = motorStandbyCurrentRampUpStepPeriod;
             this.motorStandbyCurrentRampUpSteps = motorStandbyCurrentRampUpSteps;
-            motorsPositions = Enumerable.Repeat(0, motors.Count()).ToList();
+            motorsPositions = movementControllerStateManager.HomePosition.ToList();//Enumerable.Repeat(0, motors.Count()).ToList();
+            motorsPosition = MotorsPosition.AtHome;
         }
 
         public async Task Initialize()
@@ -601,11 +607,32 @@ namespace AdapaHMI.Managers
 
                     OnPropertyChanged("MotorsPositions");
 
-                    if (MotorsPosition == MotorsPosition.AtHome)
+                    if (MotorsPosition == MotorsPosition.AtHome || MotorsPosition == MotorsPosition.AtAlternateHome)
                     {
-                        if (motor.Position != 0)
+                        //if the motors are not at zero, but not because the home position has been changed
+                        if (motor.Position != 0 && movementControllerStateManager.IsDefaultHomePosition)
+                        {
+                            MotorsPosition = MotorsPosition.AtPosition;//then I'm at position
+                        }
+                        else
                         {
                             MotorsPosition = MotorsPosition.AtPosition;
+                            //the default home position has changed
+                            if ((motor.Position == movementControllerStateManager.HomePosition[index]))//if the current motor position corresponds to the house position
+                            {
+                                if (!movementControllerStateManager.IsDefaultHomePosition)//and the alternate home flag is set
+                                {//in the rare case position==alternateHome in need to check which of the two is the correct state
+                                    bool allAtAlternate;
+                                    lock (motorsPositionsLock)
+                                    {
+                                        allAtAlternate = motorsPositions.All((position) => position == movementControllerStateManager.HomePosition[index]);//no matter the index, should be all the same
+                                    }
+                                    if (allAtAlternate)
+                                    {
+                                        MotorsPosition = MotorsPosition.AtAlternateHome;//then I'm at alternate home
+                                    }
+                                }                                
+                            }                            
                         }
                     }
                     else
@@ -620,6 +647,21 @@ namespace AdapaHMI.Managers
                             if (allAtZero)
                             {
                                 MotorsPosition = MotorsPosition.AtHome;
+                            }
+                        }
+                        if ((motor.Position == movementControllerStateManager.HomePosition[index]))//if the current motor position corresponds to the house position
+                        {
+                            if (!movementControllerStateManager.IsDefaultHomePosition) //and the alternate home flag is set
+                            {
+                                bool allAtAlternate;
+                                lock (motorsPositionsLock)
+                                {
+                                    allAtAlternate = motorsPositions.All((position) => position == movementControllerStateManager.HomePosition[index]);
+                                }
+                                if (allAtAlternate)
+                                {
+                                    MotorsPosition = MotorsPosition.AtAlternateHome;//then I'm at alternate home
+                                }
                             }
                         }
                     }

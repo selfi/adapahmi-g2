@@ -6,6 +6,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using Adapa.Serialization;
+using System.Globalization;
 
 namespace AdapaHMI.Managers
 {
@@ -125,7 +127,7 @@ namespace AdapaHMI.Managers
                     ClearSelectedProject();
                 }
             }
-            Projects = projectNames; 
+            Projects = projectNames;
         }
 
         public void RefreshPanels()
@@ -190,22 +192,61 @@ namespace AdapaHMI.Managers
                 string[] panelProjectionNames;
                 try
                 {
+#if XML
+                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+#elif CSV
                     panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+#endif
                     panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
                 }
-                catch (FileNotFoundException)
+                catch (FileNotFoundException ex)
                 {
-                    throw;
+                    throw new FileNotFoundException("", ex);
                 }
-                catch (Exception ex)
-                {
-                    throw new IOException("", ex);
-                }
+                //catch (Exception ex)
+                //{
+                //    throw new IOException("", ex);
+                //}
                 shapeManager.SetShapePositions(panelPositions); // Will throw ArgumentException if positions are invalid
                 SelectedPanel = panelName;
                 PanelProjections = panelProjectionNames;
             }
         }
+
+        /// <summary>
+        /// this function will load the xml file, verify its signature and if valid, produce an array of doubles
+        /// containing the target positions of the actuators of the mould. Currently there is no use for the Id field
+        /// of the actuators since I'm just making an array. Ideally, a more complex data structure will be used in the future.
+        /// </summary>
+        /// <param name="SelectedProject"></param>
+        /// <param name="panelName"></param>
+        public double[] ValidateSelectedPanel(string SelectedProject, string panelName)
+        {
+            double[] panelPositions;
+            try
+            {
+                XmlSerializableActuatorPositions serializer = projectsFolder.GetXmlElements(SelectedProject, panelName);
+
+                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString()) ||
+                !projectsFolder.VerifyPanelPositions(serializer.Actuators))
+                {
+                    throw new FileLoadException();
+                }
+                panelPositions = new double[serializer.Actuators.Count];
+                //panelPositions = new double[2];//only for testing with the bench power supply
+                for (int i = 0; i < serializer.Actuators.Count; i++)
+                //for (int i = 0; i < 2; i++)
+                {
+                    panelPositions[i] = serializer.Actuators[i].Position;
+                }
+            }
+            catch (FileLoadException ex)
+            {
+                throw new FileLoadException("", ex);
+            }
+            return panelPositions;
+        }
+
 
         public void ClearSelectedProject()
         {

@@ -278,6 +278,7 @@ namespace AdapaHMI.Managers
         }
         public int[] HomePositions
         {
+            //to protect it from reading this value without returning null
             get
             {
                 lock (positionsLock)
@@ -305,8 +306,10 @@ namespace AdapaHMI.Managers
         private int[] homePositions;
         private int[] endStopPositions = null;
         private object positionsLock = new object();
+        private bool hasNewHomePosition = false; //used when the HomePositions vector has to be changed
 
         private PositionsManager positionsManager;
+        private MovementControllerStateManager movementControllerStateManager;
 
         private ushort motorsCount;
         private double actuatorTravel; // mm
@@ -322,8 +325,10 @@ namespace AdapaHMI.Managers
         private ushort maxVelocity; // microsteps / s
         private double minVelocityResolution; // (microsteps / s) / mm
         private uint acceleration; // microsteps / s^2
-
-        public ShapeManager(PositionsManager positionsManager,
+        
+        public ShapeManager(
+            MovementControllerStateManager movementControllerStateManager, //needed to know the "home" position
+            PositionsManager positionsManager,
             ushort motorsCount, 
             double actuatorTravel, 
             double actuatorLead, 
@@ -336,6 +341,7 @@ namespace AdapaHMI.Managers
             if (!positionsManager.Synchronized) throw new ArgumentException();
 
             this.positionsManager = positionsManager;
+            this.movementControllerStateManager = movementControllerStateManager;
 
             this.motorsCount = motorsCount;
             this.actuatorTravel = actuatorTravel;
@@ -345,10 +351,30 @@ namespace AdapaHMI.Managers
             this.minVelocityResolution = minVelocityResolution;
             this.acceleration = acceleration;
 
-            this.homePositions = Enumerable.Repeat(0, motorsCount).ToArray();
+            //movementControllerStateManager.SetMiddleMouldForAlternateHome(shapePositions); it's still a null here
+            this.homePositions = movementControllerStateManager.HomePosition; //Enumerable.Repeat(0, motorsCount).ToArray();
 
             UpdateMouldPositions();
             positionsManager.PropertyChanged += PositionsManager_PropertyChanged;
+            movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
+        }
+
+        private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case "ChangingHomeIsAllowed":
+                    break;
+                case "ChangingHomeIsNotAllowed":
+                    break;
+                case "NewHomePosition":
+                    if (!homePositions.SequenceEqual(movementControllerStateManager.HomePosition) && !hasNewHomePosition)
+                    { 
+                        hasNewHomePosition = true;         //lock?               
+                        UpdateMouldPositions();
+                    }
+                    break;
+            }
         }
 
         private void PositionsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -361,19 +387,21 @@ namespace AdapaHMI.Managers
                     break;
             }
         }
-
+        
         private void UpdateMouldPositions()
         {
             lock (positionsLock)
             {
+            homePositions = movementControllerStateManager.HomePosition;
                 if (positionsManager.Synchronized)
                 {
-                    int[] positions = positionsManager.Positions;
-                    if (mouldPositions == null || !Enumerable.SequenceEqual(mouldPositions, positions))
+                    int[] positions = positionsManager.Positions; //current position
+                    //compare the current position with the lasrt stored value
+                    if (mouldPositions == null || !Enumerable.SequenceEqual(mouldPositions, positions) || hasNewHomePosition)
                     {
                         mouldPositions = positions;
 
-                        IsAtHome = mouldPositions.All((pos) => pos == 0);
+                        IsAtHome = Enumerable.SequenceEqual(mouldPositions, homePositions);
                         if (IsAtHome)
                         {
                             IsAtShape = false;
@@ -381,21 +409,38 @@ namespace AdapaHMI.Managers
                             {
                                 CanShape = true;
                             }
-                        }
+                        }                        
+                        //if not home
                         else
                         {
+                            //because one actuator is in an invalid position
                             if (mouldPositions.Any((pos) => pos < 0))
                             {
                                 CanShape = false;
                                 IsAtShape = false;
-                            }
+                            }                           
+                            //because is in a shape
+                            //shape position is assigned when a panel is clicked,
+                            //and the alternate home position can be selected only when in the "PanelPage" view,
+                            //this means that the alternateHome flag can be selected only inside here,
+                            //after the shapePosition has been set
                             else if (shapePositions != null)
                             {
+                                //could have not reached the target shape position
                                 IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
-                            }
+                                //because I have a NEW home
+                                if (hasNewHomePosition)
+                                {
+                                    //essentially I'm neither AtHome nor AtShape right how
+                                    //I need to go Home (the new one) first
+                                    CanShape = false;
+                                    IsAtShape = false;
+                                }
+                            }                            
                         }
-
+                        hasNewHomePosition = false;
                         UpdateProperties();
+                        
                     }
                     IsValid = true;
                 }
@@ -409,7 +454,8 @@ namespace AdapaHMI.Managers
         private void UpdateProperties()
         {
             UpdateShapingProperties();
-            UpdateHomingProperties();           
+            UpdateHomingProperties();
+            OnPropertyChanged("UpdateProperties"); //notify the view
         }
         private void UpdateShapingProperties()
         {

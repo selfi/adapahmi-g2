@@ -62,6 +62,7 @@ namespace AdapaHMI.Pages.Projects
 
                 homingPanel.Width = contentPanel.Width;
                 homeButton.Width = contentPanel.Width;
+                homePositionSelectPanel.Width = contentPanel.Width;
                 homingTimePanel.Width = contentPanel.Width;
                 minHomingTimePanel.Width = contentPanel.Width;
                 maxHomingTimePanel.Width = contentPanel.Width;
@@ -69,6 +70,11 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
+        /// <summary>
+        /// set the event handlers
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void PanelPage_Load(object sender, EventArgs e)
         {
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
@@ -177,6 +183,14 @@ namespace AdapaHMI.Pages.Projects
                     UpdateShapeButtonState();
                     UpdateHomeButtonState();
                     break;
+                case "ChangingHomeIsNotAllowed":
+                    //disable radiobuttons
+                    homePositionSelectPanel.Enabled = false;
+                    break;
+                case "ChangingHomeIsAllowed":
+                    //enable radiobuttons
+                    homePositionSelectPanel.Enabled = true;
+                    break;
             }
         }
 
@@ -283,6 +297,12 @@ namespace AdapaHMI.Pages.Projects
                 case "HomeDistance":
                     UpdateHomeDistance();
                     break;
+                case "UpdateProperties"://at the end of a change in home position
+                    UpdateShapingPanelState();
+                    UpdateShapeButtonState();
+                    UpdateHomingPanelState();
+                    UpdateHomeButtonState();
+                    break;
             }
         }
 
@@ -301,7 +321,8 @@ namespace AdapaHMI.Pages.Projects
         }
         private void UpdateHomingPanelState()
         {
-            homingPanel.Visible = !shapeManager.IsAtHome;
+            homingPanel.Visible = true;//!shapeManager.IsAtHome;
+            homeButton.Visible = !shapeManager.IsAtHome;
         }
 
         private void UpdateShapingTime()
@@ -372,7 +393,10 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateBackButtonState()
         {
-            backButton.Enabled = shapeManager.IsAtHome && shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
+            backButton.Enabled = shapeManager.IsAtHome
+                && movementControllerStateManager.IsDefaultHomePosition
+                && shapeManager.IsValid
+                && movementControllerStateManager.MovementState == MovementState.Idle;
         }
 
         private void UpdateShapeButtonState()
@@ -404,9 +428,10 @@ namespace AdapaHMI.Pages.Projects
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
             {
-                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state
-                {
-                    enable = false;
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK||
+                    !movementControllerStateManager.IsDefaultHomePosition)  // Allow only if PositionCalibration has warning state
+                {      
+                    enable = false;                    
                 }
             }
             if (temperatureStateManager != null)
@@ -695,6 +720,31 @@ namespace AdapaHMI.Pages.Projects
                 return 0;
             }
             return time;
+        }
+
+        private void radioButtons_CheckedChanged(object sender, EventArgs e)
+        {
+            RadioButton button = sender as RadioButton;
+            //notify the shapeManager
+            try
+            {
+                if (button.Text.SequenceEqual(radioButton2.Text) && button.Checked == true ||
+                    button.Text.SequenceEqual(radioButton3.Text) && button.Checked == true ) //inject the middleMould position
+                {
+                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
+                    
+                }
+
+                movementControllerStateManager.startChangingHomePosition(
+                    new Tuple<string, string>(button.Text.ToString(), button.Checked.ToString()));
+
+            }
+            catch (InvalidOperationException ex)
+            {
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, 
+                    "Exception occured when changing home position, unknown state"+ Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
         }
     }
 }

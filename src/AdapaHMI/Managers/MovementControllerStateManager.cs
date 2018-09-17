@@ -38,6 +38,17 @@ namespace AdapaHMI.Managers
         Unknown
     }
 
+    public enum whereTo
+    {
+        Default = 0,
+        Middle = 1,
+        Top = 2
+    }
+
+    /// <summary>
+    /// handles the state of the MovementController
+    /// checks if the movement happened with errors
+    /// </summary>
     public class MovementControllerStateManager : ISystemState, INotifyPropertyChanged, IDisposable
     {
         private static readonly TraceSource traceSource = new TraceSource("MovementControllerStateManagerTraceSource");
@@ -186,7 +197,63 @@ namespace AdapaHMI.Managers
         }
         private ushort lastErrorMotorAddres;
 
+        public int[] HomePosition
+        {
+            get
+            {
+                return homePosition;
+            }
+            private set
+            {
+                homePosition = value;
+            }
+        }
+        private int[] homePosition;
+
+        public bool IsDefaultHomePosition
+        {
+            get
+            {
+                return isDefaultHomePosition;
+            }
+            private set
+            {
+                isDefaultHomePosition = value;
+            }
+        }
+        private bool isDefaultHomePosition;
+
         SemaphoreSlim movementControllerLock = new SemaphoreSlim(1, 1);
+        private readonly string m_Locker = "THREAD_LOCKER";
+
+        public bool ChangingHomeIsAllowed
+        {
+            get
+            {
+                if (changingHomeIsAllowed == true)
+                {
+                    OnPropertyChanged("ChangingHomeIsAllowed");
+                }
+                else
+                {
+                    OnPropertyChanged("ChangingHomeIsNotAllowed");
+                }
+                return changingHomeIsAllowed;
+            }
+            private set
+            {
+                changingHomeIsAllowed = value;
+                if (value == true)
+                {
+                    OnPropertyChanged("ChangingHomeIsAllowed");
+                }
+                else
+                {
+                    OnPropertyChanged("ChangingHomeIsNotAllowed");
+                }
+            }
+        }
+        private bool changingHomeIsAllowed;
 
         public async Task SetLogicPowerAsync(bool on)
         {
@@ -244,6 +311,7 @@ namespace AdapaHMI.Managers
 
             if (movementStarted) throw new InvalidOperationException();
 
+            ChangingHomeIsAllowed = false;
             await movementControllerLock.WaitAsync();
             try
             {
@@ -316,6 +384,7 @@ namespace AdapaHMI.Managers
             finally
             {
                 movementControllerLock.Release();
+                ChangingHomeIsAllowed = true;
             }
         }
 
@@ -422,20 +491,67 @@ namespace AdapaHMI.Managers
         private TimeSpan drivePowerRestoreDelay;
         private byte motorsStandbyCurrent;
 
+        private readonly int ZERO;
+        private int? altMouldPos; //steps
+        public int GetAlternatePosition()
+        {
+            if (altMouldPos == null)
+            {
+                throw new ArgumentNullException();
+            }
+            return (int)altMouldPos;
+        }
+        public void SetMouldForAlternateHome(string positionString, int[] shapePositions)
+        {
+            int actuatorTravelInSteps = (int)Math.Round(
+                (Properties.Settings.Default.ActuatorTravel / Properties.Settings.Default.ActuatorLead)
+                * Properties.Settings.Default.MotorStepsPerRevolution);
+
+            if (shapePositions.Any(elem => elem < 0) ||
+                shapePositions.Any(elem => elem > actuatorTravelInSteps))
+            {
+                throw new ArgumentOutOfRangeException();
+            }
+            whereTo pos;
+            Enum.TryParse(positionString, out pos); //throws exception if it fails
+            switch (pos)
+            {
+                default:
+                case whereTo.Default: //it should switch here
+                    altMouldPos = null;
+                    break;
+                case whereTo.Middle:
+                    altMouldPos = (shapePositions.Max() + shapePositions.Min()) / 2;
+                    break;
+                case whereTo.Top:
+                    altMouldPos = shapePositions.Max();
+                    break;
+            }
+
+        }
+
         private bool movementStarted = false;
 
-        public MovementControllerStateManager(MovementController movementController, Motor[] motors, PositionsManager positionsManager, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
+        public MovementControllerStateManager(MovementController movementController, Motor[] motors,
+            PositionsManager positionsManager, TimeSpan drivePowerRestoreDelay, byte motorsStandbyCurrent)
         {
             this.movementController = movementController;
             this.motors = motors;
             this.positionsManager = positionsManager;
+
+            ZERO = 0;
+            altMouldPos = null;
+
             this.drivePowerRestoreDelay = drivePowerRestoreDelay;
             this.motorsStandbyCurrent = motorsStandbyCurrent;
+            this.homePosition = Enumerable.Repeat(ZERO, motors.Length).ToArray();//at the beginning home is always at zero
+            IsDefaultHomePosition = true;
 
             UpdateRespondingState(); // Will also update all other state
 
             movementController.PropertyChanged += MovementController_PropertyChanged;
             movementController.Updated += MovementController_Updated;
+            ChangingHomeIsAllowed = true;
         }
 
         private async Task MovementController_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -584,7 +700,7 @@ namespace AdapaHMI.Managers
                     {
                         errorOccured = true;
                         LastMovementError = MovementError.Unknown;
-                    } 
+                    }
                 }
 
                 if (errorOccured)
@@ -657,6 +773,70 @@ namespace AdapaHMI.Managers
         private void UpdateLastErrorMotorAddress()
         {
             LastErrorMotorAddress = movementController.LastErrorMotorAddress;
+        }
+
+        public void startChangingHomePosition(Tuple<string, string> button)
+        {
+            string logString = "The " + button.Item1 + " radio button has been set to: " + button.Item2 + ".";
+            TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+            //changing home position is an atomic operation, also the input is validated
+            Monitor.TryEnter(m_Locker);
+
+            ChangingHomeIsAllowed = false;
+            whereTo buttonType;
+            Enum.TryParse(button.Item1, out buttonType);
+            bool buttonState = Convert.ToBoolean(button.Item2);
+            
+            switch (buttonType)
+            {
+                default:
+                case whereTo.Default: //it should switch here
+                    if (buttonState == true)
+                    {
+                        IsDefaultHomePosition = true;
+                        altMouldPos = null; //re-nullify the variable that was set using SetMouldForAlternateHome();
+                        int[] logValue = HomePosition;
+                        HomePosition = Enumerable.Repeat(ZERO, motors.Length).ToArray();
+                        logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                        OnPropertyChanged("NewHomePosition");
+                    }
+                    else
+                    {
+                        IsDefaultHomePosition = false;
+                    }
+                    break;
+                case whereTo.Middle:
+                    if (buttonState == true)
+                    {
+                        int[] logValue = HomePosition;
+                        HomePosition = Enumerable.Repeat(GetAlternatePosition(), motors.Length).ToArray();
+                        logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                        OnPropertyChanged("NewHomePosition");
+                    }
+                    else
+                    {
+                        altMouldPos = null;
+                    }
+                    break;
+                case whereTo.Top:
+                    if (buttonState == true)
+                    {
+                        int[] logValue = HomePosition;
+                        HomePosition = Enumerable.Repeat(GetAlternatePosition(), motors.Length).ToArray();
+                        logString = "Home position changed from [ " + string.Join(",", logValue) + " ] to [ " + string.Join(",", HomePosition) + " ].";
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                        OnPropertyChanged("NewHomePosition");
+                    }
+                    else
+                    {
+                        altMouldPos = null;
+                    }
+                    break;
+            }            
+            ChangingHomeIsAllowed = (true); //this is to inform the view
+            Monitor.Exit(m_Locker);
         }
 
         #region State updating

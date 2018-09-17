@@ -18,6 +18,8 @@ namespace AdapaHMI
         [STAThread]
         static void Main()
         {
+            //load custom config file
+            //AppDomain.CurrentDomain.SetData("APP_CONFIG_FILE","C:\Users\Riccardo\Documents\Sourcetree\adapaaps\adapahmi-g2\src\AdapaHMI\Properties\Settings.settings");
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainForm());

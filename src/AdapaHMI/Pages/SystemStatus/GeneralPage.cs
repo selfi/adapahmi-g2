@@ -212,12 +212,15 @@ namespace AdapaHMI.Pages.SystemStatus
         {
             motorsPositionCalibrationStatePictureBox.Image = SystemStatusPage.GetStateImage(motorsStateManager.MotorsPositionCalibrationState);
 
-            bool enable = shapeManager.IsAtHome && shapeManager.IsValid &&
+            bool enable = shapeManager.IsAtHome && 
+                shapeManager.IsValid &&
                 movementControllerStateManager.State == SystemState.OK &&
-                movementControllerStateManager.MovementState == MovementState.Idle;
+                movementControllerStateManager.MovementState == MovementState.Idle &&
+                movementControllerStateManager.IsDefaultHomePosition;
             if (motorsStateManager.State != SystemState.OK)
             {
-                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) // Allow only if PositionCalibration has warning state
+                if ((motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK) &&
+                        !motorsStateManager.MotorsPositionCalibrationNeeded.Any(el => el != 0))// Allow only if PositionCalibration has warning state
                 {
                     enable = false;
                 }

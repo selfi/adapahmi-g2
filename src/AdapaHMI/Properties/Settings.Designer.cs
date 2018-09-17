@@ -12,7 +12,7 @@ namespace AdapaHMI.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "14.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.5.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -25,7 +25,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM7")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM4")]
         public string ControlBusComPort {
             get {
                 return ((string)(this["ControlBusComPort"]));
@@ -34,7 +34,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM8")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM6")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -61,7 +61,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public double ControlBusReceiveInterCharacterTimeoutConstant {
             get {
                 return ((double)(this["ControlBusReceiveInterCharacterTimeoutConstant"]));
@@ -70,7 +70,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public double ControlBusReceiveTimeoutConstant {
             get {
                 return ((double)(this["ControlBusReceiveTimeoutConstant"]));
@@ -79,7 +79,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public double ControlBusTransmitTimeoutConstant {
             get {
                 return ((double)(this["ControlBusTransmitTimeoutConstant"]));
@@ -88,7 +88,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Projects\\")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Riccardo\\Documents\\Sourcetree\\adapaaps\\adapahmi-g2\\src\\AdapaHMI")]
         public string ProjectsPath {
             get {
                 return ((string)(this["ProjectsPath"]));
@@ -115,7 +115,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double ControlBusPropagationDelay {
             get {
                 return ((double)(this["ControlBusPropagationDelay"]));
@@ -124,7 +124,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public double MotorBusReceiveInterCharacterTimeoutConstant {
             get {
                 return ((double)(this["MotorBusReceiveInterCharacterTimeoutConstant"]));
@@ -133,7 +133,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public double MotorBusReceiveTimeoutConstant {
             get {
                 return ((double)(this["MotorBusReceiveTimeoutConstant"]));
@@ -142,7 +142,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
         public double MotorBusTransmitTimeoutConstant {
             get {
                 return ((double)(this["MotorBusTransmitTimeoutConstant"]));
@@ -196,7 +196,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
         public ushort MotorsCount {
             get {
                 return ((ushort)(this["MotorsCount"]));
@@ -295,7 +295,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool TemperatureSensorModuleAvailable {
             get {
                 return ((bool)(this["TemperatureSensorModuleAvailable"]));
@@ -304,7 +304,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool LaserProjectorAvailable {
             get {
                 return ((bool)(this["LaserProjectorAvailable"]));
@@ -389,7 +389,8 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\EndStopPositions\\EndStopPositions.csv")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Riccardo\\Documents\\Sourcetree\\adapaaps\\adapahmi-g2\\src\\AdapaHMI\\EndStopP" +
+            "ositions.csv")]
         public string EndStopPositionsFilePath {
             get {
                 return ((string)(this["EndStopPositionsFilePath"]));
@@ -398,7 +399,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Adapa\\Log")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Riccardo\\Documents\\Sourcetree\\adapaaps\\adapahmi-g2\\src\\AdapaHMI")]
         public string LogDirectoryPath {
             get {
                 return ((string)(this["LogDirectoryPath"]));
@@ -420,6 +421,15 @@ namespace AdapaHMI.Properties {
         public long LogSizeLimit {
             get {
                 return ((long)(this["LogSizeLimit"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("D345C5F75CA57A2B2EADDE14D7FF0932283D0E87CB269C7B8605185A9D1DB2EE")]
+        public string MouldID {
+            get {
+                return ((string)(this["MouldID"]));
             }
         }
     }

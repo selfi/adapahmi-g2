@@ -122,5 +122,10 @@ namespace AdapaHMI.Pages
                     return Properties.Resources.question_mark_icon;
             }
         }
+
+        private void contentPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

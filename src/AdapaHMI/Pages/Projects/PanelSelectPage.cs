@@ -12,6 +12,7 @@ using AdapaHMI.Managers;
 using System.IO;
 using AdapaHMI.Controls;
 using System.Diagnostics;
+using System.Security.Cryptography;
 
 namespace AdapaHMI.Pages.Projects
 {
@@ -159,16 +160,28 @@ namespace AdapaHMI.Pages.Projects
                         TouchMessageBox.Show("Error", "Panel file not found.");
                         MainForm.EnableForm();
                     }
-                    catch (IOException)
+                    /*catch (IOException)
                     {
                         MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Failed to access panel folder.");
                         MainForm.EnableForm();
-                    }
+                    }*/
                     catch (ArgumentException)
                     {
                         MainForm.DisableForm();
                         TouchMessageBox.Show("Error", "Panel is not valid.");
+                        MainForm.EnableForm();
+                    }
+                    catch (FileLoadException)
+                    {
+                        MainForm.DisableForm();
+                        TouchMessageBox.Show("Error", "Found an invalid signature in the XML file.");
+                        MainForm.EnableForm();
+                    }
+                    catch (CryptographicException)
+                    {
+                        MainForm.DisableForm();
+                        TouchMessageBox.Show("Error", "The XML signature is missing from the selected file.");
                         MainForm.EnableForm();
                     }
                 }

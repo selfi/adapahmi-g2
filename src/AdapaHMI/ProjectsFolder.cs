@@ -4,9 +4,12 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using System.Xml;
 using Adapa;
+using Adapa.Serialization;
 using System.Globalization;
+using Adapa.Cryptography;
+using System.Security.Cryptography;
 
 namespace AdapaHMI
 {
@@ -42,8 +45,12 @@ namespace AdapaHMI
             return directoryNames;
         }
 
+        //[System.Obsolete("GetPanelPositions is deprecated, please use GetXmlElements instead.")]
         public double[] GetPanelPositions(string projectName, string panelName)
         {
+#if XML
+#error XML is defined
+#endif
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".csv");
 
             string positionsString = File.ReadAllText(panelPositionsFilePath);
@@ -62,6 +69,51 @@ namespace AdapaHMI
                 positions[i] = position;
             }
             return positions;
+        }
+        /// <summary>
+        /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
+        /// </summary>
+        /// <param name="projectName"></param>
+        /// <param name="panelName"></param>
+        /// <returns></returns>
+        public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
+        {
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");
+
+            XmlDocument xmlDocument = new XmlDocument();
+            xmlDocument.Load(panelPositionsFilePath);
+
+            CspParameters cspParams = new CspParameters();
+            cspParams.KeyContainerName = "ADAPA_KEY";
+            RSACryptoServiceProvider rsaKey = new RSACryptoServiceProvider(cspParams);
+
+            if (SecureXml.VerifyXml(xmlDocument, rsaKey))
+            {
+                XmlSerializableActuatorPositions serializer = XmlSerializableActuatorPositions.Load(panelPositionsFilePath);
+                return serializer;
+            }
+            else
+            {
+                throw (new FileLoadException());
+            }
+        }
+
+        public bool VerifyPanelMouldID(string mouldID)
+        {
+            return string.Equals(mouldID, Properties.Settings.Default.MouldID);
+        }
+
+        public bool VerifyPanelPositions(Actuators actuatorsList)
+        {
+            bool valid = true;
+            foreach (var act in actuatorsList)
+            {
+                if (act.Position > Properties.Settings.Default.ActuatorTravel)
+                {
+                    valid = false;
+                }
+            }
+            return valid;
         }
 
         public string[] GetPanelProjectionNames(string projectName, string panelName)

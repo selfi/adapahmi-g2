@@ -32,6 +32,10 @@
             this.backButton = new System.Windows.Forms.Button();
             this.contentPanel = new System.Windows.Forms.Panel();
             this.homingPanel = new System.Windows.Forms.Panel();
+            this.homePositionSelectPanel = new System.Windows.Forms.Panel();
+            this.radioButton3 = new System.Windows.Forms.RadioButton();
+            this.radioButton2 = new System.Windows.Forms.RadioButton();
+            this.radioButton1 = new System.Windows.Forms.RadioButton();
             this.homingTimePanel = new System.Windows.Forms.Panel();
             this.homingTimeMinutesInputPanel = new System.Windows.Forms.Panel();
             this.homingTimeMinutesInputTextBox = new System.Windows.Forms.TextBox();
@@ -88,6 +92,7 @@
             this.panelHeader = new AdapaHMI.Controls.TitleLabel();
             this.contentPanel.SuspendLayout();
             this.homingPanel.SuspendLayout();
+            this.homePositionSelectPanel.SuspendLayout();
             this.homingTimePanel.SuspendLayout();
             this.homingTimeMinutesInputPanel.SuspendLayout();
             this.homingTimeSecondsInputPanel.SuspendLayout();
@@ -128,6 +133,7 @@
             // 
             // homingPanel
             // 
+            this.homingPanel.Controls.Add(this.homePositionSelectPanel);
             this.homingPanel.Controls.Add(this.homingTimePanel);
             this.homingPanel.Controls.Add(this.homeDistancePanel);
             this.homingPanel.Controls.Add(this.homeButton);
@@ -135,8 +141,57 @@
             this.homingPanel.Controls.Add(this.maxHomingTimePanel);
             this.homingPanel.Location = new System.Drawing.Point(0, 250);
             this.homingPanel.Name = "homingPanel";
-            this.homingPanel.Size = new System.Drawing.Size(617, 250);
+            this.homingPanel.Size = new System.Drawing.Size(617, 301);
             this.homingPanel.TabIndex = 84;
+            // 
+            // homePositionSelectPanel
+            // 
+            this.homePositionSelectPanel.BackColor = System.Drawing.Color.White;
+            this.homePositionSelectPanel.Controls.Add(this.radioButton3);
+            this.homePositionSelectPanel.Controls.Add(this.radioButton2);
+            this.homePositionSelectPanel.Controls.Add(this.radioButton1);
+            this.homePositionSelectPanel.Font = new System.Drawing.Font("Segoe UI", 14.25F);
+            this.homePositionSelectPanel.Location = new System.Drawing.Point(0, 50);
+            this.homePositionSelectPanel.Name = "homePositionSelectPanel";
+            this.homePositionSelectPanel.Size = new System.Drawing.Size(617, 50);
+            this.homePositionSelectPanel.TabIndex = 84;
+            // 
+            // radioButton3
+            // 
+            this.radioButton3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.radioButton3.AutoSize = true;
+            this.radioButton3.Location = new System.Drawing.Point(515, 12);
+            this.radioButton3.Name = "radioButton3";
+            this.radioButton3.Size = new System.Drawing.Size(60, 29);
+            this.radioButton3.TabIndex = 2;
+            this.radioButton3.Text = "Top";
+            this.radioButton3.UseVisualStyleBackColor = true;
+            this.radioButton3.CheckedChanged += new System.EventHandler(this.radioButtons_CheckedChanged);
+            // 
+            // radioButton2
+            // 
+            this.radioButton2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.radioButton2.AutoSize = true;
+            this.radioButton2.Location = new System.Drawing.Point(267, 12);
+            this.radioButton2.Name = "radioButton2";
+            this.radioButton2.Size = new System.Drawing.Size(89, 29);
+            this.radioButton2.TabIndex = 1;
+            this.radioButton2.Text = "Middle";
+            this.radioButton2.UseVisualStyleBackColor = true;
+            this.radioButton2.CheckedChanged += new System.EventHandler(this.radioButtons_CheckedChanged);
+            // 
+            // radioButton1
+            // 
+            this.radioButton1.AutoSize = true;
+            this.radioButton1.Checked = true;
+            this.radioButton1.Location = new System.Drawing.Point(20, 12);
+            this.radioButton1.Name = "radioButton1";
+            this.radioButton1.Size = new System.Drawing.Size(91, 29);
+            this.radioButton1.TabIndex = 0;
+            this.radioButton1.TabStop = true;
+            this.radioButton1.Text = "Default";
+            this.radioButton1.UseVisualStyleBackColor = true;
+            this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButtons_CheckedChanged);
             // 
             // homingTimePanel
             // 
@@ -146,7 +201,7 @@
             this.homingTimePanel.Controls.Add(this.label25);
             this.homingTimePanel.Controls.Add(this.label26);
             this.homingTimePanel.Controls.Add(this.label27);
-            this.homingTimePanel.Location = new System.Drawing.Point(0, 50);
+            this.homingTimePanel.Location = new System.Drawing.Point(0, 100);
             this.homingTimePanel.Name = "homingTimePanel";
             this.homingTimePanel.Size = new System.Drawing.Size(617, 50);
             this.homingTimePanel.TabIndex = 80;
@@ -235,7 +290,7 @@
             this.homeDistancePanel.Controls.Add(this.homeDistanceLabel);
             this.homeDistancePanel.Controls.Add(this.label2);
             this.homeDistancePanel.Controls.Add(this.label3);
-            this.homeDistancePanel.Location = new System.Drawing.Point(0, 200);
+            this.homeDistancePanel.Location = new System.Drawing.Point(0, 250);
             this.homeDistancePanel.Name = "homeDistancePanel";
             this.homeDistancePanel.Size = new System.Drawing.Size(617, 50);
             this.homeDistancePanel.TabIndex = 83;
@@ -298,7 +353,7 @@
             this.minHomingTimePanel.Controls.Add(this.label13);
             this.minHomingTimePanel.Controls.Add(this.label14);
             this.minHomingTimePanel.Controls.Add(this.label15);
-            this.minHomingTimePanel.Location = new System.Drawing.Point(0, 100);
+            this.minHomingTimePanel.Location = new System.Drawing.Point(0, 150);
             this.minHomingTimePanel.Name = "minHomingTimePanel";
             this.minHomingTimePanel.Size = new System.Drawing.Size(617, 50);
             this.minHomingTimePanel.TabIndex = 82;
@@ -367,7 +422,7 @@
             this.maxHomingTimePanel.Controls.Add(this.label8);
             this.maxHomingTimePanel.Controls.Add(this.label9);
             this.maxHomingTimePanel.Controls.Add(this.label10);
-            this.maxHomingTimePanel.Location = new System.Drawing.Point(0, 150);
+            this.maxHomingTimePanel.Location = new System.Drawing.Point(0, 200);
             this.maxHomingTimePanel.Name = "maxHomingTimePanel";
             this.maxHomingTimePanel.Size = new System.Drawing.Size(617, 50);
             this.maxHomingTimePanel.TabIndex = 81;
@@ -776,6 +831,8 @@
             this.Load += new System.EventHandler(this.PanelPage_Load);
             this.contentPanel.ResumeLayout(false);
             this.homingPanel.ResumeLayout(false);
+            this.homePositionSelectPanel.ResumeLayout(false);
+            this.homePositionSelectPanel.PerformLayout();
             this.homingTimePanel.ResumeLayout(false);
             this.homingTimePanel.PerformLayout();
             this.homingTimeMinutesInputPanel.ResumeLayout(false);
@@ -864,5 +921,9 @@
         private System.Windows.Forms.Button homeButton;
         private System.Windows.Forms.Panel homingPanel;
         private System.Windows.Forms.Panel shapingPanel;
+        private System.Windows.Forms.Panel homePositionSelectPanel;
+        private System.Windows.Forms.RadioButton radioButton2;
+        private System.Windows.Forms.RadioButton radioButton1;
+        private System.Windows.Forms.RadioButton radioButton3;
     }
 }
