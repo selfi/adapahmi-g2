@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.25420.1
+# Visual Studio 15
+VisualStudioVersion = 15.0.28010.2026
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdapaHMI", "AdapaHMI\AdapaHMI.csproj", "{546393D3-16EA-4D7E-B97F-031C35CDC9D0}"
 EndProject
@@ -13,29 +13,25 @@ Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
-		XML|Any CPU = XML|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Debug|Any CPU.ActiveCfg = CSV|Any CPU
 		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Debug|Any CPU.Build.0 = CSV|Any CPU
-		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Release|Any CPU.ActiveCfg = CSV|Any CPU
-		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Release|Any CPU.Build.0 = CSV|Any CPU
-		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.XML|Any CPU.ActiveCfg = CSV|Any CPU
-		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.XML|Any CPU.Build.0 = CSV|Any CPU
-		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.XML|Any CPU.ActiveCfg = SingleAxis|Any CPU
-		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.XML|Any CPU.Build.0 = SingleAxis|Any CPU
+		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Release|Any CPU.ActiveCfg = XML|Any CPU
+		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Release|Any CPU.Build.0 = XML|Any CPU
+		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Debug|Any CPU.ActiveCfg = Debug6|Any CPU
+		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Debug|Any CPU.Build.0 = Debug6|Any CPU
+		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Release|Any CPU.ActiveCfg = release6|Any CPU
+		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Release|Any CPU.Build.0 = release6|Any CPU
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Release|Any CPU.Build.0 = Release|Any CPU
-		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.XML|Any CPU.ActiveCfg = SingleAxis|Any CPU
-		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.XML|Any CPU.Build.0 = SingleAxis|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CC9862DC-E01D-4591-A9D1-CF7BF54907DC}
 	EndGlobalSection
 EndGlobal

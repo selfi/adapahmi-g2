@@ -10,6 +10,7 @@ using Adapa.Serialization;
 using System.Globalization;
 using Adapa.Cryptography;
 using System.Security.Cryptography;
+using System.Diagnostics;
 
 namespace AdapaHMI
 {
@@ -45,12 +46,9 @@ namespace AdapaHMI
             return directoryNames;
         }
 
-        //[System.Obsolete("GetPanelPositions is deprecated, please use GetXmlElements instead.")]
+#if CSV
         public double[] GetPanelPositions(string projectName, string panelName)
         {
-#if XML
-#error XML is defined
-#endif
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".csv");
 
             string positionsString = File.ReadAllText(panelPositionsFilePath);
@@ -70,13 +68,15 @@ namespace AdapaHMI
             }
             return positions;
         }
-        /// <summary>
-        /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
-        /// </summary>
-        /// <param name="projectName"></param>
-        /// <param name="panelName"></param>
-        /// <returns></returns>
-        public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
+#endif
+
+            /// <summary>
+            /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
+            /// </summary>
+            /// <param name="projectName"></param>
+            /// <param name="panelName"></param>
+            /// <returns></returns>
+            public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");
 
