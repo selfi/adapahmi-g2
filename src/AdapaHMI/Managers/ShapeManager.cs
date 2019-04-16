@@ -485,9 +485,9 @@ namespace AdapaHMI.Managers
 
         public void SetShapePositions(double[] positions)
         {
-            if (positions == null) throw new ArgumentNullException();
-            if (positions.Length != motorsCount) throw new ArgumentException();
-            if (positions.Any((position) => position < 0.0 || position > actuatorTravel)) throw new ArgumentException();
+            if (positions == null) throw new ArgumentNullException("The positions are invalid");
+            if (positions.Length != motorsCount) throw new ArgumentException("The positions don't match the motors number");
+            if (positions.Any((position) => position < 0.0 || position > actuatorTravel)) throw new ArgumentException("One or more positions are negative or exceed the max travel");
 
             int[] newShapePositions = new int[motorsCount];
             for (int i = 0; i < motorsCount; i++)

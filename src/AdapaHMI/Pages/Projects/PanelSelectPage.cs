@@ -1,24 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
+﻿using AdapaHMI.Controls;
 using AdapaHMI.Managers;
-using System.IO;
-using AdapaHMI.Controls;
+using System;
+using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Security.Cryptography;
+using System.Windows.Forms;
 
 namespace AdapaHMI.Pages.Projects
 {
     public partial class PanelSelectPage : UserControl
     {
-        ProjectsManager projectsManager;
+        private ProjectsManager projectsManager;
 
         public PanelSelectPage(ProjectsManager projectsManager)
         {
@@ -91,108 +84,93 @@ namespace AdapaHMI.Pages.Projects
 
         private void projectsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            string exMsg = "";
             try
             {
                 if (projectsListBox.ListBox.SelectedItem != null)
                 {
-                    try
-                    {
                         projectsManager.SelectProject((string)projectsListBox.ListBox.SelectedItem);
-                    }
-                    catch (InvalidOperationException)
-                    {
-                        try
-                        {
-                            projectsManager.RefreshProjects();
-                        }
-                        catch (IOException)
-                        {
-                            MainForm.DisableForm();
-                            TouchMessageBox.Show("Error", "Failed to access projects folder.");
-                            MainForm.EnableForm();
-                        }
-                    }
-                    catch (IOException)
-                    {
-                        MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "Failed to access projects folder.");
-                        MainForm.EnableForm();
-                    }
+                        projectsManager.RefreshProjects();
                 }
+            }
+            catch (IOException ex)
+            {
+                exMsg = ex.Message;
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "Failed to access projects folder.");
+                MainForm.EnableForm();
             }
             catch (Exception ex)
             {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a project in PanelSelectPage:" + Environment.NewLine + ex.ToString());
+                exMsg = ex.Message;
+                // Unknown exception  
                 MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
                 MainForm.EnableForm();
+            }
+            finally
+            {
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a panel in PanelSelectPage:" + Environment.NewLine + exMsg.ToString());
             }
         }
 
         private void panelsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            string exMsg = "";
             try
             {
                 if (panelsListBox.ListBox.SelectedItem != null)
                 {
-                    try
-                    {
-                        projectsManager.SelectPanel((string)panelsListBox.ListBox.SelectedItem);
-                    }
-                    catch (InvalidOperationException)
-                    {
-                        try
-                        {
-                            projectsManager.RefreshProjects();
-                            projectsManager.RefreshPanels();
-                        }
-                        catch (IOException)
-                        {
-                            MainForm.DisableForm();
-                            TouchMessageBox.Show("Error", "Failed to access panels folder.");
-                            MainForm.EnableForm();
-                        }
-                    }
-                    catch (FileNotFoundException)
-                    {
-                        MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "Panel file not found.");
-                        MainForm.EnableForm();
-                    }
-                    /*catch (IOException)
-                    {
-                        MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "Failed to access panel folder.");
-                        MainForm.EnableForm();
-                    }*/
-                    catch (ArgumentException)
-                    {
-                        MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "Panel is not valid.");
-                        MainForm.EnableForm();
-                    }
-                    catch (FileLoadException)
-                    {
-                        MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "Found an invalid signature in the XML file.");
-                        MainForm.EnableForm();
-                    }
-                    catch (CryptographicException)
-                    {
-                        MainForm.DisableForm();
-                        TouchMessageBox.Show("Error", "The XML signature is missing from the selected file.");
-                        MainForm.EnableForm();
-                    }
+                    projectsManager.SelectPanel((string)panelsListBox.ListBox.SelectedItem);
+                    projectsManager.RefreshProjects();
+                    projectsManager.RefreshPanels();
                 }
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a panel in PanelSelectPage:" + Environment.NewLine + ex.ToString());
+                exMsg = ex.Message;
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "Failed to access panels folder.");
+                MainForm.EnableForm();
+            }
+            catch (FileNotFoundException ex)
+            {
+                exMsg = ex.Message;
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "Panel file not found.");
+                MainForm.EnableForm();
+            }
+            catch (ArgumentException ex)
+            {
+                exMsg = ex.Message;
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", string.Format("Panel is not valid. The application threw the error: {0}", ex.Message));
+                MainForm.EnableForm();
+            }
+            catch (FileLoadException ex)
+            {
+                exMsg = ex.Message;
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "Found an invalid signature in the XML file.");
+                MainForm.EnableForm();
+            }
+            catch (CryptographicException ex)
+            {
+                exMsg = ex.Message;
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "The XML signature is missing from the selected file.");
+                MainForm.EnableForm();
+            }
+            catch (Exception ex) // Unknown exception
+            {
+                exMsg = ex.Message;
                 MainForm.DisableForm();
                 TouchMessageBox.Show("Error", "An unknown error occured.");
                 MainForm.EnableForm();
+            }
+            finally
+            {
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a panel in PanelSelectPage:" + Environment.NewLine + exMsg.ToString());
             }
         }
 

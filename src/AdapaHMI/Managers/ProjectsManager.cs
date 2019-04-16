@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Adapa.Serialization;
+using System;
 using System.ComponentModel;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.IO;
-using Adapa.Serialization;
-using System.Globalization;
+using System.Linq;
 
 namespace AdapaHMI.Managers
 {
@@ -103,8 +98,16 @@ namespace AdapaHMI.Managers
 
         public ProjectsManager(ProjectsFolder projectsFolder, ShapeManager shapeManager)
         {
-            if (projectsFolder == null) throw new ArgumentNullException();
-            if (shapeManager == null) throw new ArgumentNullException();
+            if (projectsFolder == null)
+            {
+                throw new ArgumentNullException();
+            }
+
+            if (shapeManager == null)
+            {
+                throw new ArgumentNullException();
+            }
+
             this.projectsFolder = projectsFolder;
             this.shapeManager = shapeManager;
         }
@@ -190,23 +193,13 @@ namespace AdapaHMI.Managers
                 }
                 double[] panelPositions;
                 string[] panelProjectionNames;
-                try
-                {
+
 #if XML
                     panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
 #elif CSV
-                    panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+                panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
 #endif
-                    panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
-                }
-                catch (FileNotFoundException ex)
-                {
-                    throw new FileNotFoundException("", ex);
-                }
-                //catch (Exception ex)
-                //{
-                //    throw new IOException("", ex);
-                //}
+                panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
                 shapeManager.SetShapePositions(panelPositions); // Will throw ArgumentException if positions are invalid
                 SelectedPanel = panelName;
                 PanelProjections = panelProjectionNames;
@@ -275,7 +268,10 @@ namespace AdapaHMI.Managers
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
-            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+            if (handler != null)
+            {
+                handler(this, new PropertyChangedEventArgs(propertyName));
+            }
         }
     }
 }

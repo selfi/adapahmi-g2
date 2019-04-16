@@ -62,7 +62,7 @@ namespace AdapaHMI
                 double position;
                 if (!double.TryParse(positionsStringArray[i], NumberStyles.Float, nfi, out position))
                 {
-                    return new double[] { };
+                    throw new ArgumentException("A position from the file cannot be interpreted correctly");
                 }
                 positions[i] = position;
             }
