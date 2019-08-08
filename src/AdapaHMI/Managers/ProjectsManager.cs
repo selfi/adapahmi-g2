@@ -16,7 +16,7 @@ namespace AdapaHMI.Managers
             }
             private set
             {
-                if (value != projects)
+                if (!projects.SequenceEqual(value))
                 {
                     projects = value;
                     OnPropertyChanged("Projects");
@@ -200,7 +200,7 @@ namespace AdapaHMI.Managers
                 panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
 #endif
                 panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
-                shapeManager.SetShapePositions(panelPositions); // Will throw ArgumentException if positions are invalid
+                shapeManager.SetShapePositions(panelPositions, true); // Will throw ArgumentException if positions are invalid
                 SelectedPanel = panelName;
                 PanelProjections = panelProjectionNames;
             }
