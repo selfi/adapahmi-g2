@@ -3,10 +3,10 @@
   <Profiles />
   <Settings>
     <Setting Name="ControlBusComPort" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">COM4</Value>
+      <Value Profile="(Default)">COM11</Value>
     </Setting>
     <Setting Name="MotorBusComPort" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">COM6</Value>
+      <Value Profile="(Default)">COM10</Value>
     </Setting>
     <Setting Name="ControlBusBaudRate" Type="Adapa.Mould.Serial.BaudRate" Scope="Application">
       <Value Profile="(Default)">Baud115200</Value>
@@ -24,7 +24,7 @@
       <Value Profile="(Default)">20</Value>
     </Setting>
     <Setting Name="ProjectsPath" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\Users\Riccardo\Documents\Sourcetree\adapaaps\adapahmi-g2\src\AdapaHMI</Value>
+      <Value Profile="(Default)">C:\Mould\Projects</Value>
     </Setting>
     <Setting Name="LaserProjectorIP" Type="System.String" Scope="Application">
       <Value Profile="(Default)">192.168.1.101</Value>
@@ -60,7 +60,7 @@
       <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="MotorsCount" Type="System.UInt16" Scope="Application">
-      <Value Profile="(Default)">2</Value>
+      <Value Profile="(Default)">96</Value>
     </Setting>
     <Setting Name="MovementControllerConfigurationFilePath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">MovementControllerConfiguration.xml</Value>
@@ -111,10 +111,10 @@
       <Value Profile="(Default)">1000</Value>
     </Setting>
     <Setting Name="ActuatorTravel" Type="System.Double" Scope="Application">
-      <Value Profile="(Default)">1000</Value>
+      <Value Profile="(Default)">700</Value>
     </Setting>
     <Setting Name="ActuatorLead" Type="System.Double" Scope="Application">
-      <Value Profile="(Default)">3</Value>
+      <Value Profile="(Default)">4</Value>
     </Setting>
     <Setting Name="MotorStepsPerRevolution" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">1600</Value>
@@ -123,10 +123,10 @@
       <Value Profile="(Default)">0.5</Value>
     </Setting>
     <Setting Name="EndStopPositionsFilePath" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\Users\Riccardo\Documents\Sourcetree\adapaaps\adapahmi-g2\src\AdapaHMI\EndStopPositions.csv</Value>
+      <Value Profile="(Default)">C:\Mould\EndStopPositions\EndStopPositions.csv</Value>
     </Setting>
     <Setting Name="LogDirectoryPath" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\Users\Riccardo\Documents\Sourcetree\adapaaps\adapahmi-g2\src\AdapaHMI</Value>
+      <Value Profile="(Default)">C:\Mould\Log</Value>
     </Setting>
     <Setting Name="LogFileSize" Type="System.Int64" Scope="Application">
       <Value Profile="(Default)">10485760</Value>

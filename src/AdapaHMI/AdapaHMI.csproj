@@ -85,6 +85,12 @@
     <Compile Include="Controls\MovementPopup.Designer.cs">
       <DependentUpon>MovementPopup.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\ShapeSettingsBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\ShapeSettingsBox.Designer.cs">
+      <DependentUpon>ShapeSettingsBox.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\TemperatureDisplayItem.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -223,6 +229,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\MovementPopup.resx">
       <DependentUpon>MovementPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ShapeSettingsBox.resx">
+      <DependentUpon>ShapeSettingsBox.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\TemperatureDisplayItem.resx">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
