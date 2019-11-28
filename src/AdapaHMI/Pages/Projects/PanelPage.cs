@@ -103,7 +103,7 @@ namespace AdapaHMI.Pages.Projects
             UpdateMinimumShapingTime();
             UpdateMaximumShapingTime();
             UpdateShapeDistance();
-            UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositions.Max() * 100);
+            UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max() * 100);
 
             UpdateHomingTime();
             UpdateMinimumHomingTime();
@@ -752,10 +752,10 @@ namespace AdapaHMI.Pages.Projects
             //notify the shapeManager
             try
             {
-                if (button.Text.SequenceEqual(radioButton2.Text) && button.Checked == true ||
-                    button.Text.SequenceEqual(radioButton3.Text) && button.Checked == true ) //inject the middleMould position
+                if (button.Text.SequenceEqual(MidButton.Text) && button.Checked == true ||
+                    button.Text.SequenceEqual(TopButton.Text) && button.Checked == true ) //inject the middleMould position
                 {
-                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime                  
+                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.FileShapePositions);//Should I set the altHome value everytime                  
                 }
 
                 movementControllerStateManager.startChangingHomePosition(
@@ -776,7 +776,7 @@ namespace AdapaHMI.Pages.Projects
             try
             {
                 using (ShapeSettingsBox shapeSettingsBox = new ShapeSettingsBox(shapeManager.ShapePositionsMM, 
-                                                                                shapeManager.FileShapePositions,
+                                                                                shapeManager.FileShapePositionsMM,
                                                                                 shapeManager.MaxScalingFactor()))
                 {
                     if (shapeSettingsBox.ShowDialog() == DialogResult.OK)
@@ -784,7 +784,7 @@ namespace AdapaHMI.Pages.Projects
                         shapeManager.SetShapePositions(shapeSettingsBox.NewPositions);
                     }
                 }
-                UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositions.Max() * 100);
+                UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max() * 100);
             }
             catch (Exception ex)
             {
@@ -807,7 +807,7 @@ namespace AdapaHMI.Pages.Projects
                 {
                     if (numericKeypad.ShowDialog() == DialogResult.OK)
                     {
-                        double completionPercentage = Math.Min((double)numericKeypad.Value/100, shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositions.Max());
+                        double completionPercentage = Math.Min((double)numericKeypad.Value/100, shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max());
                         shapeManager.SetPositionToMove(completionPercentage);
                         UpdateCompletionPercentageTextBox(completionPercentage*100);
                     }

@@ -262,7 +262,7 @@ namespace AdapaHMI.Managers
 
         #endregion
 
-        public double[] FileShapePositions
+        public double[] FileShapePositionsMM
         {
             get
             {
@@ -274,6 +274,13 @@ namespace AdapaHMI.Managers
                     }
                     return fileShapePositions.Clone() as double[];
                 }
+            }
+        }
+        public int[] FileShapePositions
+        {
+            get
+            {
+                return TravelFromDistance(fileShapePositions);
             }
         }
         private double[] fileShapePositions = null;
@@ -575,10 +582,9 @@ namespace AdapaHMI.Managers
             if (completionRate > this.MaxScalingFactor()) throw new ArgumentException("The completion factor chosen exceeds the maximum allowed.");
             lock (positionsLock)
             {
-                double f = DistanceFromTravel(HomePositions.Max()) / ShapePositionsMM.Max();
                 for (int i = 0; i < motorsCount; i++)
                 {
-                    toMovePositions[i] = TravelFromDistance((FileShapePositions[i] - f*FileShapePositions.Max()) * completionRate) + HomePositions[i];
+                    toMovePositions[i] = TravelFromDistance(FileShapePositionsMM[i] * completionRate);
                 }
             }
             UpdateShapingProperties();
