@@ -76,7 +76,7 @@ namespace AdapaHMI
             /// <param name="projectName"></param>
             /// <param name="panelName"></param>
             /// <returns></returns>
-            public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
+        public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");
 
