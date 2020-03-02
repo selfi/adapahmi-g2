@@ -62,3 +62,16 @@ src/AdapaHMI/bin/Release/Adapa.Mould.dll
 src/AdapaHMI/bin/Release/Adapa.dll
 src/AdapaHMI/bin/Release/MotorConfiguration.xml
 src/AdapaHMI/bin/Release/MovementControllerConfiguration.xml
+src/.vs/AdapaHMI/v16/Server/sqlite3/db.lock
+src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide
+src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide-shm
+src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide-wal
+src/AdapaHMI/bin/CSV/AdapaHMI.exe.config
+src/AdapaHMI/bin/CSV/Advantech.Adam.xml
+src/AdapaHMI/bin/CSV/Advantech.Common.xml
+src/AdapaHMI/bin/CSV/MotorConfiguration.xml
+src/AdapaHMI/bin/CSV/MovementControllerConfiguration.xml
+src/AdapaHMI/bin/CSV/TemperatureSensorModuleConfiguration.xml
+src/AdapaHMI/Managers/ProjectsManager.cs.rej
+src/AdapaHMI/obj/CSV/AdapaHMI.csproj.CopyComplete
+src/AdapaHMI/obj/CSV/AdapaHMI.csproj.FileListAbsolute.txt
