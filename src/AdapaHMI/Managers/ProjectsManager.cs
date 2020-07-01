@@ -1,6 +1,7 @@
 ﻿using Adapa.Serialization;
 using System;
 using System.ComponentModel;
+using System.ComponentModel.Design.Serialization;
 using System.IO;
 using System.Linq;
 
@@ -193,14 +194,16 @@ namespace AdapaHMI.Managers
                 }
                 double[] panelPositions;
                 string[] panelProjectionNames;
-
+                panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
 #if XML
-                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+                panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+                double maxScaling = GetPanelAttributes(SelectedProject, SelectedPanel).Scaling;
+                shapeManager.SetShapePositions(panelPositions, true, maxScaling); // Will throw ArgumentException if positions are invalid
 #elif CSV
                 panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
-#endif
-                panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
                 shapeManager.SetShapePositions(panelPositions, true); // Will throw ArgumentException if positions are invalid
+#endif
+
                 SelectedPanel = panelName;
                 PanelProjections = panelProjectionNames;
             }
@@ -238,6 +241,26 @@ namespace AdapaHMI.Managers
                 throw new FileLoadException("", ex);
             }
             return panelPositions;
+        }
+
+        public PanelAttributes GetPanelAttributes(string SelectedProject, string panelName)
+        {
+            XmlSerializableActuatorPositions serializer;
+            try
+            {
+                serializer = projectsFolder.GetXmlElements(SelectedProject, panelName);
+
+                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString()) ||
+                !projectsFolder.VerifyPanelPositions(serializer.Actuators))
+                {
+                    throw new FileLoadException();
+                }
+            }
+            catch (FileLoadException ex)
+            {
+                throw new FileLoadException("", ex);
+            }
+            return serializer.PanelAttributes;
         }
 
 
