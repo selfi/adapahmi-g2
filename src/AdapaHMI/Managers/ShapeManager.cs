@@ -78,6 +78,8 @@ namespace AdapaHMI.Managers
         }
         private bool isValid = false;
 
+        private double maxScalingFactor;
+
         #region Shaping
 
         public TimeSpan ShapingTime
@@ -536,12 +538,13 @@ namespace AdapaHMI.Managers
             SetHomingTime(homingTime);
         }
 
-        public void SetShapePositions(double[] positions, bool original = false)
+        public void SetShapePositions(double[] positions, bool original = false, double maxScaling = 1)
         {
             if (original)
             {
                 fileShapePositions = (double[])positions.Clone();
             }
+            this.maxScalingFactor = maxScaling;
             SetShapePositions(positions);
         }
         public void SetShapePositions(double[] positions) 
@@ -671,11 +674,15 @@ namespace AdapaHMI.Managers
         {
             lock (positionsLock)
             {
-                return this.actuatorTravel/fileShapePositions.Max();
+#if XML
+                return maxScalingFactor;
+#else
+                return this.actuatorTravel/fileShapePositions.Max(); 
+#endif
             }
         }
 
-        #region Math functions
+#region Math functions
         
         private int TravelFromDistance(double distance)
         {
@@ -748,9 +755,9 @@ namespace AdapaHMI.Managers
             return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerSecond * seconds));
         }
 
-        #endregion
+#endregion
 
-        #region INotifyPropertyChanged interface
+#region INotifyPropertyChanged interface
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
@@ -759,6 +766,6 @@ namespace AdapaHMI.Managers
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        #endregion
+#endregion
     }
 }
