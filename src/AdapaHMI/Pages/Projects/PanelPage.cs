@@ -562,6 +562,8 @@ namespace AdapaHMI.Pages.Projects
                 try
                 {
                     double[] positions = shapeManager.ShapePositionsMM;
+                    string logString = "Shape started on panel: " + projectsManager.SelectedPanel + " from Project: " + projectsManager.SelectedProject;
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                     await movementControllerStateManager.StartMovementAsync(shapeManager.ToMovePositions, shapeManager.ShapingVelocity);
                     MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
                 }
