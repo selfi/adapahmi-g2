@@ -94,7 +94,7 @@ namespace AdapaHMI
             }
             else
             {
-                throw (new FileLoadException());
+                throw (new FileLoadException("Panel could not be verified"));
             }
         }
 

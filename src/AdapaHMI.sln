@@ -15,8 +15,8 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Debug|Any CPU.ActiveCfg = CSV|Any CPU
-		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Debug|Any CPU.Build.0 = CSV|Any CPU
+		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Debug|Any CPU.ActiveCfg = XML|Any CPU
+		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Debug|Any CPU.Build.0 = XML|Any CPU
 		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Release|Any CPU.ActiveCfg = XML|Any CPU
 		{546393D3-16EA-4D7E-B97F-031C35CDC9D0}.Release|Any CPU.Build.0 = XML|Any CPU
 		{E5F4EDFB-0CF2-49E8-9869-1B7885B79B69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
