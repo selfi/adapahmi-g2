@@ -151,7 +151,7 @@ namespace AdapaHMI.Pages.Projects
             {
                 exMsg = ex.Message;
                 MainForm.DisableForm();
-                TouchMessageBox.Show("Error", "Found an invalid signature in the XML file.");
+                TouchMessageBox.Show("Error", "File could not be loaded: " + exMsg);
                 MainForm.EnableForm();
             }
             catch (CryptographicException ex)

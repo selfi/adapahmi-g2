@@ -14,8 +14,8 @@
   <CalibrationVelocity>1333</CalibrationVelocity>
   <MovementAcceleration>500</MovementAcceleration>
   <CalibrationAcceleration>500</CalibrationAcceleration>
-  <MovementCurrent>168</MovementCurrent>
-  <CalibrationCurrent>104</CalibrationCurrent>
+  <MovementCurrent>60</MovementCurrent>
+  <CalibrationCurrent>60</CalibrationCurrent>
   <StandbyCurrent>42</StandbyCurrent>
   <MovementMaxFollowError>100</MovementMaxFollowError>
   <CalibrationMaxFollowError>100</CalibrationMaxFollowError>

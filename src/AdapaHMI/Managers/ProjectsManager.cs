@@ -197,7 +197,7 @@ namespace AdapaHMI.Managers
                 panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
 #if XML
                 panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
-                double maxScaling = GetPanelAttributes(SelectedProject, SelectedPanel).Scaling;
+                double maxScaling = GetPanelAttributes(SelectedProject, panelName).Scaling;
                 shapeManager.SetShapePositions(panelPositions, true, maxScaling); // Will throw ArgumentException if positions are invalid
 #elif CSV
                 panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
@@ -223,22 +223,17 @@ namespace AdapaHMI.Managers
             {
                 XmlSerializableActuatorPositions serializer = projectsFolder.GetXmlElements(SelectedProject, panelName);
 
-                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString()) ||
-                !projectsFolder.VerifyPanelPositions(serializer.Actuators))
-                {
-                    throw new FileLoadException();
-                }
+                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString())) throw new FileLoadException("Mould Id could not be verified");
+                if (!projectsFolder.VerifyPanelPositions(serializer.Actuators)) throw new FileLoadException("Actuator positions are not valid");
                 panelPositions = new double[serializer.Actuators.Count];
-                //panelPositions = new double[2];//only for testing with the bench power supply
                 for (int i = 0; i < serializer.Actuators.Count; i++)
-                //for (int i = 0; i < 2; i++)
                 {
                     panelPositions[i] = serializer.Actuators[i].Position;
                 }
             }
             catch (FileLoadException ex)
             {
-                throw new FileLoadException("", ex);
+                throw new FileLoadException(ex.Message, ex);
             }
             return panelPositions;
         }
