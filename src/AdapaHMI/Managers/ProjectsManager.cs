@@ -16,7 +16,7 @@ namespace AdapaHMI.Managers
             }
             private set
             {
-                if (value != projects)
+                if (!projects.SequenceEqual(value))
                 {
                     projects = value;
                     OnPropertyChanged("Projects");
