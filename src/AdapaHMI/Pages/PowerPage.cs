@@ -153,7 +153,7 @@ namespace AdapaHMI.Pages
         {
             bool enable = shapeManager.IsAtHome
                 && movementControllerStateManager.IsDefaultHomePosition
-                && shapeManager.IsValid 
+                && shapeManager.IsValid
                 && movementControllerStateManager.MovementState == MovementState.Idle;
             if (enable)
             {
@@ -178,7 +178,9 @@ namespace AdapaHMI.Pages
                 return;
             }
             await mainForm.EnableClosing();
-            
+            //laserProjectorStateManager.
+
+
             Application.Exit();
         }
 

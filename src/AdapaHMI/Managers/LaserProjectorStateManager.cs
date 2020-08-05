@@ -1,4 +1,5 @@
 ﻿using Adapa.Mould;
+using Adapa.Projectors;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -34,7 +35,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private SystemState state;        
+        private SystemState state;
 
         public SystemState PowerState
         {
@@ -72,13 +73,13 @@ namespace AdapaHMI.Managers
         }
         private SystemState respondingState = SystemState.Unknown;
 
-        private LaserProjector laserProjector;
+        private ILaserProjectors laserProjector;
         private string lpmPath;
 
-        public LaserProjectorStateManager(LaserProjector laserProjector, string lpmPath, MovementControllerStateManager movementControllerStateManager)
+        public LaserProjectorStateManager(ILaserProjectors laserProjector, string lpmPath, MovementControllerStateManager movementControllerStateManager)
         {
             this.laserProjector = laserProjector;
-            this.lpmPath = lpmPath;
+            //this.lpmPath = lpmPath;
 
             UpdatePowerState(movementControllerStateManager);
 
@@ -217,6 +218,10 @@ namespace AdapaHMI.Managers
                 }
                 catch { }
             }
+        }
+        public void Close()
+        {
+
         }
     }
 }

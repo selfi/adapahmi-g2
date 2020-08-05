@@ -325,15 +325,15 @@ namespace AdapaHMI.Managers
         private ushort maxVelocity; // microsteps / s
         private double minVelocityResolution; // (microsteps / s) / mm
         private uint acceleration; // microsteps / s^2
-        
+
         public ShapeManager(
             MovementControllerStateManager movementControllerStateManager, //needed to know the "home" position
             PositionsManager positionsManager,
-            ushort motorsCount, 
-            double actuatorTravel, 
-            double actuatorLead, 
-            int motorStepsPerRevolution, 
-            ushort maxVelocity, 
+            ushort motorsCount,
+            double actuatorTravel,
+            double actuatorLead,
+            int motorStepsPerRevolution,
+            ushort maxVelocity,
             double minVelocityResolution,
             uint acceleration)
         {
@@ -369,7 +369,7 @@ namespace AdapaHMI.Managers
                     break;
                 case "NewHomePosition":
                     if (!homePositions.SequenceEqual(movementControllerStateManager.HomePosition) && !hasNewHomePosition)
-                    { 
+                    {
                         hasNewHomePosition = true;         //lock?               
                         UpdateMouldPositions();
                     }
@@ -387,12 +387,12 @@ namespace AdapaHMI.Managers
                     break;
             }
         }
-        
+
         private void UpdateMouldPositions()
         {
             lock (positionsLock)
             {
-            homePositions = movementControllerStateManager.HomePosition;
+                homePositions = movementControllerStateManager.HomePosition;
                 if (positionsManager.Synchronized)
                 {
                     int[] positions = positionsManager.Positions; //current position
@@ -409,7 +409,7 @@ namespace AdapaHMI.Managers
                             {
                                 CanShape = true;
                             }
-                        }                        
+                        }
                         //if not home
                         else
                         {
@@ -418,7 +418,7 @@ namespace AdapaHMI.Managers
                             {
                                 CanShape = false;
                                 IsAtShape = false;
-                            }                           
+                            }
                             //because is in a shape
                             //shape position is assigned when a panel is clicked,
                             //and the alternate home position can be selected only when in the "PanelPage" view,
@@ -436,11 +436,11 @@ namespace AdapaHMI.Managers
                                     CanShape = false;
                                     IsAtShape = false;
                                 }
-                            }                            
+                            }
                         }
                         hasNewHomePosition = false;
                         UpdateProperties();
-                        
+
                     }
                     IsValid = true;
                 }
@@ -448,7 +448,7 @@ namespace AdapaHMI.Managers
                 {
                     IsValid = false;
                 }
-            } 
+            }
         }
 
         private void UpdateProperties()
@@ -598,7 +598,7 @@ namespace AdapaHMI.Managers
         }
 
         #region Math functions
-        
+
         private int TravelFromDistance(double distance)
         {
             return (int)Math.Round((distance / actuatorLead) * motorStepsPerRevolution);

@@ -194,6 +194,6 @@ namespace AdapaHMI.Pages
                 TouchMessageBox.Show("Error", "An unknown error occured.");
                 MainForm.EnableForm();
             }
-        }     
+        }
     }
 }

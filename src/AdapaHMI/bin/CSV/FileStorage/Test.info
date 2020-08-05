@@ -1,0 +1,195 @@
+licenseFilename 1800026136.lic
+loadBalancer {}
+projectorManager {
+  projectors 1800026136 {
+    1800026136 {
+      Info {
+        buildnumber 3195
+        fpgaIpMajor 0
+        fpgaIpMinor 8
+        fpgaMagicByte 41718
+        fwVersionMajor 0
+        fwVersionMinor 1
+        hwRevisionMajor 255
+        hwRevisionMinor 255
+        lpcomVersionMajor 0
+        lpcomVersionMinor 13
+        projectorType 3
+      }
+      IpAddress 192.168.100.11
+      Serial 1800026136
+      description "No description available"
+      headPosition {
+        x -6.7140000000000004
+        y -0.91600000000000004
+        z 4770.3999999999996
+      }
+      linkRefreshTimeout 10
+      marker {
+        size 80
+        type 1
+      }
+      normedProjectionLimits {
+        max {
+          x 0.63028551064900218
+          y 0.62907009894348487
+        }
+        min {
+          x -0.62747065235619659
+          y -0.6286860640617139
+        }
+      }
+      pathPlanning {
+        cornerDectectionAngle 20
+      }
+      projection {
+        allowDiagonalMaxSpeed false
+        cntTicksAtCorners 1
+        maxAccel 0.050000000000000003
+        maxFrameRate 50
+        maxSpeedAtPenChange 3
+        maxSpeedPenDown 7
+        maxSpeedPenUp 100
+        tickTime 50
+        useMultiColor false
+      }
+      projectionState {
+        clippedByLimits false {
+          clippedElements ""
+        }
+        maxFramerate 0
+        sumTicks 0
+      }
+      remoteControlActive false
+      search {
+        lengthX 567
+        lengthY 598
+        maxRetries 5
+        mode 1
+        reduceThresholdFactor 20
+        reduceThresholdTrials 3
+        rescaleFactor 20
+        rescaleTrials 2
+        stepX 50
+        stepY 1
+        threshold 5
+        tickTime 40
+        validationFactor 85
+      }
+      showProjection false
+      writePathPlanningStateAndPolylinesToFile ""
+    }
+  }
+  relaxedReconnectCntThreshold 2
+  relaxedReconnectInterval 20
+  watchInterval 3
+}
+zRcCommandProcessor {
+  ActiveAddresses "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"
+  IrCollector {
+    FrameRepThreshold 3
+    Mode 2
+    RefDetThreshold 5
+    UpdateIntervalMs 100
+  }
+  ProjectorIdxToSerialMap {}
+  PythonInterpreter "C:/Z-LASER\\ZLP-Suite 1.2.0\\bin\\python"
+  RC {
+    1 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    10 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    11 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    12 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    13 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    14 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    15 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    16 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    2 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    3 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    4 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    5 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    6 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    7 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    8 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+    9 {
+      ActiveFunctionModuleId zFunctModRegister3d#0
+      Mode 1
+      Result ""
+    }
+  }
+  ServerPort 9090
+}
+__EndOfPropIO__
+22 serialization::archive 14 0 0 1 0
+0 0 0 0 0 1 426236345 781542471 0 0 1 0 0 0 26 RefObj_2_Reference4_ByHand 0 1 7 16 zReferenceObject 1 0
+1 1 426687299 781542471 0 0 4 4 9.95206774865700639e-01 1.87571343719953008e-02 -9.59773159218383631e-02 0.00000000000000000e+00 2.30044572178244710e-03 -9.85651894335526801e-01 -1.68775149658553197e-01 0.00000000000000000e+00 -9.77659614123984472e-02 1.67745381763364260e-01 -9.80970592671447483e-01 0.00000000000000000e+00 1.71187811818274668e+02 3.66508398311253643e+02 -2.22539585913618112e+03 1.00000000000000000e+00 10 1800026136 10 Reference4 0 0 6 1 0 1 11 1 1
+2 0 0 3 1 2.50000000000000000e+02 2.00000000000000000e+02 -1.00000000000000000e+01 0 0 2 1 8.82457958475990267e+02 3.59805434235470784e+02 4.77039999999999964e+03 1 29 RefObj_2_Reference4_ByHand/T1 2 1 5.00000000000000000e+01 5.00000000000000000e+01 11
+3 3 1 5.00000000000000000e+01 3.00000000000000000e+02 -1.00000000000000000e+01 2 1 4.70562711155829277e+02 1.47506860939815454e+02 4.77039999999999964e+03 1 29 RefObj_2_Reference4_ByHand/T2 2 1 5.00000000000000000e+01 5.00000000000000000e+01 11
+4 3 1 -2.50000000000000000e+02 2.00000000000000000e+02 -1.00000000000000000e+01 2 1 -1.63203800134762389e+02 3.51382863343768065e+02 4.77039999999999964e+03 1 29 RefObj_2_Reference4_ByHand/T3 2 1 5.00000000000000000e+01 5.00000000000000000e+01 11
+5 3 1 2.50000000000000000e+02 -2.00000000000000000e+02 -1.00000000000000000e+01 2 1 9.08921082095692213e+02 1.22366154953763248e+03 4.77039999999999964e+03 1 29 RefObj_2_Reference4_ByHand/T4 2 1 5.00000000000000000e+01 5.00000000000000000e+01 11
+6 3 1 -2.50000000000000000e+02 -2.00000000000000000e+02 -1.00000000000000000e+01 2 1 -1.71400653086916634e+02 1.22999383998339954e+03 4.77039999999999964e+03 1 29 RefObj_2_Reference4_ByHand/T5 2 1 5.00000000000000000e+01 5.00000000000000000e+01 11
+7 3 1 5.00000000000000000e+01 -3.00000000000000000e+02 -1.00000000000000000e+01 2 1 4.86730431207926813e+02 1.45771404837076352e+03 4.77039999999999964e+03 1 29 RefObj_2_Reference4_ByHand/T6 2 1 5.00000000000000000e+01 5.00000000000000000e+01 0 0 5 0 0 0 0 1 0
+8 255 255 255 1
+9 0 255 0 2
+10 255 0 0 3
+11 0 0 255 4
+12 255 255 0

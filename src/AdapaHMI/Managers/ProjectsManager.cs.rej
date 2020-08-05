@@ -1,0 +1,13 @@
+diff a/src/AdapaHMI/Managers/ProjectsManager.cs b/src/AdapaHMI/Managers/ProjectsManager.cs	(rejected hunks)
+@@ -268,7 +268,10 @@
+         protected virtual void OnPropertyChanged(string propertyName)
+         {
+             PropertyChangedEventHandler handler = PropertyChanged;
+-            if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
++            if (handler != null)
++            {
++                handler(this, new PropertyChangedEventArgs(propertyName));
++            }
+         }
+     }
+ }

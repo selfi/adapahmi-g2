@@ -62,3 +62,9 @@ src/AdapaHMI/bin/Release/Adapa.Mould.dll
 src/AdapaHMI/bin/Release/Adapa.dll
 src/AdapaHMI/bin/Release/MotorConfiguration.xml
 src/AdapaHMI/bin/Release/MovementControllerConfiguration.xml
+src/.vs/AdapaHMI/v16/Server/sqlite3/db.lock
+src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide
+src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide-shm
+src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide-wal
+src/AdapaHMI/obj/CSV/AdapaHMI.csproj.CopyComplete
+src/AdapaHMI/obj/CSV/AdapaHMI.csproj.FileListAbsolute.txt

@@ -34,7 +34,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM6")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM5")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -88,7 +88,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\ProjectsPathHMI\\Projects2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\Software_repositories\\Mould\\Projects")]
         public string ProjectsPath {
             get {
                 return ((string)(this["ProjectsPath"]));
@@ -97,7 +97,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.101")]
+        [global::System.Configuration.DefaultSettingValueAttribute("192.168.100.142")]
         public string LaserProjectorIP {
             get {
                 return ((string)(this["LaserProjectorIP"]));
@@ -106,7 +106,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\LPM 9.0\\LPM.exe")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\PRO-SOFT MT 5.1\\PRO-SOFT MT.exe")]
         public string LaserProjectorLPMPath {
             get {
                 return ((string)(this["LaserProjectorLPMPath"]));
@@ -304,7 +304,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool LaserProjectorAvailable {
             get {
                 return ((bool)(this["LaserProjectorAvailable"]));
@@ -331,7 +331,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
+        [global::System.Configuration.DefaultSettingValueAttribute("50000")]
         public int LaserProjectorConnectionTimeout {
             get {
                 return ((int)(this["LaserProjectorConnectionTimeout"]));
@@ -340,7 +340,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        [global::System.Configuration.DefaultSettingValueAttribute("50000")]
         public int LaserProjectorSocketLingerTime {
             get {
                 return ((int)(this["LaserProjectorSocketLingerTime"]));
@@ -398,7 +398,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\ProjectsPathHMI\\EndStopPosition\\log\\AdapaHMI")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\Software_repositories\\Mould\\Log")]
         public string LogDirectoryPath {
             get {
                 return ((string)(this["LogDirectoryPath"]));

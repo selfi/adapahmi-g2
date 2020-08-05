@@ -10,6 +10,8 @@ using System.Linq;
 using Adapa.Mould;
 using Adapa.Mould.Serial;
 
+using Adapa.Projectors;
+
 using AdapaHMI.Pages;
 using AdapaHMI.Controls;
 using AdapaHMI.Managers;
@@ -42,7 +44,7 @@ namespace AdapaHMI
         private TemperatureSensorModulePort temperatureSensorModulePort = null;
         private TemperatureSensorModule temperatureSensorModule = null;
 
-        private LaserProjector laserProjector = null;
+        private ILaserProjectors laserProjector = null;
 
         private XmlLogTraceListener xmlLogTraceListener = null;
 
@@ -67,9 +69,9 @@ namespace AdapaHMI
                 navigationPage = new NavigationPage(projectsManager,
                     shapeManager,
                     movementControllerStateManager,
-                    motorsStateManager, 
-                    laserProjectorStateManager, 
-                    temperatureStateManager, 
+                    motorsStateManager,
+                    laserProjectorStateManager,
+                    temperatureStateManager,
                     mouldStateManager,
                     endStopPositionsManager,
                     this);
@@ -150,7 +152,7 @@ namespace AdapaHMI
                         return false;
                     }
 
-                    laserProjector = new LaserProjector(lpIpAddress,
+                    laserProjector = new ILaserProjectors(lpIpAddress,
                         Properties.Settings.Default.LaserProjectorFtpUserName,
                         Properties.Settings.Default.LaserProjectorFtpPassword,
                         TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorConnectionTimeout),
@@ -258,7 +260,7 @@ namespace AdapaHMI
                 }
 
                 #endregion
-                
+
                 initializationPage.SetProgressText("Opening bus ports...");
                 Application.DoEvents();
 
@@ -317,7 +319,7 @@ namespace AdapaHMI
                 Device.CommunicationAttempts = Properties.Settings.Default.DeviceCommunicationAttempts;
 
                 #endregion
-                
+
                 initializationPage.SetProgressText("Initializing Movement Controller...");
                 Application.DoEvents();
 
@@ -424,7 +426,7 @@ namespace AdapaHMI
                 }
 
                 #endregion
-                
+
                 initializationPage.SetProgressText("Initializing motors...");
                 Application.DoEvents();
 
@@ -602,7 +604,7 @@ namespace AdapaHMI
                 catch (TransmissionTimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Transmission failed during current ramp up in initialization.");
-                    ShowErrorMessage("A communication error occured while powering motors. Application will exit.");
+                    ShowErrorMessage("A communication error occurred while powering motors. Application will exit.");
                     return false;
                 }
 
@@ -673,7 +675,7 @@ namespace AdapaHMI
                 Application.DoEvents();
 
                 #region Create Movement controller state manager
-                             
+
                 movementControllerStateManager = new MovementControllerStateManager(movementController,
                     motors,
                     positionsManager,
@@ -792,14 +794,14 @@ namespace AdapaHMI
 
                 #endregion
 
-                
+
 
                 #region Create motors state manager
 
-                motorsStateManager = new MotorsStateManager(motorBus, 
-                    motors, 
-                    movementControllerStateManager, 
-                    positionsManager, 
+                motorsStateManager = new MotorsStateManager(motorBus,
+                    motors,
+                    movementControllerStateManager,
+                    positionsManager,
                     movementControllerConfiguration.StandbyCurrent,
                     TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod),
                     Properties.Settings.Default.MotorStandbyCurrentRampUpSteps);
@@ -849,8 +851,9 @@ namespace AdapaHMI
             }
             catch (Exception ex)
             {
-                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occured while initializing:" + Environment.NewLine + ex.ToString());
-                ShowErrorMessage("An unknown error occured. Application will exit.");
+                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occurred while initializing:" + Environment.NewLine + ex.ToString());
+                ShowErrorMessage(ex.ToString());
+                ShowErrorMessage("An unknown error occurred. Application will exit.");
                 return false;
             }
             finally
@@ -869,7 +872,7 @@ namespace AdapaHMI
             }
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
-            ShowErrorMessage("An unknown error occured. Application will exit.");
+            ShowErrorMessage("An unknown error occurred. Application will exit.");
             await EnableClosing();
             Application.Exit();
         }
@@ -883,7 +886,7 @@ namespace AdapaHMI
             }
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
-            ShowErrorMessage("An unknown error occured. Application will exit.");
+            ShowErrorMessage("An unknown error occurred. Application will exit.");
             await EnableClosing();
             Application.Exit();
         }
