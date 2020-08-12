@@ -141,10 +141,10 @@ namespace AdapaHMI.Managers
                 laserProjector.EnableProjection();
                 RespondingState = SystemState.OK;
             }
-            catch (TimeoutException)
+            catch (Exception Ex)
             {
                 RespondingState = SystemState.Error;
-                throw;
+                throw Ex;
             }
         }
 
@@ -164,14 +164,16 @@ namespace AdapaHMI.Managers
             }
         }
 
-        public void Calibrate()
+        public float Calibrate()
         {
             if (PowerState != SystemState.OK) throw new InvalidOperationException();
-
+            float accuracy = 0;
             try
             {
-                laserProjector.CalibrateProjector();
+                accuracy = laserProjector.CalibrateProjector();
                 RespondingState = SystemState.OK;
+                return accuracy;
+
             }
             catch (TimeoutException)
             {

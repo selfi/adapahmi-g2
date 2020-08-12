@@ -26,10 +26,7 @@
     <Setting Name="ProjectsPath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Users\Iuliu\Documents\Software_repositories\Mould\Projects</Value>
     </Setting>
-    <Setting Name="LaserProjectorIP" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">192.168.100.142</Value>
-    </Setting>
-    <Setting Name="LaserProjectorLPMPath" Type="System.String" Scope="Application">
+    <Setting Name="LaserProjectorLapLaserServer" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\PRO-SOFT MT 5.1\PRO-SOFT MT.exe</Value>
     </Setting>
     <Setting Name="ControlBusPropagationDelay" Type="System.Double" Scope="Application">
@@ -98,14 +95,14 @@
     <Setting Name="LaserProjectorAvailable" Type="System.Boolean" Scope="Application">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="LaserProjectorFtpUserName" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">plot</Value>
+    <Setting Name="LaserProjectorLapLaserPort" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">5641</Value>
     </Setting>
-    <Setting Name="LaserProjectorFtpPassword" Type="System.String" Scope="Application">
-      <Value Profile="(Default)" />
+    <Setting Name="LaserProjectorLapLaserIP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">192.168.100.142</Value>
     </Setting>
     <Setting Name="LaserProjectorConnectionTimeout" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">50000</Value>
+      <Value Profile="(Default)">5000</Value>
     </Setting>
     <Setting Name="LaserProjectorSocketLingerTime" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">50000</Value>
@@ -136,6 +133,36 @@
     </Setting>
     <Setting Name="MouldID" Type="System.String" Scope="Application">
       <Value Profile="(Default)">D345C5F75CA57A2B2EADDE14D7FF0932283D0E87CB269C7B8605185A9D1DB2EE</Value>
+    </Setting>
+    <Setting Name="LaserProjectorType" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">ZLaser</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserIP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">localhost</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserPort" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">9090</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserServer" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 1.2.0\bin\zService.exe</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserLicence" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\LaserProjector\licence.lic</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserCalibration" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 1.2.0\data\Test.info</Value>
+    </Setting>
+    <Setting Name="LaserProjectorLapLaserCalibration" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\LapLaser\fablab.cal</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserStablePoints" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">50</Value>
+    </Setting>
+    <Setting Name="LaserProjectorLPMPath1" Type="System.String" Scope="Application">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="LaserProjectorLPMPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>

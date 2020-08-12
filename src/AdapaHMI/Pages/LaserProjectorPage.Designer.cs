@@ -34,6 +34,8 @@
             this.label1 = new System.Windows.Forms.Label();
             this.laserProjectorOffButton = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -67,7 +69,7 @@
             this.laserProjectorOpenLpmButton.Name = "laserProjectorOpenLpmButton";
             this.laserProjectorOpenLpmButton.Size = new System.Drawing.Size(303, 50);
             this.laserProjectorOpenLpmButton.TabIndex = 51;
-            this.laserProjectorOpenLpmButton.Text = "Open LPM";
+            this.laserProjectorOpenLpmButton.Text = "Open Service";
             this.laserProjectorOpenLpmButton.UseVisualStyleBackColor = false;
             this.laserProjectorOpenLpmButton.Click += new System.EventHandler(this.laserProjectorOpenLpmButton_Click);
             // 
@@ -119,6 +121,8 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.Controls.Add(this.label5);
+            this.panel1.Controls.Add(this.textBox1);
             this.panel1.Controls.Add(this.laserProjectorCalibrateButton);
             this.panel1.Controls.Add(this.laserProjectorOnButton);
             this.panel1.Controls.Add(this.laserProjectorOpenLpmButton);
@@ -126,8 +130,31 @@
             this.panel1.Controls.Add(this.laserProjectorOffButton);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1024, 98);
+            this.panel1.Size = new System.Drawing.Size(1024, 184);
             this.panel1.TabIndex = 52;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // textBox1
+            // 
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(254)));
+            this.textBox1.Location = new System.Drawing.Point(246, 107);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(131, 30);
+            this.textBox1.TabIndex = 53;
+            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(24, 103);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(184, 25);
+            this.label5.TabIndex = 54;
+            this.label5.Text = "Calibration accuracy";
+            this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // LaserProjectorPage
             // 
@@ -151,5 +178,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button laserProjectorOffButton;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label label5;
+        public System.Windows.Forms.TextBox textBox1;
     }
 }

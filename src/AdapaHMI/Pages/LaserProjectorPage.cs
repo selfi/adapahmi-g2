@@ -147,7 +147,8 @@ namespace AdapaHMI.Pages
                 popup.Show();
                 try
                 {
-                    laserProjectorStateManager.Calibrate();
+                    float accuracy = laserProjectorStateManager.Calibrate();
+                    textBox1.Text = accuracy.ToString()+ " mm";
                     popup.Close();
                 }
                 catch (TimeoutException)
@@ -194,6 +195,26 @@ namespace AdapaHMI.Pages
                 TouchMessageBox.Show("Error", "An unknown error occured.");
                 MainForm.EnableForm();
             }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void richTextBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

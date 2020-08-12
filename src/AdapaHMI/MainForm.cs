@@ -144,19 +144,52 @@ namespace AdapaHMI
 
                 if (Properties.Settings.Default.LaserProjectorAvailable)
                 {
-                    System.Net.IPAddress lpIpAddress;
-                    if (!System.Net.IPAddress.TryParse(Properties.Settings.Default.LaserProjectorIP, out lpIpAddress))
+                    string LaserType = Properties.Settings.Default.LaserProjectorType;
+                    Console.WriteLine(LaserType);
+                    int ProjectorID;
+                    //ILaserProjectors laserProjector;
+                    try
                     {
+                        switch (LaserType)
+                        {
+                            case "LapLaser":
+                                ProjectorID = 1;
+                                //LapLaser dosn't need a licence, but for consitency, an empty string is passed
+                                string EmptyLicence = "";
+                                laserProjector = new ILaserProjectors(
+                                    ProjectorID,
+                                    Properties.Settings.Default.LaserProjectorLapLaserIP,
+                                    Properties.Settings.Default.LaserProjectorLapLaserPort,
+                                    Properties.Settings.Default.LaserProjectorLapLaserCalibration,
+                                    Properties.Settings.Default.LaserProjectorLapLaserServer
+                                    );
+                                break;
+                            case "ZLaser":
+                                ProjectorID = 2;
+                                laserProjector = new ILaserProjectors(
+                                    ProjectorID,
+                                    Properties.Settings.Default.LaserProjectorZLaserIP,
+                                    Properties.Settings.Default.LaserProjectorZLaserPort,
+                                    Properties.Settings.Default.LaserProjectorZLaserCalibration,
+                                    Properties.Settings.Default.LaserProjectorZLaserServer,
+                                    Properties.Settings.Default.LaserProjectorZLaserLicence,
+                                    Properties.Settings.Default.LaserProjectorZLaserStablePoints
+                                    );
+                                laserProjector.maximumstablepoints = Properties.Settings.Default.LaserProjectorZLaserStablePoints;
+
+                                break;
+                            default:
+                                throw new Exception("No valid Projector type has been selected, avaible : LapLaser, ZLaser");
+                                break;
+                        }
+                    }
+                    catch (Exception Ex)
+                    {
+
                         TraceSource.TraceEvent(TraceEventType.Critical, 0, "Laser projector IP address is not valid.");
-                        ShowErrorMessage("Laser projector IP address is not valid. Application will exit.");
+                        ShowErrorMessage(Ex.Message);
                         return false;
                     }
-
-                    laserProjector = new ILaserProjectors(lpIpAddress,
-                        Properties.Settings.Default.LaserProjectorFtpUserName,
-                        Properties.Settings.Default.LaserProjectorFtpPassword,
-                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorConnectionTimeout),
-                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorSocketLingerTime));
                 }
 
                 #endregion
@@ -815,6 +848,7 @@ namespace AdapaHMI
                 if (laserProjector != null)
                 {
                     laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
+                        //Properties.Settings.Default.LaserProjectorLapLaserServer,
                         Properties.Settings.Default.LaserProjectorLPMPath,
                         movementControllerStateManager);
                 }
