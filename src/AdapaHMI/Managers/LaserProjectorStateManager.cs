@@ -8,12 +8,16 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdapaHMI.Pages;
+using System.Windows.Forms;
 
 namespace AdapaHMI.Managers
 {
+
     public class LaserProjectorStateManager : ISystemState, INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
+        public string CalibrationAccuracy = "";
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -74,12 +78,11 @@ namespace AdapaHMI.Managers
         private SystemState respondingState = SystemState.Unknown;
 
         private ILaserProjectors laserProjector;
-        private string lpmPath;
 
-        public LaserProjectorStateManager(ILaserProjectors laserProjector, string lpmPath, MovementControllerStateManager movementControllerStateManager)
+        public LaserProjectorStateManager(ILaserProjectors laserProjector, MovementControllerStateManager movementControllerStateManager)
         {
             this.laserProjector = laserProjector;
-            //this.lpmPath = lpmPath;
+            this.CalibrationAccuracy = laserProjector.CalibrateProjector().ToString() + " mm";
 
             UpdatePowerState(movementControllerStateManager);
 
@@ -141,6 +144,16 @@ namespace AdapaHMI.Managers
                 laserProjector.EnableProjection();
                 RespondingState = SystemState.OK;
             }
+            catch (FileNotFoundException Ex)
+            {
+                RespondingState = SystemState.Warning;
+                throw Ex;
+            }
+            catch (TimeoutException Ex)
+            {
+                RespondingState = SystemState.Warning;
+                throw Ex;
+            }
             catch (Exception Ex)
             {
                 RespondingState = SystemState.Error;
@@ -157,11 +170,34 @@ namespace AdapaHMI.Managers
                 laserProjector.DisableProjection();
                 RespondingState = SystemState.OK;
             }
-            catch (TimeoutException)
+            catch (FileNotFoundException)
             {
-                RespondingState = SystemState.Error;
-                throw;
+                RespondingState = SystemState.Warning;
+                throw new FileNotFoundException();
             }
+            catch (TimeoutException Ex)
+            {
+
+                RespondingState = SystemState.Warning;
+                throw Ex;
+            }
+            catch (Exception Ex)
+            {
+
+
+                if (Ex.Message == "No file to open")
+                {
+                    RespondingState = SystemState.Warning;
+                    throw new FileNotFoundException();
+                }
+                else
+                {
+                    RespondingState = SystemState.Error;
+                    throw Ex;
+                }
+
+            }
+
         }
 
         public float Calibrate()
@@ -175,10 +211,23 @@ namespace AdapaHMI.Managers
                 return accuracy;
 
             }
-            catch (TimeoutException)
+            catch (TimeoutException Ex)
             {
-                RespondingState = SystemState.Error;
-                throw;
+                RespondingState = SystemState.Warning;
+                throw Ex;
+            }
+            catch (Exception Ex)
+            {
+                if (Ex.Message == "No file to open")
+                {
+                    RespondingState = SystemState.Warning;
+                    throw new FileNotFoundException();
+                }
+                else
+                {
+                    RespondingState = SystemState.Error;
+                    throw Ex;
+                }
             }
         }
 
@@ -191,39 +240,17 @@ namespace AdapaHMI.Managers
                 await laserProjector.SendProjectionFileAsync(projectionFilePath);
                 RespondingState = SystemState.OK;
             }
-            catch (TimeoutException)
+            catch (TimeoutException Ex)
+            {
+                RespondingState = SystemState.Warning;
+                throw Ex;
+            }
+            catch (Exception Ex)
             {
                 RespondingState = SystemState.Error;
-                throw;
+                throw Ex;
             }
         }
 
-        public void OpenLPM()
-        {
-            Process lpmProcess;
-            string lpmFileName = Path.GetFileNameWithoutExtension(lpmPath);
-            if (Windows.FindProcess(lpmFileName, out lpmProcess))
-            {
-                try
-                {
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.Restore);
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
-                }
-                catch { }
-            }
-            else
-            {
-                lpmProcess = Process.Start(lpmPath);
-                try
-                {
-                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
-                }
-                catch { }
-            }
-        }
-        public void Close()
-        {
-
-        }
     }
 }

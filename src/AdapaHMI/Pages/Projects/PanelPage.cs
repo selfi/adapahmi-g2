@@ -47,6 +47,7 @@ namespace AdapaHMI.Pages.Projects
             this.temperatureStateManager = temperatureStateManager;
             this.movementControllerStateManager = movementControllerStateManager;
 
+
             if (laserProjectorStateManager == null)
             {
                 projectionsListBox.Visible = false;

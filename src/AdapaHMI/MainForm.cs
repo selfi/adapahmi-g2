@@ -178,9 +178,10 @@ namespace AdapaHMI
                                 laserProjector.maximumstablepoints = Properties.Settings.Default.LaserProjectorZLaserStablePoints;
 
                                 break;
+
                             default:
                                 throw new Exception("No valid Projector type has been selected, avaible : LapLaser, ZLaser");
-                                break;
+                                //break;
                         }
                     }
                     catch (Exception Ex)
@@ -848,8 +849,7 @@ namespace AdapaHMI
                 if (laserProjector != null)
                 {
                     laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
-                        //Properties.Settings.Default.LaserProjectorLapLaserServer,
-                        Properties.Settings.Default.LaserProjectorLPMPath,
+
                         movementControllerStateManager);
                 }
 
@@ -886,7 +886,7 @@ namespace AdapaHMI
             catch (Exception ex)
             {
                 TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occurred while initializing:" + Environment.NewLine + ex.ToString());
-                ShowErrorMessage(ex.ToString());
+                ShowErrorMessage(ex.Message.ToString());
                 ShowErrorMessage("An unknown error occurred. Application will exit.");
                 return false;
             }
