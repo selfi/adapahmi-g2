@@ -1,3 +1,6 @@
 [submodule "ext/adapalib"]
 	path = ext/adapalib
 	url = https://bitbucket.org/adapaaps/adapalib
+[submodule "src/master"]
+	path = src/master
+	url = https://bitbucket.org/adapaaps/laserprojectors/src/master/

@@ -1,15 +1,8 @@
-﻿using Adapa.Mould;
-using Adapa.Projectors;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using AdapaHMI.Pages;
-using System.Windows.Forms;
+using Adapa.Projectors;
 
 namespace AdapaHMI.Managers
 {
@@ -77,9 +70,10 @@ namespace AdapaHMI.Managers
         }
         private SystemState respondingState = SystemState.Unknown;
 
-        private ILaserProjectors laserProjector;
+        private readonly IntegrationLaserProjectors laserProjector;
 
-        public LaserProjectorStateManager(ILaserProjectors laserProjector, MovementControllerStateManager movementControllerStateManager)
+        public LaserProjectorStateManager(IntegrationLaserProjectors laserProjector,
+            MovementControllerStateManager movementControllerStateManager)
         {
             this.laserProjector = laserProjector;
             this.CalibrationAccuracy = laserProjector.CalibrateProjector().ToString() + " mm";

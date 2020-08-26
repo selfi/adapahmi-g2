@@ -85,7 +85,7 @@ namespace AdapaHMI.Pages
                 catch (FileNotFoundException)
                 {
                     popup.Close();
-                    TouchMessageBox.Show("Error", "Could not find a projection file, please select one");
+                    TouchMessageBox.Show("Error", "Could not find a projection, please select one");
                 }
                 catch (InvalidOperationException)
                 {
