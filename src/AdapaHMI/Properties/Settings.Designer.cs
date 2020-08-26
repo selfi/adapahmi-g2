@@ -25,7 +25,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM4")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM3")]
         public string ControlBusComPort {
             get {
                 return ((string)(this["ControlBusComPort"]));
@@ -34,7 +34,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM6")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM5")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -88,7 +88,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Riccardo\\Documents\\Sourcetree\\adapaaps\\adapahmi-g2\\src\\AdapaHMI")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\Software_repositories\\Mould\\Projects")]
         public string ProjectsPath {
             get {
                 return ((string)(this["ProjectsPath"]));
@@ -97,19 +97,10 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("192.168.1.101")]
-        public string LaserProjectorIP {
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\PRO-SOFT MT 5.1\\PRO-SOFT MT.exe")]
+        public string LaserProjectorLapLaserServer {
             get {
-                return ((string)(this["LaserProjectorIP"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\LPM 9.0\\LPM.exe")]
-        public string LaserProjectorLPMPath {
-            get {
-                return ((string)(this["LaserProjectorLPMPath"]));
+                return ((string)(this["LaserProjectorLapLaserServer"]));
             }
         }
         
@@ -196,7 +187,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
         public ushort MotorsCount {
             get {
                 return ((ushort)(this["MotorsCount"]));
@@ -304,7 +295,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool LaserProjectorAvailable {
             get {
                 return ((bool)(this["LaserProjectorAvailable"]));
@@ -313,25 +304,25 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("plot")]
-        public string LaserProjectorFtpUserName {
+        [global::System.Configuration.DefaultSettingValueAttribute("5641")]
+        public int LaserProjectorLapLaserPort {
             get {
-                return ((string)(this["LaserProjectorFtpUserName"]));
+                return ((int)(this["LaserProjectorLapLaserPort"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string LaserProjectorFtpPassword {
+        [global::System.Configuration.DefaultSettingValueAttribute("192.168.100.142")]
+        public string LaserProjectorLapLaserIP {
             get {
-                return ((string)(this["LaserProjectorFtpPassword"]));
+                return ((string)(this["LaserProjectorLapLaserIP"]));
             }
         }
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
+        [global::System.Configuration.DefaultSettingValueAttribute("5000")]
         public int LaserProjectorConnectionTimeout {
             get {
                 return ((int)(this["LaserProjectorConnectionTimeout"]));
@@ -340,7 +331,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        [global::System.Configuration.DefaultSettingValueAttribute("50000")]
         public int LaserProjectorSocketLingerTime {
             get {
                 return ((int)(this["LaserProjectorSocketLingerTime"]));
@@ -389,8 +380,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Riccardo\\Documents\\Sourcetree\\adapaaps\\adapahmi-g2\\src\\AdapaHMI\\EndStopP" +
-            "ositions.csv")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\ProjectsPathHMI\\EndStopPosition\\EndStopPositions.csv")]
         public string EndStopPositionsFilePath {
             get {
                 return ((string)(this["EndStopPositionsFilePath"]));
@@ -399,7 +389,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Riccardo\\Documents\\Sourcetree\\adapaaps\\adapahmi-g2\\src\\AdapaHMI")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Users\\Iuliu\\Documents\\Software_repositories\\Mould\\Log")]
         public string LogDirectoryPath {
             get {
                 return ((string)(this["LogDirectoryPath"]));
@@ -430,6 +420,78 @@ namespace AdapaHMI.Properties {
         public string MouldID {
             get {
                 return ((string)(this["MouldID"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("ZLaser")]
+        public string LaserProjectorType {
+            get {
+                return ((string)(this["LaserProjectorType"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("localhost")]
+        public string LaserProjectorZLaserIP {
+            get {
+                return ((string)(this["LaserProjectorZLaserIP"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("9090")]
+        public int LaserProjectorZLaserPort {
+            get {
+                return ((int)(this["LaserProjectorZLaserPort"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 1.2.0\\bin\\zService.exe")]
+        public string LaserProjectorZLaserServer {
+            get {
+                return ((string)(this["LaserProjectorZLaserServer"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserProjector\\licence.lic")]
+        public string LaserProjectorZLaserLicence {
+            get {
+                return ((string)(this["LaserProjectorZLaserLicence"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 1.2.0\\data\\service_config_9090.info")]
+        public string LaserProjectorZLaserCalibration {
+            get {
+                return ((string)(this["LaserProjectorZLaserCalibration"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LapLaser\\fablab.cal")]
+        public string LaserProjectorLapLaserCalibration {
+            get {
+                return ((string)(this["LaserProjectorLapLaserCalibration"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("50")]
+        public int LaserProjectorZLaserStablePoints {
+            get {
+                return ((int)(this["LaserProjectorZLaserStablePoints"]));
             }
         }
     }

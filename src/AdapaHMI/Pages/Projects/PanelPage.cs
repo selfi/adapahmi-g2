@@ -31,10 +31,10 @@ namespace AdapaHMI.Pages.Projects
         TemperatureStateManager temperatureStateManager;
         MovementControllerStateManager movementControllerStateManager;
 
-        public PanelPage(ProjectsManager projectsManager, 
-            ShapeManager shapeManager, 
-            LaserProjectorStateManager laserProjectorStateManager, 
-            MotorsStateManager motorsStateManager, 
+        public PanelPage(ProjectsManager projectsManager,
+            ShapeManager shapeManager,
+            LaserProjectorStateManager laserProjectorStateManager,
+            MotorsStateManager motorsStateManager,
             TemperatureStateManager temperatureStateManager,
             MovementControllerStateManager movementControllerStateManager)
         {
@@ -46,6 +46,7 @@ namespace AdapaHMI.Pages.Projects
             this.motorsStateManager = motorsStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.movementControllerStateManager = movementControllerStateManager;
+
 
             if (laserProjectorStateManager == null)
             {
@@ -428,10 +429,10 @@ namespace AdapaHMI.Pages.Projects
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
             {
-                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK||
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK ||
                     !movementControllerStateManager.IsDefaultHomePosition)  // Allow only if PositionCalibration has warning state
-                {      
-                    enable = false;                    
+                {
+                    enable = false;
                 }
             }
             if (temperatureStateManager != null)
@@ -559,7 +560,7 @@ namespace AdapaHMI.Pages.Projects
             finally
             {
                 MainForm.EnableForm();
-            } 
+            }
         }
 
         private async void homeButton_Click(object sender, EventArgs e)
@@ -729,10 +730,10 @@ namespace AdapaHMI.Pages.Projects
             try
             {
                 if (button.Text.SequenceEqual(radioButton2.Text) && button.Checked == true ||
-                    button.Text.SequenceEqual(radioButton3.Text) && button.Checked == true ) //inject the middleMould position
+                    button.Text.SequenceEqual(radioButton3.Text) && button.Checked == true) //inject the middleMould position
                 {
                     movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
-                    
+
                 }
 
                 movementControllerStateManager.startChangingHomePosition(
@@ -741,8 +742,8 @@ namespace AdapaHMI.Pages.Projects
             }
             catch (InvalidOperationException ex)
             {
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, 
-                    "Exception occured when changing home position, unknown state"+ Environment.NewLine + ex.ToString());
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0,
+                    "Exception occured when changing home position, unknown state" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }

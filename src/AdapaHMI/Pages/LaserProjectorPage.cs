@@ -25,14 +25,15 @@ namespace AdapaHMI.Pages
         public LaserProjectorPage(LaserProjectorStateManager laserProejctorStateManager)
         {
             InitializeComponent();
-
             this.laserProjectorStateManager = laserProejctorStateManager;
+            textBoxCalibrationAccuracy.Text = laserProejctorStateManager.CalibrationAccuracy;
         }
 
         private void LaserProjectorPage_Load(object sender, EventArgs e)
         {
             laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
             UpdateButtonStates();
+
         }
 
         private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -55,14 +56,12 @@ namespace AdapaHMI.Pages
                 NavigationPage.DisableButton(laserProjectorOnButton);
                 NavigationPage.DisableButton(laserProjectorOffButton);
                 NavigationPage.DisableButton(laserProjectorCalibrateButton);
-                NavigationPage.DisableButton(laserProjectorOpenLpmButton);
             }
             else
             {
                 NavigationPage.EnableButton(laserProjectorOnButton);
                 NavigationPage.EnableButton(laserProjectorOffButton);
                 NavigationPage.EnableButton(laserProjectorCalibrateButton);
-                NavigationPage.EnableButton(laserProjectorOpenLpmButton);
             }
         }
 
@@ -82,6 +81,11 @@ namespace AdapaHMI.Pages
                 {
                     popup.Close();
                     TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                }
+                catch (FileNotFoundException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Could not find a projection, please select one");
                 }
                 catch (InvalidOperationException)
                 {
@@ -119,6 +123,11 @@ namespace AdapaHMI.Pages
                     popup.Close();
                     TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
                 }
+                catch (FileNotFoundException)
+                {
+                    popup.Close();
+                    TouchMessageBox.Show("Error", "Could not find a projection file, please select one");
+                }
                 catch (InvalidOperationException)
                 {
                     // Don't do anything
@@ -147,7 +156,8 @@ namespace AdapaHMI.Pages
                 popup.Show();
                 try
                 {
-                    laserProjectorStateManager.Calibrate();
+                    float accuracy = laserProjectorStateManager.Calibrate();
+                    textBoxCalibrationAccuracy.Text = accuracy.ToString() + " mm";
                     popup.Close();
                 }
                 catch (TimeoutException)
@@ -174,26 +184,19 @@ namespace AdapaHMI.Pages
             }
         }
 
-        private void laserProjectorOpenLpmButton_Click(object sender, EventArgs e)
+        private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            try
-            {
-                laserProjectorStateManager.OpenLPM();
-            }
-            catch (FileNotFoundException)
-            {
-                MainForm.DisableForm();
-                TouchMessageBox.Show("Error", "Could not find LPM.");
-                MainForm.EnableForm();
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing open LPM button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
-                MainForm.DisableForm();
-                TouchMessageBox.Show("Error", "An unknown error occured.");
-                MainForm.EnableForm();
-            }
-        }     
+
+        }
+
+        public void textBoxCalibrationAccuracy_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelCalibrationAccuracy_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

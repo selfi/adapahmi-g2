@@ -70,13 +70,13 @@ namespace AdapaHMI
         }
 #endif
 
-            /// <summary>
-            /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
-            /// </summary>
-            /// <param name="projectName"></param>
-            /// <param name="panelName"></param>
-            /// <returns></returns>
-            public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
+        /// <summary>
+        /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
+        /// </summary>
+        /// <param name="projectName"></param>
+        /// <param name="panelName"></param>
+        /// <returns></returns>
+        public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");
 
@@ -120,7 +120,7 @@ namespace AdapaHMI
         {
             string panelDirectoryPath = Path.Combine(projectsDirectoryPath, projectName, panelName);
 
-            string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.las", SearchOption.TopDirectoryOnly);
+            string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.dxf", SearchOption.TopDirectoryOnly);
             string[] projectionNames = projectionFilePaths.Select(filePath => Path.GetFileNameWithoutExtension(filePath)).ToArray();
             NaturalOrderComparer comparer = new NaturalOrderComparer();
             Array.Sort(projectionNames, comparer);
@@ -129,7 +129,7 @@ namespace AdapaHMI
 
         public string GetPanelProjectionPath(string projectName, string panelName, string projectionName)
         {
-            return Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".las");
+            return Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".dxf");
         }
     }
 }

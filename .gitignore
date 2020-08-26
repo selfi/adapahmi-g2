@@ -66,6 +66,7 @@ src/.vs/AdapaHMI/v16/Server/sqlite3/db.lock
 src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide
 src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide-shm
 src/.vs/AdapaHMI/v16/Server/sqlite3/storage.ide-wal
+<<<<<<< HEAD
 src/AdapaHMI/bin/CSV/AdapaHMI.exe.config
 src/AdapaHMI/bin/CSV/Advantech.Adam.xml
 src/AdapaHMI/bin/CSV/Advantech.Common.xml
@@ -73,5 +74,7 @@ src/AdapaHMI/bin/CSV/MotorConfiguration.xml
 src/AdapaHMI/bin/CSV/MovementControllerConfiguration.xml
 src/AdapaHMI/bin/CSV/TemperatureSensorModuleConfiguration.xml
 src/AdapaHMI/Managers/ProjectsManager.cs.rej
+=======
+>>>>>>> LaserProjectorIntegrationStable
 src/AdapaHMI/obj/CSV/AdapaHMI.csproj.CopyComplete
 src/AdapaHMI/obj/CSV/AdapaHMI.csproj.FileListAbsolute.txt
