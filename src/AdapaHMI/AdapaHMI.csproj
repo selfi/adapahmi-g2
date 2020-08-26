@@ -12,6 +12,7 @@
     <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -24,7 +25,6 @@
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
@@ -300,10 +300,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\AdapaProjectors\Adapa.Projectors.csproj">
-      <Project>{f7d61862-a592-4543-89d8-f9b245ad35ca}</Project>
-      <Name>Adapa.Projectors</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\ext\adapalib\src\Adapa.Mould\Adapa.Mould.csproj">
       <Project>{191f5d88-46c5-41ef-bee8-6f0b7d5d4d06}</Project>
       <Name>Adapa.Mould</Name>
@@ -311,6 +307,10 @@
     <ProjectReference Include="..\..\ext\adapalib\src\Adapa\Adapa.csproj">
       <Project>{e5f4edfb-0cf2-49e8-9869-1b7885b79b69}</Project>
       <Name>Adapa</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ext\laserprojectors\Adapa.Projectors.csproj">
+      <Project>{f7d61862-a592-4543-89d8-f9b245ad35ca}</Project>
+      <Name>Adapa.Projectors</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

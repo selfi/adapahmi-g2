@@ -470,7 +470,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 1.2.0\\data\\Test.info")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 1.2.0\\data\\service_config_9090.info")]
         public string LaserProjectorZLaserCalibration {
             get {
                 return ((string)(this["LaserProjectorZLaserCalibration"]));
@@ -492,24 +492,6 @@ namespace AdapaHMI.Properties {
         public int LaserProjectorZLaserStablePoints {
             get {
                 return ((int)(this["LaserProjectorZLaserStablePoints"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string LaserProjectorLPMPath1 {
-            get {
-                return ((string)(this["LaserProjectorLPMPath1"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string LaserProjectorLPMPath {
-            get {
-                return ((string)(this["LaserProjectorLPMPath"]));
             }
         }
     }

@@ -150,19 +150,13 @@
       <Value Profile="(Default)">C:\LaserProjector\licence.lic</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserCalibration" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 1.2.0\data\Test.info</Value>
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 1.2.0\data\service_config_9090.info</Value>
     </Setting>
     <Setting Name="LaserProjectorLapLaserCalibration" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\LapLaser\fablab.cal</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserStablePoints" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">50</Value>
-    </Setting>
-    <Setting Name="LaserProjectorLPMPath1" Type="System.String" Scope="Application">
-      <Value Profile="(Default)" />
-    </Setting>
-    <Setting Name="LaserProjectorLPMPath" Type="System.String" Scope="Application">
-      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>
