@@ -149,8 +149,7 @@ namespace AdapaHMI
                         {
                             case "LapLaser":
                                 ProjectorID = 1;
-                                //LapLaser dosn't need a licence, but for consitency, an empty string is passed
-                                var EmptyLicence = "";
+                                //LapLaser doesn't need a license, but for consistency, an empty string is passed
                                 laserProjector = new IntegrationLaserProjectors(
                                     ProjectorID,
                                     Settings.Default.LaserProjectorLapLaserIP,
@@ -177,7 +176,7 @@ namespace AdapaHMI
                             default:
                                 throw new Exception(
                                     "No valid Projector type has been selected, avaible : LapLaser, ZLaser");
-                            //break;
+                                //break;
                         }
                     }
                     catch (Exception Ex)
@@ -737,7 +736,7 @@ namespace AdapaHMI
                 catch (FileNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file does not exist.");
-                    ShowErrorMessage("Could not find calibration file. Application will exit.");
+                    ShowErrorMessage("Could not find EndStopPositions calibration file. Application will exit.");
                     return false;
                 }
                 endStopPositionsManager = new EndStopPositionsManager(endStopPositionsFile, shapeManager);
