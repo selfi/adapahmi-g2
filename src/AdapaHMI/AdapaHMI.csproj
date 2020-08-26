@@ -309,7 +309,7 @@
       <Name>Adapa</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\ext\laserprojectors\Adapa.Projectors.csproj">
-      <Project>{f7d61862-a592-4543-89d8-f9b245ad35ca}</Project>
+      <Project>{c35d045d-47d7-46f4-8a10-d11f0309314d}</Project>
       <Name>Adapa.Projectors</Name>
     </ProjectReference>
   </ItemGroup>
