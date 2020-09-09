@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Adapa.Mould;
 using Adapa.Mould.Serial;
-using Adapa.Projectors;
 using AdapaHMI.Controls;
 using AdapaHMI.Managers;
 using AdapaHMI.Pages;
 using AdapaHMI.Properties;
+using Projectors;
 
 namespace AdapaHMI
 {

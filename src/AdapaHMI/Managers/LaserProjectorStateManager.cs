@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
-using Adapa.Projectors;
+using Projectors;
 
 namespace AdapaHMI.Managers
 {

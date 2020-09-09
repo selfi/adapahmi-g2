@@ -461,7 +461,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\ZClient\\licence.lic")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\Zlaser\\licence.lic")]
         public string LaserProjectorZLaserLicence {
             get {
                 return ((string)(this["LaserProjectorZLaserLicence"]));
@@ -470,7 +470,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\ZClient\\stable.info")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\Zlaser\\NewTest.info")]
         public string LaserProjectorZLaserCalibration {
             get {
                 return ((string)(this["LaserProjectorZLaserCalibration"]));

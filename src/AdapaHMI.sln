@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapa", "..\ext\adapalib\sr
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapa.Mould", "..\ext\adapalib\src\Adapa.Mould\Adapa.Mould.csproj", "{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapa.Projectors", "..\ext\laserprojectors\Adapa.Projectors.csproj", "{C35D045D-47D7-46F4-8A10-D11F0309314D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Projectors", "..\ext\laserprojectors\Projectors.csproj", "{F7D61862-A592-4543-89D8-F9B245AD35CA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{191F5D88-46C5-41EF-BEE8-6F0B7D5D4D06}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C35D045D-47D7-46F4-8A10-D11F0309314D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C35D045D-47D7-46F4-8A10-D11F0309314D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C35D045D-47D7-46F4-8A10-D11F0309314D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C35D045D-47D7-46F4-8A10-D11F0309314D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7D61862-A592-4543-89D8-F9B245AD35CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7D61862-A592-4543-89D8-F9B245AD35CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7D61862-A592-4543-89D8-F9B245AD35CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7D61862-A592-4543-89D8-F9B245AD35CA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
