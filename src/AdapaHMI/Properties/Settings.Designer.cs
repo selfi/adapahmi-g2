@@ -313,7 +313,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("192.168.100.142")]
+        [global::System.Configuration.DefaultSettingValueAttribute("localhost")]
         public string LaserProjectorLapLaserIP {
             get {
                 return ((string)(this["LaserProjectorLapLaserIP"]));
@@ -425,7 +425,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("ZLaser")]
+        [global::System.Configuration.DefaultSettingValueAttribute("LapLaser")]
         public string LaserProjectorType {
             get {
                 return ((string)(this["LaserProjectorType"]));

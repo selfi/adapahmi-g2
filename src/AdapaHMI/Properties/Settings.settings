@@ -99,7 +99,7 @@
       <Value Profile="(Default)">5641</Value>
     </Setting>
     <Setting Name="LaserProjectorLapLaserIP" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">192.168.100.142</Value>
+      <Value Profile="(Default)">localhost</Value>
     </Setting>
     <Setting Name="LaserProjectorConnectionTimeout" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">5000</Value>
@@ -135,7 +135,7 @@
       <Value Profile="(Default)">D345C5F75CA57A2B2EADDE14D7FF0932283D0E87CB269C7B8605185A9D1DB2EE</Value>
     </Setting>
     <Setting Name="LaserProjectorType" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">ZLaser</Value>
+      <Value Profile="(Default)">LapLaser</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserIP" Type="System.String" Scope="Application">
       <Value Profile="(Default)">localhost</Value>
