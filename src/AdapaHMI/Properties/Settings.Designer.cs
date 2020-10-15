@@ -88,7 +88,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Projects")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Projects")]
         public string ProjectsPath {
             get {
                 return ((string)(this["ProjectsPath"]));
@@ -380,7 +380,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\EndStopPositions\\EndStopPositions.csv")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\EndStopPositions\\EndStopPositions.csv")]
         public string EndStopPositionsFilePath {
             get {
                 return ((string)(this["EndStopPositionsFilePath"]));
@@ -389,7 +389,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Log")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Log")]
         public string LogDirectoryPath {
             get {
                 return ((string)(this["LogDirectoryPath"]));
@@ -425,7 +425,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("LapLaser")]
+        [global::System.Configuration.DefaultSettingValueAttribute("ZLaser")]
         public string LaserProjectorType {
             get {
                 return ((string)(this["LaserProjectorType"]));
@@ -461,7 +461,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\Zlaser\\licence.lic")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Lasers\\Zlaser\\licence.lic")]
         public string LaserProjectorZLaserLicence {
             get {
                 return ((string)(this["LaserProjectorZLaserLicence"]));
@@ -470,7 +470,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\Zlaser\\NewTest.info")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Lasers\\Zlaser\\ZLPboardpoints.info")]
         public string LaserProjectorZLaserCalibration {
             get {
                 return ((string)(this["LaserProjectorZLaserCalibration"]));
@@ -479,7 +479,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Lasers\\LapLaser\\fablab.cal")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Lasers\\LapLaser\\fablab.cal")]
         public string LaserProjectorLapLaserCalibration {
             get {
                 return ((string)(this["LaserProjectorLapLaserCalibration"]));
