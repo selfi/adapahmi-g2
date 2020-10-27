@@ -76,7 +76,8 @@ namespace AdapaHMI.Managers
             MovementControllerStateManager movementControllerStateManager)
         {
             this.laserProjector = laserProjector;
-            this.CalibrationAccuracy = laserProjector.CalibrateProjector().ToString() + " mm";
+            //this.CalibrationAccuracy = laserProjector.CalibrateProjector().ToString() + " mm";
+            this.CalibrationAccuracy = "Please calibrate";
 
             UpdatePowerState(movementControllerStateManager);
 

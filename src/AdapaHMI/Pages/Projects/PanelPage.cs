@@ -496,6 +496,11 @@ namespace AdapaHMI.Pages.Projects
                         popup.Close();
                         TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
                     }
+                    catch (Exception ex) when (ex.Message == "The laser projector is not calibrated")
+                    {
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "The laser projector is not calibrated");
+                    }
                     catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException)
                     {
                         popup.Close();
@@ -506,6 +511,7 @@ namespace AdapaHMI.Pages.Projects
                         // Don't do anything
                         popup.Close();
                     }
+
                     catch (Exception ex)
                     {
                         // Unknown exception

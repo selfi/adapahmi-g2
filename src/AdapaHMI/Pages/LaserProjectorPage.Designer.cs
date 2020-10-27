@@ -140,7 +140,7 @@
             this.textBoxCalibrationAccuracy.ReadOnly = true;
             this.textBoxCalibrationAccuracy.Size = new System.Drawing.Size(185, 26);
             this.textBoxCalibrationAccuracy.TabIndex = 53;
-            this.textBoxCalibrationAccuracy.Text = "Calibration requred";
+            this.textBoxCalibrationAccuracy.Text = "Calibration requreddddd";
             this.textBoxCalibrationAccuracy.TextChanged += new System.EventHandler(this.textBoxCalibrationAccuracy_TextChanged);
             // 
             // LaserProjectorPage
