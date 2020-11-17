@@ -836,5 +836,11 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberDecimalDigits = 2;
             completionPercentageTextBox.Text = completionPercentage.ToString("F2", nfi);
         }
+
+        private void reloadProjectionsButton_Click(object sender, EventArgs e)
+        {
+            projectsManager.RefreshPanelProjections();
+            this.UpdatePanelProjections();
+        }
     }
 }

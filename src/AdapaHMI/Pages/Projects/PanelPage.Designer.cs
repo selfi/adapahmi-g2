@@ -93,6 +93,7 @@
             this.projectionsTitleLabel = new AdapaHMI.Controls.TitleLabel();
             this.projectionsListBox = new AdapaHMI.Controls.MenuListBox();
             this.panelHeader = new AdapaHMI.Controls.TitleLabel();
+            this.reloadProjectionsButton = new System.Windows.Forms.Button();
             this.contentPanel.SuspendLayout();
             this.homingPanel.SuspendLayout();
             this.homePositionSelectPanel.SuspendLayout();
@@ -160,24 +161,24 @@
             this.homePositionSelectPanel.Size = new System.Drawing.Size(617, 50);
             this.homePositionSelectPanel.TabIndex = 84;
             // 
-            // radioButton3
+            // TopButton
             // 
             this.TopButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.TopButton.AutoSize = true;
             this.TopButton.Location = new System.Drawing.Point(515, 12);
-            this.TopButton.Name = "radioButton3";
+            this.TopButton.Name = "TopButton";
             this.TopButton.Size = new System.Drawing.Size(60, 29);
             this.TopButton.TabIndex = 2;
             this.TopButton.Text = "Top";
             this.TopButton.UseVisualStyleBackColor = true;
             this.TopButton.CheckedChanged += new System.EventHandler(this.radioButtons_CheckedChanged);
             // 
-            // radioButton2
+            // MidButton
             // 
             this.MidButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.MidButton.AutoSize = true;
             this.MidButton.Location = new System.Drawing.Point(268, 12);
-            this.MidButton.Name = "radioButton2";
+            this.MidButton.Name = "MidButton";
             this.MidButton.Size = new System.Drawing.Size(89, 29);
             this.MidButton.TabIndex = 1;
             this.MidButton.Text = "Middle";
@@ -864,11 +865,25 @@
             this.panelHeader.TabIndex = 0;
             this.panelHeader.Title = "Panel X | Kuwait Intl Airport";
             // 
+            // reloadProjectionsButton
+            // 
+            this.reloadProjectionsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.reloadProjectionsButton.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.reloadProjectionsButton.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.reloadProjectionsButton.Location = new System.Drawing.Point(724, 602);
+            this.reloadProjectionsButton.Name = "reloadProjectionsButton";
+            this.reloadProjectionsButton.Size = new System.Drawing.Size(114, 36);
+            this.reloadProjectionsButton.TabIndex = 37;
+            this.reloadProjectionsButton.Text = "Reload projections";
+            this.reloadProjectionsButton.UseVisualStyleBackColor = true;
+            this.reloadProjectionsButton.Click += new System.EventHandler(this.reloadProjectionsButton_Click);
+            // 
             // PanelPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.reloadProjectionsButton);
             this.Controls.Add(this.projectionsTitleLabel);
             this.Controls.Add(this.contentPanel);
             this.Controls.Add(this.projectionsListBox);
@@ -978,5 +993,6 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TextBox completionPercentageTextBox;
+        private System.Windows.Forms.Button reloadProjectionsButton;
     }
 }

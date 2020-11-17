@@ -162,6 +162,11 @@ namespace AdapaHMI.Managers
             Panels = panelNames;
         }
 
+        public void RefreshPanelProjections()
+        {
+            PanelProjections = projectsFolder.GetPanelProjectionNames(SelectedProject, selectedPanel);
+        }
+
         public void SelectProject(string projectName)
         {
             if (projectName != SelectedProject)
