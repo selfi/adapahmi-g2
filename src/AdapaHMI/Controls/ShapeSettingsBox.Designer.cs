@@ -214,9 +214,9 @@
             // 
             this.titleLabel.BackColor = System.Drawing.Color.White;
             this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.titleLabel.Location = new System.Drawing.Point(0, 12);
+            this.titleLabel.Location = new System.Drawing.Point(2, 12);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(645, 38);
+            this.titleLabel.Size = new System.Drawing.Size(640, 38);
             this.titleLabel.TabIndex = 2;
             this.titleLabel.Title = "Shape Settings";
             // 

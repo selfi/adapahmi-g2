@@ -18,6 +18,13 @@ namespace AdapaHMI.Pages.Projects
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+
+            if(NavigationPage.CurrentScreenWidth == 800 && NavigationPage.CurrentScreenHeight == 600)
+            {
+                projectsListBox.Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left);
+                titleLabel2.Anchor = (AnchorStyles.Top | AnchorStyles.Right);
+                panelsListBox.Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right);
+            }
         }
 
         private void PanelSelectPage_Load(object sender, EventArgs e)

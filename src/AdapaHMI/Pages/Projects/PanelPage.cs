@@ -50,6 +50,7 @@ namespace AdapaHMI.Pages.Projects
             if (laserProjectorStateManager == null)
             {
                 projectionsListBox.Visible = false;
+                reloadProjectionsButton.Visible = false;
                 projectionsTitleLabel.Title = "";
                 contentPanel.Width = this.Width - backButton.Width;
 
@@ -67,6 +68,8 @@ namespace AdapaHMI.Pages.Projects
                 minHomingTimePanel.Width = contentPanel.Width;
                 maxHomingTimePanel.Width = contentPanel.Width;
                 homeDistancePanel.Width = contentPanel.Width;
+
+                AutoScrollMinSize = new Size(0, 0);
             }
         }
 

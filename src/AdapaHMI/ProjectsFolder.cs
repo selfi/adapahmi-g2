@@ -70,12 +70,12 @@ namespace AdapaHMI
         }
 #endif
 
-            /// <summary>
-            /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
-            /// </summary>
-            /// <param name="projectName"></param>
-            /// <param name="panelName"></param>
-            /// <returns></returns>
+        /// <summary>
+        /// Verifies the XML, if valid returns Actuators, which is a list of Actuator objects, holding the travel and id.
+        /// </summary>
+        /// <param name="projectName"></param>
+        /// <param name="panelName"></param>
+        /// <returns></returns>
         public XmlSerializableActuatorPositions GetXmlElements(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".xml");

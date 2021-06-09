@@ -27,6 +27,9 @@ namespace AdapaHMI.Pages
 
         private MainForm mainForm;
 
+        public static int CurrentScreenWidth = Screen.PrimaryScreen.Bounds.Width;
+        public static int CurrentScreenHeight = Screen.PrimaryScreen.Bounds.Height;
+
         public static void DisableButton(Button button)
         {
             button.FlatAppearance.BorderColor = Color.Silver;
@@ -61,10 +64,19 @@ namespace AdapaHMI.Pages
             this.endStopPositionsManager = endStopPositionsManager;
             this.mainForm = mainForm;
 
+            this.Dock = DockStyle.Fill;
+
             if (laserProjectorStateManager == null)
             {
                 laserProjectorButton.Visible = false;
                 systemStatusButton.Location = new Point(systemStatusButton.Location.X - laserProjectorButton.Width, systemStatusButton.Location.Y);
+            }
+
+            if (CurrentScreenWidth == 800 && CurrentScreenHeight == 600)
+            {
+                maximizeOrMinimizeButton.Anchor = (AnchorStyles.Top | AnchorStyles.Right);
+                powerButton.Anchor = (AnchorStyles.Top | AnchorStyles.Right);
+                maximizeOrMinimizeButton.Visible = false;
             }
         }
 
@@ -161,6 +173,42 @@ namespace AdapaHMI.Pages
         private void UpdateSystemStatus()
         {
             systemStatusButton.Image = SystemStatusPage.GetStateImage(mouldStateManager.State);
+        }
+
+        // Minimize or maximize form
+        private void maximizeOrMinimizeButton_Click(object sender, EventArgs e)
+        {
+            if (mainForm.WindowState == FormWindowState.Normal)
+            {
+                mainForm.WindowState = FormWindowState.Maximized;
+                maximizeOrMinimizeButton.Image = Properties.Resources.minimize_window_icon;
+                maximizeOrMinimizeButton.Text = "Minimize";
+            }
+            else
+            {
+                mainForm.WindowState = FormWindowState.Normal;
+                maximizeOrMinimizeButton.Image = Properties.Resources.maximize_page_icon;
+                maximizeOrMinimizeButton.Text = "Maximize";
+            }
+        }
+
+        private void titleBar_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            if (CurrentScreenWidth != 800 && CurrentScreenHeight != 600)
+            {
+                if (mainForm.WindowState == FormWindowState.Normal)
+                {
+                    mainForm.WindowState = FormWindowState.Maximized;
+                    maximizeOrMinimizeButton.Image = Properties.Resources.minimize_window_icon;
+                    maximizeOrMinimizeButton.Text = "Minimize";
+                }
+                else
+                {
+                    mainForm.WindowState = FormWindowState.Normal;
+                    maximizeOrMinimizeButton.Image = Properties.Resources.maximize_page_icon;
+                    maximizeOrMinimizeButton.Text = "Maximize";
+                }
+            }
         }
     }
 }
