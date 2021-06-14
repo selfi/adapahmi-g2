@@ -45,6 +45,8 @@
             // 
             // horizontalRuleLabel
             // 
+            this.horizontalRuleLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.horizontalRuleLabel.BackColor = System.Drawing.Color.Silver;
             this.horizontalRuleLabel.Location = new System.Drawing.Point(0, 100);
             this.horizontalRuleLabel.Margin = new System.Windows.Forms.Padding(0);
@@ -195,7 +197,7 @@
             this.titleBar.Controls.Add(this.systemStatusButton);
             this.titleBar.Controls.Add(this.projectsButton);
             this.titleBar.Controls.Add(this.powerButton);
-            this.titleBar.Location = new System.Drawing.Point(0, 0);
+            this.titleBar.Location = new System.Drawing.Point(0, -1);
             this.titleBar.Name = "titleBar";
             this.titleBar.Size = new System.Drawing.Size(1024, 101);
             this.titleBar.TabIndex = 0;
