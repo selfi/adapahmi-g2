@@ -50,6 +50,9 @@
             this.laserProjectorStatePictureBox = new System.Windows.Forms.PictureBox();
             this.emergencyStopStatePictureBox = new System.Windows.Forms.PictureBox();
             this.motorsStatePictureBox = new System.Windows.Forms.PictureBox();
+            this.motorsPanel = new System.Windows.Forms.Panel();
+            this.positionsPanel = new System.Windows.Forms.Panel();
+            this.emergencyStopBtnPanel = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.mouldStatePictureBox)).BeginInit();
             this.panel2.SuspendLayout();
@@ -62,6 +65,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.emergencyStopStatePictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsStatePictureBox)).BeginInit();
+            this.motorsPanel.SuspendLayout();
+            this.positionsPanel.SuspendLayout();
+            this.emergencyStopBtnPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // title
@@ -78,7 +84,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 62);
+            this.label3.Location = new System.Drawing.Point(12, 13);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(87, 25);
             this.label3.TabIndex = 24;
@@ -86,8 +92,9 @@
             // 
             // motorsPositionLabel
             // 
+            this.motorsPositionLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.motorsPositionLabel.Location = new System.Drawing.Point(105, 62);
+            this.motorsPositionLabel.Location = new System.Drawing.Point(105, 13);
             this.motorsPositionLabel.Name = "motorsPositionLabel";
             this.motorsPositionLabel.Size = new System.Drawing.Size(571, 25);
             this.motorsPositionLabel.TabIndex = 25;
@@ -108,7 +115,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(12, 162);
+            this.label7.Location = new System.Drawing.Point(12, 8);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(72, 25);
             this.label7.TabIndex = 30;
@@ -136,6 +143,9 @@
             // 
             // panel1
             // 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel1.Controls.Add(this.title);
             this.panel1.Controls.Add(this.mouldStatePictureBox);
@@ -146,6 +156,7 @@
             // 
             // mouldStatePictureBox
             // 
+            this.mouldStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.mouldStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.mouldStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.mouldStatePictureBox.Name = "mouldStatePictureBox";
@@ -155,17 +166,21 @@
             // 
             // panel2
             // 
+            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel2.Controls.Add(this.motorsPositionCalibrationButton);
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.motorsPositionCalibrationStatePictureBox);
-            this.panel2.Location = new System.Drawing.Point(0, 100);
+            this.panel2.Location = new System.Drawing.Point(0, 99);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(700, 50);
             this.panel2.TabIndex = 41;
             // 
             // motorsPositionCalibrationButton
             // 
+            this.motorsPositionCalibrationButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionCalibrationButton.BackColor = System.Drawing.Color.White;
             this.motorsPositionCalibrationButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
             this.motorsPositionCalibrationButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
@@ -183,6 +198,7 @@
             // 
             // motorsPositionCalibrationStatePictureBox
             // 
+            this.motorsPositionCalibrationStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionCalibrationStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
             this.motorsPositionCalibrationStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.motorsPositionCalibrationStatePictureBox.Name = "motorsPositionCalibrationStatePictureBox";
@@ -192,16 +208,20 @@
             // 
             // panel3
             // 
+            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel3.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel3.Controls.Add(this.label8);
             this.panel3.Controls.Add(this.movementControllerStatePictureBox);
-            this.panel3.Location = new System.Drawing.Point(0, 200);
+            this.panel3.Location = new System.Drawing.Point(0, 199);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(700, 50);
             this.panel3.TabIndex = 42;
             // 
             // movementControllerStatePictureBox
             // 
+            this.movementControllerStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.movementControllerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
             this.movementControllerStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.movementControllerStatePictureBox.Name = "movementControllerStatePictureBox";
@@ -211,16 +231,20 @@
             // 
             // temperaturePanel
             // 
+            this.temperaturePanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.temperaturePanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.temperaturePanel.BackColor = System.Drawing.Color.White;
             this.temperaturePanel.Controls.Add(this.label9);
             this.temperaturePanel.Controls.Add(this.temperatureStatePictureBox);
-            this.temperaturePanel.Location = new System.Drawing.Point(0, 350);
+            this.temperaturePanel.Location = new System.Drawing.Point(-1, 349);
             this.temperaturePanel.Name = "temperaturePanel";
             this.temperaturePanel.Size = new System.Drawing.Size(700, 50);
             this.temperaturePanel.TabIndex = 43;
             // 
             // temperatureStatePictureBox
             // 
+            this.temperatureStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.temperatureStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.temperatureStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.temperatureStatePictureBox.Name = "temperatureStatePictureBox";
@@ -242,7 +266,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(12, 262);
+            this.label2.Location = new System.Drawing.Point(12, 9);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(208, 25);
             this.label2.TabIndex = 30;
@@ -250,16 +274,20 @@
             // 
             // laserProjectorPanel
             // 
+            this.laserProjectorPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.laserProjectorPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.laserProjectorPanel.BackColor = System.Drawing.Color.WhiteSmoke;
             this.laserProjectorPanel.Controls.Add(this.label1);
             this.laserProjectorPanel.Controls.Add(this.laserProjectorStatePictureBox);
-            this.laserProjectorPanel.Location = new System.Drawing.Point(0, 300);
+            this.laserProjectorPanel.Location = new System.Drawing.Point(0, 299);
             this.laserProjectorPanel.Name = "laserProjectorPanel";
             this.laserProjectorPanel.Size = new System.Drawing.Size(700, 50);
             this.laserProjectorPanel.TabIndex = 53;
             // 
             // laserProjectorStatePictureBox
             // 
+            this.laserProjectorStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.laserProjectorStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.laserProjectorStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.laserProjectorStatePictureBox.Name = "laserProjectorStatePictureBox";
@@ -269,8 +297,9 @@
             // 
             // emergencyStopStatePictureBox
             // 
+            this.emergencyStopStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.emergencyStopStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.emergencyStopStatePictureBox.Location = new System.Drawing.Point(644, 259);
+            this.emergencyStopStatePictureBox.Location = new System.Drawing.Point(644, 8);
             this.emergencyStopStatePictureBox.Name = "emergencyStopStatePictureBox";
             this.emergencyStopStatePictureBox.Size = new System.Drawing.Size(32, 32);
             this.emergencyStopStatePictureBox.TabIndex = 31;
@@ -278,29 +307,65 @@
             // 
             // motorsStatePictureBox
             // 
+            this.motorsStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
-            this.motorsStatePictureBox.Location = new System.Drawing.Point(644, 159);
+            this.motorsStatePictureBox.Location = new System.Drawing.Point(644, 8);
             this.motorsStatePictureBox.Name = "motorsStatePictureBox";
             this.motorsStatePictureBox.Size = new System.Drawing.Size(32, 32);
             this.motorsStatePictureBox.TabIndex = 31;
             this.motorsStatePictureBox.TabStop = false;
             // 
+            // motorsPanel
+            // 
+            this.motorsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.motorsPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.motorsPanel.Controls.Add(this.label7);
+            this.motorsPanel.Controls.Add(this.motorsStatePictureBox);
+            this.motorsPanel.Location = new System.Drawing.Point(0, 149);
+            this.motorsPanel.Name = "motorsPanel";
+            this.motorsPanel.Size = new System.Drawing.Size(700, 50);
+            this.motorsPanel.TabIndex = 54;
+            // 
+            // positionsPanel
+            // 
+            this.positionsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.positionsPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.positionsPanel.Controls.Add(this.label3);
+            this.positionsPanel.Controls.Add(this.motorsPositionLabel);
+            this.positionsPanel.Location = new System.Drawing.Point(0, 49);
+            this.positionsPanel.Name = "positionsPanel";
+            this.positionsPanel.Size = new System.Drawing.Size(700, 50);
+            this.positionsPanel.TabIndex = 56;
+            // 
+            // emergencyStopBtnPanel
+            // 
+            this.emergencyStopBtnPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.emergencyStopBtnPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.emergencyStopBtnPanel.Controls.Add(this.emergencyStopStatePictureBox);
+            this.emergencyStopBtnPanel.Controls.Add(this.label2);
+            this.emergencyStopBtnPanel.Location = new System.Drawing.Point(0, 249);
+            this.emergencyStopBtnPanel.Name = "emergencyStopBtnPanel";
+            this.emergencyStopBtnPanel.Size = new System.Drawing.Size(700, 50);
+            this.emergencyStopBtnPanel.TabIndex = 57;
+            // 
             // GeneralPage
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScroll = true;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.emergencyStopStatePictureBox);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.motorsStatePictureBox);
-            this.Controls.Add(this.label7);
             this.Controls.Add(this.laserProjectorPanel);
             this.Controls.Add(this.temperaturePanel);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.motorsPositionLabel);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.positionsPanel);
+            this.Controls.Add(this.motorsPanel);
+            this.Controls.Add(this.emergencyStopBtnPanel);
             this.Name = "GeneralPage";
             this.Size = new System.Drawing.Size(700, 668);
             this.Load += new System.EventHandler(this.GeneralPage_Load);
@@ -321,8 +386,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.laserProjectorStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.emergencyStopStatePictureBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.motorsStatePictureBox)).EndInit();
+            this.motorsPanel.ResumeLayout(false);
+            this.motorsPanel.PerformLayout();
+            this.positionsPanel.ResumeLayout(false);
+            this.positionsPanel.PerformLayout();
+            this.emergencyStopBtnPanel.ResumeLayout(false);
+            this.emergencyStopBtnPanel.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -349,5 +419,8 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox emergencyStopStatePictureBox;
         private System.Windows.Forms.Panel laserProjectorPanel;
+        private System.Windows.Forms.Panel motorsPanel;
+        private System.Windows.Forms.Panel positionsPanel;
+        private System.Windows.Forms.Panel emergencyStopBtnPanel;
     }
 }

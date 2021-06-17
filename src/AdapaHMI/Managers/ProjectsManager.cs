@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design.Serialization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -158,6 +159,11 @@ namespace AdapaHMI.Managers
             Panels = panelNames;
         }
 
+        public void RefreshPanelProjections()
+        {
+            PanelProjections = projectsFolder.GetPanelProjectionNames(SelectedProject, selectedPanel);
+        }
+
         public void SelectProject(string projectName)
         {
             if (projectName != SelectedProject)
@@ -190,24 +196,16 @@ namespace AdapaHMI.Managers
                 }
                 double[] panelPositions;
                 string[] panelProjectionNames;
-                try
-                {
+                panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
 #if XML
-                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+                panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+                double maxScaling = GetPanelAttributes(SelectedProject, panelName).Scaling;
+                shapeManager.SetShapePositions(panelPositions, true, maxScaling); // Will throw ArgumentException if positions are invalid
 #elif CSV
-                    panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+                panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+                shapeManager.SetShapePositions(panelPositions, true); // Will throw ArgumentException if positions are invalid
 #endif
-                    panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
-                }
-                catch (FileNotFoundException ex)
-                {
-                    throw new FileNotFoundException("", ex);
-                }
-                //catch (Exception ex)
-                //{
-                //    throw new IOException("", ex);
-                //}
-                shapeManager.SetShapePositions(panelPositions); // Will throw ArgumentException if positions are invalid
+
                 SelectedPanel = panelName;
                 PanelProjections = panelProjectionNames;
             }
@@ -227,24 +225,39 @@ namespace AdapaHMI.Managers
             {
                 XmlSerializableActuatorPositions serializer = projectsFolder.GetXmlElements(SelectedProject, panelName);
 
-                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString()) ||
-                !projectsFolder.VerifyPanelPositions(serializer.Actuators))
-                {
-                    throw new FileLoadException();
-                }
+                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString())) throw new FileLoadException("Mould Id could not be verified");
+                if (!projectsFolder.VerifyPanelPositions(serializer.Actuators)) throw new FileLoadException("Actuator positions are not valid");
                 panelPositions = new double[serializer.Actuators.Count];
-                //panelPositions = new double[2];//only for testing with the bench power supply
                 for (int i = 0; i < serializer.Actuators.Count; i++)
-                //for (int i = 0; i < 2; i++)
                 {
                     panelPositions[i] = serializer.Actuators[i].Position;
                 }
             }
             catch (FileLoadException ex)
             {
-                throw new FileLoadException("", ex);
+                throw new FileLoadException(ex.Message, ex);
             }
             return panelPositions;
+        }
+
+        public PanelAttributes GetPanelAttributes(string SelectedProject, string panelName)
+        {
+            XmlSerializableActuatorPositions serializer;
+            try
+            {
+                serializer = projectsFolder.GetXmlElements(SelectedProject, panelName);
+
+                if (!projectsFolder.VerifyPanelMouldID(serializer.Mould.Id.ToString()) ||
+                !projectsFolder.VerifyPanelPositions(serializer.Actuators))
+                {
+                    throw new FileLoadException();
+                }
+            }
+            catch (FileLoadException ex)
+            {
+                throw new FileLoadException("", ex);
+            }
+            return serializer.PanelAttributes;
         }
 
 

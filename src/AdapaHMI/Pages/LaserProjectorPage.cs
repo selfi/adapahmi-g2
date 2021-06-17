@@ -22,11 +22,24 @@ namespace AdapaHMI.Pages
     {
         private LaserProjectorStateManager laserProjectorStateManager;
 
+        const int WidthScalingParameter = 1090;
+
         public LaserProjectorPage(LaserProjectorStateManager laserProejctorStateManager)
         {
             InitializeComponent();
             this.laserProjectorStateManager = laserProejctorStateManager;
             textBoxCalibrationAccuracy.Text = laserProejctorStateManager.CalibrationAccuracy;
+
+            // Change control width based on the screen resolution
+            Control[] controlArray = { projectionLabel, laserProjectorOnButton, laserProjectorOffButton, laserProjectorCalibrateButton, laserProjectorOpenLpmButton };
+            foreach (Control control in controlArray)
+            {
+                control.Width = NavigationPage.CurrentScreenWidth * control.Width / WidthScalingParameter;
+            }
+            if (NavigationPage.CurrentScreenWidth >= 1280)
+            {
+                projectionLabel.Anchor = AnchorStyles.Left;
+            }
         }
 
         private void LaserProjectorPage_Load(object sender, EventArgs e)

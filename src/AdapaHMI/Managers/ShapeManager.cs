@@ -78,6 +78,8 @@ namespace AdapaHMI.Managers
         }
         private bool isValid = false;
 
+        private double maxScalingFactor;
+
         #region Shaping
 
         public TimeSpan ShapingTime
@@ -262,6 +264,43 @@ namespace AdapaHMI.Managers
 
         #endregion
 
+        public double[] FileShapePositionsMM
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    if (fileShapePositions == null)
+                    {
+                        return null;
+                    }
+                    return fileShapePositions.Clone() as double[];
+                }
+            }
+        }
+        public int[] FileShapePositions
+        {
+            get
+            {
+                return TravelFromDistance(fileShapePositions);
+            }
+        }
+        private double[] fileShapePositions = null;
+        public double[] ShapePositionsMM
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    if (shapePositions == null)
+                    {
+                        return null;
+                    }
+                    return DistanceFromTravel(shapePositions);
+                }
+            }
+        }
+
         public int[] ShapePositions
         {
             get
@@ -301,10 +340,27 @@ namespace AdapaHMI.Managers
                 }
             }
         }
+        public int[] ToMovePositions
+        {
+            get
+            {
+                lock (positionsLock)
+                {
+                    if (shapePositions == null)
+                    {
+                        return null;
+                    }
+                    return toMovePositions.Clone() as int[];
+                }
+            }
+        }
+
+        private int[] toMovePositions = null;
         private int[] shapePositions = null;
         private int[] mouldPositions = null;
         private int[] homePositions;
         private int[] endStopPositions = null;
+
         private object positionsLock = new object();
         private bool hasNewHomePosition = false; //used when the HomePositions vector has to be changed
 
@@ -351,7 +407,6 @@ namespace AdapaHMI.Managers
             this.minVelocityResolution = minVelocityResolution;
             this.acceleration = acceleration;
 
-            //movementControllerStateManager.SetMiddleMouldForAlternateHome(shapePositions); it's still a null here
             this.homePositions = movementControllerStateManager.HomePosition; //Enumerable.Repeat(0, motorsCount).ToArray();
 
             UpdateMouldPositions();
@@ -396,7 +451,7 @@ namespace AdapaHMI.Managers
                 if (positionsManager.Synchronized)
                 {
                     int[] positions = positionsManager.Positions; //current position
-                    //compare the current position with the lasrt stored value
+                    //compare the current position with the last stored value
                     if (mouldPositions == null || !Enumerable.SequenceEqual(mouldPositions, positions) || hasNewHomePosition)
                     {
                         mouldPositions = positions;
@@ -461,7 +516,7 @@ namespace AdapaHMI.Managers
         {
             if (shapePositions != null)
             {
-                shapeTravel = GetMaximumTravel(mouldPositions, shapePositions);
+                shapeTravel = GetMaximumTravel(mouldPositions, toMovePositions);
                 ShapeDistance = DistanceFromTravel(shapeTravel);
                 MinimumShapingTime = GetMovementTime(shapeTravel, maxVelocity);
                 minShapingVelocity = GetMinimumVelocity(ShapeDistance);
@@ -483,23 +538,29 @@ namespace AdapaHMI.Managers
             SetHomingTime(homingTime);
         }
 
-        public void SetShapePositions(double[] positions)
+        public void SetShapePositions(double[] positions, bool original = false, double maxScaling = 1)
+        {
+            if (original)
+            {
+                fileShapePositions = (double[])positions.Clone();
+            }
+            this.maxScalingFactor = maxScaling;
+            SetShapePositions(positions);
+        }
+        public void SetShapePositions(double[] positions) 
         {
             if (positions == null) throw new ArgumentNullException("The positions are invalid");
             if (positions.Length != motorsCount) throw new ArgumentException("The positions don't match the motors number");
             if (positions.Any((position) => position < 0.0 || position > actuatorTravel)) throw new ArgumentException("One or more positions are negative or exceed the max travel");
 
-            int[] newShapePositions = new int[motorsCount];
-            for (int i = 0; i < motorsCount; i++)
-            {
-                newShapePositions[i] = TravelFromDistance(positions[i]);
-            }
+            int[] newShapePositions = TravelFromDistance(positions);
 
             lock (positionsLock)
             {
                 if (shapePositions == null || !Enumerable.SequenceEqual(shapePositions, newShapePositions))
                 {
                     shapePositions = newShapePositions;
+                    toMovePositions = shapePositions.Clone() as int[];
                     OnPropertyChanged("ShapePositions");
 
                     if (!IsAtHome)
@@ -518,6 +579,18 @@ namespace AdapaHMI.Managers
                     UpdateShapingProperties();
                 }
             }
+        }
+        public void SetPositionToMove(double completionRate)
+        {
+            if (completionRate > this.MaxScalingFactor()) throw new ArgumentException("The completion factor chosen exceeds the maximum allowed.");
+            lock (positionsLock)
+            {
+                for (int i = 0; i < motorsCount; i++)
+                {
+                    toMovePositions[i] = TravelFromDistance(FileShapePositionsMM[i] * completionRate);
+                }
+            }
+            UpdateShapingProperties();
         }
         public void SetEndStopPositions(double[] positions)
         {
@@ -597,15 +670,45 @@ namespace AdapaHMI.Managers
             HomingTime = homingTime;
         }
 
-        #region Math functions
+        public double MaxScalingFactor()
+        {
+            lock (positionsLock)
+            {
+#if XML
+                return maxScalingFactor;
+#else
+                return this.actuatorTravel/fileShapePositions.Max(); 
+#endif
+            }
+        }
 
+#region Math functions
+        
         private int TravelFromDistance(double distance)
         {
             return (int)Math.Round((distance / actuatorLead) * motorStepsPerRevolution);
         }
+        private int[] TravelFromDistance(double[] distance)
+        {
+            int[] positions = new int[distance.Length];
+            for (int i = 0; i < distance.Length; i++)
+            {
+                positions[i] = TravelFromDistance(distance[i]);
+            }
+            return positions;
+        }
         private double DistanceFromTravel(int travel)
         {
             return ((double)travel / motorStepsPerRevolution) * actuatorLead;
+        }
+        private double[] DistanceFromTravel(int[] travel)
+        {
+            double[] positions = new double[travel.Length];
+            for (int i = 0; i < travel.Length; i++)
+            {
+                positions[i] = DistanceFromTravel(travel[i]);
+            }
+            return positions;
         }
         private int GetMaximumTravel(int[] positions, int[] otherPositions)
         {
@@ -652,9 +755,9 @@ namespace AdapaHMI.Managers
             return TimeSpan.FromTicks((long)Math.Round(TimeSpan.TicksPerSecond * seconds));
         }
 
-        #endregion
+#endregion
 
-        #region INotifyPropertyChanged interface
+#region INotifyPropertyChanged interface
 
         public event PropertyChangedEventHandler PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
@@ -663,6 +766,6 @@ namespace AdapaHMI.Managers
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        #endregion
+#endregion
     }
 }

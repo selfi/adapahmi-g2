@@ -51,6 +51,7 @@ namespace AdapaHMI.Pages.Projects
             if (laserProjectorStateManager == null)
             {
                 projectionsListBox.Visible = false;
+                reloadProjectionsButton.Visible = false;
                 projectionsTitleLabel.Title = "";
                 contentPanel.Width = this.Width - backButton.Width;
 
@@ -68,6 +69,8 @@ namespace AdapaHMI.Pages.Projects
                 minHomingTimePanel.Width = contentPanel.Width;
                 maxHomingTimePanel.Width = contentPanel.Width;
                 homeDistancePanel.Width = contentPanel.Width;
+
+                AutoScrollMinSize = new Size(0, 0);
             }
         }
 
@@ -98,11 +101,13 @@ namespace AdapaHMI.Pages.Projects
 
             UpdateShapeButtonState();
             UpdateHomeButtonState();
+            UpdateMaxShapingDistanceButton();
 
             UpdateShapingTime();
             UpdateMinimumShapingTime();
             UpdateMaximumShapingTime();
             UpdateShapeDistance();
+            UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max() * 100);
 
             UpdateHomingTime();
             UpdateMinimumHomingTime();
@@ -178,11 +183,13 @@ namespace AdapaHMI.Pages.Projects
                 case "State":
                     UpdateShapeButtonState();
                     UpdateHomeButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
                 case "MovementState":
                     UpdateBackButtonState();
                     UpdateShapeButtonState();
                     UpdateHomeButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
                 case "ChangingHomeIsNotAllowed":
                     //disable radiobuttons
@@ -212,9 +219,11 @@ namespace AdapaHMI.Pages.Projects
                 case "State":
                     UpdateShapeButtonState();
                     UpdateHomeButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
                 case "DrivePowerState":
                     UpdateHomeButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
             }
         }
@@ -236,6 +245,7 @@ namespace AdapaHMI.Pages.Projects
                 case "State":
                     UpdateShapeButtonState();
                     UpdateHomeButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
             }
         }
@@ -260,10 +270,12 @@ namespace AdapaHMI.Pages.Projects
                 case "IsAtHome":
                     UpdateBackButtonState();
                     UpdateHomingPanelState();
+                    UpdateMaxShapingDistanceButton();
                     break;
                 case "CanShape":
                     UpdateShapingPanelState();
                     UpdateShapeButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
                 case "IsValid":
                     UpdateBackButtonState();
@@ -309,7 +321,7 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateShapingPanelState()
         {
-            if (shapeManager.IsAtShape || !shapeManager.CanShape)
+            if (!shapeManager.CanShape)
             {
                 shapingPanel.Visible = false;
                 homingPanel.Location = shapingPanel.Location;
@@ -422,6 +434,20 @@ namespace AdapaHMI.Pages.Projects
                 NavigationPage.DisableButton(shapeButton);
             }
         }
+
+        private void UpdateMaxShapingDistanceButton()
+        {
+            bool enable = shapeManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && shapeManager.CanShape;
+
+            if (enable)
+            {
+                NavigationPage.EnableButton(maxShapingDistanceButton);
+            }
+            else
+            {
+                NavigationPage.DisableButton(maxShapingDistanceButton);
+            }
+        }
         private void UpdateHomeButtonState()
         {
             bool enable = shapeManager.IsValid &&
@@ -451,7 +477,7 @@ namespace AdapaHMI.Pages.Projects
                 NavigationPage.DisableButton(homeButton);
             }
         }
-
+        
         #region Laser projector manager
 
         private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -545,7 +571,10 @@ namespace AdapaHMI.Pages.Projects
 
                 try
                 {
-                    await movementControllerStateManager.StartMovementAsync(shapeManager.ShapePositions, shapeManager.ShapingVelocity);
+                    double[] positions = shapeManager.ShapePositionsMM;
+                    string logString = "Shape started on panel: " + projectsManager.SelectedPanel + " from Project: " + projectsManager.SelectedProject;
+                    MainForm.TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
+                    await movementControllerStateManager.StartMovementAsync(shapeManager.ToMovePositions, shapeManager.ShapingVelocity);
                     MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
                 }
                 catch (InvalidOperationException)
@@ -752,6 +781,77 @@ namespace AdapaHMI.Pages.Projects
                     "Exception occured when changing home position, unknown state" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
+        }
+
+        private void maxShapingDistanceButton_Click(object sender, EventArgs e)
+        {
+            //MainForm.DisableForm();
+            try
+            {
+                using (ShapeSettingsBox shapeSettingsBox = new ShapeSettingsBox(shapeManager.ShapePositionsMM, 
+                                                                                shapeManager.FileShapePositionsMM,
+                                                                                shapeManager.MaxScalingFactor()))
+                {
+                    if (shapeSettingsBox.ShowDialog() == DialogResult.OK)
+                    {
+                        shapeManager.SetShapePositions(shapeSettingsBox.NewPositions);
+                    }
+                }
+                UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max() * 100);
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when changing the Max. Shaping distance in ShapeSettingsBox:" + Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                this.ActiveControl = null;
+            }
+        }
+
+        private void completionPercentageTextBox_Click(object sender, EventArgs e)
+        {
+            MainForm.DisableForm();
+            try
+            {
+                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
+                {
+                    if (numericKeypad.ShowDialog() == DialogResult.OK)
+                    {
+                        double completionPercentage = Math.Min((double)numericKeypad.Value/100, shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max());
+                        shapeManager.SetPositionToMove(completionPercentage);
+                        UpdateCompletionPercentageTextBox(completionPercentage*100);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting the completion percentage in PanelPage:" + Environment.NewLine + ex.ToString());
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+            }
+            finally
+            {
+                MainForm.EnableForm();
+                this.ActiveControl = null;
+            }
+        }
+
+        private void UpdateCompletionPercentageTextBox(double completionPercentage)
+        {
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+            completionPercentageTextBox.Text = completionPercentage.ToString("F2", nfi);
+        }
+
+        private void reloadProjectionsButton_Click(object sender, EventArgs e)
+        {
+            projectsManager.RefreshPanelProjections();
+            this.UpdatePanelProjections();
         }
     }
 }

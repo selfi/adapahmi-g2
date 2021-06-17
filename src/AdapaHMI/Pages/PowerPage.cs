@@ -23,6 +23,7 @@ namespace AdapaHMI.Pages
         private TemperatureStateManager temperatureStateManager;
         private MainForm mainForm;
 
+        const int WidthScalingParameter = 1090;
         public PowerPage(MovementControllerStateManager movementControllerStateManager, ShapeManager shapeManager, MotorsStateManager motorsStateManager, TemperatureStateManager temperatureStateManager, MainForm mainForm)
         {
             InitializeComponent();
@@ -32,6 +33,13 @@ namespace AdapaHMI.Pages
             this.motorsStateManager = motorsStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.mainForm = mainForm;
+
+            // Change button width based on the screen resolution
+            Button[] buttonArray = { exitToWindowsButton, drivePowerToggleButton, shutDownButton };
+            foreach (Button button in buttonArray)
+            {
+                button.Width = NavigationPage.CurrentScreenWidth * button.Width / WidthScalingParameter;
+            }
         }
 
         private void PowerPage_Load(object sender, EventArgs e)

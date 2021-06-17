@@ -60,9 +60,17 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\hmi_icon.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Bunifu_UI_v1.5.3">
+      <HintPath>..\..\..\..\..\..\Downloads\Bunifu_UI_v1.5.3.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -84,6 +92,12 @@
     </Compile>
     <Compile Include="Controls\MovementPopup.Designer.cs">
       <DependentUpon>MovementPopup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ShapeSettingsBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\ShapeSettingsBox.Designer.cs">
+      <DependentUpon>ShapeSettingsBox.cs</DependentUpon>
     </Compile>
     <Compile Include="Controls\TemperatureDisplayItem.cs">
       <SubType>UserControl</SubType>
@@ -224,6 +238,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\MovementPopup.resx">
       <DependentUpon>MovementPopup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ShapeSettingsBox.resx">
+      <DependentUpon>ShapeSettingsBox.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\TemperatureDisplayItem.resx">
       <DependentUpon>TemperatureDisplayItem.cs</DependentUpon>
@@ -473,12 +490,14 @@
     <None Include="Resources\zero_icon.png" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Resources\hmi_icon.ico" />
     <Content Include="MotorConfiguration.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="MovementControllerConfiguration.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Resources\minimize_window_icon.png" />
     <Content Include="TemperatureSensorModuleConfiguration.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

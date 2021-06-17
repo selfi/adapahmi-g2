@@ -64,7 +64,10 @@ namespace AdapaHMI.Pages
             categoryListBox.ListBox.Items.Add("Motors");
             if (laserProjectorStateManager != null)
             {
-                categoryListBox.ListBox.Items.Add("Laser Projector");
+                if (NavigationPage.CurrentScreenWidth == 800 && NavigationPage.CurrentScreenHeight == 600)
+                    categoryListBox.ListBox.Items.Add("Laser" + Environment.NewLine + "Projector");
+                else
+                    categoryListBox.ListBox.Items.Add("Laser Projector");
             }
             if (temperatureStateManager != null)
             {
@@ -72,6 +75,13 @@ namespace AdapaHMI.Pages
             }
 
             categoryListBox.ListBox.SelectedIndex = 0;
+
+            if (NavigationPage.CurrentScreenWidth == 800 && NavigationPage.CurrentScreenHeight == 600)
+            {
+                categoryListBox.Width = (int)((1.0 / 6.0) * contentPanel.Width);
+                categoryListBox.Dock = DockStyle.Left;
+                contentPanel.Dock = DockStyle.Right;
+            }
         }
 
         private void categoryListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -121,11 +131,6 @@ namespace AdapaHMI.Pages
                 default:
                     return Properties.Resources.question_mark_icon;
             }
-        }
-
-        private void contentPanel_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

@@ -57,7 +57,7 @@
             // 
             // scrollDownButton
             // 
-            this.scrollDownButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.scrollDownButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.scrollDownButton.FlatAppearance.BorderSize = 0;
             this.scrollDownButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.scrollDownButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;
@@ -72,7 +72,7 @@
             // 
             // scrollUpButton
             // 
-            this.scrollUpButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.scrollUpButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.scrollUpButton.FlatAppearance.BorderSize = 0;
             this.scrollUpButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.WhiteSmoke;
             this.scrollUpButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.WhiteSmoke;

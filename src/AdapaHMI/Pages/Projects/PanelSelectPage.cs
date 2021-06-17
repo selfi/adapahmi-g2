@@ -18,6 +18,11 @@ namespace AdapaHMI.Pages.Projects
             InitializeComponent();
 
             this.projectsManager = projectsManager;
+
+            if(NavigationPage.CurrentScreenWidth == 800 && NavigationPage.CurrentScreenHeight == 600)
+            {
+                projectsListBox.Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left);
+            }
         }
 
         private void PanelSelectPage_Load(object sender, EventArgs e)
@@ -151,7 +156,7 @@ namespace AdapaHMI.Pages.Projects
             {
                 exMsg = ex.Message;
                 MainForm.DisableForm();
-                TouchMessageBox.Show("Error", "Found an invalid signature in the XML file.");
+                TouchMessageBox.Show("Error", "File could not be loaded: " + exMsg);
                 MainForm.EnableForm();
             }
             catch (CryptographicException ex)

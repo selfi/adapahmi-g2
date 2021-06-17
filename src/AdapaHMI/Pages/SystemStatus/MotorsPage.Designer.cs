@@ -82,6 +82,8 @@
             // 
             // panel4
             // 
+            this.panel4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel4.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel4.Controls.Add(this.motorsDriverCurrentClearErrorButton);
             this.panel4.Controls.Add(this.motorsDriverOverCurrentLabel);
@@ -94,6 +96,7 @@
             // 
             // motorsDriverCurrentClearErrorButton
             // 
+            this.motorsDriverCurrentClearErrorButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsDriverCurrentClearErrorButton.BackColor = System.Drawing.Color.White;
             this.motorsDriverCurrentClearErrorButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
             this.motorsDriverCurrentClearErrorButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
@@ -111,6 +114,8 @@
             // 
             // motorsDriverOverCurrentLabel
             // 
+            this.motorsDriverOverCurrentLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsDriverOverCurrentLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsDriverOverCurrentLabel.Location = new System.Drawing.Point(150, 12);
             this.motorsDriverOverCurrentLabel.Name = "motorsDriverOverCurrentLabel";
@@ -131,6 +136,7 @@
             // 
             // motorsDriverCurrentStatePictureBox
             // 
+            this.motorsDriverCurrentStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsDriverCurrentStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.motorsDriverCurrentStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.motorsDriverCurrentStatePictureBox.Name = "motorsDriverCurrentStatePictureBox";
@@ -150,6 +156,8 @@
             // 
             // panel3
             // 
+            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel3.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel3.Controls.Add(this.motorsLowDriveVoltageLabel);
             this.panel3.Controls.Add(this.motorsDriveVoltageStatePictureBox);
@@ -161,6 +169,8 @@
             // 
             // motorsLowDriveVoltageLabel
             // 
+            this.motorsLowDriveVoltageLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsLowDriveVoltageLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsLowDriveVoltageLabel.Location = new System.Drawing.Point(143, 12);
             this.motorsLowDriveVoltageLabel.Name = "motorsLowDriveVoltageLabel";
@@ -171,6 +181,7 @@
             // 
             // motorsDriveVoltageStatePictureBox
             // 
+            this.motorsDriveVoltageStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsDriveVoltageStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.motorsDriveVoltageStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.motorsDriveVoltageStatePictureBox.Name = "motorsDriveVoltageStatePictureBox";
@@ -200,6 +211,8 @@
             // 
             // panel2
             // 
+            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel2.Controls.Add(this.motorsPositionCalibrationNeededLabel);
             this.panel2.Controls.Add(this.label5);
@@ -212,6 +225,8 @@
             // 
             // motorsPositionCalibrationNeededLabel
             // 
+            this.motorsPositionCalibrationNeededLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionCalibrationNeededLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsPositionCalibrationNeededLabel.Location = new System.Drawing.Point(194, 12);
             this.motorsPositionCalibrationNeededLabel.Name = "motorsPositionCalibrationNeededLabel";
@@ -232,6 +247,7 @@
             // 
             // motorsPositionCalibrationStatePictureBox
             // 
+            this.motorsPositionCalibrationStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionCalibrationStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
             this.motorsPositionCalibrationStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.motorsPositionCalibrationStatePictureBox.Name = "motorsPositionCalibrationStatePictureBox";
@@ -241,6 +257,7 @@
             // 
             // motorsPositionCalibrationButton
             // 
+            this.motorsPositionCalibrationButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionCalibrationButton.BackColor = System.Drawing.Color.White;
             this.motorsPositionCalibrationButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
             this.motorsPositionCalibrationButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
@@ -258,6 +275,8 @@
             // 
             // motorsNotRespondingLabel
             // 
+            this.motorsNotRespondingLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsNotRespondingLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsNotRespondingLabel.Location = new System.Drawing.Point(129, 12);
             this.motorsNotRespondingLabel.Name = "motorsNotRespondingLabel";
@@ -278,6 +297,8 @@
             // 
             // motorsPositionLabel
             // 
+            this.motorsPositionLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPositionLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsPositionLabel.Location = new System.Drawing.Point(105, 162);
             this.motorsPositionLabel.Name = "motorsPositionLabel";
@@ -298,6 +319,8 @@
             // 
             // panel1
             // 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.motorsNotRespondingLabel);
@@ -309,6 +332,7 @@
             // 
             // motorsRespondingStatePictureBox
             // 
+            this.motorsRespondingStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsRespondingStatePictureBox.Image = global::AdapaHMI.Properties.Resources.red_cross_icon;
             this.motorsRespondingStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.motorsRespondingStatePictureBox.Name = "motorsRespondingStatePictureBox";
@@ -328,6 +352,8 @@
             // 
             // motorsEncoderMisalignedLabel
             // 
+            this.motorsEncoderMisalignedLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsEncoderMisalignedLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsEncoderMisalignedLabel.Location = new System.Drawing.Point(191, 262);
             this.motorsEncoderMisalignedLabel.Name = "motorsEncoderMisalignedLabel";
@@ -338,6 +364,8 @@
             // 
             // motorsDriverOverTemperatureLabel
             // 
+            this.motorsDriverOverTemperatureLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsDriverOverTemperatureLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsDriverOverTemperatureLabel.Location = new System.Drawing.Point(192, 362);
             this.motorsDriverOverTemperatureLabel.Name = "motorsDriverOverTemperatureLabel";
@@ -348,6 +376,8 @@
             // 
             // motorsPreDriverFaultLabel
             // 
+            this.motorsPreDriverFaultLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPreDriverFaultLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.motorsPreDriverFaultLabel.Location = new System.Drawing.Point(115, 462);
             this.motorsPreDriverFaultLabel.Name = "motorsPreDriverFaultLabel";
@@ -358,6 +388,7 @@
             // 
             // motorsPreDriverClearErrorButton
             // 
+            this.motorsPreDriverClearErrorButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPreDriverClearErrorButton.BackColor = System.Drawing.Color.White;
             this.motorsPreDriverClearErrorButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
             this.motorsPreDriverClearErrorButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
@@ -375,6 +406,8 @@
             // 
             // panel5
             // 
+            this.panel5.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel5.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel5.Controls.Add(this.title);
             this.panel5.Controls.Add(this.logicPowerStatePictureBox);
@@ -395,6 +428,7 @@
             // 
             // logicPowerStatePictureBox
             // 
+            this.logicPowerStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.logicPowerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.logicPowerStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.logicPowerStatePictureBox.Name = "logicPowerStatePictureBox";
@@ -404,6 +438,7 @@
             // 
             // drivePowerToggleButton
             // 
+            this.drivePowerToggleButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.drivePowerToggleButton.BackColor = System.Drawing.Color.White;
             this.drivePowerToggleButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
             this.drivePowerToggleButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
@@ -431,6 +466,7 @@
             // 
             // drivePowerStatePictureBox
             // 
+            this.drivePowerStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.drivePowerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.yellow_exclamation_mark_icon;
             this.drivePowerStatePictureBox.Location = new System.Drawing.Point(644, 59);
             this.drivePowerStatePictureBox.Name = "drivePowerStatePictureBox";
@@ -440,6 +476,7 @@
             // 
             // motorsPreDriverStatePictureBox
             // 
+            this.motorsPreDriverStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsPreDriverStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.motorsPreDriverStatePictureBox.Location = new System.Drawing.Point(644, 459);
             this.motorsPreDriverStatePictureBox.Name = "motorsPreDriverStatePictureBox";
@@ -449,6 +486,7 @@
             // 
             // motorsDriverTemperatureStatePictureBox
             // 
+            this.motorsDriverTemperatureStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsDriverTemperatureStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.motorsDriverTemperatureStatePictureBox.Location = new System.Drawing.Point(644, 359);
             this.motorsDriverTemperatureStatePictureBox.Name = "motorsDriverTemperatureStatePictureBox";
@@ -458,6 +496,7 @@
             // 
             // motorsEncoderAlignmentStatePictureBox
             // 
+            this.motorsEncoderAlignmentStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.motorsEncoderAlignmentStatePictureBox.Image = global::AdapaHMI.Properties.Resources.question_mark_icon;
             this.motorsEncoderAlignmentStatePictureBox.Location = new System.Drawing.Point(644, 259);
             this.motorsEncoderAlignmentStatePictureBox.Name = "motorsEncoderAlignmentStatePictureBox";
@@ -467,8 +506,10 @@
             // 
             // MotorsPage
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScroll = true;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.drivePowerToggleButton);
             this.Controls.Add(this.label1);

@@ -25,7 +25,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM3")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM9")]
         public string ControlBusComPort {
             get {
                 return ((string)(this["ControlBusComPort"]));
@@ -34,7 +34,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("COM5")]
+        [global::System.Configuration.DefaultSettingValueAttribute("COM3")]
         public string MotorBusComPort {
             get {
                 return ((string)(this["MotorBusComPort"]));
@@ -88,7 +88,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Projects")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Projects")]
         public string ProjectsPath {
             get {
                 return ((string)(this["ProjectsPath"]));
@@ -173,24 +173,6 @@ namespace AdapaHMI.Properties {
         public ushort MovementControllerAddress {
             get {
                 return ((ushort)(this["MovementControllerAddress"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1")]
-        public ushort MotorsStartAddress {
-            get {
-                return ((ushort)(this["MotorsStartAddress"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1")]
-        public ushort MotorsCount {
-            get {
-                return ((ushort)(this["MotorsCount"]));
             }
         }
         
@@ -340,7 +322,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        [global::System.Configuration.DefaultSettingValueAttribute("650")]
         public double ActuatorTravel {
             get {
                 return ((double)(this["ActuatorTravel"]));
@@ -349,7 +331,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        [global::System.Configuration.DefaultSettingValueAttribute("4")]
         public double ActuatorLead {
             get {
                 return ((double)(this["ActuatorLead"]));
@@ -380,7 +362,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\EndStopPositions\\EndStopPositions.csv")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\EndStopPositions\\EndStopPositions.csv")]
         public string EndStopPositionsFilePath {
             get {
                 return ((string)(this["EndStopPositionsFilePath"]));
@@ -389,7 +371,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\LaserMould\\Log")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Mould\\Log")]
         public string LogDirectoryPath {
             get {
                 return ((string)(this["LogDirectoryPath"]));
@@ -416,7 +398,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("D345C5F75CA57A2B2EADDE14D7FF0932283D0E87CB269C7B8605185A9D1DB2EE")]
+        [global::System.Configuration.DefaultSettingValueAttribute("9C9A329A152ABF885D6B0BEC2D27FF47DF21FA93C030A7C41B4CA6E049A8FFCC")]
         public string MouldID {
             get {
                 return ((string)(this["MouldID"]));

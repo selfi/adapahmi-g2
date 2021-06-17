@@ -40,9 +40,10 @@
             // 
             this.titleLabel.BackColor = System.Drawing.Color.White;
             this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.titleLabel.Location = new System.Drawing.Point(0, 12);
+            this.titleLabel.Location = new System.Drawing.Point(0, 15);
+            this.titleLabel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(500, 38);
+            this.titleLabel.Size = new System.Drawing.Size(667, 47);
             this.titleLabel.TabIndex = 11;
             this.titleLabel.Title = "Shaping... 67%";
             // 
@@ -50,10 +51,11 @@
             // 
             this.timeRemainingLabel.AutoSize = true;
             this.timeRemainingLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.timeRemainingLabel.Location = new System.Drawing.Point(12, 67);
-            this.timeRemainingLabel.MaximumSize = new System.Drawing.Size(476, 0);
+            this.timeRemainingLabel.Location = new System.Drawing.Point(16, 82);
+            this.timeRemainingLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.timeRemainingLabel.MaximumSize = new System.Drawing.Size(635, 0);
             this.timeRemainingLabel.Name = "timeRemainingLabel";
-            this.timeRemainingLabel.Size = new System.Drawing.Size(347, 25);
+            this.timeRemainingLabel.Size = new System.Drawing.Size(445, 32);
             this.timeRemainingLabel.TabIndex = 12;
             this.timeRemainingLabel.Text = "Time remaining: 15 minutes, 53 seconds";
             // 
@@ -61,17 +63,19 @@
             // 
             this.progressBarBackgroundPanel.BackColor = System.Drawing.Color.WhiteSmoke;
             this.progressBarBackgroundPanel.Controls.Add(this.progressBarPanel);
-            this.progressBarBackgroundPanel.Location = new System.Drawing.Point(17, 104);
+            this.progressBarBackgroundPanel.Location = new System.Drawing.Point(23, 128);
+            this.progressBarBackgroundPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.progressBarBackgroundPanel.Name = "progressBarBackgroundPanel";
-            this.progressBarBackgroundPanel.Size = new System.Drawing.Size(464, 50);
+            this.progressBarBackgroundPanel.Size = new System.Drawing.Size(619, 62);
             this.progressBarBackgroundPanel.TabIndex = 13;
             // 
             // progressBarPanel
             // 
             this.progressBarPanel.BackColor = System.Drawing.SystemColors.Highlight;
             this.progressBarPanel.Location = new System.Drawing.Point(0, 0);
+            this.progressBarPanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.progressBarPanel.Name = "progressBarPanel";
-            this.progressBarPanel.Size = new System.Drawing.Size(0, 50);
+            this.progressBarPanel.Size = new System.Drawing.Size(0, 62);
             this.progressBarPanel.TabIndex = 14;
             // 
             // stopButton
@@ -83,9 +87,10 @@
             this.stopButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.stopButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.stopButton.ForeColor = System.Drawing.Color.Red;
-            this.stopButton.Location = new System.Drawing.Point(17, 171);
+            this.stopButton.Location = new System.Drawing.Point(23, 210);
+            this.stopButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.stopButton.Name = "stopButton";
-            this.stopButton.Size = new System.Drawing.Size(464, 50);
+            this.stopButton.Size = new System.Drawing.Size(619, 62);
             this.stopButton.TabIndex = 80;
             this.stopButton.Text = "Stop";
             this.stopButton.UseVisualStyleBackColor = false;
@@ -93,17 +98,19 @@
             // 
             // MovementPopup
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(500, 238);
+            this.ClientSize = new System.Drawing.Size(667, 293);
             this.Controls.Add(this.stopButton);
             this.Controls.Add(this.progressBarBackgroundPanel);
             this.Controls.Add(this.timeRemainingLabel);
             this.Controls.Add(this.titleLabel);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "MovementPopup";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

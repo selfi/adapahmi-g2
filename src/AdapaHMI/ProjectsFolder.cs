@@ -87,14 +87,14 @@ namespace AdapaHMI
             cspParams.KeyContainerName = "ADAPA_KEY";
             RSACryptoServiceProvider rsaKey = new RSACryptoServiceProvider(cspParams);
 
-            if (SecureXml.VerifyXml(xmlDocument, rsaKey))
+            if (SecureXml.VerifyXml(xmlDocument))
             {
                 XmlSerializableActuatorPositions serializer = XmlSerializableActuatorPositions.Load(panelPositionsFilePath);
                 return serializer;
             }
             else
             {
-                throw (new FileLoadException());
+                throw (new FileLoadException("Panel could not be verified"));
             }
         }
 
