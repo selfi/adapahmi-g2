@@ -40,3 +40,10 @@ C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\obj\CSV\Ad
 C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\obj\CSV\AdapaHMI.csproj.CopyComplete
 C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\obj\CSV\AdapaHMI.exe
 C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\obj\CSV\AdapaHMI.pdb
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\Adapa.Projectiors.exe
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\netDxf.dll
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\Thrift.dll
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\Adapa.Projectiors.pdb
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\Adapa.Projectiors.exe.config
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\netDxf.xml
+C:\Users\Valeria\OneDrive\Documents\SoftwareRep\AdapaHMI\src\AdapaHMI\bin\CSV\Thrift.pdb

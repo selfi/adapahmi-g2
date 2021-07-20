@@ -476,5 +476,23 @@ namespace AdapaHMI.Properties {
                 return ((int)(this["LaserProjectorZLaserStablePoints"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public ushort MotorsCount {
+            get {
+                return ((ushort)(this["MotorsCount"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public int MotorsStartAddress {
+            get {
+                return ((int)(this["MotorsStartAddress"]));
+            }
+        }
     }
 }

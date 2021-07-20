@@ -31,7 +31,7 @@ namespace AdapaHMI.Pages
             textBoxCalibrationAccuracy.Text = laserProejctorStateManager.CalibrationAccuracy;
 
             // Change control width based on the screen resolution
-            Control[] controlArray = { projectionLabel, laserProjectorOnButton, laserProjectorOffButton, laserProjectorCalibrateButton, laserProjectorOpenLpmButton };
+            Control[] controlArray = { projectionLabel, laserProjectorOnButton, laserProjectorOffButton, laserProjectorCalibrateButton, labelCalibrationAccuracy, textBoxCalibrationAccuracy };
             foreach (Control control in controlArray)
             {
                 control.Width = NavigationPage.CurrentScreenWidth * control.Width / WidthScalingParameter;
