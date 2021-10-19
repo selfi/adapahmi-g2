@@ -361,6 +361,8 @@ namespace AdapaHMI.Managers
         private int[] homePositions;
         private int[] endStopPositions = null;
 
+        private double[] pitchCorrectionRatios = null;
+
         private object positionsLock = new object();
         private bool hasNewHomePosition = false; //used when the HomePositions vector has to be changed
 
@@ -587,7 +589,7 @@ namespace AdapaHMI.Managers
             {
                 for (int i = 0; i < motorsCount; i++)
                 {
-                    toMovePositions[i] = TravelFromDistance(FileShapePositionsMM[i] * completionRate);
+                    toMovePositions[i] = TravelFromDistance(FileShapePositionsMM[i] * completionRate, pitchCorrectionRatios[i]);
                 }
             }
             UpdateShapingProperties();
@@ -601,7 +603,7 @@ namespace AdapaHMI.Managers
             int[] newEndStopPositions = new int[motorsCount];
             for (int i = 0; i < motorsCount; i++)
             {
-                newEndStopPositions[i] = TravelFromDistance(positions[i]);
+                newEndStopPositions[i] = TravelFromDistance(positions[i], pitchCorrectionRatios[i]);
             }
 
             lock (positionsLock)
@@ -612,6 +614,15 @@ namespace AdapaHMI.Managers
                     OnPropertyChanged("EndStopPositions");
                 }
             }
+        }
+
+        public void SetPitchCorrectionRatios(double[] ratios)
+        {
+            if (ratios == null) throw new ArgumentNullException();
+            if (ratios.Length != motorsCount) throw new ArgumentException();
+            if (ratios.Any((ratio) => ratio < 0.0)) throw new ArgumentException();
+
+            this.pitchCorrectionRatios = ratios;
         }
 
         public void SetShapingTime(TimeSpan shapingTime)
@@ -684,29 +695,29 @@ namespace AdapaHMI.Managers
 
 #region Math functions
         
-        private int TravelFromDistance(double distance)
+        private int TravelFromDistance(double distance, double pitchCorrectionRatio = 1.0)
         {
-            return (int)Math.Round((distance / actuatorLead) * motorStepsPerRevolution);
+            return (int)Math.Round(distance * motorStepsPerRevolution / (actuatorLead * pitchCorrectionRatio));
         }
         private int[] TravelFromDistance(double[] distance)
         {
             int[] positions = new int[distance.Length];
             for (int i = 0; i < distance.Length; i++)
             {
-                positions[i] = TravelFromDistance(distance[i]);
+                positions[i] = TravelFromDistance(distance[i], pitchCorrectionRatios[i]);
             }
             return positions;
         }
-        private double DistanceFromTravel(int travel)
+        private double DistanceFromTravel(int travel, double pitchCorrectionRatio = 1.0)
         {
-            return ((double)travel / motorStepsPerRevolution) * actuatorLead;
+            return ((double)travel / motorStepsPerRevolution) * actuatorLead * pitchCorrectionRatio;
         }
         private double[] DistanceFromTravel(int[] travel)
         {
             double[] positions = new double[travel.Length];
             for (int i = 0; i < travel.Length; i++)
             {
-                positions[i] = DistanceFromTravel(travel[i]);
+                positions[i] = DistanceFromTravel(travel[i], pitchCorrectionRatios[i]);
             }
             return positions;
         }

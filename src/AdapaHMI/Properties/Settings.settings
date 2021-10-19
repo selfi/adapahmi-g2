@@ -137,5 +137,8 @@
     <Setting Name="MotorsCount" Type="System.UInt16" Scope="Application">
       <Value Profile="(Default)">2</Value>
     </Setting>
+    <Setting Name="PitchCorrectionFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Mould\EndStopPositions\PitchCorrection.csv</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
