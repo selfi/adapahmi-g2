@@ -411,6 +411,8 @@ namespace AdapaHMI.Managers
 
             this.homePositions = movementControllerStateManager.HomePosition; //Enumerable.Repeat(0, motorsCount).ToArray();
 
+            this.pitchCorrectionRatios = Enumerable.Repeat(1.0, this.motorsCount).ToArray(); //initialize array to 1.0 before the actual correction is loaded
+
             UpdateMouldPositions();
             positionsManager.PropertyChanged += PositionsManager_PropertyChanged;
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
@@ -518,8 +520,9 @@ namespace AdapaHMI.Managers
         {
             if (shapePositions != null)
             {
-                shapeTravel = GetMaximumTravel(mouldPositions, toMovePositions);
-                ShapeDistance = DistanceFromTravel(shapeTravel);
+                int index;
+                shapeTravel = GetMaximumTravel(mouldPositions, toMovePositions, out index);
+                ShapeDistance = DistanceFromTravel(shapeTravel, pitchCorrectionRatios[index]);
                 MinimumShapingTime = GetMovementTime(shapeTravel, maxVelocity);
                 minShapingVelocity = GetMinimumVelocity(ShapeDistance);
                 MaximumShapingTime = GetMovementTime(shapeTravel, minShapingVelocity);
@@ -530,8 +533,9 @@ namespace AdapaHMI.Managers
         }
         private void UpdateHomingProperties()
         {
-            homeTravel = GetMaximumTravel(mouldPositions, homePositions);
-            HomeDistance = DistanceFromTravel(homeTravel);
+            int index;
+            homeTravel = GetMaximumTravel(mouldPositions, homePositions, out index);
+            HomeDistance = DistanceFromTravel(homeTravel, pitchCorrectionRatios[index]);
             MinimumHomingTime = GetMovementTime(homeTravel, maxVelocity);
             minHomingVelocity = GetMinimumVelocity(HomeDistance);
             MaximumHomingTime = GetMovementTime(homeTravel, minHomingVelocity);
@@ -695,7 +699,7 @@ namespace AdapaHMI.Managers
 
 #region Math functions
         
-        private int TravelFromDistance(double distance, double pitchCorrectionRatio = 1.0)
+        private int TravelFromDistance(double distance, double pitchCorrectionRatio)
         {
             return (int)Math.Round(distance * motorStepsPerRevolution / (actuatorLead * pitchCorrectionRatio));
         }
@@ -708,7 +712,7 @@ namespace AdapaHMI.Managers
             }
             return positions;
         }
-        private double DistanceFromTravel(int travel, double pitchCorrectionRatio = 1.0)
+        private double DistanceFromTravel(int travel, double pitchCorrectionRatio)
         {
             return ((double)travel / motorStepsPerRevolution) * actuatorLead * pitchCorrectionRatio;
         }
@@ -721,15 +725,17 @@ namespace AdapaHMI.Managers
             }
             return positions;
         }
-        private int GetMaximumTravel(int[] positions, int[] otherPositions)
+        private int GetMaximumTravel(int[] positions, int[] otherPositions, out int index)
         {
             int maxTravel = 0;
+            index = 0;
             for (int i = 0; i < positions.Length; i++)
             {
                 int travel = Math.Abs(positions[i] - otherPositions[i]);
                 if (travel > maxTravel)
                 {
                     maxTravel = travel;
+                    index = i;
                 }
             }
             return maxTravel;
