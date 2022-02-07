@@ -53,3 +53,7 @@ src/AdapaHMI/bin/Release/Adapa.Mould.dll
 src/AdapaHMI/bin/Release/Adapa.dll
 src/AdapaHMI/bin/Release/MotorConfiguration.xml
 src/AdapaHMI/bin/Release/MovementControllerConfiguration.xml
+
+src/AdapaHMI/bin/
+
+src/AdapaHMI/obj/

@@ -29,6 +29,7 @@ namespace AdapaHMI
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
         private EndStopPositionsManager endStopPositionsManager;
+        private PitchCorrectionManager pitchCorrectionManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -733,9 +734,42 @@ namespace AdapaHMI
                     Settings.Default.ActuatorLead,
                     Settings.Default.MotorStepsPerRevolution,
                     movementControllerConfiguration.MovementVelocity,
-                    Settings.Default.ShapingMinimumVelocityResolution,
+                    Properties.Settings.Default.ShapingMinimumVelocityResolution,
                     movementControllerConfiguration.MovementAcceleration);
 
+                #endregion
+
+                #region Create PitchCorrection- file and manager and load correction factors
+                PitchCorrectionFile pitchCorrectionFile;
+                try
+                {
+                    TraceSource.TraceEvent(TraceEventType.Information, 0, "Fetching PitchCorrection file.");
+                    pitchCorrectionFile = new PitchCorrectionFile(Properties.Settings.Default.PitchCorrectionFile);
+                }
+                catch (FileNotFoundException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "PitchCorrection file does not exist.");
+                    ShowErrorMessage("Could not find pitch calibration file. Application will exit.");
+                    return false;
+                }
+                // Load the Pitch correction ratios
+                pitchCorrectionManager = new PitchCorrectionManager(pitchCorrectionFile, shapeManager);
+                try
+                {
+                    pitchCorrectionManager.LoadPitchCorrectionRatios();
+                }
+                catch (IOException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "PitchCorrection file could not load.");
+                    ShowErrorMessage("Could not load pitch calibration file. Application will exit.");
+                    return false;
+                }
+                catch (ArgumentException)
+                {
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "PitchCorrection file is not valid.");
+                    ShowErrorMessage("Pitch calibration file is not valid. Application will exit.");
+                    return false;
+                }
                 #endregion
 
                 #region Create EndStopPositions- file and manager, and load positions
@@ -772,6 +806,8 @@ namespace AdapaHMI
                 }
 
                 #endregion
+
+
 
                 #region Open projects folder and create ProjectsManager
 
