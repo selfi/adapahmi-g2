@@ -214,6 +214,7 @@
             this.Controls.Add(this.titleBar);
             this.Controls.Add(this.pagePanel);
             this.Controls.Add(this.horizontalRuleLabel);
+            this.DoubleBuffered = true;
             this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "NavigationPage";
             this.Size = new System.Drawing.Size(1027, 769);

@@ -1,12 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Threading.Tasks;
 using System.IO;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Threading;
-using System.Linq;
 using System.Drawing;
 
 using Adapa.Mould;
@@ -1005,79 +1001,33 @@ namespace AdapaHMI
             allowClosing = true;
         }
 
-        //Resize borderless from any border instead of just the lower right corner
+        #region Resize form
+        private const int cGrip = 16;
+        private const int cCaption = 32;
         protected override void WndProc(ref Message m)
         {
-            const int wmNcHitTest = 0x84;
-            const int htLeft = 10;
-            const int htRight = 11;
-            const int htTop = 12;
-            const int htTopLeft = 13;
-            const int htTopRight = 14;
-            const int htBottom = 15;
-            const int htBottomLeft = 16;
-            const int htBottomRight = 17;
-
-            if (m.Msg == wmNcHitTest)
+            if (m.Msg == 0x84)
             {
-                int x = (int)(m.LParam.ToInt64() & 0xFFFF);
-                int y = (int)((m.LParam.ToInt64() & 0xFFFF0000) >> 16);
-                Point pt = PointToClient(new Point(x, y));
-                Size clientSize = ClientSize;
-                ///allow resize on the lower right corner
-                if (pt.X >= clientSize.Width - 16 && pt.Y >= clientSize.Height - 16 && clientSize.Height >= 16)
+                Point pos = new Point(m.LParam.ToInt32());
+                pos = this.PointToClient(pos);
+                if (pos.Y < cCaption)
                 {
-                    m.Result = (IntPtr)(IsMirrored ? htBottomLeft : htBottomRight);
+                    m.Result = (IntPtr)2;
                     return;
                 }
-                ///allow resize on the lower left corner
-                if (pt.X <= 16 && pt.Y >= clientSize.Height - 16 && clientSize.Height >= 16)
+
+                if (pos.X >= this.ClientSize.Width - cGrip && pos.Y >= this.ClientSize.Height - cGrip)
                 {
-                    m.Result = (IntPtr)(IsMirrored ? htBottomRight : htBottomLeft);
-                    return;
-                }
-                ///allow resize on the upper right corner
-                if (pt.X <= 16 && pt.Y <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(IsMirrored ? htTopRight : htTopLeft);
-                    return;
-                }
-                ///allow resize on the upper left corner
-                if (pt.X >= clientSize.Width - 16 && pt.Y <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(IsMirrored ? htTopLeft : htTopRight);
-                    return;
-                }
-                ///allow resize on the top border
-                if (pt.Y <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htTop);
-                    return;
-                }
-                ///allow resize on the bottom border
-                if (pt.Y >= clientSize.Height - 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htBottom);
-                    return;
-                }
-                ///allow resize on the left border
-                if (pt.X <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htLeft);
-                    return;
-                }
-                ///allow resize on the right border
-                if (pt.X >= clientSize.Width - 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htRight);
+                    m.Result = (IntPtr)17;
                     return;
                 }
             }
             base.WndProc(ref m);
         }
+        #endregion Resize form
 
-
-        //Create drop shadow behind the borderless form
+        #region Drop shadow
+        //Create drop shadow behind the borderless form (gives a better sense of the size of the form when is over white background)
         private const int CS_DROPSHADOW = 0x20000;
         protected override CreateParams CreateParams
         {
@@ -1088,5 +1038,6 @@ namespace AdapaHMI
                 return cp;
             }
         }
+        #endregion Drop shadow
     }
 }

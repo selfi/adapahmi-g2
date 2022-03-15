@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 
 using AdapaHMI.Managers;
 
@@ -78,6 +79,11 @@ namespace AdapaHMI.Pages
                 powerButton.Anchor = (AnchorStyles.Top | AnchorStyles.Right);
                 maximizeOrMinimizeButton.Visible = false;
             }
+            
+            // this is to avoid visual artifacts
+            int style = NativeWinAPI.GetWindowLong(this.Handle, NativeWinAPI.GWL_EXSTYLE);
+            style |= NativeWinAPI.WS_EX_COMPOSITED;
+            NativeWinAPI.SetWindowLong(this.Handle, NativeWinAPI.GWL_EXSTYLE, style);
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -227,5 +233,43 @@ namespace AdapaHMI.Pages
             lastPoint = new Point(e.X, e.Y);
         }
         #endregion Drag control
+
+        #region Resize form
+        
+        private int tolerance = 16;
+        private Rectangle sizeGripRectangle;
+
+        // Exclude bottom right region of user control and panel in order to be able to resize the main form
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            var region = new Region(new Rectangle(0, 0, this.ClientRectangle.Width, this.ClientRectangle.Height));
+            sizeGripRectangle = new Rectangle(this.ClientRectangle.Width - tolerance, this.ClientRectangle.Height - tolerance, tolerance, tolerance);
+            region.Exclude(sizeGripRectangle);
+            this.pagePanel.Region = region;
+            this.Region = region;
+            this.Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            ControlPaint.DrawSizeGrip(e.Graphics, Color.Transparent, sizeGripRectangle);
+        }
+        #endregion Resize form
+
+        #region Avoid flickering
+        internal static class NativeWinAPI
+        {
+            internal static readonly int GWL_EXSTYLE = -20;
+            internal static readonly int WS_EX_COMPOSITED = 0x02000000;
+
+            [DllImport("user32")]
+            internal static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+
+            [DllImport("user32")]
+            internal static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+        }
+        #endregion Avoid flickering
     }
 }

@@ -20,8 +20,8 @@ namespace AdapaHMI.Pages
             initializationLabel.Text = text;
         }
 
+        #region Resize form
         // Resize form: Maximize or Minimize
-
         private void InitializationPage_MouseDoubleClick(object sender, MouseEventArgs e)
         {
             if (mainForm.WindowState == FormWindowState.Normal)
@@ -33,6 +33,7 @@ namespace AdapaHMI.Pages
                 mainForm.WindowState = FormWindowState.Normal;
             }
         }
+        #endregion Resize form
 
         #region Drag control
         Point lastPoint;
