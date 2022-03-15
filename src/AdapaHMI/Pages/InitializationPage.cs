@@ -1,4 +1,5 @@
 ﻿using System.Windows.Forms;
+using System.Drawing;
 using System;
 
 namespace AdapaHMI.Pages
@@ -19,7 +20,7 @@ namespace AdapaHMI.Pages
             initializationLabel.Text = text;
         }
 
-        // Resize form: Maximizeor Minimize
+        // Resize form: Maximize or Minimize
 
         private void InitializationPage_MouseDoubleClick(object sender, MouseEventArgs e)
         {
@@ -32,5 +33,22 @@ namespace AdapaHMI.Pages
                 mainForm.WindowState = FormWindowState.Normal;
             }
         }
+
+        #region Drag control
+        Point lastPoint;
+        private void InitializationPage_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                mainForm.Left += e.X - lastPoint.X;
+                mainForm.Top += e.Y - lastPoint.Y;
+            }
+        }
+
+        private void InitializationPage_MouseDown(object sender, MouseEventArgs e)
+        {
+            lastPoint = new Point(e.X, e.Y);
+        }
+        #endregion Drag control
     }
 }

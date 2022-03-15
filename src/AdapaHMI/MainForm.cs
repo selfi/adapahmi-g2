@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Linq;
+using System.Drawing;
 
 using Adapa.Mould;
 using Adapa.Mould.Serial;
@@ -14,7 +15,6 @@ using Adapa.Mould.Serial;
 using AdapaHMI.Pages;
 using AdapaHMI.Controls;
 using AdapaHMI.Managers;
-using System.Drawing;
 
 namespace AdapaHMI
 {
@@ -64,7 +64,7 @@ namespace AdapaHMI
             this.ControlBox = false;
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.ResizeRedraw, true); // this is to avoid visual artifacts
-            this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+            this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;            
         }
 
         private async void MainForm_Load(object sender, EventArgs e)
@@ -1075,6 +1075,7 @@ namespace AdapaHMI
             }
             base.WndProc(ref m);
         }
+
 
         //Create drop shadow behind the borderless form
         private const int CS_DROPSHADOW = 0x20000;

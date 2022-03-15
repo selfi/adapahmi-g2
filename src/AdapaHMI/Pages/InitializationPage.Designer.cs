@@ -28,11 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(InitializationPage));
             this.initializationLabel = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.bunifuDragControl = new Bunifu.Framework.UI.BunifuDragControl(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -57,13 +55,6 @@
             this.pictureBox1.TabIndex = 24;
             this.pictureBox1.TabStop = false;
             // 
-            // bunifuDragControl
-            // 
-            this.bunifuDragControl.Fixed = true;
-            this.bunifuDragControl.Horizontal = true;
-            this.bunifuDragControl.TargetControl = this;
-            this.bunifuDragControl.Vertical = true;
-            // 
             // InitializationPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -76,6 +67,8 @@
             this.Name = "InitializationPage";
             this.Size = new System.Drawing.Size(1024, 768);
             this.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.InitializationPage_MouseDoubleClick);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.InitializationPage_MouseDown);
+            this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.InitializationPage_MouseMove);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
@@ -84,6 +77,5 @@
         #endregion
         private System.Windows.Forms.Label initializationLabel;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private Bunifu.Framework.UI.BunifuDragControl bunifuDragControl;
     }
 }

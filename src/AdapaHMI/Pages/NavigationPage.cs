@@ -210,5 +210,22 @@ namespace AdapaHMI.Pages
                 }
             }
         }
+
+        #region Drag control
+        Point lastPoint;
+        private void titleBar_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                mainForm.Left += e.X - lastPoint.X;
+                mainForm.Top += e.Y - lastPoint.Y;
+            }
+        }
+
+        private void titleBar_MouseDown(object sender, MouseEventArgs e)
+        {
+            lastPoint = new Point(e.X, e.Y);
+        }
+        #endregion Drag control
     }
 }
