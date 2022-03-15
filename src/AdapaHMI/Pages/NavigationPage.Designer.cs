@@ -219,6 +219,7 @@
             this.Name = "NavigationPage";
             this.Size = new System.Drawing.Size(1027, 769);
             this.Load += new System.EventHandler(this.NavigationPage_Load);
+            this.SizeChanged += new System.EventHandler(this.NavigationPage_SizeChanged);
             this.titleBar.ResumeLayout(false);
             this.ResumeLayout(false);
 

@@ -31,6 +31,8 @@ namespace AdapaHMI.Pages
         public static int CurrentScreenWidth = Screen.PrimaryScreen.Bounds.Width;
         public static int CurrentScreenHeight = Screen.PrimaryScreen.Bounds.Height;
 
+        private Button currentSelectedButton;
+
         public static void DisableButton(Button button)
         {
             button.FlatAppearance.BorderColor = Color.Silver;
@@ -67,6 +69,8 @@ namespace AdapaHMI.Pages
 
             this.Dock = DockStyle.Fill;
 
+            currentSelectedButton = projectsButton;
+
             if (laserProjectorStateManager == null)
             {
                 laserProjectorButton.Visible = false;
@@ -91,18 +95,21 @@ namespace AdapaHMI.Pages
             UpdateSelectedPageIndicator(projectsButton);
             // Make projectsPage visible
             setVisiblePage(projectsPage);
+            currentSelectedButton = projectsButton;
         }
         private void laserProjectorButton_Click(object sender, EventArgs e)
         {
             UpdateSelectedPageIndicator(laserProjectorButton);
             // Make laserProjectorPage visible
             setVisiblePage(laserProjectorPage);
+            currentSelectedButton = laserProjectorButton;
         }
         private void systemStatusButton_Click(object sender, EventArgs e)
         {
             UpdateSelectedPageIndicator(systemStatusButton);
             // Make systemStatusPage visible
             setVisiblePage(systemStatusPage);
+            currentSelectedButton = systemStatusButton;
         }
 
         private void powerButton_Click(object sender, EventArgs e)
@@ -110,6 +117,7 @@ namespace AdapaHMI.Pages
             UpdateSelectedPageIndicator(powerButton);
             // Make powerPage visible
             setVisiblePage(powerPage);
+            currentSelectedButton = powerButton;
         }
 
         private void setVisiblePage(UserControl page)
@@ -189,15 +197,18 @@ namespace AdapaHMI.Pages
                 mainForm.WindowState = FormWindowState.Maximized;
                 maximizeOrMinimizeButton.Image = Properties.Resources.minimize_window_icon;
                 maximizeOrMinimizeButton.Text = "Minimize";
+                UpdateSelectedPageIndicator(currentSelectedButton);
             }
             else
             {
                 mainForm.WindowState = FormWindowState.Normal;
                 maximizeOrMinimizeButton.Image = Properties.Resources.maximize_page_icon;
                 maximizeOrMinimizeButton.Text = "Maximize";
+                UpdateSelectedPageIndicator(currentSelectedButton);
             }
         }
 
+        // Minimize or maximize the form when double clicking (an alternative to the minimizeOrMaximize button)
         private void titleBar_MouseDoubleClick(object sender, MouseEventArgs e)
         {
             if (CurrentScreenWidth != 800 && CurrentScreenHeight != 600)
@@ -271,5 +282,15 @@ namespace AdapaHMI.Pages
             internal static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
         }
         #endregion Avoid flickering
+
+        /// <summary>
+        /// Update the button indicator location to be under the selected button at all times, also when resizing the form.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void NavigationPage_SizeChanged(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(currentSelectedButton);
+        }
     }
 }
