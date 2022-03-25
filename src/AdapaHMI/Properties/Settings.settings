@@ -3,10 +3,10 @@
   <Profiles />
   <Settings>
     <Setting Name="ControlBusComPort" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">COM5</Value>
+      <Value Profile="(Default)">COM6</Value>
     </Setting>
     <Setting Name="MotorBusComPort" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">COM3</Value>
+      <Value Profile="(Default)">COM4</Value>
     </Setting>
     <Setting Name="ControlBusBaudRate" Type="Adapa.Mould.Serial.BaudRate" Scope="Application">
       <Value Profile="(Default)">Baud115200</Value>
@@ -95,12 +95,6 @@
     <Setting Name="LaserProjectorLapLaserIP" Type="System.String" Scope="Application">
       <Value Profile="(Default)">localhost</Value>
     </Setting>
-    <Setting Name="LaserProjectorConnectionTimeout" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">5000</Value>
-    </Setting>
-    <Setting Name="LaserProjectorSocketLingerTime" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">50000</Value>
-    </Setting>
     <Setting Name="ActuatorTravel" Type="System.Double" Scope="Application">
       <Value Profile="(Default)">650</Value>
     </Setting>
@@ -138,7 +132,7 @@
       <Value Profile="(Default)">9090</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserServer" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 1.2.0\bin\zService.exe</Value>
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 21.1\bin\ZLP-Service.exe</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserLicence" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\LaserMould\Lasers\Zlaser\licence.lic</Value>
@@ -153,10 +147,31 @@
       <Value Profile="(Default)">50</Value>
     </Setting>
     <Setting Name="MotorsCount" Type="System.UInt16" Scope="Application">
-      <Value Profile="(Default)">2</Value>
+      <Value Profile="(Default)">3</Value>
     </Setting>
     <Setting Name="PitchCorrectionFile" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Mould\EndStopPositions\PitchCorrection.csv</Value>
+    </Setting>
+    <Setting Name="LaserProjectorIP" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">192.168.1.101</Value>
+    </Setting>
+    <Setting Name="LaserProjectorLPMPath" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Z-LASER\LPM 9.0\LPM.exe</Value>
+    </Setting>
+    <Setting Name="LaserProjectorFtpUserName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">plot</Value>
+    </Setting>
+    <Setting Name="LaserProjectorFtpPassword" Type="System.String" Scope="Application">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="LaserProjectorConnectionTimeout" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">2000</Value>
+    </Setting>
+    <Setting Name="LaserProjectorSocketLingerTime" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">1000</Value>
+    </Setting>
+    <Setting Name="MotorsStartAddress" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">1</Value>
     </Setting>
   </Settings>
 </SettingsFile>

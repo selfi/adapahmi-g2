@@ -764,12 +764,12 @@ namespace AdapaHMI.Pages.Projects
             //notify the shapeManager
             try
             {
-                //if (button.Text.SequenceEqual(radioButton2.Text) && button.Checked == true ||
-                //    button.Text.SequenceEqual(radioButton3.Text) && button.Checked == true) //inject the middleMould position
-                //{
-                //    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
+                if (button.Text.SequenceEqual(MidButton.Text) && button.Checked == true ||
+                    button.Text.SequenceEqual(TopButton.Text) && button.Checked == true) //inject the middleMould position
+                {
+                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
 
-                //}
+                }
 
                 movementControllerStateManager.startChangingHomePosition(
                     new Tuple<string, string>(button.Text.ToString(), button.Checked.ToString()));
