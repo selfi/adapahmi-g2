@@ -514,7 +514,7 @@ namespace AdapaHMI.Pages.Projects
                     popup.Show();
                     try
                     {
-                        await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                        //await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
                         popup.Close();
                     }
                     catch (TimeoutException)

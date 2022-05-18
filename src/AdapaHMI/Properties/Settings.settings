@@ -134,14 +134,11 @@
     <Setting Name="LaserProjectorZLaserServer" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 21.1\bin\ZLP-Service.exe</Value>
     </Setting>
-    <Setting Name="LaserProjectorZLaserLicence" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\LaserMould\Lasers\Zlaser\licence.lic</Value>
+    <Setting Name="LaserProjectorZLaserLicense" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 21.1\data\licence.lic</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserCalibration" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\LaserMould\Lasers\Zlaser\ZLPboardpoints.info</Value>
-    </Setting>
-    <Setting Name="LaserProjectorLapLaserCalibration" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\LaserMould\Lasers\LapLaser\fablab.cal</Value>
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 21.1\data\testBoardConfig.info</Value>
     </Setting>
     <Setting Name="LaserProjectorZLaserStablePoints" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">50</Value>
@@ -153,25 +150,16 @@
       <Value Profile="(Default)">C:\Mould\EndStopPositions\PitchCorrection.csv</Value>
     </Setting>
     <Setting Name="LaserProjectorIP" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">192.168.1.101</Value>
-    </Setting>
-    <Setting Name="LaserProjectorLPMPath" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\Z-LASER\LPM 9.0\LPM.exe</Value>
-    </Setting>
-    <Setting Name="LaserProjectorFtpUserName" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">plot</Value>
-    </Setting>
-    <Setting Name="LaserProjectorFtpPassword" Type="System.String" Scope="Application">
-      <Value Profile="(Default)" />
-    </Setting>
-    <Setting Name="LaserProjectorConnectionTimeout" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">2000</Value>
-    </Setting>
-    <Setting Name="LaserProjectorSocketLingerTime" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">1000</Value>
+      <Value Profile="(Default)">192.168.10.10</Value>
     </Setting>
     <Setting Name="MotorsStartAddress" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="LaserProjectorCoordinateSystemName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">TestBoard</Value>
+    </Setting>
+    <Setting Name="LaserProjectorId" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1800026136</Value>
     </Setting>
   </Settings>
 </SettingsFile>

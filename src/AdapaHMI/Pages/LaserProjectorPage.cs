@@ -170,6 +170,7 @@ namespace AdapaHMI.Pages
                 try
                 {
                     float accuracy = laserProjectorStateManager.Calibrate();
+                    accuracy = (float)Math.Round(accuracy, 2);
                     textBoxCalibrationAccuracy.Text = accuracy.ToString() + " mm";
                     popup.Close();
                 }
@@ -195,21 +196,6 @@ namespace AdapaHMI.Pages
             {
                 MainForm.EnableForm();
             }
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        public void textBoxCalibrationAccuracy_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void labelCalibrationAccuracy_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

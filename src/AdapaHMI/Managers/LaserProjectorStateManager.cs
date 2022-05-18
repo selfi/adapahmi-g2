@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
@@ -70,13 +71,46 @@ namespace AdapaHMI.Managers
         }
         private SystemState respondingState = SystemState.Unknown;
 
-        private readonly IntegrationLaserProjectors laserProjector;
+        private ZClient ZClient;
+        private ZLaserProjector ZProjector;
 
-        public LaserProjectorStateManager(IntegrationLaserProjectors laserProjector,
-            MovementControllerStateManager movementControllerStateManager)
+        private List<string> AvailableProjectors;
+
+        public LaserProjectorStateManager(MovementControllerStateManager movementControllerStateManager,
+                                            string zlpServiceIp, 
+                                            int zlpServicePort, 
+                                            string Service, 
+                                            string configFile,
+                                            string LicenseFile,
+                                            string CoordinateSystemName,
+                                            string ProjectorId)
         {
-            this.laserProjector = laserProjector;
-            //this.CalibrationAccuracy = laserProjector.CalibrateProjector().ToString() + " mm";
+            ZClient = new ZClient()
+            {
+                ConfigFile = configFile,
+                zlpServicePort = zlpServicePort,
+                zlpServiceIp = zlpServiceIp,
+                Service = Service
+            };
+            try
+            {
+                ZClient.Launch();
+                ZClient.Connect();
+                AvailableProjectors = new List<string>();
+                ZProjector = new ZLaserProjector()
+                {
+                    LicenseFile = LicenseFile,
+                    projector = ProjectorId,
+                    CoordinateSystemName = CoordinateSystemName,
+                    client = ZClient.client
+                };
+                ZProjector.LoadLicenseFile();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
             this.CalibrationAccuracy = "Please calibrate";
 
             UpdatePowerState(movementControllerStateManager);
@@ -84,6 +118,36 @@ namespace AdapaHMI.Managers
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
         }
 
+        public void Connect()
+        {
+            try
+            {
+                ZClient.Connect();
+            }
+            catch (Exception ex)
+            {
+                RespondingState = SystemState.Warning;
+                throw ex;
+            }
+
+        }
+
+        public void LoadConfig()
+        {
+            try
+            {
+                ZClient.LoadConfig();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public void ScanProjectors()
+        {
+            AvailableProjectors = ZClient.ScanProjector();
+        }
         private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)
@@ -136,7 +200,7 @@ namespace AdapaHMI.Managers
 
             try
             {
-                laserProjector.EnableProjection();
+                ZProjector.StartProjection();
                 RespondingState = SystemState.OK;
             }
             catch (FileNotFoundException Ex)
@@ -162,7 +226,7 @@ namespace AdapaHMI.Managers
 
             try
             {
-                laserProjector.DisableProjection();
+                ZProjector.StopProjection();
                 RespondingState = SystemState.OK;
             }
             catch (FileNotFoundException)
@@ -201,7 +265,7 @@ namespace AdapaHMI.Managers
             float accuracy = 0;
             try
             {
-                accuracy = laserProjector.CalibrateProjector();
+                accuracy = ZProjector.AutoCalibration();
                 RespondingState = SystemState.OK;
                 return accuracy;
 
@@ -226,26 +290,26 @@ namespace AdapaHMI.Managers
             }
         }
 
-        public async Task SendProjectionFileAsync(string projectionFilePath)
-        {
-            if (PowerState != SystemState.OK) throw new InvalidOperationException();
+        //public async Task SendProjectionFileAsync(string projectionFilePath)
+        //{
+        //    if (PowerState != SystemState.OK) throw new InvalidOperationException();
 
-            try
-            {
-                await laserProjector.SendProjectionFileAsync(projectionFilePath);
-                RespondingState = SystemState.OK;
-            }
-            catch (TimeoutException Ex)
-            {
-                RespondingState = SystemState.Warning;
-                throw Ex;
-            }
-            catch (Exception Ex)
-            {
-                RespondingState = SystemState.Error;
-                throw Ex;
-            }
-        }
+        //    try
+        //    {
+        //        await laserProjector.SendProjectionFileAsync(projectionFilePath);
+        //        RespondingState = SystemState.OK;
+        //    }
+        //    catch (TimeoutException Ex)
+        //    {
+        //        RespondingState = SystemState.Warning;
+        //        throw Ex;
+        //    }
+        //    catch (Exception Ex)
+        //    {
+        //        RespondingState = SystemState.Error;
+        //        throw Ex;
+        //    }
+        //}
 
     }
 }

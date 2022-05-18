@@ -62,7 +62,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1280, 94);
             this.panel1.TabIndex = 52;
-            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // laserTableLayoutPanel
             // 
@@ -74,7 +73,7 @@
             this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
             this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 205F));
             this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 111F));
-            this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 400F));
+            this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 401F));
             this.laserTableLayoutPanel.Controls.Add(this.textBoxCalibrationAccuracy, 5, 0);
             this.laserTableLayoutPanel.Controls.Add(this.labelCalibrationAccuracy, 4, 0);
             this.laserTableLayoutPanel.Controls.Add(this.label1, 0, 0);
@@ -160,6 +159,7 @@
             this.laserProjectorCalibrateButton.TabIndex = 50;
             this.laserProjectorCalibrateButton.Text = "Calibrate";
             this.laserProjectorCalibrateButton.UseVisualStyleBackColor = false;
+            this.laserProjectorCalibrateButton.Click += new System.EventHandler(this.laserProjectorCalibrateButton_Click);
             // 
             // laserProjectorOffButton
             // 
@@ -178,6 +178,7 @@
             this.laserProjectorOffButton.TabIndex = 49;
             this.laserProjectorOffButton.Text = "Off";
             this.laserProjectorOffButton.UseVisualStyleBackColor = false;
+            this.laserProjectorOffButton.Click += new System.EventHandler(this.laserProjectorOffButton_Click);
             // 
             // LaserProjectorPage
             // 

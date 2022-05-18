@@ -4,10 +4,6 @@ using System.Drawing;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Threading.Tasks;
-using System.IO;
-using System.Diagnostics;
-using System.Drawing;
 
 using Adapa.Mould;
 using Adapa.Mould.Serial;
@@ -44,8 +40,6 @@ namespace AdapaHMI
 
         private TemperatureSensorModulePort temperatureSensorModulePort = null;
         private TemperatureSensorModule temperatureSensorModule = null;
-
-        private IntegrationLaserProjectors laserProjector;
 
         private XmlLogTraceListener xmlLogTraceListener = null;
 
@@ -139,66 +133,6 @@ namespace AdapaHMI
                 configString += "ShapingMinimumVelocityResolution: " + Settings.Default.ShapingMinimumVelocityResolution + Environment.NewLine;
                 configString += "TemperatureSensorModuleAvailable: " + Settings.Default.TemperatureSensorModuleAvailable;
                 TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
-
-                if (Settings.Default.LaserProjectorAvailable)
-                {
-                    initializationPage.SetProgressText("Initializing laser projector...");
-                    Application.DoEvents();
-                }
-
-                #region Initialize LaserProjector
-
-                if (Settings.Default.LaserProjectorAvailable)
-                {
-                    string LaserType = Settings.Default.LaserProjectorType;
-                    Console.WriteLine(LaserType);
-                    int ProjectorID;
-                    //ILaserProjectors laserProjector;
-                    try
-                    {
-                        switch (LaserType)
-                        {
-                            case "LapLaser":
-                                ProjectorID = 1;
-                                //LapLaser doesn't need a license, but for consistency, an empty string is passed
-                                laserProjector = new IntegrationLaserProjectors(
-                                    ProjectorID,
-                                    Settings.Default.LaserProjectorLapLaserIP,
-                                    Settings.Default.LaserProjectorLapLaserPort,
-                                    Settings.Default.LaserProjectorLapLaserCalibration,
-                                    Settings.Default.LaserProjectorLapLaserServer
-                                );
-                                break;
-                            case "ZLaser":
-                                ProjectorID = 2;
-                                laserProjector = new IntegrationLaserProjectors(
-                                    ProjectorID,
-                                    Settings.Default.LaserProjectorZLaserIP,
-                                    Settings.Default.LaserProjectorZLaserPort,
-                                    Settings.Default.LaserProjectorZLaserCalibration,
-                                    Settings.Default.LaserProjectorZLaserServer,
-                                    Settings.Default.LaserProjectorZLaserLicence,
-                                    Settings.Default.LaserProjectorZLaserStablePoints
-                                );
-                                laserProjector.maximumstablepoints = Settings.Default.LaserProjectorZLaserStablePoints;
-
-                                break;
-
-                            default:
-                                throw new Exception(
-                                    "No valid Projector type has been selected, avaible : LapLaser, ZLaser");
-                                //break;
-                        }
-                    }
-                    catch (Exception Ex)
-                    {
-                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Laser projector IP address is not valid.");
-                        ShowErrorMessage(Ex.Message);
-                        return false;
-                    }
-                }
-
-                #endregion
 
                 if (Settings.Default.TemperatureSensorModuleAvailable)
                 {
@@ -885,12 +819,28 @@ namespace AdapaHMI
                 #endregion
 
                 #region Create laser projector state manager
-
-                if (laserProjector != null)
+                if (Settings.Default.LaserProjectorAvailable)
                 {
-                    laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
-
-                        movementControllerStateManager);
+                    initializationPage.SetProgressText("Initializing laser projector...");
+                    Application.DoEvents();
+                    try
+                    {
+                        laserProjectorStateManager = new LaserProjectorStateManager(movementControllerStateManager,
+                            Settings.Default.LaserProjectorZLaserIP,
+                            Settings.Default.LaserProjectorZLaserPort,
+                            Settings.Default.LaserProjectorZLaserServer,
+                            Settings.Default.LaserProjectorZLaserCalibration,
+                            Settings.Default.LaserProjectorZLaserLicense,
+                            Settings.Default.LaserProjectorCoordinateSystemName,
+                            Settings.Default.LaserProjectorId);
+                        laserProjectorStateManager.Connect();
+                        laserProjectorStateManager.LoadConfig();
+                    }
+                    catch (Exception ex)
+                    {
+                        ShowErrorMessage(ex.Message);
+                        return false;
+                    }
                 }
 
                 #endregion
