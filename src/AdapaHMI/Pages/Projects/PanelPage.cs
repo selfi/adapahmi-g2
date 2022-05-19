@@ -507,14 +507,14 @@ namespace AdapaHMI.Pages.Projects
             {
                 string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem);
 
-                MainForm.DisableForm();
+                //MainForm.DisableForm();
                 try
                 {
                     MessagePopup popup = new MessagePopup("Starting projection...");
-                    popup.Show();
+                    //popup.Show();
                     try
                     {
-                        //await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                        await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
                         popup.Close();
                     }
                     catch (TimeoutException)

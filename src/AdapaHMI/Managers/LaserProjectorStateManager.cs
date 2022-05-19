@@ -102,7 +102,9 @@ namespace AdapaHMI.Managers
                     LicenseFile = LicenseFile,
                     projector = ProjectorId,
                     CoordinateSystemName = CoordinateSystemName,
-                    client = ZClient.client
+                    client = ZClient.client,
+                    CrossSize = Properties.Settings.Default.LaserCrossSize,
+                    zioPath = Properties.Settings.Default.LaserProjectorZLaserZIOPath
                 };
                 ZProjector.LoadLicenseFile();
             }
@@ -290,26 +292,26 @@ namespace AdapaHMI.Managers
             }
         }
 
-        //public async Task SendProjectionFileAsync(string projectionFilePath)
-        //{
-        //    if (PowerState != SystemState.OK) throw new InvalidOperationException();
+        public async Task SendProjectionFileAsync(string projectionFilePath)
+        {
+            if (PowerState != SystemState.OK) throw new InvalidOperationException();
 
-        //    try
-        //    {
-        //        await laserProjector.SendProjectionFileAsync(projectionFilePath);
-        //        RespondingState = SystemState.OK;
-        //    }
-        //    catch (TimeoutException Ex)
-        //    {
-        //        RespondingState = SystemState.Warning;
-        //        throw Ex;
-        //    }
-        //    catch (Exception Ex)
-        //    {
-        //        RespondingState = SystemState.Error;
-        //        throw Ex;
-        //    }
-        //}
+            try
+            {
+                ZProjector.LoadProjection(projectionFilePath);
+                RespondingState = SystemState.OK;
+            }
+            catch (TimeoutException Ex)
+            {
+                RespondingState = SystemState.Warning;
+                throw Ex;
+            }
+            catch (Exception Ex)
+            {
+                RespondingState = SystemState.Error;
+                throw Ex;
+            }
+        }
 
     }
 }

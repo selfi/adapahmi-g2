@@ -162,11 +162,11 @@ namespace AdapaHMI.Pages
 
         private void laserProjectorCalibrateButton_Click(object sender, EventArgs e)
         {
-            MainForm.DisableForm();
+            //MainForm.DisableForm();
             try
             {
                 MessagePopup popup = new MessagePopup("Starting laser projector calibration...");
-                popup.Show();
+                //popup.Show();
                 try
                 {
                     float accuracy = laserProjectorStateManager.Calibrate();

@@ -161,5 +161,11 @@
     <Setting Name="LaserProjectorId" Type="System.String" Scope="User">
       <Value Profile="(Default)">1800026136</Value>
     </Setting>
+    <Setting Name="LaserCrossSize" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="LaserProjectorZLaserZIOPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 21.1\bin\z-io.exe</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
