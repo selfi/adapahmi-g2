@@ -119,6 +119,12 @@
     <Compile Include="Managers\ProjectsManager.cs" />
     <Compile Include="Managers\ShapeManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
+    <Compile Include="Pages\Projects\SequencePanelPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Projects\SequencePanelPage.Designer.cs">
+      <DependentUpon>SequencePanelPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\SystemStatus\LaserProjectorPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -270,6 +276,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\ProjectsPage.resx">
       <DependentUpon>ProjectsPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Projects\SequencePanelPage.resx">
+      <DependentUpon>SequencePanelPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\Projects\PanelPage.resx">
       <DependentUpon>PanelPage.cs</DependentUpon>

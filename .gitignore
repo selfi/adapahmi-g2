@@ -61,3 +61,5 @@ src/AdapaHMI/obj/
 src/.vs/AdapaHMI/v17/.suo
 
 src/.vs/AdapaHMI/FileContentIndex/cf9a2a39-2e72-414b-a7c3-afcecfb6c78f.vsidx
+
+*.vsidx
