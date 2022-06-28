@@ -55,12 +55,12 @@ namespace AdapaHMI.Pages.Projects
                 projectionsTitleLabel.Title = "";
                 contentPanel.Width = this.Width - backButton.Width;
 
-                shapingPanel.Width = contentPanel.Width;
-                shapeButton.Width = contentPanel.Width;
-                shapingTimePanel.Width = contentPanel.Width;
-                minShapingTimePanel.Width = contentPanel.Width;
-                maxShapingTimePanel.Width = contentPanel.Width;
-                shapeDistancePanel.Width = contentPanel.Width;
+                TargetShapePanel.Width = contentPanel.Width;
+                targetShapeButton.Width = contentPanel.Width;
+                targetShapingTimePanel.Width = contentPanel.Width;
+                minTargetShapingTimePanel.Width = contentPanel.Width;
+                maxTargetShapingTimePanel.Width = contentPanel.Width;
+                targetShapeDistancePanel.Width = contentPanel.Width;
 
                 homingPanel.Width = contentPanel.Width;
                 homeButton.Width = contentPanel.Width;
@@ -323,12 +323,12 @@ namespace AdapaHMI.Pages.Projects
         {
             if (!shapeManager.CanShape)
             {
-                shapingPanel.Visible = false;
-                homingPanel.Location = shapingPanel.Location;
+                TargetShapePanel.Visible = false;
+                homingPanel.Location = TargetShapePanel.Location;
             }
             else
             {
-                shapingPanel.Visible = true;
+                TargetShapePanel.Visible = true;
                 homingPanel.Location = new Point(0, 250);
             }
         }
@@ -340,26 +340,26 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateShapingTime()
         {
-            shapingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
-            shapingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
-            shapingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
-            shapingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+            targetShapingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
+            targetShapingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+            targetShapingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
+            targetShapingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
 
             TimeSpan shapingTime = shapeManager.ShapingTime;
-            shapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
-            shapingTimeSecondsInputTextBox.Text = shapingTime.Seconds.ToString();
+            targetShapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
+            targetShapingTimeSecondsInputTextBox.Text = shapingTime.Seconds.ToString();
         }
         private void UpdateMinimumShapingTime()
         {
             TimeSpan minShapingTime = shapeManager.MinimumShapingTime;
-            minShapingTimeMinutesLabel.Text = ((int)Math.Floor(minShapingTime.TotalMinutes)).ToString();
-            minShapingTimeSecondsLabel.Text = minShapingTime.Seconds.ToString();
+            minTargetShapingTimeMinutesLabel.Text = ((int)Math.Floor(minShapingTime.TotalMinutes)).ToString();
+            minTargetShapingTimeSecondsLabel.Text = minShapingTime.Seconds.ToString();
         }
         private void UpdateMaximumShapingTime()
         {
             TimeSpan maxShapingTime = shapeManager.MaximumShapingTime;
-            maxShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
-            maxShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
+            maxTargetShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
+            maxTargetShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
         }
         private void UpdateShapeDistance()
         {
@@ -367,7 +367,7 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
-            shapeDistanceLabel.Text = shapeManager.ShapeDistance.ToString("F2", nfi);
+            targetShapeDistanceLabel.Text = shapeManager.ShapeDistance.ToString("F2", nfi);
         }
 
         private void UpdateHomingTime()
@@ -427,11 +427,11 @@ namespace AdapaHMI.Pages.Projects
             }
             if (enable)
             {
-                NavigationPage.EnableButton(shapeButton);
+                NavigationPage.EnableButton(targetShapeButton);
             }
             else
             {
-                NavigationPage.DisableButton(shapeButton);
+                NavigationPage.DisableButton(targetShapeButton);
             }
         }
 
@@ -441,11 +441,11 @@ namespace AdapaHMI.Pages.Projects
 
             if (enable)
             {
-                NavigationPage.EnableButton(maxShapingDistanceButton);
+                NavigationPage.EnableButton(maxTargetShapingDistanceButton);
             }
             else
             {
-                NavigationPage.DisableButton(maxShapingDistanceButton);
+                NavigationPage.DisableButton(maxTargetShapingDistanceButton);
             }
         }
         private void UpdateHomeButtonState()
@@ -643,7 +643,7 @@ namespace AdapaHMI.Pages.Projects
                     if (numericKeypad.ShowDialog() == DialogResult.OK)
                     {
                         int minutes = numericKeypad.Value;
-                        int seconds = GetTimeInput(shapingTimeSecondsInputTextBox);
+                        int seconds = GetTimeInput(targetShapingTimeSecondsInputTextBox);
                         TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
                         shapeManager.SetShapingTime(shapingTime);
                     }
@@ -670,7 +670,7 @@ namespace AdapaHMI.Pages.Projects
                 {
                     if (numericKeypad.ShowDialog() == DialogResult.OK)
                     {
-                        int minutes = GetTimeInput(shapingTimeMinutesInputTextBox);
+                        int minutes = GetTimeInput(targetShapingTimeMinutesInputTextBox);
                         int seconds = numericKeypad.Value;
                         TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
                         shapeManager.SetShapingTime(shapingTime);
