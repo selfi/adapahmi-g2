@@ -17,6 +17,7 @@ namespace AdapaHMI.Pages
     {
         Projects.PanelSelectPage panelSelectPage;
         Projects.PanelPage panelPage;
+        Projects.SequencePanelPage sequencePanelPage;
 
         ProjectsManager projectsManager;
         ShapeManager shapeManager;
@@ -24,13 +25,15 @@ namespace AdapaHMI.Pages
         MotorsStateManager motorsStateManager;
         TemperatureStateManager temperatureStateManager;
         MovementControllerStateManager movementControllerStateManager;
+        SequenceManager sequenceManager;
 
         public ProjectsPage(ProjectsManager projectsManager, 
             ShapeManager shapeManager, 
             LaserProjectorStateManager laserProjectorStateManager, 
             MotorsStateManager motorsStateManager, 
             TemperatureStateManager temperatureStateManager, 
-            MovementControllerStateManager movementControllerStateManager)
+            MovementControllerStateManager movementControllerStateManager,
+            SequenceManager sequenceManager)
         {
             InitializeComponent();
 
@@ -40,6 +43,7 @@ namespace AdapaHMI.Pages
             this.motorsStateManager = motorsStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.movementControllerStateManager = movementControllerStateManager;
+            this.sequenceManager = sequenceManager;
         }
 
         private void ProjectsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -56,11 +60,29 @@ namespace AdapaHMI.Pages
                 {
                     panelSelectPage.Visible = true;
                     panelPage.Visible = false;
+                    sequencePanelPage.Visible = false;
                 }
                 else
                 {
                     panelPage.Visible = true;
                     panelSelectPage.Visible = false;
+                    sequencePanelPage.Visible = false;
+                }
+            }
+
+            if (e.PropertyName == "SelectedSequence")
+            {
+                if (projectsManager.SelectedSequence == "")
+                {
+                    panelSelectPage.Visible = true;
+                    panelPage.Visible = false;
+                    sequencePanelPage.Visible = false;
+                }
+                else
+                {
+                    panelPage.Visible = false;
+                    panelSelectPage.Visible = false;
+                    sequencePanelPage.Visible = true;
                 }
             }
         }
@@ -68,13 +90,20 @@ namespace AdapaHMI.Pages
         private void ProjectsPage_Load(object sender, EventArgs e)
         {
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
-
+            //Constructs and initializes panel select page
             panelSelectPage = new Projects.PanelSelectPage(projectsManager);
             panelSelectPage.Dock = DockStyle.Fill;
             panelSelectPage.Visible = true;
             contentPanel.Controls.Add(panelSelectPage);
 
+            //Constructs and initializes panel page
             panelPage = new Projects.PanelPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
+            panelPage.Dock = DockStyle.Fill;
+            panelPage.Visible = false;
+            contentPanel.Controls.Add(panelPage);
+
+            //Constructs and initializes sequence panel page
+            sequencePanelPage = new Projects.SequencePanelPage(projectsManager, sequenceManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
             panelPage.Dock = DockStyle.Fill;
             panelPage.Visible = false;
             contentPanel.Controls.Add(panelPage);

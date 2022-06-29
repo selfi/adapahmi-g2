@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.Design.Serialization;
@@ -97,17 +97,38 @@ namespace AdapaHMI.Managers
                 }
             }
         }
+
+        public string SelectedSequence
+        { 
+            get
+            {
+                return selectredSequence;
+            }
+            private set
+            {
+                if (value != selectredSequence)
+                {
+                    selectredSequence = value;
+                    OnPropertyChanged("SelectedSequence");
+                }
+            }
+        }
+        private string selectredSequence = "";
+
         private string[] panelProjections = new string[] { };
 
         private ProjectsFolder projectsFolder;
         private ShapeManager shapeManager;
+        private SequenceManager sequenceManager;
 
-        public ProjectsManager(ProjectsFolder projectsFolder, ShapeManager shapeManager)
+        public ProjectsManager(ProjectsFolder projectsFolder, ShapeManager shapeManager, SequenceManager sequenceManager)
         {
             if (projectsFolder == null) throw new ArgumentNullException();
             if (shapeManager == null) throw new ArgumentNullException();
+            if (sequenceManager == null) throw new ArgumentNullException();
             this.projectsFolder = projectsFolder;
             this.shapeManager = shapeManager;
+            this.sequenceManager = sequenceManager;
         }
 
         public void RefreshProjects()
@@ -194,20 +215,30 @@ namespace AdapaHMI.Managers
                 {
                     throw new InvalidOperationException();
                 }
-                double[] panelPositions;
-                string[] panelProjectionNames;
-                panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
+                //Check if it is a sequence or regular panel
+                if (projectsFolder.isSequence(SelectedProject, SelectedPanel))
+                {
+                    sequenceManager.SetSequence(projectsFolder.GetSequence(SelectedProject, SelectedPanel));
+                    SelectedSequence = panelName; //This triggers a PropertyChanged event
+                }
+                else
+                {
+                    double[] panelPositions;
+                    string[] panelProjectionNames;
+                    panelProjectionNames = projectsFolder.GetPanelProjectionNames(SelectedProject, panelName);
 #if XML
-                panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
-                double maxScaling = GetPanelAttributes(SelectedProject, panelName).Scaling;
-                shapeManager.SetShapePositions(panelPositions, true, maxScaling); // Will throw ArgumentException if positions are invalid
+                    panelPositions = ValidateSelectedPanel(SelectedProject, panelName);
+                    double maxScaling = GetPanelAttributes(SelectedProject, panelName).Scaling;
+                    shapeManager.SetShapePositions(panelPositions, true, maxScaling); // Will throw ArgumentException if positions are invalid
 #elif CSV
-                panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
-                shapeManager.SetShapePositions(panelPositions, true); // Will throw ArgumentException if positions are invalid
+                    panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
+                    shapeManager.SetShapePositions(panelPositions, true); // Will throw ArgumentException if positions are invalid
 #endif
 
-                SelectedPanel = panelName;
-                PanelProjections = panelProjectionNames;
+                    SelectedPanel = panelName; //This triggers a PropertyChanged event
+                    PanelProjections = panelProjectionNames; //This triggers a PropertyChanged event
+                }
+
             }
         }
 

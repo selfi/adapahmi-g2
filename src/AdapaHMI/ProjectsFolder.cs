@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using Adapa;
+using AdapaHMI.Managers;
 using Adapa.Serialization;
 using System.Globalization;
 using Adapa.Cryptography;
@@ -130,6 +131,26 @@ namespace AdapaHMI
         public string GetPanelProjectionPath(string projectName, string panelName, string projectionName)
         {
             return Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".dxf");
+        }
+
+        public bool isSequence(string projectName, string sequenceName)
+        {
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, sequenceName + ".xml");
+            return (File.Exists(panelPositionsFilePath));
+        }
+
+        public SequenceStruct GetSequence(string projectName, string sequenceName)
+        {
+            if (!isSequence(projectName, sequenceName)) throw new FileNotFoundException("The sequence file for "+ sequenceName + " could not be found");
+
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, sequenceName + ".xml");
+
+            XmlDocument sequenceDoc = new XmlDocument();
+            sequenceDoc.Load(panelPositionsFilePath);
+
+            XmlNode panelsNode = sequenceDoc.DocumentElement.SelectSingleNode("Panels");
+            string[] panelsSequence = panelsNode.ChildNodes.Cast<string>().ToArray();
+            return new SequenceStruct(panelsSequence);
         }
     }
 }

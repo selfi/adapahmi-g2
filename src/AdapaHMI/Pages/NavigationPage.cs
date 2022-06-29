@@ -19,6 +19,7 @@ namespace AdapaHMI.Pages
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
         private EndStopPositionsManager endStopPositionsManager;
+        private SequenceManager sequenceManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -53,6 +54,7 @@ namespace AdapaHMI.Pages
             TemperatureStateManager temperatureStateManager, 
             MouldStateManager mouldStateManager,
             EndStopPositionsManager endStopPositionsManager,
+            SequenceManager sequenceManager,
             MainForm mainForm)
         {
             InitializeComponent();
@@ -66,6 +68,7 @@ namespace AdapaHMI.Pages
             this.mouldStateManager = mouldStateManager;
             this.endStopPositionsManager = endStopPositionsManager;
             this.mainForm = mainForm;
+            this.sequenceManager = sequenceManager;
 
             this.Dock = DockStyle.Fill;
 
@@ -138,7 +141,7 @@ namespace AdapaHMI.Pages
         private void NavigationPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
+            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager, sequenceManager);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);

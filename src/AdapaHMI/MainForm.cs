@@ -22,6 +22,7 @@ namespace AdapaHMI
         private PositionsManager positionsManager;
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
+        private SequenceManager sequenceManager;
         private EndStopPositionsManager endStopPositionsManager;
         private PitchCorrectionManager pitchCorrectionManager;
 
@@ -74,6 +75,7 @@ namespace AdapaHMI
                     temperatureStateManager,
                     mouldStateManager,
                     endStopPositionsManager,
+                    sequenceManager,
                     this);
                 this.Controls.Add(navigationPage);
             }
@@ -671,6 +673,10 @@ namespace AdapaHMI
 
                 #endregion
 
+                #region Create Sequence manager
+                sequenceManager = new SequenceManager(shapeManager);
+                #endregion
+
                 #region Create PitchCorrection- file and manager and load correction factors
                 PitchCorrectionFile pitchCorrectionFile;
                 try
@@ -754,7 +760,7 @@ namespace AdapaHMI
                     ShowErrorMessage("Could not find Projects directory. Application will exit.");
                     return false;
                 }
-                projectsManager = new ProjectsManager(projectsFolder, shapeManager);
+                projectsManager = new ProjectsManager(projectsFolder, shapeManager, sequenceManager);
 
                 #endregion
 

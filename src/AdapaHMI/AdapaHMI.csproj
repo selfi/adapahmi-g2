@@ -117,6 +117,7 @@
     <Compile Include="Managers\PitchCorrectionManager.cs" />
     <Compile Include="Managers\PositionsManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
+    <Compile Include="Managers\SequenceManager.cs" />
     <Compile Include="Managers\ShapeManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
     <Compile Include="Pages\Projects\SequencePanelPage.cs">

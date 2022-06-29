@@ -25,14 +25,14 @@ namespace AdapaHMI.Pages.Projects
     public partial class SequencePanelPage : UserControl
     {
         ProjectsManager projectsManager;
-        ShapeManager shapeManager;
+        SequenceManager sequenceManager;
         LaserProjectorStateManager laserProjectorStateManager;
         MotorsStateManager motorsStateManager;
         TemperatureStateManager temperatureStateManager;
         MovementControllerStateManager movementControllerStateManager;
 
         public SequencePanelPage(ProjectsManager projectsManager,
-            ShapeManager shapeManager,
+            SequenceManager sequenceManager,
             LaserProjectorStateManager laserProjectorStateManager,
             MotorsStateManager motorsStateManager,
             TemperatureStateManager temperatureStateManager,
@@ -41,7 +41,7 @@ namespace AdapaHMI.Pages.Projects
             InitializeComponent();
 
             this.projectsManager = projectsManager;
-            this.shapeManager = shapeManager;
+            this.sequenceManager = sequenceManager;
             this.laserProjectorStateManager = laserProjectorStateManager;
             this.motorsStateManager = motorsStateManager;
             this.temperatureStateManager = temperatureStateManager;
@@ -61,6 +61,12 @@ namespace AdapaHMI.Pages.Projects
                 minTargetShapingTimePanel.Width = contentPanel.Width;
                 maxTargetShapingTimePanel.Width = contentPanel.Width;
                 targetShapeDistancePanel.Width = contentPanel.Width;
+
+                CurrentShapePanel.Width = contentPanel.Width;
+                currentShapeButton.Width = contentPanel.Width;
+                currentShapingTimePanel.Width = contentPanel.Width;
+                minCurrentShapingTimePanel.Width = contentPanel.Width;
+                maxCurrentShapingTimePanel.Width = contentPanel.Width;
 
                 homingPanel.Width = contentPanel.Width;
                 homeButton.Width = contentPanel.Width;
@@ -92,7 +98,7 @@ namespace AdapaHMI.Pages.Projects
             {
                 temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
             }
-            shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
+            sequenceManager.PropertyChanged += SequenceManager_PropertyChanged;
 
             UpdateBackButtonState();
 
@@ -107,7 +113,7 @@ namespace AdapaHMI.Pages.Projects
             UpdateMinimumShapingTime();
             UpdateMaximumShapingTime();
             UpdateShapeDistance();
-            UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max() * 100);
+            UpdateCompletionPercentageTextBox(sequenceManager.ShapePositionsMM.Max()/sequenceManager.FileShapePositionsMM.Max() * 100);
 
             UpdateHomingTime();
             UpdateMinimumHomingTime();
@@ -254,11 +260,11 @@ namespace AdapaHMI.Pages.Projects
 
         #region Shape manager
 
-        private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void SequenceManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (InvokeRequired)
             {
-                BeginInvoke((Action)(() => ShapeManager_PropertyChanged(sender, e)));
+                BeginInvoke((Action)(() => SequenceManager_PropertyChanged(sender, e)));
                 return;
             }
 
@@ -321,43 +327,45 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateShapingPanelState()
         {
-            if (!shapeManager.CanShape)
-            {
-                TargetShapePanel.Visible = false;
-                homingPanel.Location = TargetShapePanel.Location;
-            }
-            else
-            {
-                TargetShapePanel.Visible = true;
-                homingPanel.Location = new Point(0, 250);
-            }
+            //if (!sequenceManager.CanShape)
+            //{
+            //    TargetShapePanel.Visible = false;
+            //    homingPanel.Location = TargetShapePanel.Location;
+            //}
+            //else
+            //{
+            //    TargetShapePanel.Visible = true;
+            //    homingPanel.Location = new Point(0, 250);
+            //}
+            throw new NotImplementedException();
         }
         private void UpdateHomingPanelState()
         {
-            homingPanel.Visible = true;//!shapeManager.IsAtHome;
-            homeButton.Visible = !shapeManager.IsAtHome;
+            //homingPanel.Visible = true;//!shapeManager.IsAtHome;
+            //homeButton.Visible = !sequenceManager.IsAtHome;
+            throw new NotImplementedException();
         }
 
         private void UpdateShapingTime()
         {
-            targetShapingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
-            targetShapingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
-            targetShapingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
-            targetShapingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+            targetShapingTimeMinutesInputTextBox.Enabled = sequenceManager.IsValid;
+            targetShapingTimeMinutesInputPanel.BackColor = sequenceManager.IsValid ? Color.White : SystemColors.Control;
+            targetShapingTimeSecondsInputTextBox.Enabled = sequenceManager.IsValid;
+            targetShapingTimeSecondsInputPanel.BackColor = sequenceManager.IsValid ? Color.White : SystemColors.Control;
 
-            TimeSpan shapingTime = shapeManager.ShapingTime;
+            TimeSpan shapingTime = sequenceManager.ShapingTime;
             targetShapingTimeMinutesInputTextBox.Text = ((int)Math.Floor(shapingTime.TotalMinutes)).ToString();
             targetShapingTimeSecondsInputTextBox.Text = shapingTime.Seconds.ToString();
         }
         private void UpdateMinimumShapingTime()
         {
-            TimeSpan minShapingTime = shapeManager.MinimumShapingTime;
+            TimeSpan minShapingTime = sequenceManager.MinimumShapingTime;
             minTargetShapingTimeMinutesLabel.Text = ((int)Math.Floor(minShapingTime.TotalMinutes)).ToString();
             minTargetShapingTimeSecondsLabel.Text = minShapingTime.Seconds.ToString();
         }
         private void UpdateMaximumShapingTime()
         {
-            TimeSpan maxShapingTime = shapeManager.MaximumShapingTime;
+            TimeSpan maxShapingTime = sequenceManager.MaximumShapingTime;
             maxTargetShapingTimeMinutesLabel.Text = ((int)Math.Floor(maxShapingTime.TotalMinutes)).ToString();
             maxTargetShapingTimeSecondsLabel.Text = maxShapingTime.Seconds.ToString();
         }
@@ -367,29 +375,29 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
-            targetShapeDistanceLabel.Text = shapeManager.ShapeDistance.ToString("F2", nfi);
+            targetShapeDistanceLabel.Text = sequenceManager.ShapeDistance.ToString("F2", nfi);
         }
 
         private void UpdateHomingTime()
         {
-            homingTimeMinutesInputTextBox.Enabled = shapeManager.IsValid;
-            homingTimeMinutesInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
-            homingTimeSecondsInputTextBox.Enabled = shapeManager.IsValid;
-            homingTimeSecondsInputPanel.BackColor = shapeManager.IsValid ? Color.White : SystemColors.Control;
+            homingTimeMinutesInputTextBox.Enabled = sequenceManager.IsValid;
+            homingTimeMinutesInputPanel.BackColor = sequenceManager.IsValid ? Color.White : SystemColors.Control;
+            homingTimeSecondsInputTextBox.Enabled = sequenceManager.IsValid;
+            homingTimeSecondsInputPanel.BackColor = sequenceManager.IsValid ? Color.White : SystemColors.Control;
 
-            TimeSpan homingTime = shapeManager.HomingTime;
+            TimeSpan homingTime = sequenceManager.HomingTime;
             homingTimeMinutesInputTextBox.Text = ((int)Math.Floor(homingTime.TotalMinutes)).ToString();
             homingTimeSecondsInputTextBox.Text = homingTime.Seconds.ToString();
         }
         private void UpdateMinimumHomingTime()
         {
-            TimeSpan minHomingTime = shapeManager.MinimumHomingTime;
+            TimeSpan minHomingTime = sequenceManager.MinimumHomingTime;
             minHomingTimeMinutesLabel.Text = ((int)Math.Floor(minHomingTime.TotalMinutes)).ToString();
             minHomingTimeSecondsLabel.Text = minHomingTime.Seconds.ToString();
         }
         private void UpdateMaximumHomingTime()
         {
-            TimeSpan maxHomingTime = shapeManager.MaximumHomingTime;
+            TimeSpan maxHomingTime = sequenceManager.MaximumHomingTime;
             maxHomingTimeMinutesLabel.Text = ((int)Math.Floor(maxHomingTime.TotalMinutes)).ToString();
             maxHomingTimeSecondsLabel.Text = maxHomingTime.Seconds.ToString();
         }
@@ -399,22 +407,22 @@ namespace AdapaHMI.Pages.Projects
             nfi.NumberDecimalSeparator = ".";
             nfi.NumberGroupSeparator = "";
             nfi.NumberDecimalDigits = 2;
-            homeDistanceLabel.Text = shapeManager.HomeDistance.ToString("F2", nfi);
+            homeDistanceLabel.Text = sequenceManager.HomeDistance.ToString("F2", nfi);
         }
 
         #endregion
 
         private void UpdateBackButtonState()
         {
-            backButton.Enabled = shapeManager.IsAtHome
+            backButton.Enabled = sequenceManager.IsAtHome
                 && movementControllerStateManager.IsDefaultHomePosition
-                && shapeManager.IsValid
+                && sequenceManager.IsValid
                 && movementControllerStateManager.MovementState == MovementState.Idle;
         }
 
         private void UpdateShapeButtonState()
         {
-            bool enable = shapeManager.CanShape && shapeManager.IsValid &&
+            bool enable = sequenceManager.CanShape && sequenceManager.IsValid &&
                 motorsStateManager.State == SystemState.OK &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
@@ -437,7 +445,7 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateMaxShapingDistanceButton()
         {
-            bool enable = shapeManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && shapeManager.CanShape;
+            bool enable = sequenceManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && sequenceManager.CanShape;
 
             if (enable)
             {
@@ -450,7 +458,7 @@ namespace AdapaHMI.Pages.Projects
         }
         private void UpdateHomeButtonState()
         {
-            bool enable = shapeManager.IsValid &&
+            bool enable = sequenceManager.IsValid &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
@@ -571,11 +579,11 @@ namespace AdapaHMI.Pages.Projects
 
                 try
                 {
-                    double[] positions = shapeManager.ShapePositionsMM;
+                    double[] positions = sequenceManager.ShapePositionsMM;
                     string logString = "Shape started on panel: " + projectsManager.SelectedPanel + " from Project: " + projectsManager.SelectedProject;
                     MainForm.TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
-                    await movementControllerStateManager.StartMovementAsync(shapeManager.ToMovePositions, shapeManager.ShapingVelocity);
-                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
+                    await movementControllerStateManager.StartMovementAsync(sequenceManager.ToMovePositions, sequenceManager.ShapingVelocity);
+                    MovementPopup.Show(movementControllerStateManager, sequenceManager.shapeManager, MovementType.Shape);
                 }
                 catch (InvalidOperationException)
                 {
@@ -609,8 +617,8 @@ namespace AdapaHMI.Pages.Projects
 
                 try
                 {
-                    await movementControllerStateManager.StartMovementAsync(shapeManager.HomePositions, shapeManager.HomingVelocity);
-                    MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Home);
+                    await movementControllerStateManager.StartMovementAsync(sequenceManager.HomePositions, sequenceManager.HomingVelocity);
+                    MovementPopup.Show(movementControllerStateManager, sequenceManager.shapeManager, MovementType.Home);
                 }
                 catch (InvalidOperationException)
                 {
@@ -645,7 +653,7 @@ namespace AdapaHMI.Pages.Projects
                         int minutes = numericKeypad.Value;
                         int seconds = GetTimeInput(targetShapingTimeSecondsInputTextBox);
                         TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
-                        shapeManager.SetShapingTime(shapingTime);
+                        sequenceManager.SetShapingTime(shapingTime);
                     }
                 }
             }
@@ -673,7 +681,7 @@ namespace AdapaHMI.Pages.Projects
                         int minutes = GetTimeInput(targetShapingTimeMinutesInputTextBox);
                         int seconds = numericKeypad.Value;
                         TimeSpan shapingTime = new TimeSpan(0, minutes, seconds);
-                        shapeManager.SetShapingTime(shapingTime);
+                        sequenceManager.SetShapingTime(shapingTime);
                     }
                 }
             }
@@ -702,7 +710,7 @@ namespace AdapaHMI.Pages.Projects
                         int minutes = numericKeypad.Value;
                         int seconds = GetTimeInput(homingTimeSecondsInputTextBox);
                         TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
-                        shapeManager.SetHomingTime(homingTime);
+                        sequenceManager.SetHomingTime(homingTime);
                     }
                 }
             }
@@ -730,7 +738,7 @@ namespace AdapaHMI.Pages.Projects
                         int minutes = GetTimeInput(homingTimeMinutesInputTextBox);
                         int seconds = numericKeypad.Value;
                         TimeSpan homingTime = new TimeSpan(0, minutes, seconds);
-                        shapeManager.SetHomingTime(homingTime);
+                        sequenceManager.SetHomingTime(homingTime);
                     }
                 }
             }
@@ -767,7 +775,7 @@ namespace AdapaHMI.Pages.Projects
                 if (button.Text.SequenceEqual(MidButton.Text) && button.Checked == true ||
                     button.Text.SequenceEqual(TopButton.Text) && button.Checked == true) //inject the middleMould position
                 {
-                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
+                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, sequenceManager.ShapePositions);//Should I set the altHome value everytime
 
                 }
 
@@ -788,16 +796,16 @@ namespace AdapaHMI.Pages.Projects
             //MainForm.DisableForm();
             try
             {
-                using (ShapeSettingsBox shapeSettingsBox = new ShapeSettingsBox(shapeManager.ShapePositionsMM, 
-                                                                                shapeManager.FileShapePositionsMM,
-                                                                                shapeManager.MaxScalingFactor()))
+                using (ShapeSettingsBox shapeSettingsBox = new ShapeSettingsBox(sequenceManager.ShapePositionsMM, 
+                                                                                sequenceManager.FileShapePositionsMM,
+                                                                                sequenceManager.MaxScalingFactor()))
                 {
                     if (shapeSettingsBox.ShowDialog() == DialogResult.OK)
                     {
-                        shapeManager.SetShapePositions(shapeSettingsBox.NewPositions);
+                        sequenceManager.SetShapePositions(shapeSettingsBox.NewPositions);
                     }
                 }
-                UpdateCompletionPercentageTextBox(shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max() * 100);
+                UpdateCompletionPercentageTextBox(sequenceManager.ShapePositionsMM.Max()/sequenceManager.FileShapePositionsMM.Max() * 100);
             }
             catch (Exception ex)
             {
@@ -820,8 +828,8 @@ namespace AdapaHMI.Pages.Projects
                 {
                     if (numericKeypad.ShowDialog() == DialogResult.OK)
                     {
-                        double completionPercentage = Math.Min((double)numericKeypad.Value/100, shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max());
-                        shapeManager.SetPositionToMove(completionPercentage);
+                        double completionPercentage = Math.Min((double)numericKeypad.Value/100, sequenceManager.ShapePositionsMM.Max()/sequenceManager.FileShapePositionsMM.Max());
+                        sequenceManager.SetPositionToMove(completionPercentage);
                         UpdateCompletionPercentageTextBox(completionPercentage*100);
                     }
                 }
@@ -852,6 +860,26 @@ namespace AdapaHMI.Pages.Projects
         {
             projectsManager.RefreshPanelProjections();
             this.UpdatePanelProjections();
+        }
+
+        private void currentShapeButton_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void previousPanelButton_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void currentShapingTimeMinutesInputTextBox_TextChanged(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void currentShapingTimeSecondsInputTextBox_TextChanged(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -384,7 +384,7 @@ namespace AdapaHMI.Managers
         private double minVelocityResolution; // (microsteps / s) / mm
         private uint acceleration; // microsteps / s^2
 
-        public ShapeManager(
+        private void shapemanager(
             MovementControllerStateManager movementControllerStateManager, //needed to know the "home" position
             PositionsManager positionsManager,
             ushort motorsCount,
@@ -418,6 +418,25 @@ namespace AdapaHMI.Managers
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
         }
 
+        public ShapeManager(
+                MovementControllerStateManager movementControllerStateManager, //needed to know the "home" position
+                PositionsManager positionsManager,
+                ushort motorsCount,
+                double actuatorTravel,
+                double actuatorLead,
+                int motorStepsPerRevolution,
+                ushort maxVelocity,
+                double minVelocityResolution,
+                uint acceleration)
+        {
+            shapemanager(movementControllerStateManager, positionsManager, motorsCount, actuatorTravel, actuatorLead, motorStepsPerRevolution, maxVelocity, minVelocityResolution, acceleration);
+        }
+
+
+        public ShapeManager(ShapeManager shapeManager)
+        {
+            shapemanager(shapeManager.movementControllerStateManager, shapeManager.positionsManager, shapeManager.motorsCount, shapeManager.actuatorTravel, shapeManager.actuatorLead, shapeManager.motorStepsPerRevolution, shapeManager.maxVelocity, shapeManager.minVelocityResolution, shapeManager.acceleration);
+        }
         private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)
