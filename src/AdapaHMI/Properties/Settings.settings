@@ -87,7 +87,7 @@
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="LaserProjectorAvailable" Type="System.Boolean" Scope="Application">
-      <Value Profile="(Default)">True</Value>
+      <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="LaserProjectorLapLaserPort" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">5641</Value>

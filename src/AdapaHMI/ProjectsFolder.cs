@@ -69,6 +69,28 @@ namespace AdapaHMI
             }
             return positions;
         }
+
+        public double[] GetPanelPositions(string projectName, string sequenceName, string panelName)
+        {
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName, panelName + ".csv");
+
+            string positionsString = File.ReadAllText(panelPositionsFilePath);
+            string[] positionsStringArray = positionsString.Split(',');
+            double[] positions = new double[positionsStringArray.Length];
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            for (int i = 0; i < positions.Length; i++)
+            {
+                double position;
+                if (!double.TryParse(positionsStringArray[i], NumberStyles.Float, nfi, out position))
+                {
+                    throw new ArgumentException("A position from the file cannot be interpreted correctly");
+                }
+                positions[i] = position;
+            }
+            return positions;
+        }
 #endif
 
         /// <summary>
@@ -148,9 +170,14 @@ namespace AdapaHMI
             XmlDocument sequenceDoc = new XmlDocument();
             sequenceDoc.Load(panelPositionsFilePath);
 
-            XmlNode panelsNode = sequenceDoc.DocumentElement.SelectSingleNode("Panels");
-            string[] panelsSequence = panelsNode.ChildNodes.Cast<string>().ToArray();
-            return new SequenceStruct(panelsSequence);
+            XmlNode panelsNode = sequenceDoc.DocumentElement.SelectSingleNode("/Panels");
+            var count = panelsNode.ChildNodes.Count;
+            string[] panelsSequence = new string[count];
+            for (int i = 0; i < count; i++)
+            {
+                panelsSequence[i] = panelsNode.ChildNodes[i].InnerText;
+            }
+            return new SequenceStruct(panelsSequence, sequenceName);
         }
     }
 }

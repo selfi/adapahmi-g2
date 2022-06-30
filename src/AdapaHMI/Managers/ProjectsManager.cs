@@ -12,6 +12,17 @@ using System.Globalization;
 
 namespace AdapaHMI.Managers
 {
+    public struct SequenceStruct
+    {
+        public SequenceStruct(string[] panelNames, string sequenceName)
+        {
+            SequenceName = sequenceName;
+            PanelNames = panelNames;
+        }
+
+        public string[] PanelNames { get; }
+        public string SequenceName { get; }
+    }
     public class ProjectsManager : INotifyPropertyChanged
     {
         public string[] Projects
@@ -102,33 +113,32 @@ namespace AdapaHMI.Managers
         { 
             get
             {
-                return selectredSequence;
+                return selectedSequence;
             }
             private set
             {
-                if (value != selectredSequence)
+                if (value != selectedSequence)
                 {
-                    selectredSequence = value;
+                    selectedSequence = value;
                     OnPropertyChanged("SelectedSequence");
                 }
             }
         }
-        private string selectredSequence = "";
+        private string selectedSequence = "";
 
         private string[] panelProjections = new string[] { };
 
         private ProjectsFolder projectsFolder;
         private ShapeManager shapeManager;
-        private SequenceManager sequenceManager;
 
-        public ProjectsManager(ProjectsFolder projectsFolder, ShapeManager shapeManager, SequenceManager sequenceManager)
+        public SequenceStruct SequencePanels { private set;  get; }
+
+        public ProjectsManager(ProjectsFolder projectsFolder, ShapeManager shapeManager)
         {
             if (projectsFolder == null) throw new ArgumentNullException();
             if (shapeManager == null) throw new ArgumentNullException();
-            if (sequenceManager == null) throw new ArgumentNullException();
             this.projectsFolder = projectsFolder;
             this.shapeManager = shapeManager;
-            this.sequenceManager = sequenceManager;
         }
 
         public void RefreshProjects()
@@ -216,9 +226,9 @@ namespace AdapaHMI.Managers
                     throw new InvalidOperationException();
                 }
                 //Check if it is a sequence or regular panel
-                if (projectsFolder.isSequence(SelectedProject, SelectedPanel))
+                if (projectsFolder.isSequence(SelectedProject, panelName))
                 {
-                    sequenceManager.SetSequence(projectsFolder.GetSequence(SelectedProject, SelectedPanel));
+                    SequencePanels = projectsFolder.GetSequence(SelectedProject, panelName); //The sequence struct needs to be initialized before changing SelectedSequence and triggering the event
                     SelectedSequence = panelName; //This triggers a PropertyChanged event
                 }
                 else
@@ -291,6 +301,10 @@ namespace AdapaHMI.Managers
             return serializer.PanelAttributes;
         }
 
+        public double[] GetPanelSequencePositions(string projectName, string sequenceName, string panelName)
+        {
+            return projectsFolder.GetPanelPositions(projectName, sequenceName, panelName);
+        }
 
         public void ClearSelectedProject()
         {

@@ -103,10 +103,10 @@ namespace AdapaHMI.Pages
             contentPanel.Controls.Add(panelPage);
 
             //Constructs and initializes sequence panel page
-            sequencePanelPage = new Projects.SequencePanelPage(projectsManager, sequenceManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
-            panelPage.Dock = DockStyle.Fill;
-            panelPage.Visible = false;
-            contentPanel.Controls.Add(panelPage);
+            sequencePanelPage = new Projects.SequencePanelPage(projectsManager, shapeManager, sequenceManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
+            sequencePanelPage.Dock = DockStyle.Fill;
+            sequencePanelPage.Visible = false;
+            contentPanel.Controls.Add(sequencePanelPage);
         }
     }
 }

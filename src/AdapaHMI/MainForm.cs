@@ -673,10 +673,6 @@ namespace AdapaHMI
 
                 #endregion
 
-                #region Create Sequence manager
-                sequenceManager = new SequenceManager(shapeManager);
-                #endregion
-
                 #region Create PitchCorrection- file and manager and load correction factors
                 PitchCorrectionFile pitchCorrectionFile;
                 try
@@ -745,8 +741,6 @@ namespace AdapaHMI
 
                 #endregion
 
-
-
                 #region Open projects folder and create ProjectsManager
 
                 ProjectsFolder projectsFolder;
@@ -760,10 +754,13 @@ namespace AdapaHMI
                     ShowErrorMessage("Could not find Projects directory. Application will exit.");
                     return false;
                 }
-                projectsManager = new ProjectsManager(projectsFolder, shapeManager, sequenceManager);
+                projectsManager = new ProjectsManager(projectsFolder, shapeManager);
 
                 #endregion
 
+                #region Create Sequence manager
+                sequenceManager = new SequenceManager(shapeManager, projectsManager);
+                #endregion
                 initializationPage.SetProgressText("Updating state...");
                 Application.DoEvents();
 
