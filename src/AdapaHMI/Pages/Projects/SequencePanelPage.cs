@@ -276,6 +276,7 @@ namespace AdapaHMI.Pages.Projects
                 case "IsAtShape":
                     UpdateSequenceManagerState();
                     UpdateShapingPanelState();
+                    UpdateCurrentShapingPanelState();
                     UpdateTargetShapeButtonState();
                     UpdateCurrentShapeButtonState();
                     UpdatePreviousPanelButtonState();
@@ -347,16 +348,11 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateShapingPanelState()
         {
-            if (!shapeManager.CanShape)
-            {
-                TargetShapePanel.Visible = false;
-                homingPanel.Location = TargetShapePanel.Location;
-            }
-            else
-            {
-                TargetShapePanel.Visible = true;
-                homingPanel.Location = new Point(0, 250);
-            }
+        }
+
+        private void UpdateCurrentShapingPanelState()
+        {
+            CurrentShapePanel.Visible = sequenceManager.SequenceIndex != 0;
         }
         private void UpdateHomingPanelState()
         {
@@ -441,7 +437,7 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateTargetShapeButtonState()
         {
-            bool enable = shapeManager.CanShape && shapeManager.IsValid &&
+            bool enable = shapeManager.IsValid &&
                 motorsStateManager.State == SystemState.OK &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
@@ -465,7 +461,7 @@ namespace AdapaHMI.Pages.Projects
         }
         private void UpdateCurrentShapeButtonState()
         {
-            bool enable = shapeManager.CanShape && shapeManager.IsValid &&
+            bool enable = shapeManager.IsValid &&
                 motorsStateManager.State == SystemState.OK &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
@@ -628,7 +624,7 @@ namespace AdapaHMI.Pages.Projects
                     MainForm.TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                     await movementControllerStateManager.StartMovementAsync(shapeManager.ToMovePositions, shapeManager.ShapingVelocity);
                     MovementPopup.Show(movementControllerStateManager, shapeManager, MovementType.Shape);
-                }
+                 }
                 catch (InvalidOperationException)
                 {
                     // Don't do anything. Happens if we already started the movement

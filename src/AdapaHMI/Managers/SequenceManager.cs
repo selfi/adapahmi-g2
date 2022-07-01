@@ -36,7 +36,26 @@ namespace AdapaHMI.Managers
 
         //#endregion
 
-        public int SequenceIndex { get; private set; } //Points at target panel
+        private int sequenceIndex;
+        public int SequenceIndex 
+        {
+            get
+            {
+                return sequenceIndex;
+            }
+            
+            private set
+            {
+                if (value > panelSequence.PanelNames.Length -1)
+                {
+                    sequenceIndex = panelSequence.PanelNames.Length -1;
+                }
+                else
+                {
+                    sequenceIndex = value;
+                }
+            }
+        } //Points at target panel
         public string CurrentPanelName 
         {
             get
@@ -70,8 +89,8 @@ namespace AdapaHMI.Managers
             switch (e.PropertyName)
             {
                 case "SelectedSequence":
-                    SequenceIndex = 0; //Reset the index
                     panelSequence = projectsManager.SequencePanels;
+                    SequenceIndex = 0; //Reset the index
                     shapeManager.SetShapePositions(getTargetPanelPositions(), true); //Load the firstr panel to shape
                     break;
             }
