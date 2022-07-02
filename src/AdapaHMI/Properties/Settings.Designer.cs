@@ -452,7 +452,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("96")]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
         public ushort MotorsCount {
             get {
                 return ((ushort)(this["MotorsCount"]));

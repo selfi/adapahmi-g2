@@ -197,6 +197,7 @@ namespace AdapaHMI.Pages.Projects
                 case "MovementState":
                     UpdateBackButtonState();
                     UpdateTargetShapeButtonState();
+                    UpdateCurrentShapeButtonState();
                     UpdateHomeButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
@@ -279,6 +280,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateCurrentShapingPanelState();
                     UpdateTargetShapeButtonState();
                     UpdateCurrentShapeButtonState();
+                    UpdatePanelHeader();
                     UpdatePreviousPanelButtonState();
                     break;
                 case "IsAtHome":
@@ -343,22 +345,31 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdatePreviousPanelButtonState()
         {
-            previousPanelButton.Enabled = !shapeManager.IsAtShape && shapeManager.CanShape && !sequenceManager.BetweenShapes;
+            previousPanelButton.Enabled = sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex;
         }
 
         private void UpdateShapingPanelState()
         {
+            TargetShapePanel.Visible = sequenceManager.NextShapeIndex != sequenceManager.PanelCount;
+
+            if (!targetShapingTimePanel.Visible)
+            {
+                homingPanel.Location = targetShapingTimePanel.Location;
+            }
+            else
+            {
+                homingPanel.Location = new Point(0, 250);
+            }
         }
 
         private void UpdateCurrentShapingPanelState()
         {
-            CurrentShapePanel.Visible = sequenceManager.SequenceIndex != 0;
+            CurrentShapePanel.Visible = sequenceManager.CurrentShapeIndex != -1 && sequenceManager.CurrentShapeIndex != sequenceManager.PanelCount;
         }
         private void UpdateHomingPanelState()
         {
-            int maxIndex = projectsManager.SequencePanels.PanelNames.Count() - 1;
-            homingPanel.Visible = sequenceManager.SequenceIndex == 0 ||
-                sequenceManager.SequenceIndex == maxIndex;
+            homingPanel.Visible = sequenceManager.CurrentShapeIndex == -1 ||
+                sequenceManager.CurrentShapeIndex == sequenceManager.PanelCount;
         }
 
         private void UpdateShapingTime()
@@ -464,7 +475,7 @@ namespace AdapaHMI.Pages.Projects
             bool enable = shapeManager.IsValid &&
                 motorsStateManager.State == SystemState.OK &&
                 movementControllerStateManager.State == SystemState.OK &&
-                movementControllerStateManager.MovementState == MovementState.Idle;
+                movementControllerStateManager.MovementState == MovementState.Idle && sequenceManager.BetweenShapes;
             if (temperatureStateManager != null)
             {
                 if (temperatureStateManager.State != SystemState.OK)
@@ -481,7 +492,7 @@ namespace AdapaHMI.Pages.Projects
                 NavigationPage.DisableButton(currentShapeButton);
             }
 
-            targetShapeButton.Text = "Current Shape: " + sequenceManager.GetCurrentPanelName();
+            currentShapeButton.Text = "Current Shape: " + sequenceManager.GetCurrentPanelName();
         }
         private void UpdateMaxShapingDistanceButton()
         {
@@ -500,7 +511,7 @@ namespace AdapaHMI.Pages.Projects
         {
             bool enable = shapeManager.IsValid &&
                 movementControllerStateManager.State == SystemState.OK &&
-                movementControllerStateManager.MovementState == MovementState.Idle;
+                movementControllerStateManager.MovementState == MovementState.Idle && !shapeManager.IsAtHome;
             if (motorsStateManager.State != SystemState.OK)
             {
                 if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK ||
@@ -619,7 +630,7 @@ namespace AdapaHMI.Pages.Projects
 
                 try
                 {
-                    sequenceManager.SetPosForNextPanel();
+                    sequenceManager.SetMovingFlag();
                     string logString = "Shape started on panel: " + projectsManager.SelectedPanel + " from Project: " + projectsManager.SelectedProject;
                     MainForm.TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                     await movementControllerStateManager.StartMovementAsync(shapeManager.ToMovePositions, shapeManager.ShapingVelocity);
@@ -913,7 +924,7 @@ namespace AdapaHMI.Pages.Projects
 
                 try
                 {
-                    sequenceManager.SetPosForPrevPanel();
+                    sequenceManager.SetPosForCurrentPanel();
                     double[] positions = shapeManager.ShapePositionsMM;
                     string logString = "Shape started on panel: " + projectsManager.SelectedPanel + " from Project: " + projectsManager.SelectedProject;
                     MainForm.TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
@@ -943,6 +954,11 @@ namespace AdapaHMI.Pages.Projects
 
         private void previousPanelButton_Click(object sender, EventArgs e)
         {
+            sequenceManager.PointAtPrevPanel();
+            UpdateShapingPanelState();
+            UpdateCurrentShapingPanelState();
+            UpdateTargetShapeButtonState();
+            UpdateCurrentShapeButtonState();
         }
 
         private void currentShapingTimeMinutesInputTextBox_TextChanged(object sender, EventArgs e)
