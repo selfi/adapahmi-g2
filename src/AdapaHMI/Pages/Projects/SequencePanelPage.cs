@@ -101,11 +101,11 @@ namespace AdapaHMI.Pages.Projects
             {
                 temperatureStateManager.PropertyChanged += TemperatureStateManager_PropertyChanged;
             }
-            shapeManager.PropertyChanged += ShapeManage_PropertyChanged;
+            shapeManager.PropertyChanged += ShapeManager_PropertyChanged;
 
             UpdateBackButtonState();
 
-            UpdateShapingPanelState();
+            UpdateTargetShapingPanelState();
             UpdateHomingPanelState();
 
             UpdateTargetShapeButtonState();
@@ -122,6 +122,8 @@ namespace AdapaHMI.Pages.Projects
             UpdateMinimumHomingTime();
             UpdateMaximumHomingTime();
             UpdateHomeDistance();
+
+            UpdatePreviousPanelButtonState();
 
             if (laserProjectorStateManager != null)
             {
@@ -264,32 +266,39 @@ namespace AdapaHMI.Pages.Projects
 
         #region Shape manager
 
-        private void ShapeManage_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void ShapeManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (InvokeRequired)
             {
-                BeginInvoke((Action)(() => ShapeManage_PropertyChanged(sender, e)));
+                BeginInvoke((Action)(() => ShapeManager_PropertyChanged(sender, e)));
                 return;
             }
+
+            if (projectsManager.SelectedSequence == "") return; //Quick way to "unsubscribe" the SequencePanelPage from ShapeManager when the focus is not in Sequences
 
             switch (e.PropertyName)
             {
                 case "IsAtShape":
                     UpdateSequenceManagerState();
-                    UpdateShapingPanelState();
+                    UpdateTargetShapingPanelState();
                     UpdateCurrentShapingPanelState();
+                    UpdateHomingPanelState();
                     UpdateTargetShapeButtonState();
                     UpdateCurrentShapeButtonState();
                     UpdatePanelHeader();
                     UpdatePreviousPanelButtonState();
                     break;
                 case "IsAtHome":
+                    UpdateSequenceManagerState();
+                    UpdateTargetShapingPanelState();
+                    UpdateCurrentShapingPanelState();
                     UpdateBackButtonState();
                     UpdateHomingPanelState();
+                    UpdatePreviousPanelButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
                 case "CanShape":
-                    UpdateShapingPanelState();
+                    UpdateTargetShapingPanelState();
                     UpdateTargetShapeButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
@@ -327,7 +336,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateHomeDistance();
                     break;
                 case "UpdateProperties"://at the end of a change in home position
-                    UpdateShapingPanelState();
+                    UpdateTargetShapingPanelState();
                     UpdateTargetShapeButtonState();
                     UpdateHomingPanelState();
                     UpdateHomeButtonState();
@@ -341,20 +350,24 @@ namespace AdapaHMI.Pages.Projects
             {
                 sequenceManager.UpdateSequenceIndex();
             }
+            if (shapeManager.IsAtHome)
+            {
+                sequenceManager.ResetSequence();
+            }
         }
 
         private void UpdatePreviousPanelButtonState()
         {
-            previousPanelButton.Enabled = sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex;
+            previousPanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome;
         }
 
-        private void UpdateShapingPanelState()
+        private void UpdateTargetShapingPanelState()
         {
-            TargetShapePanel.Visible = sequenceManager.NextShapeIndex != sequenceManager.PanelCount;
+            TargetShapePanel.Visible = sequenceManager.NextShapeIndex != sequenceManager.PanelCount && sequenceManager.NextShapeIndex != -1;
 
             if (!targetShapingTimePanel.Visible)
             {
-                homingPanel.Location = targetShapingTimePanel.Location;
+                homingPanel.Location = targetShapeButton.Location;
             }
             else
             {
@@ -369,7 +382,7 @@ namespace AdapaHMI.Pages.Projects
         private void UpdateHomingPanelState()
         {
             homingPanel.Visible = sequenceManager.CurrentShapeIndex == -1 ||
-                sequenceManager.CurrentShapeIndex == sequenceManager.PanelCount;
+                sequenceManager.NextShapeIndex == -1 || sequenceManager.NextShapeIndex == sequenceManager.PanelCount;
         }
 
         private void UpdateShapingTime()
@@ -616,7 +629,7 @@ namespace AdapaHMI.Pages.Projects
 
         private void backButton_Click(object sender, EventArgs e)
         {
-            projectsManager.ClearSelectedPanel();
+            projectsManager.ClearSelectedSequence();
         }
 
         private async void targetShapeButton_Click(object sender, EventArgs e)
@@ -955,10 +968,12 @@ namespace AdapaHMI.Pages.Projects
         private void previousPanelButton_Click(object sender, EventArgs e)
         {
             sequenceManager.PointAtPrevPanel();
-            UpdateShapingPanelState();
+            UpdateTargetShapingPanelState();
             UpdateCurrentShapingPanelState();
+            UpdateHomingPanelState();
             UpdateTargetShapeButtonState();
             UpdateCurrentShapeButtonState();
+            UpdatePreviousPanelButtonState();
         }
 
         private void currentShapingTimeMinutesInputTextBox_TextChanged(object sender, EventArgs e)

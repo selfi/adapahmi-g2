@@ -318,7 +318,11 @@ namespace AdapaHMI.Managers
             PanelProjections = new string[] { };
             SelectedPanel = "";
         }
-
+        public void ClearSelectedSequence()
+        {
+            PanelProjections = new string[] { };
+            SelectedSequence = "";
+        }
         public string GetPanelProjectionPath(string projectionName)
         {
             if (SelectedProject == "" || SelectedPanel == "")

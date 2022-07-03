@@ -60,7 +60,7 @@ namespace AdapaHMI.Managers
             }
             private set 
             {
-                nextShapeIndex = Math.Max(Math.Min(value, PanelCount), 0);
+                nextShapeIndex = Math.Max(Math.Min(value, PanelCount), -1);
             }
         }
 
@@ -78,11 +78,15 @@ namespace AdapaHMI.Managers
             switch (e.PropertyName)
             {
                 case "SelectedSequence":
-                    panelSequence = projectsManager.SequencePanels;
-                    CurrentShapeIndex = -1; //Reset the index
-                    NextShapeIndex = 0;
-                    PanelCount = panelSequence.PanelNames.Length;
-                    shapeManager.SetShapePositions(getTargetPanelPositions(), true); //Load the firstr panel to shape
+                    if (projectsManager.SelectedSequence != "")
+                    {
+                        panelSequence = projectsManager.SequencePanels;
+                        CurrentShapeIndex = -1; //Reset the index
+                        NextShapeIndex = 0;
+                        PanelCount = panelSequence.PanelNames.Length;
+                        shapeManager.SetShapePositions(getTargetPanelPositions(), true); //Load the firstr panel to shape
+                    }
+
                     break;
             }
         }
@@ -100,7 +104,7 @@ namespace AdapaHMI.Managers
 
         public string GetTargetPanelName()
         {
-            if(NextShapeIndex < PanelCount)
+            if(NextShapeIndex < PanelCount && NextShapeIndex > -1)
             {
                 return panelSequence.PanelNames[NextShapeIndex];
             }
@@ -124,11 +128,16 @@ namespace AdapaHMI.Managers
 
         private void SetPosForNextPanel()
         {
-            shapeManager.SetShapePositions(getTargetPanelPositions(), true);
+            if (NextShapeIndex > -1) //Do not load if next shape is Home (index -1)
+            {
+                shapeManager.SetShapePositions(getTargetPanelPositions(), true);
+            }
+
         }        
         public void SetPosForCurrentPanel()
         {
             BetweenShapes = true;
+            NextShapeIndex = CurrentShapeIndex;
             shapeManager.SetShapePositions(getCurrentPanelPositions(), true);
         }
 
@@ -137,7 +146,11 @@ namespace AdapaHMI.Managers
             CurrentShapeIndex = NextShapeIndex;
             NextShapeIndex++;
             BetweenShapes = false;
-            SetPosForNextPanel();
+            if(NextShapeIndex != PanelCount)
+            {
+               SetPosForNextPanel();
+            }
+
         }
 
         public void SetMovingFlag()
@@ -150,6 +163,12 @@ namespace AdapaHMI.Managers
             NextShapeIndex = CurrentShapeIndex -1;
             SetPosForNextPanel();
         }
+        internal void ResetSequence()
+        {
+            CurrentShapeIndex = -1;
+            NextShapeIndex = 0;
+            SetPosForNextPanel();
+        }
 
         #region INotifyPropertyChanged interface
 
@@ -159,6 +178,8 @@ namespace AdapaHMI.Managers
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
         }
+
+
 
         #endregion
     }
