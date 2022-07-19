@@ -152,7 +152,20 @@ namespace AdapaHMI
 
         public string GetPanelProjectionPath(string projectName, string panelName, string projectionName)
         {
-            return Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".dxf");
+            var pathDxf = Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".dxf");
+            var pathLas = Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".las");
+            if (File.Exists(pathDxf))
+            {
+                return pathDxf;
+            }
+            else if (File.Exists(pathLas))
+            {
+                return pathLas;
+            }
+            else
+            {
+                throw new ArgumentException("No such projection file exists");
+            }            
         }
 
         public bool isSequence(string projectName, string sequenceName)
