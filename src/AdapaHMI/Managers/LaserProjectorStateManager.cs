@@ -95,7 +95,7 @@ namespace AdapaHMI.Managers
             try
             {
                 ZClient.Launch();
-                ZClient.Connect();
+                Connect();
                 AvailableProjectors = new List<string>();
                 ZProjector = new ZLaserProjector()
                 {
@@ -106,7 +106,7 @@ namespace AdapaHMI.Managers
                     CrossSize = Properties.Settings.Default.LaserCrossSize,
                     zioPath = Properties.Settings.Default.LaserProjectorZLaserZIOPath
                 };
-                ZProjector.LoadLicenseFile();
+                ZProjector.LoadLicenseFile(LicenseFile);
             }
             catch (Exception ex)
             {

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
+using System.Windows.Forms;
 
 namespace AdapaHMI.Managers
 {
@@ -48,6 +49,7 @@ namespace AdapaHMI.Managers
             private set
             {
                 currentShapeIndex = Math.Max(Math.Min(value, PanelCount-1), -1);
+                OnPropertyChanged("CurrentShapeIndex");
             } 
         }
 
@@ -64,12 +66,13 @@ namespace AdapaHMI.Managers
             }
         }
 
+        public string[] PanelProjections { get; internal set; }
 
         public SequenceManager(ShapeManager shapeManager, ProjectsManager projectsManager)
         {
             this.shapeManager = shapeManager;
             this.projectsManager = projectsManager;
-
+            PanelProjections = new string[] { };
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
         }
         
@@ -109,6 +112,30 @@ namespace AdapaHMI.Managers
                 return panelSequence.PanelNames[NextShapeIndex];
             }
             else return "NoPanel" ;
+        }
+
+        public void getTargetPanelProjections()
+        {
+            string projectName = projectsManager.SelectedProject;
+            string sequenceName = projectsManager.SelectedSequence;
+            string panelName = GetTargetPanelName();
+            PanelProjections = projectsManager.GetPanelSequenceProjections(projectName, sequenceName, panelName);
+        }
+
+
+        public void getCurrentPanelProjections()
+        {
+            string projectName = projectsManager.SelectedProject;
+            string sequenceName = projectsManager.SelectedSequence;
+            string panelName = GetCurrentPanelName();
+            if (panelName == "Home")
+            {
+                getTargetPanelProjections();
+            }
+            else
+            {
+                PanelProjections = projectsManager.GetPanelSequenceProjections(projectName, sequenceName, panelName);
+            }
         }
 
         private double[] getTargetPanelPositions()

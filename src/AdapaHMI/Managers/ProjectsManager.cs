@@ -192,7 +192,14 @@ namespace AdapaHMI.Managers
 
         public void RefreshPanelProjections()
         {
-            PanelProjections = projectsFolder.GetPanelProjectionNames(SelectedProject, selectedPanel);
+            if (SelectedSequence == "")
+            {
+                PanelProjections = projectsFolder.GetPanelProjectionNames(SelectedProject, selectedPanel);
+            }
+            else
+            {
+                PanelProjections = projectsFolder.GetPanelProjectionNames(SelectedProject, SelectedSequence, selectedPanel);
+            }
         }
 
         public void SelectProject(string projectName)
@@ -323,13 +330,21 @@ namespace AdapaHMI.Managers
             PanelProjections = new string[] { };
             SelectedSequence = "";
         }
-        public string GetPanelProjectionPath(string projectionName)
+        public string GetPanelProjectionPath(string projectionName, string seqPanelName = "")
         {
-            if (SelectedProject == "" || SelectedPanel == "")
+            if (SelectedProject == "" || (SelectedPanel == "" && SelectedSequence == ""))
             {
                 throw new InvalidOperationException();
             }
-            return projectsFolder.GetPanelProjectionPath(SelectedProject, SelectedPanel, projectionName);
+            if (SelectedSequence == "")
+            {
+                return projectsFolder.GetPanelProjectionPath(SelectedProject, SelectedPanel, projectionName);
+            }
+            else
+            {
+                return projectsFolder.GetPanelProjectionPath(SelectedProject, SelectedSequence, seqPanelName, projectionName);
+            }
+
         }
 
         // INotifyPropertyChanged interface
@@ -338,6 +353,11 @@ namespace AdapaHMI.Managers
         {
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null) handler(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        internal string[] GetPanelSequenceProjections(string projectName, string sequenceName, string panelName)
+        {
+            return projectsFolder.GetPanelProjectionNames(projectName, sequenceName, panelName);
         }
     }
 }

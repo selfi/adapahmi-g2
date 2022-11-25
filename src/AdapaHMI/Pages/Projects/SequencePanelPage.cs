@@ -91,6 +91,7 @@ namespace AdapaHMI.Pages.Projects
         private void PanelPage_Load(object sender, EventArgs e)
         {
             projectsManager.PropertyChanged += ProjectsManager_PropertyChanged;
+            //sequenceManager.PropertyChanged += SequenceManager_PropertyChanged;
 
             UpdatePanelHeader();
             UpdatePanelProjections();
@@ -154,6 +155,8 @@ namespace AdapaHMI.Pages.Projects
             }
         }
 
+
+
         private void UpdatePanelHeader()
         {
             panelHeader.Title = "Panel " + sequenceManager.GetCurrentPanelName() + " | " + "Sequence: " + projectsManager.SelectedSequence + " | " + projectsManager.SelectedProject;
@@ -165,18 +168,36 @@ namespace AdapaHMI.Pages.Projects
                 UpdateProjectionsListBoxState();
                 projectionsListBox.ListBox.BeginUpdate();
                 projectionsListBox.ListBox.Items.Clear();
-                if (projectsManager.PanelProjections.Length == 0)
+                if (sequenceManager.PanelProjections.Length == 0)
                 {
                     projectionsListBox.ListBox.Items.Add("No projections found");
                 }
                 else
                 {
-                    projectionsListBox.ListBox.Items.AddRange(projectsManager.PanelProjections);
+                    projectionsListBox.ListBox.Items.AddRange(sequenceManager.PanelProjections);
                 }
                 projectionsListBox.ListBox.EndUpdate();
             }
         }
 
+        #endregion
+
+        #region Sequence manager
+        private void SequenceManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke((Action)(() => SequenceManager_PropertyChanged(sender, e)));
+                return;
+            }
+
+            switch (e.PropertyName)
+            {
+                case "CurrentShapeIndex":
+                    UpdatePanelProjections();
+                    break;
+            }
+        }
         #endregion
 
         #region MovementController state manager
@@ -349,6 +370,8 @@ namespace AdapaHMI.Pages.Projects
             if (shapeManager.IsAtShape)
             {
                 sequenceManager.UpdateSequenceIndex();
+                sequenceManager.getCurrentPanelProjections();
+                UpdatePanelProjections();
             }
             if (shapeManager.IsAtHome)
             {
@@ -570,15 +593,13 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateProjectionsListBoxState()
         {
-            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
+            projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (sequenceManager.PanelProjections.Length > 0);
         }
 
         private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (projectionsListBox.ListBox.SelectedItem != null)
             {
-                string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem);
-
                 //MainForm.DisableForm();
                 try
                 {
@@ -586,6 +607,8 @@ namespace AdapaHMI.Pages.Projects
                     //popup.Show();
                     try
                     {
+                        var currentPanel = sequenceManager.GetCurrentPanelName();
+                        string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem, currentPanel == "Home" ? sequenceManager.GetTargetPanelName() : currentPanel);
                         await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
                         popup.Close();
                     }
@@ -615,7 +638,7 @@ namespace AdapaHMI.Pages.Projects
                         // Unknown exception
                         MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a projection in PanelPage:" + Environment.NewLine + ex.ToString());
                         popup.Close();
-                        TouchMessageBox.Show("Error", "An unknown error occured.");
+                        TouchMessageBox.Show("Error", ex.Message);
                     }
                 }
                 finally
@@ -922,8 +945,8 @@ namespace AdapaHMI.Pages.Projects
 
         private void reloadProjectionsButton_Click(object sender, EventArgs e)
         {
-            projectsManager.RefreshPanelProjections();
-            this.UpdatePanelProjections();
+            sequenceManager.getCurrentPanelProjections();
+            UpdatePanelProjections();
         }
 
         private async void currentShapeButton_Click(object sender, EventArgs e)

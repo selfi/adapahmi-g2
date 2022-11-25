@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="ControlBusComPort" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">COM7</Value>
+      <Value Profile="(Default)">COM5</Value>
     </Setting>
     <Setting Name="MotorBusComPort" Type="System.String" Scope="Application">
       <Value Profile="(Default)">COM4</Value>
@@ -25,9 +25,6 @@
     </Setting>
     <Setting Name="ProjectsPath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Mould\Projects</Value>
-    </Setting>
-    <Setting Name="LaserProjectorLapLaserServer" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">C:\PRO-SOFT MT 5.1\PRO-SOFT MT.exe</Value>
     </Setting>
     <Setting Name="ControlBusPropagationDelay" Type="System.Double" Scope="Application">
       <Value Profile="(Default)">5</Value>
@@ -87,7 +84,7 @@
       <Value Profile="(Default)">False</Value>
     </Setting>
     <Setting Name="LaserProjectorAvailable" Type="System.Boolean" Scope="Application">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="LaserProjectorLapLaserPort" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">5641</Value>
@@ -144,7 +141,7 @@
       <Value Profile="(Default)">50</Value>
     </Setting>
     <Setting Name="MotorsCount" Type="System.UInt16" Scope="Application">
-      <Value Profile="(Default)">96</Value>
+      <Value Profile="(Default)">3</Value>
     </Setting>
     <Setting Name="PitchCorrectionFile" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Mould\EndStopPositions\PitchCorrection.csv</Value>

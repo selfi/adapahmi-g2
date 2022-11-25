@@ -51,29 +51,17 @@ namespace AdapaHMI
         public double[] GetPanelPositions(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".csv");
-
-            string positionsString = File.ReadAllText(panelPositionsFilePath);
-            string[] positionsStringArray = positionsString.Split(',');
-            double[] positions = new double[positionsStringArray.Length];
-            NumberFormatInfo nfi = new NumberFormatInfo();
-            nfi.NumberDecimalSeparator = ".";
-            nfi.NumberGroupSeparator = "";
-            for (int i = 0; i < positions.Length; i++)
-            {
-                double position;
-                if (!double.TryParse(positionsStringArray[i], NumberStyles.Float, nfi, out position))
-                {
-                    throw new ArgumentException("A position from the file cannot be interpreted correctly");
-                }
-                positions[i] = position;
-            }
-            return positions;
+            return GetPanelPositions(panelPositionsFilePath);
         }
 
         public double[] GetPanelPositions(string projectName, string sequenceName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName, panelName + ".csv");
+            return GetPanelPositions(panelPositionsFilePath);
+        }
 
+        public double[] GetPanelPositions(string panelPositionsFilePath)
+        {
             string positionsString = File.ReadAllText(panelPositionsFilePath);
             string[] positionsStringArray = positionsString.Split(',');
             double[] positions = new double[positionsStringArray.Length];
@@ -142,18 +130,39 @@ namespace AdapaHMI
         public string[] GetPanelProjectionNames(string projectName, string panelName)
         {
             string panelDirectoryPath = Path.Combine(projectsDirectoryPath, projectName, panelName);
+            return GetPanelProjectionNames(panelDirectoryPath);
+        }
 
-            string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.dxf", SearchOption.TopDirectoryOnly);
+        public string[] GetPanelProjectionNames(string projectName, string sequenceName, string panelName)
+        {
+            string panelDirectoryPath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName);
+            return GetPanelProjectionNames(panelDirectoryPath);
+        }
+
+        public string[] GetPanelProjectionNames(string panelDirectoryPath)
+        {
+            string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.dxf", SearchOption.TopDirectoryOnly); //Find .dxf files
+            projectionFilePaths = projectionFilePaths.Concat(Directory.GetFiles(panelDirectoryPath, "*.las", SearchOption.TopDirectoryOnly)).ToArray(); // Find and add .las files
             string[] projectionNames = projectionFilePaths.Select(filePath => Path.GetFileNameWithoutExtension(filePath)).ToArray();
             NaturalOrderComparer comparer = new NaturalOrderComparer();
             Array.Sort(projectionNames, comparer);
             return projectionNames;
         }
 
+        public string GetPanelProjectionPath(string projectName, string sequenceName, string panelName, string projectionName)
+        {
+            return GetPanelProjectionPath(Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName, projectionName));
+        }
+
         public string GetPanelProjectionPath(string projectName, string panelName, string projectionName)
         {
-            var pathDxf = Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".dxf");
-            var pathLas = Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".las");
+            return GetPanelProjectionPath(Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName)); 
+        }
+
+        public string GetPanelProjectionPath(string path)
+        {
+            var pathDxf = Path.Combine(path + ".dxf");
+            var pathLas = Path.Combine(path + ".las");
             if (File.Exists(pathDxf))
             {
                 return pathDxf;
@@ -165,8 +174,10 @@ namespace AdapaHMI
             else
             {
                 throw new ArgumentException("No such projection file exists");
-            }            
+            }
         }
+
+
 
         public bool isSequence(string projectName, string sequenceName)
         {
