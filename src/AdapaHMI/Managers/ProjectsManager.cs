@@ -251,7 +251,7 @@ namespace AdapaHMI.Managers
                     panelPositions = projectsFolder.GetPanelPositions(SelectedProject, panelName);
                     shapeManager.SetShapePositions(panelPositions, true); // Will throw ArgumentException if positions are invalid
 #endif
-
+                    if (SelectedSequence != "") SelectedSequence = ""; //Reset SelectedSequence
                     SelectedPanel = panelName; //This triggers a PropertyChanged event
                     PanelProjections = panelProjectionNames; //This triggers a PropertyChanged event
                 }
