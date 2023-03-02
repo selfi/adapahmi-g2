@@ -407,7 +407,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 21.1\\bin\\ZLP-Service.exe")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 23.1\\bin\\ZLP-Service.exe")]
         public string LaserProjectorZLaserServer {
             get {
                 return ((string)(this["LaserProjectorZLaserServer"]));
@@ -416,7 +416,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 21.1\\data\\licence.lic")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 23.1\\data\\licence.lic")]
         public string LaserProjectorZLaserLicense {
             get {
                 return ((string)(this["LaserProjectorZLaserLicense"]));
@@ -425,10 +425,10 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 21.1\\data\\testBoardConfig.info")]
-        public string LaserProjectorZLaserCalibration {
+        [global::System.Configuration.DefaultSettingValueAttribute("\"C:\\Z-LASER\\ZLP-Suite 23.1\\data\\zlp-service_config_9090.info\"")]
+        public string LaserProjectorZLaserConfiguration {
             get {
-                return ((string)(this["LaserProjectorZLaserCalibration"]));
+                return ((string)(this["LaserProjectorZLaserConfiguration"]));
             }
         }
         
@@ -479,7 +479,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("TestBoard")]
+        [global::System.Configuration.DefaultSettingValueAttribute("TestBoard_multi")]
         public string LaserProjectorCoordinateSystemName {
             get {
                 return ((string)(this["LaserProjectorCoordinateSystemName"]));
@@ -491,10 +491,12 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1800026136")]
-        public string LaserProjectorId {
+        [global::System.Configuration.DefaultSettingValueAttribute("<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<ArrayOfString xmlns:xsd=\"http://www.w3." +
+            "org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\r\n  <s" +
+            "tring>1800026136</string>\r\n  <string>2200015387</string>\r\n</ArrayOfString>")]
+        public global::System.Collections.Specialized.StringCollection LaserProjectorId {
             get {
-                return ((string)(this["LaserProjectorId"]));
+                return ((global::System.Collections.Specialized.StringCollection)(this["LaserProjectorId"]));
             }
             set {
                 this["LaserProjectorId"] = value;
@@ -515,7 +517,7 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 21.1\\bin\\z-io.exe")]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 23.1\\bin\\z-io.exe")]
         public string LaserProjectorZLaserZIOPath {
             get {
                 return ((string)(this["LaserProjectorZLaserZIOPath"]));

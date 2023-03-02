@@ -63,3 +63,11 @@ src/.vs/AdapaHMI/v17/.suo
 src/.vs/AdapaHMI/FileContentIndex/cf9a2a39-2e72-414b-a7c3-afcecfb6c78f.vsidx
 
 *.vsidx
+
+src/packages/ApacheThrift.0.11.0/lib/net45/Thrift45.dll
+
+src/packages/
+
+src/zlaser_library/bin/
+
+src/zlaser_library/obj/

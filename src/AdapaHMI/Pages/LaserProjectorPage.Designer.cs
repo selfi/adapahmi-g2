@@ -31,8 +31,6 @@
             this.projectionLabel = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.laserTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.textBoxCalibrationAccuracy = new System.Windows.Forms.TextBox();
-            this.labelCalibrationAccuracy = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.laserProjectorOnButton = new System.Windows.Forms.Button();
             this.laserProjectorCalibrateButton = new System.Windows.Forms.Button();
@@ -73,9 +71,7 @@
             this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
             this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 205F));
             this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 111F));
-            this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 401F));
-            this.laserTableLayoutPanel.Controls.Add(this.textBoxCalibrationAccuracy, 5, 0);
-            this.laserTableLayoutPanel.Controls.Add(this.labelCalibrationAccuracy, 4, 0);
+            this.laserTableLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 404F));
             this.laserTableLayoutPanel.Controls.Add(this.label1, 0, 0);
             this.laserTableLayoutPanel.Controls.Add(this.laserProjectorOnButton, 1, 0);
             this.laserTableLayoutPanel.Controls.Add(this.laserProjectorCalibrateButton, 3, 0);
@@ -87,39 +83,13 @@
             this.laserTableLayoutPanel.Size = new System.Drawing.Size(1280, 56);
             this.laserTableLayoutPanel.TabIndex = 55;
             // 
-            // textBoxCalibrationAccuracy
-            // 
-            this.textBoxCalibrationAccuracy.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.textBoxCalibrationAccuracy.BackColor = System.Drawing.Color.White;
-            this.textBoxCalibrationAccuracy.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textBoxCalibrationAccuracy.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxCalibrationAccuracy.Location = new System.Drawing.Point(881, 15);
-            this.textBoxCalibrationAccuracy.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.textBoxCalibrationAccuracy.Name = "textBoxCalibrationAccuracy";
-            this.textBoxCalibrationAccuracy.ReadOnly = true;
-            this.textBoxCalibrationAccuracy.Size = new System.Drawing.Size(185, 26);
-            this.textBoxCalibrationAccuracy.TabIndex = 53;
-            this.textBoxCalibrationAccuracy.Text = " Calibration required";
-            // 
-            // labelCalibrationAccuracy
-            // 
-            this.labelCalibrationAccuracy.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.labelCalibrationAccuracy.AutoSize = true;
-            this.labelCalibrationAccuracy.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelCalibrationAccuracy.ForeColor = System.Drawing.SystemColors.Desktop;
-            this.labelCalibrationAccuracy.Location = new System.Drawing.Point(770, 3);
-            this.labelCalibrationAccuracy.Name = "labelCalibrationAccuracy";
-            this.labelCalibrationAccuracy.Size = new System.Drawing.Size(105, 50);
-            this.labelCalibrationAccuracy.TabIndex = 54;
-            this.labelCalibrationAccuracy.Text = "Calibration accuracy:";
-            // 
             // label1
             // 
             this.label1.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(247, 15);
+            this.label1.Location = new System.Drawing.Point(244, 15);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(98, 25);
             this.label1.TabIndex = 47;
@@ -135,7 +105,7 @@
             this.laserProjectorOnButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.laserProjectorOnButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.laserProjectorOnButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.laserProjectorOnButton.Location = new System.Drawing.Point(351, 3);
+            this.laserProjectorOnButton.Location = new System.Drawing.Point(348, 3);
             this.laserProjectorOnButton.Name = "laserProjectorOnButton";
             this.laserProjectorOnButton.Size = new System.Drawing.Size(100, 50);
             this.laserProjectorOnButton.TabIndex = 48;
@@ -153,7 +123,7 @@
             this.laserProjectorCalibrateButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.laserProjectorCalibrateButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.laserProjectorCalibrateButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.laserProjectorCalibrateButton.Location = new System.Drawing.Point(565, 3);
+            this.laserProjectorCalibrateButton.Location = new System.Drawing.Point(562, 3);
             this.laserProjectorCalibrateButton.Name = "laserProjectorCalibrateButton";
             this.laserProjectorCalibrateButton.Size = new System.Drawing.Size(199, 50);
             this.laserProjectorCalibrateButton.TabIndex = 50;
@@ -172,7 +142,7 @@
             this.laserProjectorOffButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.laserProjectorOffButton.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.laserProjectorOffButton.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.laserProjectorOffButton.Location = new System.Drawing.Point(457, 3);
+            this.laserProjectorOffButton.Location = new System.Drawing.Point(454, 3);
             this.laserProjectorOffButton.Name = "laserProjectorOffButton";
             this.laserProjectorOffButton.Size = new System.Drawing.Size(100, 50);
             this.laserProjectorOffButton.TabIndex = 49;
@@ -202,8 +172,6 @@
         private System.Windows.Forms.Label projectionLabel;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.TableLayoutPanel laserTableLayoutPanel;
-        public System.Windows.Forms.TextBox textBoxCalibrationAccuracy;
-        private System.Windows.Forms.Label labelCalibrationAccuracy;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button laserProjectorOnButton;
         private System.Windows.Forms.Button laserProjectorCalibrateButton;

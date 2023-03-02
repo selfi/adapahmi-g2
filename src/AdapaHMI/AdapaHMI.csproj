@@ -132,6 +132,12 @@
     <Compile Include="Pages\SystemStatus\LaserProjectorPage.Designer.cs">
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\ProjectorResultsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ProjectorResultsControl.Designer.cs">
+      <DependentUpon>ProjectorResultsControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="PitchCorrectionFile.cs" />
     <Compile Include="ProjectsFolder.cs" />
     <Compile Include="Pages\NavigationPage.cs">
@@ -302,6 +308,9 @@
     <EmbeddedResource Include="Pages\SystemStatus\TemperaturePage.resx">
       <DependentUpon>TemperaturePage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ProjectorResultsControl.resx">
+      <DependentUpon>ProjectorResultsControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
@@ -334,9 +343,9 @@
       <Project>{e5f4edfb-0cf2-49e8-9869-1b7885b79b69}</Project>
       <Name>Adapa</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\ext\laserprojectors\Projectors.csproj">
-      <Project>{f7d61862-a592-4543-89d8-f9b245ad35ca}</Project>
-      <Name>Projectors</Name>
+    <ProjectReference Include="..\zlaser_library\zlaser_library.csproj">
+      <Project>{e9cedf1d-8484-48ac-9e4a-f85b3284b526}</Project>
+      <Name>zlaser_library</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

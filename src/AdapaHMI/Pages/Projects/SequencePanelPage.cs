@@ -609,7 +609,7 @@ namespace AdapaHMI.Pages.Projects
                     {
                         var currentPanel = sequenceManager.GetCurrentPanelName();
                         string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem, currentPanel == "Home" ? sequenceManager.GetTargetPanelName() : currentPanel);
-                        await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                        laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
                         popup.Close();
                     }
                     catch (TimeoutException)

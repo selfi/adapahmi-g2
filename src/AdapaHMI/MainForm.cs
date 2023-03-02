@@ -832,16 +832,13 @@ namespace AdapaHMI
                             Settings.Default.LaserProjectorZLaserIP,
                             Settings.Default.LaserProjectorZLaserPort,
                             Settings.Default.LaserProjectorZLaserServer,
-                            Settings.Default.LaserProjectorZLaserCalibration,
-                            Settings.Default.LaserProjectorZLaserLicense,
-                            Settings.Default.LaserProjectorCoordinateSystemName,
-                            Settings.Default.LaserProjectorId);
-                        laserProjectorStateManager.Connect();
-                        laserProjectorStateManager.LoadConfig();
+                            Settings.Default.LaserProjectorZLaserConfiguration,
+                            Settings.Default.LaserProjectorCoordinateSystemName);
                     }
                     catch (Exception ex)
                     {
-                        ShowErrorMessage(ex.Message);
+                        ShowErrorMessage("Failed to launch or connect to ZLP-service.");
+                        TraceSource.TraceEvent(TraceEventType.Error, 0, ex.Message);
                         return false;
                     }
                 }

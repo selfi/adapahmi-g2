@@ -21,6 +21,7 @@ namespace AdapaHMI.Pages
     public partial class LaserProjectorPage : UserControl
     {
         private LaserProjectorStateManager laserProjectorStateManager;
+        private Dictionary<string, ProjectorResultsControl> resultsControls;
 
         const int WidthScalingParameter = 1090;
 
@@ -28,10 +29,9 @@ namespace AdapaHMI.Pages
         {
             InitializeComponent();
             this.laserProjectorStateManager = laserProejctorStateManager;
-            textBoxCalibrationAccuracy.Text = laserProejctorStateManager.CalibrationAccuracy;
 
             // Change control width based on the screen resolution
-            Control[] controlArray = { projectionLabel, laserProjectorOnButton, laserProjectorOffButton, laserProjectorCalibrateButton, labelCalibrationAccuracy, textBoxCalibrationAccuracy };
+            Control[] controlArray = { projectionLabel, laserProjectorOnButton, laserProjectorOffButton, laserProjectorCalibrateButton};
             foreach (Control control in controlArray)
             {
                 control.Width = NavigationPage.CurrentScreenWidth * control.Width / WidthScalingParameter;
@@ -40,13 +40,25 @@ namespace AdapaHMI.Pages
             {
                 projectionLabel.Anchor = AnchorStyles.Left;
             }
+            resultsControls = new Dictionary<string, ProjectorResultsControl>();
+            for (int i = 0; i < laserProjectorStateManager.Projectors.Count; i++)
+            {
+                resultsControls.Add(laserProjectorStateManager.Projectors[i], new ProjectorResultsControl(laserProejctorStateManager.Projectors[i])
+                {
+                    Location = new Point(panel1.Bounds.X, panel1.Bounds.Bottom * (1 + i))
+                });
+                resultsControls[laserProejctorStateManager.Projectors[i]].Visible = true;
+                resultsControls[laserProejctorStateManager.Projectors[i]].Enabled = true;
+                resultsControls[laserProejctorStateManager.Projectors[i]].Show();
+                resultsControls[laserProejctorStateManager.Projectors[i]].BringToFront();
+                this.Controls.Add(resultsControls[laserProejctorStateManager.Projectors[i]]);
+            }
         }
 
         private void LaserProjectorPage_Load(object sender, EventArgs e)
         {
             laserProjectorStateManager.PropertyChanged += LaserProjectorStateManager_PropertyChanged;
             UpdateButtonStates();
-
         }
 
         private void LaserProjectorStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -169,9 +181,15 @@ namespace AdapaHMI.Pages
                 //popup.Show();
                 try
                 {
-                    float accuracy = laserProjectorStateManager.Calibrate();
-                    accuracy = (float)Math.Round(accuracy, 2);
-                    textBoxCalibrationAccuracy.Text = accuracy.ToString() + " mm";
+                    var projectors = laserProjectorStateManager.Projectors.ToArray();
+                    laserProjectorStateManager.Calibrate(projectors);
+                    laserProjectorStateManager.ProjectMarkers();
+                    var results = laserProjectorStateManager.getCalResults();
+                    foreach( var result in results )
+                    {
+                        resultsControls[result.Key].printResults(result.Value);
+                    }
+
                     popup.Close();
                 }
                 catch (TimeoutException)
