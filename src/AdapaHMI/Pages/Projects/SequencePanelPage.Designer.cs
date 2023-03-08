@@ -203,7 +203,7 @@
             this.currentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.currentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.currentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.currentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.currentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.currentShapingTimePanel.Controls.Add(this.label5, 4, 0);
             this.currentShapingTimePanel.Controls.Add(this.currentShapingTimeSecondsInputPanel, 3, 0);
             this.currentShapingTimePanel.Controls.Add(this.currentShapingTimeMinutesInputPanel, 1, 0);
@@ -221,9 +221,9 @@
             this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(511, 12);
+            this.label5.Location = new System.Drawing.Point(509, 12);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(103, 25);
+            this.label5.Size = new System.Drawing.Size(105, 25);
             this.label5.TabIndex = 71;
             this.label5.Text = "Seconds";
             // 
@@ -232,7 +232,7 @@
             this.currentShapingTimeSecondsInputPanel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.currentShapingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
             this.currentShapingTimeSecondsInputPanel.Controls.Add(this.currentShapingTimeSecondsInputTextBox);
-            this.currentShapingTimeSecondsInputPanel.Location = new System.Drawing.Point(411, 9);
+            this.currentShapingTimeSecondsInputPanel.Location = new System.Drawing.Point(409, 9);
             this.currentShapingTimeSecondsInputPanel.Name = "currentShapingTimeSecondsInputPanel";
             this.currentShapingTimeSecondsInputPanel.Size = new System.Drawing.Size(94, 32);
             this.currentShapingTimeSecondsInputPanel.TabIndex = 69;
@@ -255,7 +255,7 @@
             this.currentShapingTimeMinutesInputPanel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.currentShapingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
             this.currentShapingTimeMinutesInputPanel.Controls.Add(this.currentShapingTimeMinutesInputTextBox);
-            this.currentShapingTimeMinutesInputPanel.Location = new System.Drawing.Point(219, 9);
+            this.currentShapingTimeMinutesInputPanel.Location = new System.Drawing.Point(217, 9);
             this.currentShapingTimeMinutesInputPanel.Name = "currentShapingTimeMinutesInputPanel";
             this.currentShapingTimeMinutesInputPanel.Size = new System.Drawing.Size(87, 32);
             this.currentShapingTimeMinutesInputPanel.TabIndex = 73;
@@ -279,7 +279,7 @@
             this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(312, 12);
+            this.label7.Location = new System.Drawing.Point(310, 12);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(92, 25);
             this.label7.TabIndex = 70;
@@ -327,7 +327,7 @@
             this.minCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.minCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.minCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.minCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.minCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.minCurrentShapingTimePanel.Controls.Add(this.label12, 4, 0);
             this.minCurrentShapingTimePanel.Controls.Add(this.minCurrentShapingTimeSecondsLabel, 3, 0);
             this.minCurrentShapingTimePanel.Controls.Add(this.minCurrentShapingTimeMinutesLabel, 1, 0);
@@ -345,9 +345,9 @@
             this.label12.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(511, 12);
+            this.label12.Location = new System.Drawing.Point(509, 12);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(103, 25);
+            this.label12.Size = new System.Drawing.Size(105, 25);
             this.label12.TabIndex = 71;
             this.label12.Text = "Seconds";
             // 
@@ -355,7 +355,7 @@
             // 
             this.minCurrentShapingTimeSecondsLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.minCurrentShapingTimeSecondsLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minCurrentShapingTimeSecondsLabel.Location = new System.Drawing.Point(408, 12);
+            this.minCurrentShapingTimeSecondsLabel.Location = new System.Drawing.Point(406, 12);
             this.minCurrentShapingTimeSecondsLabel.Margin = new System.Windows.Forms.Padding(0);
             this.minCurrentShapingTimeSecondsLabel.Name = "minCurrentShapingTimeSecondsLabel";
             this.minCurrentShapingTimeSecondsLabel.Size = new System.Drawing.Size(100, 25);
@@ -367,7 +367,7 @@
             // 
             this.minCurrentShapingTimeMinutesLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.minCurrentShapingTimeMinutesLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minCurrentShapingTimeMinutesLabel.Location = new System.Drawing.Point(216, 12);
+            this.minCurrentShapingTimeMinutesLabel.Location = new System.Drawing.Point(214, 12);
             this.minCurrentShapingTimeMinutesLabel.Margin = new System.Windows.Forms.Padding(0);
             this.minCurrentShapingTimeMinutesLabel.Name = "minCurrentShapingTimeMinutesLabel";
             this.minCurrentShapingTimeMinutesLabel.Size = new System.Drawing.Size(93, 25);
@@ -391,7 +391,7 @@
             this.label30.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label30.AutoSize = true;
             this.label30.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label30.Location = new System.Drawing.Point(312, 12);
+            this.label30.Location = new System.Drawing.Point(310, 12);
             this.label30.Name = "label30";
             this.label30.Size = new System.Drawing.Size(92, 25);
             this.label30.TabIndex = 70;
@@ -408,7 +408,7 @@
             this.maxCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.maxCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.maxCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.maxCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.maxCurrentShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.maxCurrentShapingTimePanel.Controls.Add(this.label34, 4, 0);
             this.maxCurrentShapingTimePanel.Controls.Add(this.maxCurrentShapingTimeSecondsLabel, 3, 0);
             this.maxCurrentShapingTimePanel.Controls.Add(this.maxCurrentShapingTimeMinutesLabel, 1, 0);
@@ -426,9 +426,9 @@
             this.label34.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label34.AutoSize = true;
             this.label34.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label34.Location = new System.Drawing.Point(511, 12);
+            this.label34.Location = new System.Drawing.Point(509, 12);
             this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(103, 25);
+            this.label34.Size = new System.Drawing.Size(105, 25);
             this.label34.TabIndex = 71;
             this.label34.Text = "Seconds";
             // 
@@ -436,7 +436,7 @@
             // 
             this.maxCurrentShapingTimeSecondsLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.maxCurrentShapingTimeSecondsLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxCurrentShapingTimeSecondsLabel.Location = new System.Drawing.Point(411, 12);
+            this.maxCurrentShapingTimeSecondsLabel.Location = new System.Drawing.Point(409, 12);
             this.maxCurrentShapingTimeSecondsLabel.Margin = new System.Windows.Forms.Padding(0);
             this.maxCurrentShapingTimeSecondsLabel.Name = "maxCurrentShapingTimeSecondsLabel";
             this.maxCurrentShapingTimeSecondsLabel.Size = new System.Drawing.Size(97, 25);
@@ -448,7 +448,7 @@
             // 
             this.maxCurrentShapingTimeMinutesLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.maxCurrentShapingTimeMinutesLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxCurrentShapingTimeMinutesLabel.Location = new System.Drawing.Point(216, 12);
+            this.maxCurrentShapingTimeMinutesLabel.Location = new System.Drawing.Point(214, 12);
             this.maxCurrentShapingTimeMinutesLabel.Margin = new System.Windows.Forms.Padding(0);
             this.maxCurrentShapingTimeMinutesLabel.Name = "maxCurrentShapingTimeMinutesLabel";
             this.maxCurrentShapingTimeMinutesLabel.Size = new System.Drawing.Size(93, 25);
@@ -472,7 +472,7 @@
             this.label38.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label38.AutoSize = true;
             this.label38.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label38.Location = new System.Drawing.Point(312, 12);
+            this.label38.Location = new System.Drawing.Point(310, 12);
             this.label38.Name = "label38";
             this.label38.Size = new System.Drawing.Size(92, 25);
             this.label38.TabIndex = 70;
@@ -504,7 +504,7 @@
             this.targetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.targetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.targetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.targetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.targetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.targetShapingTimePanel.Controls.Add(this.label16, 4, 0);
             this.targetShapingTimePanel.Controls.Add(this.targetShapingTimeSecondsInputPanel, 3, 0);
             this.targetShapingTimePanel.Controls.Add(this.targetShapingTimeMinutesInputPanel, 1, 0);
@@ -522,9 +522,9 @@
             this.label16.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(511, 12);
+            this.label16.Location = new System.Drawing.Point(509, 12);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(103, 25);
+            this.label16.Size = new System.Drawing.Size(105, 25);
             this.label16.TabIndex = 71;
             this.label16.Text = "Seconds";
             // 
@@ -533,7 +533,7 @@
             this.targetShapingTimeSecondsInputPanel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.targetShapingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
             this.targetShapingTimeSecondsInputPanel.Controls.Add(this.targetShapingTimeSecondsInputTextBox);
-            this.targetShapingTimeSecondsInputPanel.Location = new System.Drawing.Point(411, 9);
+            this.targetShapingTimeSecondsInputPanel.Location = new System.Drawing.Point(409, 9);
             this.targetShapingTimeSecondsInputPanel.Name = "targetShapingTimeSecondsInputPanel";
             this.targetShapingTimeSecondsInputPanel.Size = new System.Drawing.Size(94, 32);
             this.targetShapingTimeSecondsInputPanel.TabIndex = 69;
@@ -556,7 +556,7 @@
             this.targetShapingTimeMinutesInputPanel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.targetShapingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
             this.targetShapingTimeMinutesInputPanel.Controls.Add(this.targetShapingTimeMinutesInputTextBox);
-            this.targetShapingTimeMinutesInputPanel.Location = new System.Drawing.Point(219, 9);
+            this.targetShapingTimeMinutesInputPanel.Location = new System.Drawing.Point(217, 9);
             this.targetShapingTimeMinutesInputPanel.Name = "targetShapingTimeMinutesInputPanel";
             this.targetShapingTimeMinutesInputPanel.Size = new System.Drawing.Size(87, 32);
             this.targetShapingTimeMinutesInputPanel.TabIndex = 73;
@@ -580,7 +580,7 @@
             this.label17.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(312, 12);
+            this.label17.Location = new System.Drawing.Point(310, 12);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(92, 25);
             this.label17.TabIndex = 70;
@@ -628,7 +628,7 @@
             this.minTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.minTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.minTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.minTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.minTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.minTargetShapingTimePanel.Controls.Add(this.label19, 4, 0);
             this.minTargetShapingTimePanel.Controls.Add(this.minTargetShapingTimeSecondsLabel, 3, 0);
             this.minTargetShapingTimePanel.Controls.Add(this.minTargetShapingTimeMinutesLabel, 1, 0);
@@ -646,9 +646,9 @@
             this.label19.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.Location = new System.Drawing.Point(511, 12);
+            this.label19.Location = new System.Drawing.Point(509, 12);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(103, 25);
+            this.label19.Size = new System.Drawing.Size(105, 25);
             this.label19.TabIndex = 71;
             this.label19.Text = "Seconds";
             // 
@@ -656,7 +656,7 @@
             // 
             this.minTargetShapingTimeSecondsLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.minTargetShapingTimeSecondsLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minTargetShapingTimeSecondsLabel.Location = new System.Drawing.Point(408, 12);
+            this.minTargetShapingTimeSecondsLabel.Location = new System.Drawing.Point(406, 12);
             this.minTargetShapingTimeSecondsLabel.Margin = new System.Windows.Forms.Padding(0);
             this.minTargetShapingTimeSecondsLabel.Name = "minTargetShapingTimeSecondsLabel";
             this.minTargetShapingTimeSecondsLabel.Size = new System.Drawing.Size(100, 25);
@@ -668,7 +668,7 @@
             // 
             this.minTargetShapingTimeMinutesLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.minTargetShapingTimeMinutesLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minTargetShapingTimeMinutesLabel.Location = new System.Drawing.Point(216, 12);
+            this.minTargetShapingTimeMinutesLabel.Location = new System.Drawing.Point(214, 12);
             this.minTargetShapingTimeMinutesLabel.Margin = new System.Windows.Forms.Padding(0);
             this.minTargetShapingTimeMinutesLabel.Name = "minTargetShapingTimeMinutesLabel";
             this.minTargetShapingTimeMinutesLabel.Size = new System.Drawing.Size(93, 25);
@@ -692,7 +692,7 @@
             this.label20.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.Location = new System.Drawing.Point(312, 12);
+            this.label20.Location = new System.Drawing.Point(310, 12);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(92, 25);
             this.label20.TabIndex = 70;
@@ -708,7 +708,7 @@
             this.targetShapeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.targetShapeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 135F));
             this.targetShapeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 64F));
-            this.targetShapeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.targetShapeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.targetShapeDistancePanel.Controls.Add(this.maxTargetShapingDistanceButton, 0, 0);
             this.targetShapeDistancePanel.Controls.Add(this.panel1, 1, 0);
             this.targetShapeDistancePanel.Controls.Add(this.label1, 2, 0);
@@ -745,7 +745,7 @@
             this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.completionPercentageTextBox);
-            this.panel1.Location = new System.Drawing.Point(219, 6);
+            this.panel1.Location = new System.Drawing.Point(217, 6);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(87, 38);
             this.panel1.TabIndex = 74;
@@ -769,7 +769,7 @@
             this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(312, 12);
+            this.label1.Location = new System.Drawing.Point(310, 12);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(129, 25);
             this.label1.TabIndex = 79;
@@ -780,9 +780,9 @@
             this.label24.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label24.AutoSize = true;
             this.label24.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label24.Location = new System.Drawing.Point(511, 12);
+            this.label24.Location = new System.Drawing.Point(509, 12);
             this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(103, 25);
+            this.label24.Size = new System.Drawing.Size(105, 25);
             this.label24.TabIndex = 71;
             this.label24.Text = "mm";
             // 
@@ -790,7 +790,7 @@
             // 
             this.targetShapeDistanceLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.targetShapeDistanceLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.targetShapeDistanceLabel.Location = new System.Drawing.Point(444, 12);
+            this.targetShapeDistanceLabel.Location = new System.Drawing.Point(442, 12);
             this.targetShapeDistanceLabel.Margin = new System.Windows.Forms.Padding(0);
             this.targetShapeDistanceLabel.Name = "targetShapeDistanceLabel";
             this.targetShapeDistanceLabel.Size = new System.Drawing.Size(64, 25);
@@ -809,7 +809,7 @@
             this.maxTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.3125F));
             this.maxTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.maxTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.maxTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
+            this.maxTargetShapingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.maxTargetShapingTimePanel.Controls.Add(this.label21, 4, 0);
             this.maxTargetShapingTimePanel.Controls.Add(this.maxTargetShapingTimeSecondsLabel, 3, 0);
             this.maxTargetShapingTimePanel.Controls.Add(this.maxTargetShapingTimeMinutesLabel, 1, 0);
@@ -827,9 +827,9 @@
             this.label21.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label21.AutoSize = true;
             this.label21.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.Location = new System.Drawing.Point(511, 12);
+            this.label21.Location = new System.Drawing.Point(509, 12);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(103, 25);
+            this.label21.Size = new System.Drawing.Size(105, 25);
             this.label21.TabIndex = 71;
             this.label21.Text = "Seconds";
             // 
@@ -837,7 +837,7 @@
             // 
             this.maxTargetShapingTimeSecondsLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.maxTargetShapingTimeSecondsLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxTargetShapingTimeSecondsLabel.Location = new System.Drawing.Point(411, 12);
+            this.maxTargetShapingTimeSecondsLabel.Location = new System.Drawing.Point(409, 12);
             this.maxTargetShapingTimeSecondsLabel.Margin = new System.Windows.Forms.Padding(0);
             this.maxTargetShapingTimeSecondsLabel.Name = "maxTargetShapingTimeSecondsLabel";
             this.maxTargetShapingTimeSecondsLabel.Size = new System.Drawing.Size(97, 25);
@@ -849,7 +849,7 @@
             // 
             this.maxTargetShapingTimeMinutesLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.maxTargetShapingTimeMinutesLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxTargetShapingTimeMinutesLabel.Location = new System.Drawing.Point(216, 12);
+            this.maxTargetShapingTimeMinutesLabel.Location = new System.Drawing.Point(214, 12);
             this.maxTargetShapingTimeMinutesLabel.Margin = new System.Windows.Forms.Padding(0);
             this.maxTargetShapingTimeMinutesLabel.Name = "maxTargetShapingTimeMinutesLabel";
             this.maxTargetShapingTimeMinutesLabel.Size = new System.Drawing.Size(93, 25);
@@ -873,7 +873,7 @@
             this.label22.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label22.AutoSize = true;
             this.label22.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label22.Location = new System.Drawing.Point(312, 12);
+            this.label22.Location = new System.Drawing.Point(310, 12);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(92, 25);
             this.label22.TabIndex = 70;
@@ -904,7 +904,7 @@
             this.minHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.37975F));
             this.minHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.minHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.minHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 129F));
+            this.minHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 131F));
             this.minHomingTimePanel.Controls.Add(this.label14, 4, 0);
             this.minHomingTimePanel.Controls.Add(this.minHomingTimeSecondsLabel, 3, 0);
             this.minHomingTimePanel.Controls.Add(this.minHomingTimeMinutesLabel, 1, 0);
@@ -922,9 +922,9 @@
             this.label14.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(490, 12);
+            this.label14.Location = new System.Drawing.Point(488, 12);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(124, 25);
+            this.label14.Size = new System.Drawing.Size(126, 25);
             this.label14.TabIndex = 71;
             this.label14.Text = "Seconds";
             // 
@@ -932,7 +932,7 @@
             // 
             this.minHomingTimeSecondsLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.minHomingTimeSecondsLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minHomingTimeSecondsLabel.Location = new System.Drawing.Point(398, 12);
+            this.minHomingTimeSecondsLabel.Location = new System.Drawing.Point(396, 12);
             this.minHomingTimeSecondsLabel.Margin = new System.Windows.Forms.Padding(0);
             this.minHomingTimeSecondsLabel.Name = "minHomingTimeSecondsLabel";
             this.minHomingTimeSecondsLabel.Size = new System.Drawing.Size(89, 25);
@@ -944,7 +944,7 @@
             // 
             this.minHomingTimeMinutesLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.minHomingTimeMinutesLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.minHomingTimeMinutesLabel.Location = new System.Drawing.Point(201, 12);
+            this.minHomingTimeMinutesLabel.Location = new System.Drawing.Point(199, 12);
             this.minHomingTimeMinutesLabel.Margin = new System.Windows.Forms.Padding(0);
             this.minHomingTimeMinutesLabel.Name = "minHomingTimeMinutesLabel";
             this.minHomingTimeMinutesLabel.Size = new System.Drawing.Size(87, 25);
@@ -968,7 +968,7 @@
             this.label15.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(291, 12);
+            this.label15.Location = new System.Drawing.Point(289, 12);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(92, 25);
             this.label15.TabIndex = 70;
@@ -1054,7 +1054,7 @@
             this.homeDistancePanel.ColumnCount = 3;
             this.homeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 79.84032F));
             this.homeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.15968F));
-            this.homeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
+            this.homeDistancePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
             this.homeDistancePanel.Controls.Add(this.label3, 2, 0);
             this.homeDistancePanel.Controls.Add(this.homeDistanceLabel, 1, 0);
             this.homeDistancePanel.Controls.Add(this.label2, 0, 0);
@@ -1071,9 +1071,9 @@
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(489, 12);
+            this.label3.Location = new System.Drawing.Point(487, 12);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(125, 25);
+            this.label3.Size = new System.Drawing.Size(127, 25);
             this.label3.TabIndex = 71;
             this.label3.Text = "mm";
             // 
@@ -1081,7 +1081,7 @@
             // 
             this.homeDistanceLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.homeDistanceLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.homeDistanceLabel.Location = new System.Drawing.Point(389, 12);
+            this.homeDistanceLabel.Location = new System.Drawing.Point(387, 12);
             this.homeDistanceLabel.Margin = new System.Windows.Forms.Padding(0);
             this.homeDistanceLabel.Name = "homeDistanceLabel";
             this.homeDistanceLabel.Size = new System.Drawing.Size(97, 25);
@@ -1111,7 +1111,7 @@
             this.maxHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.44872F));
             this.maxHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.maxHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.maxHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 129F));
+            this.maxHomingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 131F));
             this.maxHomingTimePanel.Controls.Add(this.label9, 4, 0);
             this.maxHomingTimePanel.Controls.Add(this.maxHomingTimeSecondsLabel, 3, 0);
             this.maxHomingTimePanel.Controls.Add(this.maxHomingTimeMinutesLabel, 1, 0);
@@ -1130,9 +1130,9 @@
             this.label9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(490, 12);
+            this.label9.Location = new System.Drawing.Point(488, 12);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(124, 25);
+            this.label9.Size = new System.Drawing.Size(126, 25);
             this.label9.TabIndex = 71;
             this.label9.Text = "Seconds";
             // 
@@ -1140,7 +1140,7 @@
             // 
             this.maxHomingTimeSecondsLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.maxHomingTimeSecondsLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxHomingTimeSecondsLabel.Location = new System.Drawing.Point(387, 12);
+            this.maxHomingTimeSecondsLabel.Location = new System.Drawing.Point(385, 12);
             this.maxHomingTimeSecondsLabel.Margin = new System.Windows.Forms.Padding(0);
             this.maxHomingTimeSecondsLabel.Name = "maxHomingTimeSecondsLabel";
             this.maxHomingTimeSecondsLabel.Size = new System.Drawing.Size(100, 25);
@@ -1152,7 +1152,7 @@
             // 
             this.maxHomingTimeMinutesLabel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.maxHomingTimeMinutesLabel.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.maxHomingTimeMinutesLabel.Location = new System.Drawing.Point(201, 12);
+            this.maxHomingTimeMinutesLabel.Location = new System.Drawing.Point(199, 12);
             this.maxHomingTimeMinutesLabel.Margin = new System.Windows.Forms.Padding(0);
             this.maxHomingTimeMinutesLabel.Name = "maxHomingTimeMinutesLabel";
             this.maxHomingTimeMinutesLabel.Size = new System.Drawing.Size(87, 25);
@@ -1165,7 +1165,7 @@
             this.label10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(291, 12);
+            this.label10.Location = new System.Drawing.Point(289, 12);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(92, 25);
             this.label10.TabIndex = 70;
@@ -1193,7 +1193,7 @@
             this.homingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.37975F));
             this.homingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             this.homingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 101F));
-            this.homingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 129F));
+            this.homingTimePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 131F));
             this.homingTimePanel.Controls.Add(this.label26, 4, 0);
             this.homingTimePanel.Controls.Add(this.homingTimeSecondsInputPanel, 3, 0);
             this.homingTimePanel.Controls.Add(this.homingTimeMinutesInputPanel, 1, 0);
@@ -1211,9 +1211,9 @@
             this.label26.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label26.Location = new System.Drawing.Point(490, 12);
+            this.label26.Location = new System.Drawing.Point(488, 12);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(124, 25);
+            this.label26.Size = new System.Drawing.Size(126, 25);
             this.label26.TabIndex = 71;
             this.label26.Text = "Seconds";
             // 
@@ -1222,7 +1222,7 @@
             this.homingTimeSecondsInputPanel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.homingTimeSecondsInputPanel.BackColor = System.Drawing.Color.White;
             this.homingTimeSecondsInputPanel.Controls.Add(this.homingTimeSecondsInputTextBox);
-            this.homingTimeSecondsInputPanel.Location = new System.Drawing.Point(389, 9);
+            this.homingTimeSecondsInputPanel.Location = new System.Drawing.Point(387, 9);
             this.homingTimeSecondsInputPanel.Name = "homingTimeSecondsInputPanel";
             this.homingTimeSecondsInputPanel.Size = new System.Drawing.Size(94, 32);
             this.homingTimeSecondsInputPanel.TabIndex = 69;
@@ -1245,7 +1245,7 @@
             this.homingTimeMinutesInputPanel.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.homingTimeMinutesInputPanel.BackColor = System.Drawing.Color.White;
             this.homingTimeMinutesInputPanel.Controls.Add(this.homingTimeMinutesInputTextBox);
-            this.homingTimeMinutesInputPanel.Location = new System.Drawing.Point(204, 9);
+            this.homingTimeMinutesInputPanel.Location = new System.Drawing.Point(202, 9);
             this.homingTimeMinutesInputPanel.Name = "homingTimeMinutesInputPanel";
             this.homingTimeMinutesInputPanel.Size = new System.Drawing.Size(81, 32);
             this.homingTimeMinutesInputPanel.TabIndex = 73;
@@ -1280,7 +1280,7 @@
             this.label27.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label27.AutoSize = true;
             this.label27.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label27.Location = new System.Drawing.Point(291, 12);
+            this.label27.Location = new System.Drawing.Point(289, 12);
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(92, 25);
             this.label27.TabIndex = 70;

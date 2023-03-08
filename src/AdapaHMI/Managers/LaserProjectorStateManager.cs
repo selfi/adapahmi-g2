@@ -154,7 +154,17 @@ namespace AdapaHMI.Managers
 
         public void ScanProjectors()
         {
-            AvailableProjectors = ZClient.ScanProjectors();
+            foreach (var proj in AvailableProjectors)
+            {
+                try
+                {
+                    ZClient.ActivateProjector(proj);
+                }
+                catch(Exception ex)
+                {
+                    RespondingState = SystemState.Warning;
+                }
+            }
         }
         private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {

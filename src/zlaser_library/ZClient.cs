@@ -35,16 +35,9 @@ namespace Projectors
             }
         }
 
-        public List<string> ScanProjectors()
+        public void ActivateProjector(string projectorID)
         {
-            var projectors = client.GetProjectors(false, "");
-            if (projectors.Count > 0)
-            {
-                Console.WriteLine("Available projectors:");
-                foreach (var serialNumber in projectors)
-                    Console.WriteLine(serialNumber);
-            }
-            return projectors;
+            client.ActivateProjector(projectorID);
         }
 
         public void StartProjection()
