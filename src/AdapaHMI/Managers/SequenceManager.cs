@@ -87,6 +87,14 @@ namespace AdapaHMI.Managers
                         CurrentShapeIndex = -1; //Reset the index
                         NextShapeIndex = 0;
                         PanelCount = panelSequence.PanelNames.Length;
+                        try
+                        {
+                            projectsManager.ValidateSequencePanels();
+                        }
+                        catch
+                        {
+                            throw;
+                        }
                         shapeManager.SetShapePositions(getTargetPanelPositions(), true); //Load the firstr panel to shape
                     }
 

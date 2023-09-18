@@ -308,6 +308,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateCurrentShapeButtonState();
                     UpdatePanelHeader();
                     UpdatePreviousPanelButtonState();
+                    UpdateMaxShapingDistanceButton();
                     break;
                 case "IsAtHome":
                     UpdateSequenceManagerState();
@@ -532,7 +533,7 @@ namespace AdapaHMI.Pages.Projects
         }
         private void UpdateMaxShapingDistanceButton()
         {
-            bool enable = shapeManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && shapeManager.CanShape;
+            bool enable = shapeManager.IsAtHome || !sequenceManager.BetweenShapes;
 
             if (enable)
             {

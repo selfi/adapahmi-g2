@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.IO;
 using Adapa.Serialization;
 using System.Globalization;
+using System.Net.Security;
 
 namespace AdapaHMI.Managers
 {
@@ -311,6 +312,26 @@ namespace AdapaHMI.Managers
         public double[] GetPanelSequencePositions(string projectName, string sequenceName, string panelName)
         {
             return projectsFolder.GetPanelPositions(projectName, sequenceName, panelName);
+        }
+        public void ValidateSequencePanels()
+        {
+            string errorString = "";
+            foreach (string panelName in SequencePanels.PanelNames)
+            {
+                try
+                {
+                    shapeManager.ValidateShapePositions(projectsFolder.GetPanelPositions(SelectedProject, SelectedSequence, panelName));
+                }
+                catch(Exception e)
+                {
+                    errorString += panelName + ": " + e.Message + "\n";
+                }
+            }
+            if (errorString != "")
+            {
+                SelectedSequence = "";
+                throw new ArgumentException(errorString);
+            }
         }
 
         public void ClearSelectedProject()

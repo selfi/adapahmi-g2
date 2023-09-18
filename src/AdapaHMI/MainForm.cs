@@ -540,8 +540,11 @@ namespace AdapaHMI
                 // Write smallest possible standby current to motor and put them into passive mode
                 try
                 {
+                    MotorErrors driverOverCurrentMask = MotorErrors.DriverOverCurrent;
+                    driverOverCurrentMask = ~driverOverCurrentMask;
                     for (i = 0; i < motors.Length; i++)
                     {
+                        await motors[i].WriteRegisterAsync(MotorRegister.Errors, (int)driverOverCurrentMask);
                         await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, 1);
                         await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
                     }
