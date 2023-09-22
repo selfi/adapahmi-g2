@@ -125,6 +125,7 @@ namespace AdapaHMI.Pages.Projects
             UpdateHomeDistance();
 
             UpdatePreviousPanelButtonState();
+            UpdateShowHomePanelState();
 
             if (laserProjectorStateManager != null)
             {
@@ -383,6 +384,11 @@ namespace AdapaHMI.Pages.Projects
         private void UpdatePreviousPanelButtonState()
         {
             previousPanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome;
+        }
+
+        private void UpdateShowHomePanelState()
+        {
+            showHomePanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome;
         }
 
         private void UpdateTargetShapingPanelState()
@@ -1010,5 +1016,22 @@ namespace AdapaHMI.Pages.Projects
             throw new NotImplementedException();
         }
 
+        private void showHomePanel_Click(object sender, EventArgs e)
+        {
+            if (CurrentShapePanel.Visible)
+            {
+                CurrentShapePanel.Visible = false;
+                homingPanel.Visible = true;
+                previousPanelButton.Visible = false;
+                showHomePanelButton.Text = "Show current panel";
+            }
+            else
+            {
+                CurrentShapePanel.Visible = true;
+                homingPanel.Visible = false;
+                showHomePanelButton.Text = "Home";
+                UpdatePreviousPanelButtonState();
+            }
+        }
     }
 }
