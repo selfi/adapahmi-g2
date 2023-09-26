@@ -32,6 +32,9 @@ namespace AdapaHMI.Pages.Projects
         TemperatureStateManager temperatureStateManager;
         MovementControllerStateManager movementControllerStateManager;
 
+        private const string PreviousPanelButtonText = "Previous panel";
+        private const string PreviousPanelButtonReturnText = "Return";
+
         public SequencePanelPage(ProjectsManager projectsManager,
             ShapeManager shapeManager,
             SequenceManager sequenceManager,
@@ -125,7 +128,7 @@ namespace AdapaHMI.Pages.Projects
             UpdateHomeDistance();
 
             UpdatePreviousPanelButtonState();
-            UpdateShowHomePanelState();
+            UpdateShowHomePanelButtonState();
 
             if (laserProjectorStateManager != null)
             {
@@ -309,6 +312,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateCurrentShapeButtonState();
                     UpdatePanelHeader();
                     UpdatePreviousPanelButtonState();
+                    UpdateShowHomePanelButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
                 case "IsAtHome":
@@ -318,6 +322,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateBackButtonState();
                     UpdateHomingPanelState();
                     UpdatePreviousPanelButtonState();
+                    UpdateShowHomePanelButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
                 case "CanShape":
@@ -383,12 +388,13 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdatePreviousPanelButtonState()
         {
+            previousPanelButton.Text = PreviousPanelButtonText;
             previousPanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome;
         }
 
-        private void UpdateShowHomePanelState()
+        private void UpdateShowHomePanelButtonState()
         {
-            showHomePanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome;
+            showHomePanelButton.Enabled = sequenceManager.NextShapeIndex != -1 && !shapeManager.IsAtHome && sequenceManager.CurrentShapeIndex != 0;
         }
 
         private void UpdateTargetShapingPanelState()
@@ -997,13 +1003,22 @@ namespace AdapaHMI.Pages.Projects
 
         private void previousPanelButton_Click(object sender, EventArgs e)
         {
-            sequenceManager.PointAtPrevPanel();
+            if (previousPanelButton.Text == PreviousPanelButtonText)
+            {
+                previousPanelButton.Text = PreviousPanelButtonReturnText;
+                sequenceManager.PointAtPrevPanel();
+            }
+            else
+            {
+                previousPanelButton.Text = PreviousPanelButtonText;
+                sequenceManager.PointAtNextPanel();
+            }
+
             UpdateTargetShapingPanelState();
             UpdateCurrentShapingPanelState();
             UpdateHomingPanelState();
             UpdateTargetShapeButtonState();
             UpdateCurrentShapeButtonState();
-            UpdatePreviousPanelButtonState();
         }
 
         private void currentShapingTimeMinutesInputTextBox_TextChanged(object sender, EventArgs e)
@@ -1029,6 +1044,7 @@ namespace AdapaHMI.Pages.Projects
             {
                 CurrentShapePanel.Visible = true;
                 homingPanel.Visible = false;
+                previousPanelButton.Visible = true;
                 showHomePanelButton.Text = "Home";
                 UpdatePreviousPanelButtonState();
             }

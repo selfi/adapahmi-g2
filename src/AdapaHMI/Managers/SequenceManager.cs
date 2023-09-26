@@ -185,7 +185,6 @@ namespace AdapaHMI.Managers
             {
                SetPosForNextPanel();
             }
-
         }
 
         public void SetMovingFlag()
@@ -196,6 +195,12 @@ namespace AdapaHMI.Managers
         internal void PointAtPrevPanel()
         {
             NextShapeIndex = CurrentShapeIndex -1;
+            SetPosForNextPanel();
+        }
+
+        internal void PointAtNextPanel()
+        {
+            NextShapeIndex = CurrentShapeIndex + 1;
             SetPosForNextPanel();
         }
         internal void ResetSequence()
