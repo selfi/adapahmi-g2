@@ -33,7 +33,10 @@ namespace AdapaHMI.Pages.Projects
         MovementControllerStateManager movementControllerStateManager;
 
         private const string PreviousPanelButtonText = "Previous panel";
-        private const string PreviousPanelButtonReturnText = "Return";
+        private const string PreviousPanelButtonReturnText = "Return";     
+        
+        private const string SkipPanelButtonText = "Skip panel";
+        private const string SkipPanelButtonReturnText = "Return";
 
         public SequencePanelPage(ProjectsManager projectsManager,
             ShapeManager shapeManager,
@@ -225,6 +228,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateBackButtonState();
                     UpdateTargetShapeButtonState();
                     UpdateCurrentShapeButtonState();
+                    UpdatePreviousPanelButtonState();
                     UpdateHomeButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
@@ -312,6 +316,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateCurrentShapeButtonState();
                     UpdatePanelHeader();
                     UpdatePreviousPanelButtonState();
+                    UpdateSkipPanelButtonState();
                     UpdateShowHomePanelButtonState();
                     UpdateMaxShapingDistanceButton();
                     break;
@@ -389,7 +394,13 @@ namespace AdapaHMI.Pages.Projects
         private void UpdatePreviousPanelButtonState()
         {
             previousPanelButton.Text = PreviousPanelButtonText;
-            previousPanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome;
+            previousPanelButton.Enabled = (sequenceManager.CurrentShapeIndex < sequenceManager.NextShapeIndex) && !shapeManager.IsAtHome && !sequenceManager.BetweenShapes;
+        }
+
+        private void UpdateSkipPanelButtonState()
+        {
+            SkipPanel.Enabled = sequenceManager.CurrentShapeIndex != sequenceManager.PanelCount - 1;
+            SkipPanel.Text = SkipPanelButtonText;
         }
 
         private void UpdateShowHomePanelButtonState()
@@ -1006,11 +1017,13 @@ namespace AdapaHMI.Pages.Projects
             if (previousPanelButton.Text == PreviousPanelButtonText)
             {
                 previousPanelButton.Text = PreviousPanelButtonReturnText;
+                SkipPanel.Enabled = false;
                 sequenceManager.PointAtPrevPanel();
             }
             else
             {
                 previousPanelButton.Text = PreviousPanelButtonText;
+                SkipPanel.Enabled = true;
                 sequenceManager.PointAtNextPanel();
             }
 
@@ -1048,6 +1061,30 @@ namespace AdapaHMI.Pages.Projects
                 showHomePanelButton.Text = "Home";
                 UpdatePreviousPanelButtonState();
             }
+        }
+
+        private void SkipPanel_Click(object sender, EventArgs e)
+        {
+            if (SkipPanel.Text == SkipPanelButtonText)
+            {
+                SkipPanel.Text = SkipPanelButtonReturnText;
+                previousPanelButton.Enabled = false;
+                maxTargetShapingDistanceButton.Enabled = true;
+                sequenceManager.SkipNextPanel();
+            }
+            else
+            {
+                SkipPanel.Text = SkipPanelButtonText;
+                UpdatePreviousPanelButtonState();
+                UpdateMaxShapingDistanceButton();
+                sequenceManager.ResetNextPanel();
+            }
+
+            UpdateTargetShapingPanelState();
+            UpdateCurrentShapingPanelState();
+            UpdateHomingPanelState();
+            UpdateTargetShapeButtonState();
+            UpdateCurrentShapeButtonState();
         }
     }
 }

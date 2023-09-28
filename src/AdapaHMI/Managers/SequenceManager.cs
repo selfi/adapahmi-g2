@@ -203,6 +203,21 @@ namespace AdapaHMI.Managers
             NextShapeIndex = CurrentShapeIndex + 1;
             SetPosForNextPanel();
         }
+
+        internal void SkipNextPanel()
+        {
+            NextShapeIndex++;
+            if (NextShapeIndex != PanelCount)
+            {
+                SetPosForNextPanel();
+            }
+        }
+
+        internal void ResetNextPanel()
+        {
+            NextShapeIndex = CurrentShapeIndex + 1;
+            SetPosForNextPanel();
+        }
         internal void ResetSequence()
         {
             CurrentShapeIndex = -1;
