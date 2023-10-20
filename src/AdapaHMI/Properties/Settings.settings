@@ -152,20 +152,20 @@
     <Setting Name="MotorsStartAddress" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">1</Value>
     </Setting>
-    <Setting Name="LaserProjectorCoordinateSystemName" Type="System.String" Scope="User">
+    <Setting Name="LaserProjectorCoordinateSystemName" Type="System.String" Scope="Application">
       <Value Profile="(Default)">TestBoard_multi</Value>
     </Setting>
-    <Setting Name="LaserProjectorId" Type="System.Collections.Specialized.StringCollection" Scope="User">
+    <Setting Name="LaserProjectorId" Type="System.Collections.Specialized.StringCollection" Scope="Application">
       <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;ArrayOfString xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
   &lt;string&gt;1800026136&lt;/string&gt;
   &lt;string&gt;2200015387&lt;/string&gt;
 &lt;/ArrayOfString&gt;</Value>
     </Setting>
-    <Setting Name="LaserCrossSize" Type="System.Int32" Scope="User">
+    <Setting Name="LaserCrossSize" Type="System.Int32" Scope="Application">
       <Value Profile="(Default)">100</Value>
     </Setting>
-    <Setting Name="LaserProjectorZLaserZIOPath" Type="System.String" Scope="User">
+    <Setting Name="LaserProjectorZLaserZIOPath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 23.1\bin\z-io.exe</Value>
     </Setting>
   </Settings>

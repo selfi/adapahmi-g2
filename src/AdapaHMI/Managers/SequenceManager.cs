@@ -16,54 +16,20 @@ namespace AdapaHMI.Managers
 
         public bool BetweenShapes { private set; get; }
 
-
-        //#region Expose ShapeManager members
-        //public double[] ShapePositionsMM { get { return shapeManager.ShapePositionsMM; } }
-        //public double[] FileShapePositionsMM { get { return shapeManager.FileShapePositionsMM; } }
-        //public bool IsValid { get { return shapeManager.IsValid; } }
-        //public TimeSpan ShapingTime { get { return shapeManager.ShapingTime; } }
-        //public TimeSpan MinimumShapingTime { get { return shapeManager.MinimumShapingTime; } }
-        //public TimeSpan MaximumShapingTime { get { return shapeManager.MaximumShapingTime; } }
-        //public double ShapeDistance { get { return shapeManager.ShapeDistance; } }
-        //public TimeSpan HomingTime {  get { return shapeManager.HomingTime; } }
-        //public TimeSpan MinimumHomingTime {  get { return shapeManager.MinimumHomingTime; } }
-        //public TimeSpan MaximumHomingTime {  get { return shapeManager.MaximumHomingTime; } }
-        //public double HomeDistance { get { return shapeManager.HomeDistance; } }
-        //public bool IsAtHome { get { return shapeManager.IsAtHome; } }
-        //public bool CanShape { get { return shapeManager.CanShape; } }
-        //public int[] ToMovePositions { get { return shapeManager.ToMovePositions; } }
-        //public int ShapingVelocity { get { return shapeManager.ShapingVelocity; } }
-        //public int[] HomePositions { get { return shapeManager.HomePositions; } }
-        //public int HomingVelocity { get { return shapeManager.HomingVelocity; } }
-        //public int[] ShapePositions { get { return shapeManager.ShapePositions; } }
-
-        //#endregion
-
         public int PanelCount { get; private set; }
 
-        private int currentShapeIndex;
-        public int CurrentShapeIndex { get
-            {
-                return currentShapeIndex;
-            }
-            private set
-            {
-                currentShapeIndex = Math.Max(Math.Min(value, PanelCount-1), -1);
-                OnPropertyChanged("CurrentShapeIndex");
-            } 
-        }
-
-        private int nextShapeIndex;
-        public int NextShapeIndex 
-        {
+        string panelName;
+        public string PanelName { 
             get 
-            { 
-                return nextShapeIndex;
-            }
-            private set 
             {
-                nextShapeIndex = Math.Max(Math.Min(value, PanelCount), -1);
-            }
+                return panelName;
+            } 
+            set 
+            {
+                panelName = value;
+                getPanelPositions();
+                SetPanelPositions();
+            } 
         }
 
         public string[] PanelProjections { get; internal set; }
@@ -84,8 +50,7 @@ namespace AdapaHMI.Managers
                     if (projectsManager.SelectedSequence != "")
                     {
                         panelSequence = projectsManager.SequencePanels;
-                        CurrentShapeIndex = -1; //Reset the index
-                        NextShapeIndex = 0;
+                        panelName = panelSequence.PanelNames[0];
                         PanelCount = panelSequence.PanelNames.Length;
                         try
                         {
@@ -95,134 +60,29 @@ namespace AdapaHMI.Managers
                         {
                             throw;
                         }
-                        shapeManager.SetShapePositions(getTargetPanelPositions(), true); //Load the firstr panel to shape
+                        getPanelProjections();
+                        shapeManager.SetShapePositions(getPanelPositions(), true); //Load the firstr panel to shape
                     }
 
                     break;
             }
         }
-        public string GetCurrentPanelName()
-        {
-            if (CurrentShapeIndex == -1)
-            {
-                return "Home";
-            }
-            else
-            {
-                return panelSequence.PanelNames[CurrentShapeIndex];
-            }
-        }
 
-        public string GetTargetPanelName()
-        {
-            if(NextShapeIndex < PanelCount && NextShapeIndex > -1)
-            {
-                return panelSequence.PanelNames[NextShapeIndex];
-            }
-            else return "NoPanel" ;
-        }
-
-        public void getTargetPanelProjections()
+        public void getPanelProjections()
         {
             string projectName = projectsManager.SelectedProject;
             string sequenceName = projectsManager.SelectedSequence;
-            string panelName = GetTargetPanelName();
             PanelProjections = projectsManager.GetPanelSequenceProjections(projectName, sequenceName, panelName);
         }
-
-
-        public void getCurrentPanelProjections()
+        private double[] getPanelPositions()
         {
             string projectName = projectsManager.SelectedProject;
             string sequenceName = projectsManager.SelectedSequence;
-            string panelName = GetCurrentPanelName();
-            if (panelName == "Home")
-            {
-                getTargetPanelProjections();
-            }
-            else
-            {
-                PanelProjections = projectsManager.GetPanelSequenceProjections(projectName, sequenceName, panelName);
-            }
-        }
-
-        private double[] getTargetPanelPositions()
-        {
-            string projectName = projectsManager.SelectedProject;
-            string sequenceName = projectsManager.SelectedSequence;
-            string panelName = GetTargetPanelName();
             return projectsManager.GetPanelSequencePositions(projectName, sequenceName, panelName);
-        }        
-        private double[] getCurrentPanelPositions()
+        }      
+        public void SetPanelPositions()
         {
-            string projectName = projectsManager.SelectedProject;
-            string sequenceName = projectsManager.SelectedSequence;
-            string panelName = GetCurrentPanelName();
-            return projectsManager.GetPanelSequencePositions(projectName, sequenceName, panelName);
-        }
-
-        private void SetPosForNextPanel()
-        {
-            if (NextShapeIndex > -1) //Do not load if next shape is Home (index -1)
-            {
-                shapeManager.SetShapePositions(getTargetPanelPositions(), true);
-            }
-
-        }        
-        public void SetPosForCurrentPanel()
-        {
-            BetweenShapes = true;
-            NextShapeIndex = CurrentShapeIndex;
-            shapeManager.SetShapePositions(getCurrentPanelPositions(), true);
-        }
-
-        internal void UpdateSequenceIndex()
-        {
-            CurrentShapeIndex = NextShapeIndex;
-            NextShapeIndex++;
-            BetweenShapes = false;
-            if(NextShapeIndex != PanelCount)
-            {
-               SetPosForNextPanel();
-            }
-        }
-
-        public void SetMovingFlag()
-        {
-            BetweenShapes = true;
-        }
-        
-        internal void PointAtPrevPanel()
-        {
-            NextShapeIndex = CurrentShapeIndex -1;
-            SetPosForNextPanel();
-        }
-
-        internal void PointAtNextPanel()
-        {
-            NextShapeIndex = CurrentShapeIndex + 1;
-            SetPosForNextPanel();
-        }
-
-        internal void SkipNextPanel()
-        {
-            NextShapeIndex++;
-            if (NextShapeIndex != PanelCount)
-            {
-                SetPosForNextPanel();
-            }
-        }
-
-        internal void ResetNextPanel()
-        {
-            NextShapeIndex = CurrentShapeIndex + 1;
-            SetPosForNextPanel();
-        }
-        internal void ResetSequence()
-        {
-            CurrentShapeIndex = -1;
-            NextShapeIndex = 0;
-            SetPosForNextPanel();
+            shapeManager.SetShapePositions(getPanelPositions(), true);
         }
 
         #region INotifyPropertyChanged interface

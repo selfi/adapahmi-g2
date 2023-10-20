@@ -207,7 +207,7 @@ namespace AdapaHMI.Pages
                     // Unknown exception
                     MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
                     popup.Close();
-                    TouchMessageBox.Show("Error", "An unknown error occured.");
+                    TouchMessageBox.Show("Error", ex.Message);
                 }
             }
             finally

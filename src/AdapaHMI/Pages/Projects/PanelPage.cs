@@ -501,7 +501,7 @@ namespace AdapaHMI.Pages.Projects
             projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
         }
 
-        private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (projectionsListBox.ListBox.SelectedItem != null)
             {
