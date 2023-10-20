@@ -31,10 +31,10 @@ namespace AdapaHMI.Pages.Projects
         TemperatureStateManager temperatureStateManager;
         MovementControllerStateManager movementControllerStateManager;
 
-        public PanelPage(ProjectsManager projectsManager, 
-            ShapeManager shapeManager, 
-            LaserProjectorStateManager laserProjectorStateManager, 
-            MotorsStateManager motorsStateManager, 
+        public PanelPage(ProjectsManager projectsManager,
+            ShapeManager shapeManager,
+            LaserProjectorStateManager laserProjectorStateManager,
+            MotorsStateManager motorsStateManager,
             TemperatureStateManager temperatureStateManager,
             MovementControllerStateManager movementControllerStateManager)
         {
@@ -46,6 +46,7 @@ namespace AdapaHMI.Pages.Projects
             this.motorsStateManager = motorsStateManager;
             this.temperatureStateManager = temperatureStateManager;
             this.movementControllerStateManager = movementControllerStateManager;
+
 
             if (laserProjectorStateManager == null)
             {
@@ -454,10 +455,10 @@ namespace AdapaHMI.Pages.Projects
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
             {
-                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK||
+                if (motorsStateManager.State != SystemState.Warning || motorsStateManager.DrivePowerState != SystemState.OK ||
                     !movementControllerStateManager.IsDefaultHomePosition)  // Allow only if PositionCalibration has warning state
-                {      
-                    enable = false;                    
+                {
+                    enable = false;
                 }
             }
             if (temperatureStateManager != null)
@@ -500,26 +501,31 @@ namespace AdapaHMI.Pages.Projects
             projectionsListBox.Enabled = (laserProjectorStateManager.PowerState == SystemState.OK) && (projectsManager.PanelProjections.Length > 0);
         }
 
-        private async void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void projectionsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (projectionsListBox.ListBox.SelectedItem != null)
             {
                 string projectionFilePath = projectsManager.GetPanelProjectionPath((string)projectionsListBox.ListBox.SelectedItem);
 
-                MainForm.DisableForm();
+                //MainForm.DisableForm();
                 try
                 {
                     MessagePopup popup = new MessagePopup("Starting projection...");
-                    popup.Show();
+                    //popup.Show();
                     try
                     {
-                        await laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
+                        laserProjectorStateManager.SendProjectionFileAsync(projectionFilePath);
                         popup.Close();
                     }
                     catch (TimeoutException)
                     {
                         popup.Close();
                         TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
+                    }
+                    catch (Exception ex) when (ex.Message == "The laser projector is not calibrated")
+                    {
+                        popup.Close();
+                        TouchMessageBox.Show("Error", "The laser projector is not calibrated");
                     }
                     catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException)
                     {
@@ -531,12 +537,13 @@ namespace AdapaHMI.Pages.Projects
                         // Don't do anything
                         popup.Close();
                     }
+
                     catch (Exception ex)
                     {
                         // Unknown exception
                         MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when selecting a projection in PanelPage:" + Environment.NewLine + ex.ToString());
                         popup.Close();
-                        TouchMessageBox.Show("Error", "An unknown error occured.");
+                        TouchMessageBox.Show("Error", "An unknown error occured. Check log for more information.");
                     }
                 }
                 finally
@@ -588,7 +595,7 @@ namespace AdapaHMI.Pages.Projects
             finally
             {
                 MainForm.EnableForm();
-            } 
+            }
         }
 
         private async void homeButton_Click(object sender, EventArgs e)
@@ -758,9 +765,10 @@ namespace AdapaHMI.Pages.Projects
             try
             {
                 if (button.Text.SequenceEqual(MidButton.Text) && button.Checked == true ||
-                    button.Text.SequenceEqual(TopButton.Text) && button.Checked == true ) //inject the middleMould position
+                    button.Text.SequenceEqual(TopButton.Text) && button.Checked == true) //inject the middleMould position
                 {
-                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.FileShapePositions);//Should I set the altHome value everytime                  
+                    movementControllerStateManager.SetMouldForAlternateHome(button.Text, shapeManager.ShapePositions);//Should I set the altHome value everytime
+
                 }
 
                 movementControllerStateManager.startChangingHomePosition(
@@ -769,8 +777,8 @@ namespace AdapaHMI.Pages.Projects
             }
             catch (InvalidOperationException ex)
             {
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, 
-                    "Exception occured when changing home position, unknown state"+ Environment.NewLine + ex.ToString());
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0,
+                    "Exception occured when changing home position, unknown state" + Environment.NewLine + ex.ToString());
                 TouchMessageBox.Show("Error", "An unknown error occured.");
             }
         }

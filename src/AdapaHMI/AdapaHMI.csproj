@@ -9,9 +9,10 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>AdapaHMI</RootNamespace>
     <AssemblyName>AdapaHMI</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -24,7 +25,6 @@
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
@@ -64,9 +64,6 @@
     <ApplicationIcon>Resources\hmi_icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Bunifu_UI_v1.5.3">
-      <HintPath>..\..\..\..\..\..\Downloads\Bunifu_UI_v1.5.3.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -120,13 +117,26 @@
     <Compile Include="Managers\PitchCorrectionManager.cs" />
     <Compile Include="Managers\PositionsManager.cs" />
     <Compile Include="Managers\ProjectsManager.cs" />
+    <Compile Include="Managers\SequenceManager.cs" />
     <Compile Include="Managers\ShapeManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
+    <Compile Include="Pages\Projects\SequencePanelPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Projects\SequencePanelPage.Designer.cs">
+      <DependentUpon>SequencePanelPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\SystemStatus\LaserProjectorPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Pages\SystemStatus\LaserProjectorPage.Designer.cs">
       <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ProjectorResultsControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ProjectorResultsControl.Designer.cs">
+      <DependentUpon>ProjectorResultsControl.cs</DependentUpon>
     </Compile>
     <Compile Include="PitchCorrectionFile.cs" />
     <Compile Include="ProjectsFolder.cs" />
@@ -222,6 +232,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ISystemState.cs" />
+    <Compile Include="Settings.cs" />
     <Compile Include="TemperatureSensorModuleConfiguration.cs" />
     <Compile Include="Controls\TitleLabel.cs">
       <SubType>UserControl</SubType>
@@ -273,6 +284,9 @@
     <EmbeddedResource Include="Pages\ProjectsPage.resx">
       <DependentUpon>ProjectsPage.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Projects\SequencePanelPage.resx">
+      <DependentUpon>SequencePanelPage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Pages\Projects\PanelPage.resx">
       <DependentUpon>PanelPage.cs</DependentUpon>
     </EmbeddedResource>
@@ -293,6 +307,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\SystemStatus\TemperaturePage.resx">
       <DependentUpon>TemperaturePage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ProjectorResultsControl.resx">
+      <DependentUpon>ProjectorResultsControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -325,6 +342,10 @@
     <ProjectReference Include="..\..\ext\adapalib\src\Adapa\Adapa.csproj">
       <Project>{e5f4edfb-0cf2-49e8-9869-1b7885b79b69}</Project>
       <Name>Adapa</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\zlaser_library\zlaser_library.csproj">
+      <Project>{e9cedf1d-8484-48ac-9e4a-f85b3284b526}</Project>
+      <Name>zlaser_library</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -498,6 +519,9 @@
     <Content Include="TemperatureSensorModuleConfiguration.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

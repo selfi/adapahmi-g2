@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NavigationPage));
             this.horizontalRuleLabel = new System.Windows.Forms.Label();
             this.pagePanel = new System.Windows.Forms.Panel();
@@ -39,7 +38,6 @@
             this.projectsButton = new System.Windows.Forms.Button();
             this.systemStatusButton = new System.Windows.Forms.Button();
             this.titleBar = new System.Windows.Forms.Panel();
-            this.bunifuDragControl = new Bunifu.Framework.UI.BunifuDragControl(this.components);
             this.titleBar.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -84,7 +82,7 @@
             this.maximizeOrMinimizeButton.ForeColor = System.Drawing.Color.Black;
             this.maximizeOrMinimizeButton.Image = global::AdapaHMI.Properties.Resources.minimize_window_icon;
             this.maximizeOrMinimizeButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.maximizeOrMinimizeButton.Location = new System.Drawing.Point(815, 0);
+            this.maximizeOrMinimizeButton.Location = new System.Drawing.Point(821, 0);
             this.maximizeOrMinimizeButton.Margin = new System.Windows.Forms.Padding(0);
             this.maximizeOrMinimizeButton.Name = "maximizeOrMinimizeButton";
             this.maximizeOrMinimizeButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
@@ -107,7 +105,7 @@
             this.powerButton.ForeColor = System.Drawing.Color.Black;
             this.powerButton.Image = global::AdapaHMI.Properties.Resources.power_icon;
             this.powerButton.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.powerButton.Location = new System.Drawing.Point(944, 0);
+            this.powerButton.Location = new System.Drawing.Point(947, 0);
             this.powerButton.Margin = new System.Windows.Forms.Padding(0);
             this.powerButton.Name = "powerButton";
             this.powerButton.Padding = new System.Windows.Forms.Padding(5, 22, 5, 10);
@@ -197,18 +195,13 @@
             this.titleBar.Controls.Add(this.systemStatusButton);
             this.titleBar.Controls.Add(this.projectsButton);
             this.titleBar.Controls.Add(this.powerButton);
-            this.titleBar.Location = new System.Drawing.Point(0, -1);
+            this.titleBar.Location = new System.Drawing.Point(0, 0);
             this.titleBar.Name = "titleBar";
-            this.titleBar.Size = new System.Drawing.Size(1024, 101);
+            this.titleBar.Size = new System.Drawing.Size(1027, 101);
             this.titleBar.TabIndex = 0;
             this.titleBar.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.titleBar_MouseDoubleClick);
-            // 
-            // bunifuDragControl
-            // 
-            this.bunifuDragControl.Fixed = true;
-            this.bunifuDragControl.Horizontal = true;
-            this.bunifuDragControl.TargetControl = this.titleBar;
-            this.bunifuDragControl.Vertical = true;
+            this.titleBar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.titleBar_MouseDown);
+            this.titleBar.MouseMove += new System.Windows.Forms.MouseEventHandler(this.titleBar_MouseMove);
             // 
             // NavigationPage
             // 
@@ -217,14 +210,16 @@
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.titleBar);
             this.Controls.Add(this.selectedPageIndicatorLabel);
+            this.Controls.Add(this.titleBar);
             this.Controls.Add(this.pagePanel);
             this.Controls.Add(this.horizontalRuleLabel);
+            this.DoubleBuffered = true;
             this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "NavigationPage";
             this.Size = new System.Drawing.Size(1027, 769);
             this.Load += new System.EventHandler(this.NavigationPage_Load);
+            this.SizeChanged += new System.EventHandler(this.NavigationPage_SizeChanged);
             this.titleBar.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -240,6 +235,5 @@
         private System.Windows.Forms.Label selectedPageIndicatorLabel;
         private System.Windows.Forms.Button maximizeOrMinimizeButton;
         private System.Windows.Forms.Panel titleBar;
-        private Bunifu.Framework.UI.BunifuDragControl bunifuDragControl;
     }
 }

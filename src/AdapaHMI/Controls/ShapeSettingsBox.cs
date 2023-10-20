@@ -38,9 +38,14 @@ namespace AdapaHMI.Controls
 
             newPositions = positions.Clone() as double[];
 
-            panelShapingDistanceLabel.Text = panelPositions.Max().ToString();
-            shapingDistancePercentageInputTextBox.Text = (positions.Max()/ panelPositions.Max() * 100).ToString();
-            shapingDistancemmInputTextBox.Text = positions.Max().ToString();
+            NumberFormatInfo nfi = new NumberFormatInfo();
+            nfi.NumberDecimalSeparator = ".";
+            nfi.NumberGroupSeparator = "";
+            nfi.NumberDecimalDigits = 2;
+
+            panelShapingDistanceLabel.Text = panelPositions.Max().ToString("F2", nfi);
+            shapingDistancePercentageInputTextBox.Text = (positions.Max()/ panelPositions.Max() * 100).ToString("F2", nfi);
+            shapingDistancemmInputTextBox.Text = positions.Max().ToString("F2", nfi);
 
             this.SetStyle(ControlStyles.ResizeRedraw, true);
             BorderColor = Color.DodgerBlue;

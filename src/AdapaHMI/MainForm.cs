@@ -1,20 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Windows.Forms;
-using System.Threading.Tasks;
-using System.IO;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Threading;
-using System.Linq;
+using System.Drawing;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
 
 using Adapa.Mould;
 using Adapa.Mould.Serial;
-
-using AdapaHMI.Pages;
 using AdapaHMI.Controls;
 using AdapaHMI.Managers;
-using System.Drawing;
+using AdapaHMI.Pages;
+using AdapaHMI.Properties;
+using Projectors;
 
 namespace AdapaHMI
 {
@@ -25,6 +22,7 @@ namespace AdapaHMI
         private PositionsManager positionsManager;
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
+        private SequenceManager sequenceManager;
         private EndStopPositionsManager endStopPositionsManager;
         private PitchCorrectionManager pitchCorrectionManager;
 
@@ -44,8 +42,6 @@ namespace AdapaHMI
         private TemperatureSensorModulePort temperatureSensorModulePort = null;
         private TemperatureSensorModule temperatureSensorModule = null;
 
-        private LaserProjector laserProjector = null;
-
         private XmlLogTraceListener xmlLogTraceListener = null;
 
         private static readonly TraceSource traceSource = new TraceSource("MainFormTraceSource");
@@ -64,7 +60,7 @@ namespace AdapaHMI
             this.ControlBox = false;
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.ResizeRedraw, true); // this is to avoid visual artifacts
-            this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;
+            this.MaximizedBounds = Screen.FromHandle(this.Handle).WorkingArea;            
         }
 
         private async void MainForm_Load(object sender, EventArgs e)
@@ -74,11 +70,12 @@ namespace AdapaHMI
                 navigationPage = new NavigationPage(projectsManager,
                     shapeManager,
                     movementControllerStateManager,
-                    motorsStateManager, 
-                    laserProjectorStateManager, 
-                    temperatureStateManager, 
+                    motorsStateManager,
+                    laserProjectorStateManager,
+                    temperatureStateManager,
                     mouldStateManager,
                     endStopPositionsManager,
+                    sequenceManager,
                     this);
                 this.Controls.Add(navigationPage);
             }
@@ -105,7 +102,7 @@ namespace AdapaHMI
 
             try
             {
-                xmlLogTraceListener = new XmlLogTraceListener(Properties.Settings.Default.LogDirectoryPath, Properties.Settings.Default.LogFileSize, Properties.Settings.Default.LogSizeLimit);
+                xmlLogTraceListener = new XmlLogTraceListener(Settings.Default.LogDirectoryPath, Settings.Default.LogFileSize, Settings.Default.LogSizeLimit);
 
                 TraceSource.Switch.Level = SourceLevels.All;
                 Device.TraceSource.Switch.Level = SourceLevels.All;
@@ -130,43 +127,16 @@ namespace AdapaHMI
                 TraceSource.TraceEvent(TraceEventType.Information, 0, "Initialization started.");
 
                 string configString = "Configuration:" + Environment.NewLine;
-                configString += "ActuatorLead: " + Properties.Settings.Default.ActuatorLead + Environment.NewLine;
-                configString += "ActuatorTravel: " + Properties.Settings.Default.ActuatorTravel + Environment.NewLine;
-                configString += "MotorsStartAddress: " + Properties.Settings.Default.MotorsStartAddress + Environment.NewLine;
-                configString += "MotorsCount: " + Properties.Settings.Default.MotorsCount + Environment.NewLine;
-                configString += "MotorStepsPerRevolution: " + Properties.Settings.Default.MotorStepsPerRevolution + Environment.NewLine;
-                configString += "ShapingMinimumVelocityResolution: " + Properties.Settings.Default.ShapingMinimumVelocityResolution + Environment.NewLine;
-                configString += "TemperatureSensorModuleAvailable: " + Properties.Settings.Default.TemperatureSensorModuleAvailable;
+                configString += "ActuatorLead: " + Settings.Default.ActuatorLead + Environment.NewLine;
+                configString += "ActuatorTravel: " + Settings.Default.ActuatorTravel + Environment.NewLine;
+                configString += "MotorsStartAddress: " + Settings.Default.MotorsStartAddress + Environment.NewLine;
+                configString += "MotorsCount: " + Settings.Default.MotorsCount + Environment.NewLine;
+                configString += "MotorStepsPerRevolution: " + Settings.Default.MotorStepsPerRevolution + Environment.NewLine;
+                configString += "ShapingMinimumVelocityResolution: " + Settings.Default.ShapingMinimumVelocityResolution + Environment.NewLine;
+                configString += "TemperatureSensorModuleAvailable: " + Settings.Default.TemperatureSensorModuleAvailable;
                 TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
 
-                if (Properties.Settings.Default.LaserProjectorAvailable)
-                {
-                    initializationPage.SetProgressText("Initializing laser projector...");
-                    Application.DoEvents();
-                }
-
-                #region Initialize LaserProjector
-
-                if (Properties.Settings.Default.LaserProjectorAvailable)
-                {
-                    System.Net.IPAddress lpIpAddress;
-                    if (!System.Net.IPAddress.TryParse(Properties.Settings.Default.LaserProjectorIP, out lpIpAddress))
-                    {
-                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Laser projector IP address is not valid.");
-                        ShowErrorMessage("Laser projector IP address is not valid. Application will exit.");
-                        return false;
-                    }
-
-                    laserProjector = new LaserProjector(lpIpAddress,
-                        Properties.Settings.Default.LaserProjectorFtpUserName,
-                        Properties.Settings.Default.LaserProjectorFtpPassword,
-                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorConnectionTimeout),
-                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorSocketLingerTime));
-                }
-
-                #endregion
-
-                if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
+                if (Settings.Default.TemperatureSensorModuleAvailable)
                 {
                     initializationPage.SetProgressText("Initializing temperature sensor module...");
                     Application.DoEvents();
@@ -175,12 +145,12 @@ namespace AdapaHMI
                 #region Initialize TemperatureSensorModule
 
                 TemperatureSensorModuleConfiguration temperatureSensorModuleConfiguration = null;
-                if (Properties.Settings.Default.TemperatureSensorModuleAvailable)
+                if (Settings.Default.TemperatureSensorModuleAvailable)
                 {
                     try
                     {
                         // Load configuration
-                        temperatureSensorModuleConfiguration = TemperatureSensorModuleConfiguration.Load(Properties.Settings.Default.TemperatureSensorModuleConfigurationFilePath);
+                        temperatureSensorModuleConfiguration = TemperatureSensorModuleConfiguration.Load(Settings.Default.TemperatureSensorModuleConfigurationFilePath);
                     }
                     catch (InvalidOperationException)
                     {
@@ -190,7 +160,7 @@ namespace AdapaHMI
                     }
                     catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                     {
-                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration not found in path " + Properties.Settings.Default.TemperatureSensorModuleConfigurationFilePath + ".");
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Temperature sensor module configuration not found in path " + Settings.Default.TemperatureSensorModuleConfigurationFilePath + ".");
                         ShowErrorMessage("Could not find temperature sensor module configuration file. Application will exit.");
                         return false;
                     }
@@ -265,76 +235,76 @@ namespace AdapaHMI
                 }
 
                 #endregion
-                
+
                 initializationPage.SetProgressText("Opening bus ports...");
                 Application.DoEvents();
 
                 #region Open Bus ports and create buses
 
-                controlBusPort = new BusPort(Properties.Settings.Default.ControlBusComPort, Properties.Settings.Default.ControlBusBaudRate);
-                controlBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.ControlBusReceiveInterCharacterTimeoutConstant);
-                controlBusPort.ReceiveTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.ControlBusReceiveTimeoutConstant);
-                controlBusPort.TransmitTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.ControlBusTransmitTimeoutConstant);
+                controlBusPort = new BusPort(Settings.Default.ControlBusComPort, Settings.Default.ControlBusBaudRate);
+                controlBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Settings.Default.ControlBusReceiveInterCharacterTimeoutConstant);
+                controlBusPort.ReceiveTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Settings.Default.ControlBusReceiveTimeoutConstant);
+                controlBusPort.TransmitTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Settings.Default.ControlBusTransmitTimeoutConstant);
                 try
                 {
                     controlBusPort.Open();
                 }
                 catch (IOException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening control bus port with port name " + Properties.Settings.Default.ControlBusComPort + " and baud rate " + Properties.Settings.Default.ControlBusBaudRate.ToString() + ".");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening control bus port with port name " + Settings.Default.ControlBusComPort + " and baud rate " + Settings.Default.ControlBusBaudRate.ToString() + ".");
                     ShowErrorMessage("Failed to open control bus port. Application will exit.");
                     return false;
                 }
                 catch (UnauthorizedAccessException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening control bus port with port name " + Properties.Settings.Default.ControlBusComPort + " and baud rate " + Properties.Settings.Default.ControlBusBaudRate.ToString() + ".");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening control bus port with port name " + Settings.Default.ControlBusComPort + " and baud rate " + Settings.Default.ControlBusBaudRate.ToString() + ".");
                     ShowErrorMessage("Failed to access control bus port. Application will exit.");
                     return false;
                 }
                 controlBus = new Bus(controlBusPort);
-                controlBus.PropagationDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.ControlBusPropagationDelay);
+                controlBus.PropagationDelay = TimeSpanFromFractionalMilliSeconds(Settings.Default.ControlBusPropagationDelay);
 
-                motorBusPort = new BusPort(Properties.Settings.Default.MotorBusComPort, Properties.Settings.Default.MotorBusBaudRate);
-                motorBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorBusReceiveInterCharacterTimeoutConstant);
-                motorBusPort.ReceiveTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorBusReceiveTimeoutConstant);
-                motorBusPort.TransmitTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorBusTransmitTimeoutConstant);
+                motorBusPort = new BusPort(Settings.Default.MotorBusComPort, Settings.Default.MotorBusBaudRate);
+                motorBusPort.ReceiveInterCharacterTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorBusReceiveInterCharacterTimeoutConstant);
+                motorBusPort.ReceiveTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorBusReceiveTimeoutConstant);
+                motorBusPort.TransmitTimeoutConstant = TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorBusTransmitTimeoutConstant);
                 try
                 {
                     motorBusPort.Open();
                 }
                 catch (IOException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening motor bus port with port name " + Properties.Settings.Default.MotorBusComPort + " and baud rate " + Properties.Settings.Default.MotorBusBaudRate.ToString() + ".");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "IOException when opening motor bus port with port name " + Settings.Default.MotorBusComPort + " and baud rate " + Settings.Default.MotorBusBaudRate.ToString() + ".");
                     ShowErrorMessage("Failed to open motor bus port. Application will exit.");
                     return false;
                 }
                 catch (UnauthorizedAccessException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening motor bus port with port name " + Properties.Settings.Default.MotorBusComPort + " and baud rate " + Properties.Settings.Default.MotorBusBaudRate.ToString() + ".");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "UnauthorizedAccessException when opening motor bus port with port name " + Settings.Default.MotorBusComPort + " and baud rate " + Settings.Default.MotorBusBaudRate.ToString() + ".");
                     ShowErrorMessage("Failed to access motor bus port. Application will exit.");
                     return false;
                 }
                 motorBus = new Bus(motorBusPort);
-                motorBus.PropagationDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorBusPropagationDelay);
+                motorBus.PropagationDelay = TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorBusPropagationDelay);
 
                 #endregion
 
                 #region Device communication attempts
 
-                Device.CommunicationAttempts = Properties.Settings.Default.DeviceCommunicationAttempts;
+                Device.CommunicationAttempts = Settings.Default.DeviceCommunicationAttempts;
 
                 #endregion
-                
+
                 initializationPage.SetProgressText("Initializing Movement Controller...");
                 Application.DoEvents();
 
                 #region Movement Controller configuration
 
-                MovementController.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MovementControllerProcessingDelay);
+                MovementController.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Settings.Default.MovementControllerProcessingDelay);
                 MovementController.OnBackgroundUpdateTaskExceptionThrown += MovementController_OnBackgroundUpdateTaskExceptionThrown;
 
                 await MovementController.PauseBackgroundUpdateAsync();
-                movementController = new MovementController(Properties.Settings.Default.MovementControllerAddress, controlBus, motorBus);
+                movementController = new MovementController(Settings.Default.MovementControllerAddress, controlBus, motorBus);
 
                 try
                 {
@@ -352,18 +322,18 @@ namespace AdapaHMI
 
                     // Get motors start address and check that it corresponds with the one set in settings
                     ushort motorsStartAddress = (ushort)await movementController.ReadRegisterAsync(MovementControllerRegister.MotorsStartAddress);
-                    if (motorsStartAddress != Properties.Settings.Default.MotorsStartAddress)
+                    if (motorsStartAddress != Settings.Default.MotorsStartAddress)
                     {
-                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors start address on Movement Controller (" + motorsStartAddress + ") is not equal to value from settings file (" + Properties.Settings.Default.MotorsStartAddress + ")");
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors start address on Movement Controller (" + motorsStartAddress + ") is not equal to value from settings file (" + Settings.Default.MotorsStartAddress + ")");
                         ShowErrorMessage("Movement Controller is not configured correctly. Application will exit.");
                         return false;
                     }
 
                     // Get motors count and check that it corresponds with the one set in settings
                     ushort motorsCount = (ushort)await movementController.ReadRegisterAsync(MovementControllerRegister.MotorsCount);
-                    if (motorsCount != Properties.Settings.Default.MotorsCount)
+                    if (motorsCount != Settings.Default.MotorsCount)
                     {
-                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors count on Movement Controller (" + motorsCount + ") is not equal to value from settings file (" + Properties.Settings.Default.MotorsCount + ")");
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motors count on Movement Controller (" + motorsCount + ") is not equal to value from settings file (" + Settings.Default.MotorsCount + ")");
                         ShowErrorMessage("Movement Controller is not configured correctly. Application will exit.");
                         return false;
                     }
@@ -379,7 +349,7 @@ namespace AdapaHMI
                 try
                 {
                     // Load configuration
-                    movementControllerConfiguration = MovementControllerConfiguration.Load(Properties.Settings.Default.MovementControllerConfigurationFilePath);
+                    movementControllerConfiguration = MovementControllerConfiguration.Load(Settings.Default.MovementControllerConfigurationFilePath);
                 }
                 catch (InvalidOperationException)
                 {
@@ -389,7 +359,7 @@ namespace AdapaHMI
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration not found in path " + Properties.Settings.Default.MovementControllerConfigurationFilePath + ".");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller configuration not found in path " + Settings.Default.MovementControllerConfigurationFilePath + ".");
                     ShowErrorMessage("Could not find Movement Controller configuration file. Application will exit.");
                     return false;
                 }
@@ -431,29 +401,29 @@ namespace AdapaHMI
                 }
 
                 #endregion
-                
+
                 initializationPage.SetProgressText("Initializing motors...");
                 Application.DoEvents();
 
                 #region Motor configuration
 
-                Motor.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorProcessingDelay);
-                Motor.MinimumEncoderPositionChange = Properties.Settings.Default.MotorMinimumEncoderPositionChange;
+                Motor.ProcessingDelay = TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorProcessingDelay);
+                Motor.MinimumEncoderPositionChange = Settings.Default.MotorMinimumEncoderPositionChange;
                 Motor.OnBackgroundUpdateTaskExceptionThrown += Motor_OnBackgroundUpdateTaskExceptionThrown;
 
                 await Motor.PauseBackgroundUpdateAsync();
-                motors = new Motor[Properties.Settings.Default.MotorsCount];
+                motors = new Motor[Settings.Default.MotorsCount];
                 int i;
-                for (i = 0; i < Properties.Settings.Default.MotorsCount; i++)
+                for (i = 0; i < Settings.Default.MotorsCount; i++)
                 {
-                    motors[i] = new Motor((ushort)(Properties.Settings.Default.MotorsStartAddress + i), motorBus);
+                    motors[i] = new Motor((ushort)(Settings.Default.MotorsStartAddress + i), motorBus);
                 }
 
                 MotorConfiguration motorConfiguration;
                 try
                 {
                     // Load configuration
-                    motorConfiguration = MotorConfiguration.Load(Properties.Settings.Default.MotorConfigurationFilePath);
+                    motorConfiguration = MotorConfiguration.Load(Settings.Default.MotorConfigurationFilePath);
                 }
                 catch (InvalidOperationException)
                 {
@@ -463,7 +433,7 @@ namespace AdapaHMI
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is FileNotFoundException || ex is DirectoryNotFoundException)
                 {
-                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration not found in path " + Properties.Settings.Default.MotorConfigurationFilePath + ".");
+                    TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor configuration not found in path " + Settings.Default.MotorConfigurationFilePath + ".");
                     ShowErrorMessage("Could not find motor configuration file. Application will exit.");
                     return false;
                 }
@@ -512,7 +482,7 @@ namespace AdapaHMI
                         {
                             // Reset motor if needed
                             await motors[i].ResetAsync();
-                            await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorResetTime));
+                            await Task.Delay(TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorResetTime));
                         }
                     }
                 }
@@ -565,13 +535,16 @@ namespace AdapaHMI
                 }
 
                 // Wait until drive power has come on
-                await Task.Delay(TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOnTime)); // TODO: Replace with check for low motor voltage?
+                await Task.Delay(TimeSpanFromFractionalMilliSeconds(Settings.Default.DrivePowerTurnOnTime)); // TODO: Replace with check for low motor voltage?
 
                 // Write smallest possible standby current to motor and put them into passive mode
                 try
                 {
+                    MotorErrors driverOverCurrentMask = MotorErrors.DriverOverCurrent;
+                    driverOverCurrentMask = ~driverOverCurrentMask;
                     for (i = 0; i < motors.Length; i++)
                     {
+                        await motors[i].WriteRegisterAsync(MotorRegister.Errors, (int)driverOverCurrentMask);
                         await motors[i].WriteRegisterAsync(MotorRegister.StandbyCurrent, 1);
                         await motors[i].WriteRegisterAsync(MotorRegister.Mode, (int)MotorMode.Passive);
                     }
@@ -592,11 +565,11 @@ namespace AdapaHMI
                 // Ramp up current
                 try
                 {
-                    TimeSpan stepPeriod = TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod);
+                    TimeSpan stepPeriod = TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorStandbyCurrentRampUpStepPeriod);
                     Stopwatch stepTimer = new Stopwatch();
-                    for (int stepIterator = 0; stepIterator < Properties.Settings.Default.MotorStandbyCurrentRampUpSteps; stepIterator++)
+                    for (int stepIterator = 0; stepIterator < Settings.Default.MotorStandbyCurrentRampUpSteps; stepIterator++)
                     {
-                        byte stepCurrent = (byte)Math.Round(((stepIterator + 1) * ((double)motorConfiguration.StandbyCurrent - 1)) / Properties.Settings.Default.MotorStandbyCurrentRampUpSteps + 1);
+                        byte stepCurrent = (byte)Math.Round(((stepIterator + 1) * ((double)motorConfiguration.StandbyCurrent - 1)) / Settings.Default.MotorStandbyCurrentRampUpSteps + 1);
                         stepTimer.Restart();
                         await Motor.BroadcastWriteRegisterAsync(motorBus, Device.BroadcastAddress, MotorRegister.StandbyCurrent, stepCurrent);
                         TimeSpan elapsed = stepTimer.Elapsed;
@@ -609,7 +582,7 @@ namespace AdapaHMI
                 catch (TransmissionTimeoutException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "Transmission failed during current ramp up in initialization.");
-                    ShowErrorMessage("A communication error occured while powering motors. Application will exit.");
+                    ShowErrorMessage("A communication error occurred while powering motors. Application will exit.");
                     return false;
                 }
 
@@ -680,11 +653,11 @@ namespace AdapaHMI
                 Application.DoEvents();
 
                 #region Create Movement controller state manager
-                             
+
                 movementControllerStateManager = new MovementControllerStateManager(movementController,
                     motors,
                     positionsManager,
-                    TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.DrivePowerTurnOffTime),
+                    TimeSpanFromFractionalMilliSeconds(Settings.Default.DrivePowerTurnOffTime),
                     movementControllerConfiguration.StandbyCurrent);
 
                 #endregion
@@ -693,10 +666,10 @@ namespace AdapaHMI
 
                 shapeManager = new ShapeManager(movementControllerStateManager,
                     positionsManager,
-                    Properties.Settings.Default.MotorsCount,
-                    Properties.Settings.Default.ActuatorTravel,
-                    Properties.Settings.Default.ActuatorLead,
-                    Properties.Settings.Default.MotorStepsPerRevolution,
+                    Settings.Default.MotorsCount,
+                    Settings.Default.ActuatorTravel,
+                    Settings.Default.ActuatorLead,
+                    Settings.Default.MotorStepsPerRevolution,
                     movementControllerConfiguration.MovementVelocity,
                     Properties.Settings.Default.ShapingMinimumVelocityResolution,
                     movementControllerConfiguration.MovementAcceleration);
@@ -741,12 +714,12 @@ namespace AdapaHMI
                 EndStopPositionsFile endStopPositionsFile;
                 try
                 {
-                    endStopPositionsFile = new EndStopPositionsFile(Properties.Settings.Default.EndStopPositionsFilePath);
+                    endStopPositionsFile = new EndStopPositionsFile(Settings.Default.EndStopPositionsFilePath);
                 }
                 catch (FileNotFoundException)
                 {
                     TraceSource.TraceEvent(TraceEventType.Critical, 0, "EndStopPositions file does not exist.");
-                    ShowErrorMessage("Could not find calibration file. Application will exit.");
+                    ShowErrorMessage("Could not find EndStopPositions calibration file. Application will exit.");
                     return false;
                 }
                 endStopPositionsManager = new EndStopPositionsManager(endStopPositionsFile, shapeManager);
@@ -771,14 +744,12 @@ namespace AdapaHMI
 
                 #endregion
 
-
-
                 #region Open projects folder and create ProjectsManager
 
                 ProjectsFolder projectsFolder;
                 try
                 {
-                    projectsFolder = new ProjectsFolder(Properties.Settings.Default.ProjectsPath);
+                    projectsFolder = new ProjectsFolder(Settings.Default.ProjectsPath);
                 }
                 catch (DirectoryNotFoundException)
                 {
@@ -790,6 +761,9 @@ namespace AdapaHMI
 
                 #endregion
 
+                #region Create Sequence manager
+                sequenceManager = new SequenceManager(shapeManager, projectsManager);
+                #endregion
                 initializationPage.SetProgressText("Updating state...");
                 Application.DoEvents();
 
@@ -834,29 +808,42 @@ namespace AdapaHMI
 
                 #endregion
 
-                
+
 
                 #region Create motors state manager
 
-                motorsStateManager = new MotorsStateManager(motorBus, 
-                    motors, 
-                    movementControllerStateManager, 
-                    positionsManager, 
+                motorsStateManager = new MotorsStateManager(motorBus,
+                    motors,
+                    movementControllerStateManager,
+                    positionsManager,
                     movementControllerConfiguration.StandbyCurrent,
-                    TimeSpanFromFractionalMilliSeconds(Properties.Settings.Default.MotorStandbyCurrentRampUpStepPeriod),
-                    Properties.Settings.Default.MotorStandbyCurrentRampUpSteps);
+                    TimeSpanFromFractionalMilliSeconds(Settings.Default.MotorStandbyCurrentRampUpStepPeriod),
+                    Settings.Default.MotorStandbyCurrentRampUpSteps);
 
                 await motorsStateManager.Initialize();
 
                 #endregion
 
                 #region Create laser projector state manager
-
-                if (laserProjector != null)
+                if (Settings.Default.LaserProjectorAvailable)
                 {
-                    laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
-                        Properties.Settings.Default.LaserProjectorLPMPath,
-                        movementControllerStateManager);
+                    initializationPage.SetProgressText("Initializing laser projector...");
+                    Application.DoEvents();
+                    try
+                    {
+                        laserProjectorStateManager = new LaserProjectorStateManager(movementControllerStateManager,
+                            Settings.Default.LaserProjectorZLaserIP,
+                            Settings.Default.LaserProjectorZLaserPort,
+                            Settings.Default.LaserProjectorZLaserServer,
+                            Settings.Default.LaserProjectorZLaserConfiguration,
+                            Settings.Default.LaserProjectorCoordinateSystemName);
+                    }
+                    catch (Exception ex)
+                    {
+                        ShowErrorMessage("Failed to launch or connect to ZLP-service.");
+                        TraceSource.TraceEvent(TraceEventType.Error, 0, ex.Message);
+                        return false;
+                    }
                 }
 
                 #endregion
@@ -891,8 +878,9 @@ namespace AdapaHMI
             }
             catch (Exception ex)
             {
-                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occured while initializing:" + Environment.NewLine + ex.ToString());
-                ShowErrorMessage("An unknown error occured. Application will exit.");
+                TraceSource.TraceEvent(TraceEventType.Critical, 0, "Unknown exception occurred while initializing:" + Environment.NewLine + ex.ToString());
+                ShowErrorMessage(ex.Message.ToString());
+                ShowErrorMessage("An unknown error occurred. Application will exit.");
                 return false;
             }
             finally
@@ -911,7 +899,7 @@ namespace AdapaHMI
             }
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Motor background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
-            ShowErrorMessage("An unknown error occured. Application will exit.");
+            ShowErrorMessage("An unknown error occurred. Application will exit.");
             await EnableClosing();
             Application.Exit();
         }
@@ -925,7 +913,7 @@ namespace AdapaHMI
             }
 
             TraceSource.TraceEvent(TraceEventType.Critical, 0, "Movement Controller background update task terminated with exception:" + Environment.NewLine + taskException.ToString());
-            ShowErrorMessage("An unknown error occured. Application will exit.");
+            ShowErrorMessage("An unknown error occurred. Application will exit.");
             await EnableClosing();
             Application.Exit();
         }
@@ -1005,78 +993,33 @@ namespace AdapaHMI
             allowClosing = true;
         }
 
-        //Resize borderless from any border instead of just the lower right corner
+        #region Resize form
+        private const int cGrip = 16;
+        private const int cCaption = 32;
         protected override void WndProc(ref Message m)
         {
-            const int wmNcHitTest = 0x84;
-            const int htLeft = 10;
-            const int htRight = 11;
-            const int htTop = 12;
-            const int htTopLeft = 13;
-            const int htTopRight = 14;
-            const int htBottom = 15;
-            const int htBottomLeft = 16;
-            const int htBottomRight = 17;
-
-            if (m.Msg == wmNcHitTest)
+            if (m.Msg == 0x84)
             {
-                int x = (int)(m.LParam.ToInt64() & 0xFFFF);
-                int y = (int)((m.LParam.ToInt64() & 0xFFFF0000) >> 16);
-                Point pt = PointToClient(new Point(x, y));
-                Size clientSize = ClientSize;
-                ///allow resize on the lower right corner
-                if (pt.X >= clientSize.Width - 16 && pt.Y >= clientSize.Height - 16 && clientSize.Height >= 16)
+                Point pos = new Point(m.LParam.ToInt32());
+                pos = this.PointToClient(pos);
+                if (pos.Y < cCaption)
                 {
-                    m.Result = (IntPtr)(IsMirrored ? htBottomLeft : htBottomRight);
+                    m.Result = (IntPtr)2;
                     return;
                 }
-                ///allow resize on the lower left corner
-                if (pt.X <= 16 && pt.Y >= clientSize.Height - 16 && clientSize.Height >= 16)
+
+                if (pos.X >= this.ClientSize.Width - cGrip && pos.Y >= this.ClientSize.Height - cGrip)
                 {
-                    m.Result = (IntPtr)(IsMirrored ? htBottomRight : htBottomLeft);
-                    return;
-                }
-                ///allow resize on the upper right corner
-                if (pt.X <= 16 && pt.Y <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(IsMirrored ? htTopRight : htTopLeft);
-                    return;
-                }
-                ///allow resize on the upper left corner
-                if (pt.X >= clientSize.Width - 16 && pt.Y <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(IsMirrored ? htTopLeft : htTopRight);
-                    return;
-                }
-                ///allow resize on the top border
-                if (pt.Y <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htTop);
-                    return;
-                }
-                ///allow resize on the bottom border
-                if (pt.Y >= clientSize.Height - 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htBottom);
-                    return;
-                }
-                ///allow resize on the left border
-                if (pt.X <= 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htLeft);
-                    return;
-                }
-                ///allow resize on the right border
-                if (pt.X >= clientSize.Width - 16 && clientSize.Height >= 16)
-                {
-                    m.Result = (IntPtr)(htRight);
+                    m.Result = (IntPtr)17;
                     return;
                 }
             }
             base.WndProc(ref m);
         }
+        #endregion Resize form
 
-        //Create drop shadow behind the borderless form
+        #region Drop shadow
+        //Create drop shadow behind the borderless form (gives a better sense of the size of the form when is over white background)
         private const int CS_DROPSHADOW = 0x20000;
         protected override CreateParams CreateParams
         {
@@ -1087,5 +1030,6 @@ namespace AdapaHMI
                 return cp;
             }
         }
+        #endregion Drop shadow
     }
 }

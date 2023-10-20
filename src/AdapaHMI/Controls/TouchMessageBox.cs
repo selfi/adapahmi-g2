@@ -23,7 +23,7 @@ namespace AdapaHMI.Controls
             using (TouchMessageBox messageBox = new TouchMessageBox(null, message, buttons))
             {
                 return messageBox.ShowDialog();
-            }  
+            }
         }
 
         public static DialogResult Show(string title, string message, TouchMessageBoxButtons buttons = TouchMessageBoxButtons.OK)
@@ -31,7 +31,7 @@ namespace AdapaHMI.Controls
             using (TouchMessageBox messageBox = new TouchMessageBox(title, message, buttons))
             {
                 return messageBox.ShowDialog();
-            } 
+            }
         }
 
         private TouchMessageBox(string title, string message, TouchMessageBoxButtons buttons)
@@ -54,7 +54,7 @@ namespace AdapaHMI.Controls
                 titleLabel.Title = title;
                 this.Height += titleLabel.Height + 12;
             }
-            
+
             if (buttons == TouchMessageBoxButtons.OK)
             {
                 cancelButton.Visible = false;

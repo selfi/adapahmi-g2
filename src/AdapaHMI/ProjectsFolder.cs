@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using Adapa;
+using AdapaHMI.Managers;
 using Adapa.Serialization;
 using System.Globalization;
 using Adapa.Cryptography;
@@ -50,7 +51,17 @@ namespace AdapaHMI
         public double[] GetPanelPositions(string projectName, string panelName)
         {
             string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, panelName, panelName + ".csv");
+            return GetPanelPositions(panelPositionsFilePath);
+        }
 
+        public double[] GetPanelPositions(string projectName, string sequenceName, string panelName)
+        {
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName, panelName + ".csv");
+            return GetPanelPositions(panelPositionsFilePath);
+        }
+
+        public double[] GetPanelPositions(string panelPositionsFilePath)
+        {
             string positionsString = File.ReadAllText(panelPositionsFilePath);
             string[] positionsStringArray = positionsString.Split(',');
             double[] positions = new double[positionsStringArray.Length];
@@ -119,17 +130,78 @@ namespace AdapaHMI
         public string[] GetPanelProjectionNames(string projectName, string panelName)
         {
             string panelDirectoryPath = Path.Combine(projectsDirectoryPath, projectName, panelName);
+            return GetPanelProjectionNames(panelDirectoryPath);
+        }
 
-            string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.las", SearchOption.TopDirectoryOnly);
+        public string[] GetPanelProjectionNames(string projectName, string sequenceName, string panelName)
+        {
+            string panelDirectoryPath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName);
+            return GetPanelProjectionNames(panelDirectoryPath);
+        }
+
+        public string[] GetPanelProjectionNames(string panelDirectoryPath)
+        {
+            string[] projectionFilePaths = Directory.GetFiles(panelDirectoryPath, "*.dxf", SearchOption.TopDirectoryOnly); //Find .dxf files
+            projectionFilePaths = projectionFilePaths.Concat(Directory.GetFiles(panelDirectoryPath, "*.las", SearchOption.TopDirectoryOnly)).ToArray(); // Find and add .las files
             string[] projectionNames = projectionFilePaths.Select(filePath => Path.GetFileNameWithoutExtension(filePath)).ToArray();
             NaturalOrderComparer comparer = new NaturalOrderComparer();
             Array.Sort(projectionNames, comparer);
             return projectionNames;
         }
 
+        public string GetPanelProjectionPath(string projectName, string sequenceName, string panelName, string projectionName)
+        {
+            return GetPanelProjectionPath(Path.Combine(projectsDirectoryPath, projectName, sequenceName, panelName, projectionName));
+        }
+
         public string GetPanelProjectionPath(string projectName, string panelName, string projectionName)
         {
-            return Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName + ".las");
+            return GetPanelProjectionPath(Path.Combine(projectsDirectoryPath, projectName, panelName, projectionName)); 
+        }
+
+        public string GetPanelProjectionPath(string path)
+        {
+            var pathDxf = Path.Combine(path + ".dxf");
+            var pathLas = Path.Combine(path + ".las");
+            if (File.Exists(pathDxf))
+            {
+                return pathDxf;
+            }
+            else if (File.Exists(pathLas))
+            {
+                return pathLas;
+            }
+            else
+            {
+                throw new ArgumentException("No such projection file exists");
+            }
+        }
+
+
+
+        public bool isSequence(string projectName, string sequenceName)
+        {
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, sequenceName + ".xml");
+            return (File.Exists(panelPositionsFilePath));
+        }
+
+        public SequenceStruct GetSequence(string projectName, string sequenceName)
+        {
+            if (!isSequence(projectName, sequenceName)) throw new FileNotFoundException("The sequence file for "+ sequenceName + " could not be found");
+
+            string panelPositionsFilePath = Path.Combine(projectsDirectoryPath, projectName, sequenceName, sequenceName + ".xml");
+
+            XmlDocument sequenceDoc = new XmlDocument();
+            sequenceDoc.Load(panelPositionsFilePath);
+
+            XmlNode panelsNode = sequenceDoc.DocumentElement.SelectSingleNode("/Panels");
+            var count = panelsNode.ChildNodes.Count;
+            string[] panelsSequence = new string[count];
+            for (int i = 0; i < count; i++)
+            {
+                panelsSequence[i] = panelsNode.ChildNodes[i].InnerText;
+            }
+            return new SequenceStruct(panelsSequence, sequenceName);
         }
     }
 }

@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 
 using AdapaHMI.Managers;
 
@@ -18,6 +19,7 @@ namespace AdapaHMI.Pages
         private ProjectsManager projectsManager;
         private ShapeManager shapeManager;
         private EndStopPositionsManager endStopPositionsManager;
+        private SequenceManager sequenceManager;
 
         private MovementControllerStateManager movementControllerStateManager;
         private MotorsStateManager motorsStateManager;
@@ -29,6 +31,8 @@ namespace AdapaHMI.Pages
 
         public static int CurrentScreenWidth = Screen.PrimaryScreen.Bounds.Width;
         public static int CurrentScreenHeight = Screen.PrimaryScreen.Bounds.Height;
+
+        private Button currentSelectedButton;
 
         public static void DisableButton(Button button)
         {
@@ -50,6 +54,7 @@ namespace AdapaHMI.Pages
             TemperatureStateManager temperatureStateManager, 
             MouldStateManager mouldStateManager,
             EndStopPositionsManager endStopPositionsManager,
+            SequenceManager sequenceManager,
             MainForm mainForm)
         {
             InitializeComponent();
@@ -63,8 +68,11 @@ namespace AdapaHMI.Pages
             this.mouldStateManager = mouldStateManager;
             this.endStopPositionsManager = endStopPositionsManager;
             this.mainForm = mainForm;
+            this.sequenceManager = sequenceManager;
 
             this.Dock = DockStyle.Fill;
+
+            currentSelectedButton = projectsButton;
 
             if (laserProjectorStateManager == null)
             {
@@ -78,6 +86,11 @@ namespace AdapaHMI.Pages
                 powerButton.Anchor = (AnchorStyles.Top | AnchorStyles.Right);
                 maximizeOrMinimizeButton.Visible = false;
             }
+            
+            // this is to avoid visual artifacts
+            int style = NativeWinAPI.GetWindowLong(this.Handle, NativeWinAPI.GWL_EXSTYLE);
+            style |= NativeWinAPI.WS_EX_COMPOSITED;
+            NativeWinAPI.SetWindowLong(this.Handle, NativeWinAPI.GWL_EXSTYLE, style);
         }
 
         private void projectsButton_Click(object sender, EventArgs e)
@@ -85,18 +98,21 @@ namespace AdapaHMI.Pages
             UpdateSelectedPageIndicator(projectsButton);
             // Make projectsPage visible
             setVisiblePage(projectsPage);
+            currentSelectedButton = projectsButton;
         }
         private void laserProjectorButton_Click(object sender, EventArgs e)
         {
             UpdateSelectedPageIndicator(laserProjectorButton);
             // Make laserProjectorPage visible
             setVisiblePage(laserProjectorPage);
+            currentSelectedButton = laserProjectorButton;
         }
         private void systemStatusButton_Click(object sender, EventArgs e)
         {
             UpdateSelectedPageIndicator(systemStatusButton);
             // Make systemStatusPage visible
             setVisiblePage(systemStatusPage);
+            currentSelectedButton = systemStatusButton;
         }
 
         private void powerButton_Click(object sender, EventArgs e)
@@ -104,6 +120,7 @@ namespace AdapaHMI.Pages
             UpdateSelectedPageIndicator(powerButton);
             // Make powerPage visible
             setVisiblePage(powerPage);
+            currentSelectedButton = powerButton;
         }
 
         private void setVisiblePage(UserControl page)
@@ -124,7 +141,7 @@ namespace AdapaHMI.Pages
         private void NavigationPage_Load(object sender, EventArgs e)
         {
             // Add Projects page
-            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager);
+            projectsPage = new ProjectsPage(projectsManager, shapeManager, laserProjectorStateManager, motorsStateManager, temperatureStateManager, movementControllerStateManager, sequenceManager);
             projectsPage.Dock = DockStyle.Fill;
             projectsPage.Visible = true;
             pagePanel.Controls.Add(projectsPage);
@@ -183,15 +200,18 @@ namespace AdapaHMI.Pages
                 mainForm.WindowState = FormWindowState.Maximized;
                 maximizeOrMinimizeButton.Image = Properties.Resources.minimize_window_icon;
                 maximizeOrMinimizeButton.Text = "Minimize";
+                UpdateSelectedPageIndicator(currentSelectedButton);
             }
             else
             {
                 mainForm.WindowState = FormWindowState.Normal;
                 maximizeOrMinimizeButton.Image = Properties.Resources.maximize_page_icon;
                 maximizeOrMinimizeButton.Text = "Maximize";
+                UpdateSelectedPageIndicator(currentSelectedButton);
             }
         }
 
+        // Minimize or maximize the form when double clicking (an alternative to the minimizeOrMaximize button)
         private void titleBar_MouseDoubleClick(object sender, MouseEventArgs e)
         {
             if (CurrentScreenWidth != 800 && CurrentScreenHeight != 600)
@@ -209,6 +229,71 @@ namespace AdapaHMI.Pages
                     maximizeOrMinimizeButton.Text = "Maximize";
                 }
             }
+        }
+
+        #region Drag control
+        Point lastPoint;
+        private void titleBar_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                mainForm.Left += e.X - lastPoint.X;
+                mainForm.Top += e.Y - lastPoint.Y;
+            }
+        }
+
+        private void titleBar_MouseDown(object sender, MouseEventArgs e)
+        {
+            lastPoint = new Point(e.X, e.Y);
+        }
+        #endregion Drag control
+
+        #region Resize form
+        
+        private int tolerance = 16;
+        private Rectangle sizeGripRectangle;
+
+        // Exclude bottom right region of user control and panel in order to be able to resize the main form
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            var region = new Region(new Rectangle(0, 0, this.ClientRectangle.Width, this.ClientRectangle.Height));
+            sizeGripRectangle = new Rectangle(this.ClientRectangle.Width - tolerance, this.ClientRectangle.Height - tolerance, tolerance, tolerance);
+            region.Exclude(sizeGripRectangle);
+            this.pagePanel.Region = region;
+            this.Region = region;
+            this.Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            ControlPaint.DrawSizeGrip(e.Graphics, Color.Transparent, sizeGripRectangle);
+        }
+        #endregion Resize form
+
+        #region Avoid flickering
+        internal static class NativeWinAPI
+        {
+            internal static readonly int GWL_EXSTYLE = -20;
+            internal static readonly int WS_EX_COMPOSITED = 0x02000000;
+
+            [DllImport("user32")]
+            internal static extern int GetWindowLong(IntPtr hWnd, int nIndex);
+
+            [DllImport("user32")]
+            internal static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+        }
+        #endregion Avoid flickering
+
+        /// <summary>
+        /// Update the button indicator location to be under the selected button at all times, also when resizing the form.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void NavigationPage_SizeChanged(object sender, EventArgs e)
+        {
+            UpdateSelectedPageIndicator(currentSelectedButton);
         }
     }
 }
