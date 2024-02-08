@@ -602,7 +602,11 @@ namespace AdapaHMI.Managers
 
                     if (!IsAtHome)
                     {
+#if SHAPE2SHAPE
+                        //Don't change IsAtShape status
+#else
                         IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
+#endif
                         if (!IsAtShape)
                         {
                             CanShape = false;
@@ -616,6 +620,11 @@ namespace AdapaHMI.Managers
                     UpdateShapingProperties();
                 }
             }
+        }
+
+        public bool IsShapeSelectedShape()
+        {
+            return Enumerable.SequenceEqual(mouldPositions, shapePositions);
         }
         public void SetPositionToMove(double completionRate)
         {

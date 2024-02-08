@@ -32,7 +32,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
+    <Optimize>true</Optimize>
     <OutputPath>bin\CSV\</OutputPath>
     <DefineConstants>TRACE;CSV</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
@@ -62,6 +62,22 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>Resources\hmi_icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SHAPE2SHAPE_Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\SHAPE2SHAPE_Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CSV,SHAPE2SHAPE</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SHAPE2SHAPE_Release|AnyCPU'">
+    <OutputPath>bin\SHAPE2SHAPE_Release\</OutputPath>
+    <DefineConstants>TRACE;CSV,SHAPE2SHAPE</DefineConstants>
+    <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />

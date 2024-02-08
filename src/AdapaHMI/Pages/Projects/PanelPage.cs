@@ -136,6 +136,7 @@ namespace AdapaHMI.Pages.Projects
             {
                 case "SelectedPanel":
                     UpdatePanelHeader();
+                    UpdateShapeButtonState();
                     break;
                 case "PanelProjections":
                     UpdatePanelProjections();
@@ -335,7 +336,7 @@ namespace AdapaHMI.Pages.Projects
         private void UpdateHomingPanelState()
         {
             homingPanel.Visible = true;//!shapeManager.IsAtHome;
-            homeButton.Visible = !shapeManager.IsAtHome;
+            homeButton.Enabled = !shapeManager.IsAtHome;
         }
 
         private void UpdateShapingTime()
@@ -406,15 +407,20 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateBackButtonState()
         {
+#if SHAPE2SHAPE
+            backButton.Enabled = shapeManager.IsValid  && (shapeManager.IsAtShape || shapeManager.IsAtHome)
+                && movementControllerStateManager.MovementState == MovementState.Idle;
+#else
             backButton.Enabled = shapeManager.IsAtHome
                 && movementControllerStateManager.IsDefaultHomePosition
                 && shapeManager.IsValid
                 && movementControllerStateManager.MovementState == MovementState.Idle;
+#endif
         }
 
         private void UpdateShapeButtonState()
         {
-            bool enable = shapeManager.CanShape && shapeManager.IsValid &&
+            bool enable = shapeManager.CanShape && shapeManager.IsValid && !shapeManager.IsShapeSelectedShape() &&
                 motorsStateManager.State == SystemState.OK &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
@@ -450,7 +456,7 @@ namespace AdapaHMI.Pages.Projects
         }
         private void UpdateHomeButtonState()
         {
-            bool enable = shapeManager.IsValid &&
+            bool enable = shapeManager.IsValid && !shapeManager.IsAtHome &&
                 movementControllerStateManager.State == SystemState.OK &&
                 movementControllerStateManager.MovementState == MovementState.Idle;
             if (motorsStateManager.State != SystemState.OK)
