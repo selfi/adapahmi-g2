@@ -168,5 +168,8 @@
     <Setting Name="LaserProjectorZLaserZIOPath" Type="System.String" Scope="Application">
       <Value Profile="(Default)">C:\Z-LASER\ZLP-Suite 23.1\bin\z-io.exe</Value>
     </Setting>
+    <Setting Name="ShapeToShapeThreshold" Type="System.Double" Scope="Application">
+      <Value Profile="(Default)">5</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
