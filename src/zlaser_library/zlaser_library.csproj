@@ -43,6 +43,9 @@
     <Reference Include="Thrift">
       <HintPath>..\..\..\..\..\..\..\Thrift\thrift_0.11.0\thrift-0.11.0.tar\thrift-0.11.0\lib\csharp\src\bin\Debug\Thrift.dll</HintPath>
     </Reference>
+    <Reference Include="Thrift45, Version=0.11.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ApacheThrift.0.11.0\lib\net45\Thrift45.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="activate_projector.cs" />

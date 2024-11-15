@@ -116,9 +116,9 @@ namespace AdapaHMI
                 MovementControllerStateManager.TraceSource.Listeners.Add(xmlLogTraceListener);
                 TemperatureStateManager.TraceSource.Listeners.Add(xmlLogTraceListener);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ShowErrorMessage("An error occured while initializing event log. Application will exit.");
+                ShowErrorMessage("An error occured while initializing event log. Application will exit. Ex: "+ ex.Message);
                 return false;
             }
 
