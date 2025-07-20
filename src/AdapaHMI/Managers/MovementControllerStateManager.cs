@@ -342,7 +342,10 @@ namespace AdapaHMI.Managers
                         {
                             throw new InvalidOperationException();
                         }
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Setting movement speed...");
                         await movementController.WriteRegisterAsync(MovementControllerRegister.MovementVelocity, movementVelocity);
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Movement speed set to " + movementVelocity + ".");
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Starting movement...");
                         await movementController.MoveAsync(targetPositions);
                         movementStarted = true;
 
@@ -368,9 +371,10 @@ namespace AdapaHMI.Managers
                         string logString = "Movement started from positions " + positionsString + " to target positions " + targetPositionsString + " with velocity " + movementVelocity + ".";
                         TraceSource.TraceEvent(TraceEventType.Information, 0, logString);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         // Resume motor updating if starting movement fails
+                        TraceSource.TraceEvent(TraceEventType.Error, 0, "Movement start throw an exception. Ex: " + ex.Message);
                         Motor.StartBackgroundUpdate();
                         throw;
                     }
@@ -415,7 +419,7 @@ namespace AdapaHMI.Managers
                         {
                             if (!motor.IsResponding) throw new TimeoutException();
                         }
-
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Reading positions from movement controller...");
                         int[] movementControllerPositions = await movementController.ReadPositionsAsync(0, (ushort)motors.Length);
                         if (movementControllerPositions.Any((pos) => pos != 0))
                         {
@@ -425,6 +429,7 @@ namespace AdapaHMI.Managers
                         {
                             await motors[i].InitializeAsync(0, 0, true);
                         }
+                        TraceSource.TraceEvent(TraceEventType.Information, 0, "Starting calibration...");
                         await movementController.CalibratePositionsAsync(endStopPositions);
                         movementStarted = true;
 

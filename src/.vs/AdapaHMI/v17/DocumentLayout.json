@@ -1,0 +1,83 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|e:\\data\\backupadapa\\repositories\\adapahmi-g2\\src\\adapahmi\\managers\\movementcontrollerstatemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\managers\\movementcontrollerstatemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 232,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MovementPopup.cs",
+              "DocumentMoniker": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Controls\\MovementPopup.cs",
+              "ToolTip": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
+              "RelativeToolTip": "AdapaHMI\\Controls\\MovementPopup.cs",
+              "ViewState": "AgIAABEBAAAAAAAAAAAswKMAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-15T10:41:17.185Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MovementControllerStateManager.cs",
+              "DocumentMoniker": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Managers\\MovementControllerStateManager.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Managers\\MovementControllerStateManager.cs",
+              "ToolTip": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Managers\\MovementControllerStateManager.cs",
+              "RelativeToolTip": "AdapaHMI\\Managers\\MovementControllerStateManager.cs",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAcwHgBAAB+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-15T10:14:39.981Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GeneralPage.cs",
+              "DocumentMoniker": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "ToolTip": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "RelativeToolTip": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "ViewState": "AgIAAAMBAAAAAAAAAIA7wA8BAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-15T10:03:23.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GeneralPage.cs [Design]",
+              "DocumentMoniker": "E:\\Data\\BackupAdapa\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "ToolTip": "C:\\Users\\EndikaDelgado\\Documents\\Repositories\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-15T10:03:18.511Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
