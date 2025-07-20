@@ -1,0 +1,87 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E9CEDF1D-8484-48AC-9E4A-F85B3284B526}|zlaser_library\\zlaser_library.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\zlaser_library\\cs-gen\\calibrationrange.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E9CEDF1D-8484-48AC-9E4A-F85B3284B526}|zlaser_library\\zlaser_library.csproj|solutionrelative:zlaser_library\\cs-gen\\calibrationrange.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 232,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CalibrationRange.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\zlaser_library\\cs-gen\\CalibrationRange.cs",
+              "RelativeDocumentMoniker": "zlaser_library\\cs-gen\\CalibrationRange.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\zlaser_library\\cs-gen\\CalibrationRange.cs",
+              "RelativeToolTip": "zlaser_library\\cs-gen\\CalibrationRange.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T10:05:36.922Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MovementPopup.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Controls\\MovementPopup.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
+              "RelativeToolTip": "AdapaHMI\\Controls\\MovementPopup.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB8BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T09:08:03.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GeneralPage.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "RelativeToolTip": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAlwA8BAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T09:08:04.199Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GeneralPage.cs [Design]",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs [Design]",
+              "RelativeToolTip": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T09:08:04.2Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
