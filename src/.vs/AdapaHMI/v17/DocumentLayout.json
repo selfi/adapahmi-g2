@@ -3,20 +3,34 @@
   "WorkspaceRootPath": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E9CEDF1D-8484-48AC-9E4A-F85B3284B526}|zlaser_library\\zlaser_library.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\zlaser_library\\cs-gen\\calibrationrange.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E9CEDF1D-8484-48AC-9E4A-F85B3284B526}|zlaser_library\\zlaser_library.csproj|solutionrelative:zlaser_library\\cs-gen\\calibrationrange.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|AdapaHMI||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\pages\\projects\\panelpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\projects\\panelpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\pages\\laserprojectorpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\laserprojectorpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\pages\\laserprojectorpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\laserprojectorpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\managers\\laserprojectorstatemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\managers\\laserprojectorstatemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\controls\\movementpopup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|solutionrelative:adapahmi\\pages\\systemstatus\\generalpage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{546393D3-16EA-4D7E-B97F-031C35CDC9D0}|AdapaHMI\\AdapaHMI.csproj|d:\\repos\\adaptivemouldrepos\\adapahmi-g2\\src\\adapahmi\\||{B270807C-D8C6-49EB-8EBE-8E8D566637A1}|6185191f-1008-4fb2-a715-3a4e4f27e610"
     }
   ],
   "DocumentGroupContainers": [
@@ -25,59 +39,97 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 232,
+          "DockedWidth": 229,
           "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CalibrationRange.cs",
-              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\zlaser_library\\cs-gen\\CalibrationRange.cs",
-              "RelativeDocumentMoniker": "zlaser_library\\cs-gen\\CalibrationRange.cs",
-              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\zlaser_library\\cs-gen\\CalibrationRange.cs",
-              "RelativeToolTip": "zlaser_library\\cs-gen\\CalibrationRange.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-20T10:05:36.922Z",
+              "Title": "AdapaHMI",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\AdapaHMI.csproj",
+              "RelativeDocumentMoniker": "AdapaHMI\\AdapaHMI.csproj",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\AdapaHMI.csproj",
+              "RelativeToolTip": "AdapaHMI\\AdapaHMI.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-07-20T12:12:39.299Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "MovementPopup.cs",
-              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
-              "RelativeDocumentMoniker": "AdapaHMI\\Controls\\MovementPopup.cs",
-              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
-              "RelativeToolTip": "AdapaHMI\\Controls\\MovementPopup.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB8BAAAJAAAAAAAAAA==",
+              "Title": "PanelPage.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\Projects\\PanelPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\Projects\\PanelPage.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\Projects\\PanelPage.cs",
+              "RelativeToolTip": "AdapaHMI\\Pages\\Projects\\PanelPage.cs",
+              "ViewState": "AgIAAPoBAAAAAAAAAAAQwAoCAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-20T09:08:03.975Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "GeneralPage.cs",
-              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
-              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
-              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
-              "RelativeToolTip": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
-              "ViewState": "AgIAAAQBAAAAAAAAAAAlwA8BAABIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-20T09:08:04.199Z",
+              "WhenOpened": "2025-07-20T12:10:08.909Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "GeneralPage.cs [Design]",
-              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
-              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs",
-              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs [Design]",
-              "RelativeToolTip": "AdapaHMI\\Pages\\SystemStatus\\GeneralPage.cs [Design]",
+              "Title": "LaserProjectorPage.cs [Design]",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\LaserProjectorPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\LaserProjectorPage.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\LaserProjectorPage.cs [Design]",
+              "RelativeToolTip": "AdapaHMI\\Pages\\LaserProjectorPage.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-20T09:08:04.2Z",
+              "WhenOpened": "2025-07-20T12:10:02.663Z",
               "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LaserProjectorPage.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\LaserProjectorPage.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Pages\\LaserProjectorPage.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Pages\\LaserProjectorPage.cs",
+              "RelativeToolTip": "AdapaHMI\\Pages\\LaserProjectorPage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T12:09:50.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\MainForm.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\MainForm.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\MainForm.cs",
+              "RelativeToolTip": "AdapaHMI\\MainForm.cs",
+              "ViewState": "AgIAAIEDAAAAAAAAAAAcwAwAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T11:50:07.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LaserProjectorStateManager.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Managers\\LaserProjectorStateManager.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Managers\\LaserProjectorStateManager.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Managers\\LaserProjectorStateManager.cs",
+              "RelativeToolTip": "AdapaHMI\\Managers\\LaserProjectorStateManager.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T11:49:42.58Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MovementPopup.cs",
+              "DocumentMoniker": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
+              "RelativeDocumentMoniker": "AdapaHMI\\Controls\\MovementPopup.cs",
+              "ToolTip": "D:\\Repos\\AdaptiveMouldRepos\\adapahmi-g2\\src\\AdapaHMI\\Controls\\MovementPopup.cs",
+              "RelativeToolTip": "AdapaHMI\\Controls\\MovementPopup.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowB8BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-20T09:08:03.975Z",
+              "EditorCaption": ""
             }
           ]
         }

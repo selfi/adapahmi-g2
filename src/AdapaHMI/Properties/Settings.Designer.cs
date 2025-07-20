@@ -12,7 +12,7 @@ namespace AdapaHMI.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.8.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.13.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -407,42 +407,6 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 23.1\\bin\\ZLP-Service.exe")]
-        public string LaserProjectorZLaserServer {
-            get {
-                return ((string)(this["LaserProjectorZLaserServer"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 23.1\\data\\licence.lic")]
-        public string LaserProjectorZLaserLicense {
-            get {
-                return ((string)(this["LaserProjectorZLaserLicense"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("\"C:\\Z-LASER\\ZLP-Suite 23.1\\data\\zlp-service_config_9090.info\"")]
-        public string LaserProjectorZLaserConfiguration {
-            get {
-                return ((string)(this["LaserProjectorZLaserConfiguration"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("50")]
-        public int LaserProjectorZLaserStablePoints {
-            get {
-                return ((int)(this["LaserProjectorZLaserStablePoints"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("3")]
         public ushort MotorsCount {
             get {
@@ -479,48 +443,61 @@ namespace AdapaHMI.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("TestBoard_multi")]
-        public string LaserProjectorCoordinateSystemName {
-            get {
-                return ((string)(this["LaserProjectorCoordinateSystemName"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("<?xml version=\"1.0\" encoding=\"utf-16\"?>\r\n<ArrayOfString xmlns:xsd=\"http://www.w3." +
-            "org/2001/XMLSchema\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\r\n  <s" +
-            "tring>1800026136</string>\r\n  <string>2200015387</string>\r\n</ArrayOfString>")]
-        public global::System.Collections.Specialized.StringCollection LaserProjectorId {
-            get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["LaserProjectorId"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("100")]
-        public int LaserCrossSize {
-            get {
-                return ((int)(this["LaserCrossSize"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\ZLP-Suite 23.1\\bin\\z-io.exe")]
-        public string LaserProjectorZLaserZIOPath {
-            get {
-                return ((string)(this["LaserProjectorZLaserZIOPath"]));
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("5")]
         public double ShapeToShapeThreshold {
             get {
                 return ((double)(this["ShapeToShapeThreshold"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\Z-LASER\\LPM 9.0\\LPM.exe")]
+        public string LaserProjectorLPMPath {
+            get {
+                return ((string)(this["LaserProjectorLPMPath"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("00:00:00")]
+        public string LaserProjectorFtpUserName {
+            get {
+                return ((string)(this["LaserProjectorFtpUserName"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string LaserProjectorFtpPassword {
+            get {
+                return ((string)(this["LaserProjectorFtpPassword"]));
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
+        public int LaserProjectorConnectionTimeout {
+            get {
+                return ((int)(this["LaserProjectorConnectionTimeout"]));
+            }
+            set {
+                this["LaserProjectorConnectionTimeout"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1000")]
+        public int LaserProjectorSocketLingerTime {
+            get {
+                return ((int)(this["LaserProjectorSocketLingerTime"]));
+            }
+            set {
+                this["LaserProjectorSocketLingerTime"] = value;
             }
         }
     }

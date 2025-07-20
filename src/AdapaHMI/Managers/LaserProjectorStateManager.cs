@@ -1,21 +1,18 @@
-﻿using System;
+﻿using Adapa.Mould;
+using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Schema;
-using Projectors;
 
 namespace AdapaHMI.Managers
 {
-
     public class LaserProjectorStateManager : ISystemState, INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
-        public string CalibrationAccuracy = "";
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -37,7 +34,7 @@ namespace AdapaHMI.Managers
                 }
             }
         }
-        private SystemState state;
+        private SystemState state;        
 
         public SystemState PowerState
         {
@@ -75,97 +72,19 @@ namespace AdapaHMI.Managers
         }
         private SystemState respondingState = SystemState.Unknown;
 
-        private ZClient ZClient;
+        private LaserProjector laserProjector;
+        private string lpmPath;
 
-        private List<string> AvailableProjectors;
-        public ReadOnlyCollection<string> Projectors
+        public LaserProjectorStateManager(LaserProjector laserProjector, string lpmPath, MovementControllerStateManager movementControllerStateManager)
         {
-            get
-            {
-                return Array.AsReadOnly(AvailableProjectors.ToArray());
-            }
-        }
-
-        private string CoordinateSystemName;
-
-        public LaserProjectorStateManager(MovementControllerStateManager movementControllerStateManager,
-                                            string zlpServiceIp, 
-                                            int zlpServicePort, 
-                                            string Service, 
-                                            string configFile,
-                                            string CoordinateSystemName)
-        {
-            ZClient = new ZClient()
-            {
-                ConfigFile = configFile,
-                zlpServicePort = zlpServicePort,
-                zlpServiceIp = zlpServiceIp,
-                Service = Service
-            };
-            try
-            {
-                ZClient.LaunchService();
-                System.Threading.Thread.Sleep(7000); //Give time for ZLP Service to initialize
-                ConnectToService();
-                string[] projectorIds = new string[Properties.Settings.Default.LaserProjectorId.Count];
-                Properties.Settings.Default.LaserProjectorId.CopyTo(projectorIds, 0); //Get projectors from properties
-                AvailableProjectors = projectorIds.ToList();
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-
-            this.CalibrationAccuracy = "Please calibrate";
-
-            this.CoordinateSystemName = CoordinateSystemName;
+            this.laserProjector = laserProjector;
+            this.lpmPath = lpmPath;
 
             UpdatePowerState(movementControllerStateManager);
 
             movementControllerStateManager.PropertyChanged += MovementControllerStateManager_PropertyChanged;
         }
 
-
-        public void ConnectToService()
-        {
-            try
-            {
-                ZClient.ConnectToService();
-            }
-            catch (Exception ex)
-            {
-                RespondingState = SystemState.Warning;
-                throw ex;
-            }
-
-        }
-
-        public void LoadConfig()
-        {
-            try
-            {
-                ZClient.LoadConfig();
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-
-        public void ScanProjectors()
-        {
-            foreach (var proj in AvailableProjectors)
-            {
-                try
-                {
-                    ZClient.ActivateProjector(proj);
-                }
-                catch(Exception ex)
-                {
-                    RespondingState = SystemState.Warning;
-                }
-            }
-        }
         private void MovementControllerStateManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)
@@ -218,23 +137,13 @@ namespace AdapaHMI.Managers
 
             try
             {
-                ZClient.StartProjection();
+                laserProjector.EnableProjection();
                 RespondingState = SystemState.OK;
             }
-            catch (FileNotFoundException Ex)
-            {
-                RespondingState = SystemState.Warning;
-                throw Ex;
-            }
-            catch (TimeoutException Ex)
-            {
-                RespondingState = SystemState.Warning;
-                throw Ex;
-            }
-            catch (Exception Ex)
+            catch (TimeoutException)
             {
                 RespondingState = SystemState.Error;
-                throw Ex;
+                throw;
             }
         }
 
@@ -244,133 +153,70 @@ namespace AdapaHMI.Managers
 
             try
             {
-                ZClient.StopProjection();
+                laserProjector.DisableProjection();
                 RespondingState = SystemState.OK;
             }
-            catch (FileNotFoundException)
-            {
-                RespondingState = SystemState.Warning;
-                throw new FileNotFoundException();
-            }
-            catch (TimeoutException Ex)
-            {
-
-                RespondingState = SystemState.Warning;
-                throw Ex;
-            }
-            catch (Exception Ex)
-            {
-
-
-                if (Ex.Message == "No file to open")
-                {
-                    RespondingState = SystemState.Warning;
-                    throw new FileNotFoundException();
-                }
-                else
-                {
-                    RespondingState = SystemState.Error;
-                    throw Ex;
-                }
-
-            }
-
-        }
-
-        public void Calibrate(string[] projectorIds)
-        {
-            if (PowerState != SystemState.OK) throw new InvalidOperationException();
-            try
-            {
-                ZClient.AutoCalibration(projectorIds, CoordinateSystemName);
-                RespondingState = SystemState.OK;
-            }
-            catch (TimeoutException Ex)
-            {
-                RespondingState = SystemState.Warning;
-                throw Ex;
-            }
-            catch (Exception Ex)
-            {
-                if (Ex.Message == "No file to open")
-                {
-                    RespondingState = SystemState.Warning;
-                    throw new FileNotFoundException();
-                }
-                else
-                {
-                    RespondingState = SystemState.Error;
-                    throw Ex;
-                }
-            }
-        }
-
-        public void SendProjectionFileAsync(string projectionFilePath)
-        {
-            if (PowerState != SystemState.OK) throw new InvalidOperationException();
-
-            try
-            {
-                LoadProjection(projectionFilePath);
-                RespondingState = SystemState.OK;
-            }
-            catch (TimeoutException Ex)
-            {
-                RespondingState = SystemState.Warning;
-                throw Ex;
-            }
-            catch (Exception Ex)
+            catch (TimeoutException)
             {
                 RespondingState = SystemState.Error;
-                throw Ex;
+                throw;
             }
         }
 
-        public void LoadProjection(string DXFfile)
+        public void Calibrate()
         {
-            var path = " --import " + " \"" + DXFfile + "\"";
-            var coordsystem = " --coordinate-system " + CoordinateSystemName;
+            if (PowerState != SystemState.OK) throw new InvalidOperationException();
 
-            Process z_io_Exe = new Process();
-            z_io_Exe.StartInfo.FileName = Properties.Settings.Default.LaserProjectorZLaserZIOPath;
-            z_io_Exe.StartInfo.Arguments += path;
-            z_io_Exe.StartInfo.Arguments += coordsystem;
-            z_io_Exe.StartInfo.Arguments += " --clear";
-            z_io_Exe.StartInfo.Arguments += " --project";
-            z_io_Exe.StartInfo.Arguments += " --verbose";
-            z_io_Exe.StartInfo.UseShellExecute = false;
-            z_io_Exe.StartInfo.CreateNoWindow = true;
-            z_io_Exe.Start();
-        }
-
-        public void ProjectMarkers()
-        {
-            ZClient.ProjectTargets();
-        }
-
-        public Dictionary<string, string> getCalResults()
-        {
-            var dict = new Dictionary<string,string>();
-            foreach (var projector in Projectors)
+            try
             {
-                dict.Add(projector, formatResults(ZClient.getCalibrationErrors(projector, CoordinateSystemName)));
+                laserProjector.CalibrateProjector();
+                RespondingState = SystemState.OK;
             }
-            return dict;
+            catch (TimeoutException)
+            {
+                RespondingState = SystemState.Error;
+                throw;
+            }
         }
 
-        private string formatResults(Dictionary<string, double> results)
+        public async Task SendProjectionFileAsync(string projectionFilePath)
         {
-            string resultString = "";
-            foreach(var result in results)
+            if (PowerState != SystemState.OK) throw new InvalidOperationException();
+
+            try
             {
-                string value =  Math.Round(result.Value, 2).ToString();
-                if (double.IsNaN(result.Value))
+                await laserProjector.SendProjectionFileAsync(projectionFilePath);
+                RespondingState = SystemState.OK;
+            }
+            catch (TimeoutException)
+            {
+                RespondingState = SystemState.Error;
+                throw;
+            }
+        }
+
+        public void OpenLPM()
+        {
+            Process lpmProcess;
+            string lpmFileName = Path.GetFileNameWithoutExtension(lpmPath);
+            if (Windows.FindProcess(lpmFileName, out lpmProcess))
+            {
+                try
                 {
-                    value = "Not found";
+                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.Restore);
+                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
                 }
-                resultString += result.Key + ": " + value + "; ";
+                catch { }
             }
-            return resultString;
+            else
+            {
+                lpmProcess = Process.Start(lpmPath);
+                try
+                {
+                    Windows.ShowWindow(lpmProcess.MainWindowHandle, Windows.ShowWindowCommands.ShowMaximized);
+                }
+                catch { }
+            }
         }
     }
 }

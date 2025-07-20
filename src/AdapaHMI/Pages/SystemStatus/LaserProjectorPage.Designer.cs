@@ -41,8 +41,6 @@
             // 
             // laserProjectorPanel
             // 
-            this.laserProjectorPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.laserProjectorPanel.BackColor = System.Drawing.Color.WhiteSmoke;
             this.laserProjectorPanel.Controls.Add(this.label1);
             this.laserProjectorPanel.Controls.Add(this.powerStatePictureBox);
@@ -63,7 +61,6 @@
             // 
             // powerStatePictureBox
             // 
-            this.powerStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.powerStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.powerStatePictureBox.Location = new System.Drawing.Point(644, 9);
             this.powerStatePictureBox.Name = "powerStatePictureBox";
@@ -73,7 +70,6 @@
             // 
             // checkRespondingButton
             // 
-            this.checkRespondingButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.checkRespondingButton.BackColor = System.Drawing.Color.White;
             this.checkRespondingButton.FlatAppearance.BorderColor = System.Drawing.SystemColors.Highlight;
             this.checkRespondingButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
@@ -101,7 +97,6 @@
             // 
             // respondingStatePictureBox
             // 
-            this.respondingStatePictureBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.respondingStatePictureBox.Image = global::AdapaHMI.Properties.Resources.green_check_mark_icon;
             this.respondingStatePictureBox.Location = new System.Drawing.Point(644, 59);
             this.respondingStatePictureBox.Name = "respondingStatePictureBox";
@@ -111,9 +106,8 @@
             // 
             // LaserProjectorPage
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.checkRespondingButton);
             this.Controls.Add(this.respondingStatePictureBox);

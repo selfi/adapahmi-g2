@@ -61,7 +61,7 @@ namespace AdapaHMI.Pages.SystemStatus
         private void UpdateRespondingState()
         {
             respondingStatePictureBox.Image = SystemStatusPage.GetStateImage(laserProjectorStateManager.RespondingState);
-            //checkRespondingButton.Visible = laserProjectorStateManager.RespondingState != SystemState.OK && laserProjectorStateManager.PowerState == SystemState.OK;
+            checkRespondingButton.Visible = laserProjectorStateManager.RespondingState != SystemState.OK && laserProjectorStateManager.PowerState == SystemState.OK;
         }
 
         private void checkRespondingButton_Click(object sender, EventArgs e)
@@ -73,7 +73,7 @@ namespace AdapaHMI.Pages.SystemStatus
                 popup.Show();
                 try
                 {
-                    laserProjectorStateManager.ScanProjectors();
+                    laserProjectorStateManager.DisableProjection();
                     popup.Close();
                 }
                 catch (Exception ex) when (ex is InvalidOperationException || ex is TimeoutException)

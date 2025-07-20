@@ -21,38 +21,12 @@ namespace AdapaHMI.Pages
     public partial class LaserProjectorPage : UserControl
     {
         private LaserProjectorStateManager laserProjectorStateManager;
-        private Dictionary<string, ProjectorResultsControl> resultsControls;
-
-        const int WidthScalingParameter = 1090;
 
         public LaserProjectorPage(LaserProjectorStateManager laserProejctorStateManager)
         {
             InitializeComponent();
-            this.laserProjectorStateManager = laserProejctorStateManager;
 
-            // Change control width based on the screen resolution
-            Control[] controlArray = { projectionLabel, laserProjectorOnButton, laserProjectorOffButton, laserProjectorCalibrateButton};
-            foreach (Control control in controlArray)
-            {
-                control.Width = NavigationPage.CurrentScreenWidth * control.Width / WidthScalingParameter;
-            }
-            if (NavigationPage.CurrentScreenWidth >= 1280)
-            {
-                projectionLabel.Anchor = AnchorStyles.Left;
-            }
-            resultsControls = new Dictionary<string, ProjectorResultsControl>();
-            for (int i = 0; i < laserProjectorStateManager.Projectors.Count; i++)
-            {
-                resultsControls.Add(laserProjectorStateManager.Projectors[i], new ProjectorResultsControl(laserProejctorStateManager.Projectors[i])
-                {
-                    Location = new Point(panel1.Bounds.X, panel1.Bounds.Bottom * (1 + i))
-                });
-                resultsControls[laserProejctorStateManager.Projectors[i]].Visible = true;
-                resultsControls[laserProejctorStateManager.Projectors[i]].Enabled = true;
-                resultsControls[laserProejctorStateManager.Projectors[i]].Show();
-                resultsControls[laserProejctorStateManager.Projectors[i]].BringToFront();
-                this.Controls.Add(resultsControls[laserProejctorStateManager.Projectors[i]]);
-            }
+            this.laserProjectorStateManager = laserProejctorStateManager;
         }
 
         private void LaserProjectorPage_Load(object sender, EventArgs e)
@@ -81,12 +55,14 @@ namespace AdapaHMI.Pages
                 NavigationPage.DisableButton(laserProjectorOnButton);
                 NavigationPage.DisableButton(laserProjectorOffButton);
                 NavigationPage.DisableButton(laserProjectorCalibrateButton);
+                NavigationPage.DisableButton(laserProjectorOpenLpmButton);
             }
             else
             {
                 NavigationPage.EnableButton(laserProjectorOnButton);
                 NavigationPage.EnableButton(laserProjectorOffButton);
                 NavigationPage.EnableButton(laserProjectorCalibrateButton);
+                NavigationPage.EnableButton(laserProjectorOpenLpmButton);
             }
         }
 
@@ -106,11 +82,6 @@ namespace AdapaHMI.Pages
                 {
                     popup.Close();
                     TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
-                }
-                catch (FileNotFoundException)
-                {
-                    popup.Close();
-                    TouchMessageBox.Show("Error", "Could not find a projection, please select one");
                 }
                 catch (InvalidOperationException)
                 {
@@ -148,11 +119,6 @@ namespace AdapaHMI.Pages
                     popup.Close();
                     TouchMessageBox.Show("Error", "Connection to laser projector timed out. Make sure it is connected and turned on.");
                 }
-                catch (FileNotFoundException)
-                {
-                    popup.Close();
-                    TouchMessageBox.Show("Error", "Could not find a projection file, please select one");
-                }
                 catch (InvalidOperationException)
                 {
                     // Don't do anything
@@ -174,22 +140,14 @@ namespace AdapaHMI.Pages
 
         private void laserProjectorCalibrateButton_Click(object sender, EventArgs e)
         {
-            //MainForm.DisableForm();
+            MainForm.DisableForm();
             try
             {
                 MessagePopup popup = new MessagePopup("Starting laser projector calibration...");
-                //popup.Show();
+                popup.Show();
                 try
                 {
-                    var projectors = laserProjectorStateManager.Projectors.ToArray();
-                    laserProjectorStateManager.Calibrate(projectors);
-                    laserProjectorStateManager.ProjectMarkers();
-                    var results = laserProjectorStateManager.getCalResults();
-                    foreach( var result in results )
-                    {
-                        resultsControls[result.Key].printResults(result.Value);
-                    }
-
+                    laserProjectorStateManager.Calibrate();
                     popup.Close();
                 }
                 catch (TimeoutException)
@@ -207,7 +165,7 @@ namespace AdapaHMI.Pages
                     // Unknown exception
                     MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing calibrate button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
                     popup.Close();
-                    TouchMessageBox.Show("Error", ex.Message);
+                    TouchMessageBox.Show("Error", "An unknown error occured.");
                 }
             }
             finally
@@ -215,5 +173,27 @@ namespace AdapaHMI.Pages
                 MainForm.EnableForm();
             }
         }
+
+        private void laserProjectorOpenLpmButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                laserProjectorStateManager.OpenLPM();
+            }
+            catch (FileNotFoundException)
+            {
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "Could not find LPM.");
+                MainForm.EnableForm();
+            }
+            catch (Exception ex)
+            {
+                // Unknown exception
+                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when pressing open LPM button in LaserProjectorPage:" + Environment.NewLine + ex.ToString());
+                MainForm.DisableForm();
+                TouchMessageBox.Show("Error", "An unknown error occured.");
+                MainForm.EnableForm();
+            }
+        }     
     }
 }

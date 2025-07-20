@@ -136,23 +136,29 @@
     <Compile Include="Managers\SequenceManager.cs" />
     <Compile Include="Managers\ShapeManager.cs" />
     <Compile Include="Managers\TemperatureStateManager.cs" />
+    <Compile Include="Pages\LaserProjectorPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\LaserProjectorPage.Designer.cs">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Projects\SequencePanelPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Pages\Projects\SequencePanelPage.Designer.cs">
       <DependentUpon>SequencePanelPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\SystemStatus\LaserProjectorPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\SystemStatus\LaserProjectorPage.Designer.cs">
-      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
-    </Compile>
     <Compile Include="Controls\ProjectorResultsControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Controls\ProjectorResultsControl.Designer.cs">
       <DependentUpon>ProjectorResultsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\LaserProjectorPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SystemStatus\LaserProjectorPage.Designer.cs">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
     </Compile>
     <Compile Include="PitchCorrectionFile.cs" />
     <Compile Include="ProjectsFolder.cs" />
@@ -215,12 +221,6 @@
     <Compile Include="Controls\MenuListBox.Designer.cs">
       <DependentUpon>MenuListBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\LaserProjectorPage.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\LaserProjectorPage.Designer.cs">
-      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
-    </Compile>
     <Compile Include="Pages\ProjectsPage.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -276,6 +276,9 @@
     <EmbeddedResource Include="Controls\TouchNumericKeypad.resx">
       <DependentUpon>TouchNumericKeypad.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
+      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Pages\NavigationPage.resx">
       <DependentUpon>NavigationPage.cs</DependentUpon>
     </EmbeddedResource>
@@ -290,9 +293,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\MenuListBox.resx">
       <DependentUpon>MenuListBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Pages\LaserProjectorPage.resx">
-      <DependentUpon>LaserProjectorPage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pages\PowerPage.resx">
       <DependentUpon>PowerPage.cs</DependentUpon>
@@ -358,10 +358,6 @@
     <ProjectReference Include="..\..\ext\adapalib\src\Adapa\Adapa.csproj">
       <Project>{e5f4edfb-0cf2-49e8-9869-1b7885b79b69}</Project>
       <Name>Adapa</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\zlaser_library\zlaser_library.csproj">
-      <Project>{e9cedf1d-8484-48ac-9e4a-f85b3284b526}</Project>
-      <Name>zlaser_library</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

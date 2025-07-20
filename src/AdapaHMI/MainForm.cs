@@ -11,7 +11,6 @@ using AdapaHMI.Controls;
 using AdapaHMI.Managers;
 using AdapaHMI.Pages;
 using AdapaHMI.Properties;
-using Projectors;
 
 namespace AdapaHMI
 {
@@ -38,6 +37,8 @@ namespace AdapaHMI
         private Bus motorBus;
         private MovementController movementController = null;
         private Motor[] motors = null;
+
+        private LaserProjector laserProjector = null;
 
         private TemperatureSensorModulePort temperatureSensorModulePort = null;
         private TemperatureSensorModule temperatureSensorModule = null;
@@ -135,6 +136,27 @@ namespace AdapaHMI
                 configString += "ShapingMinimumVelocityResolution: " + Settings.Default.ShapingMinimumVelocityResolution + Environment.NewLine;
                 configString += "TemperatureSensorModuleAvailable: " + Settings.Default.TemperatureSensorModuleAvailable;
                 TraceSource.TraceEvent(TraceEventType.Information, 0, configString);
+
+                #region Initialize LaserProjector
+
+                if (Properties.Settings.Default.LaserProjectorAvailable)
+                {
+                    System.Net.IPAddress lpIpAddress;
+                    if (!System.Net.IPAddress.TryParse(Properties.Settings.Default.LaserProjectorIP, out lpIpAddress))
+                    {
+                        TraceSource.TraceEvent(TraceEventType.Critical, 0, "Laser projector IP address is not valid.");
+                        ShowErrorMessage("Laser projector IP address is not valid. Application will exit.");
+                        return false;
+                    }
+
+                    laserProjector = new LaserProjector(lpIpAddress,
+                        Properties.Settings.Default.LaserProjectorFtpUserName,
+                        Properties.Settings.Default.LaserProjectorFtpPassword,
+                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorConnectionTimeout),
+                        TimeSpan.FromMilliseconds(Properties.Settings.Default.LaserProjectorSocketLingerTime));
+                }
+
+                #endregion
 
                 if (Settings.Default.TemperatureSensorModuleAvailable)
                 {
@@ -831,12 +853,9 @@ namespace AdapaHMI
                     Application.DoEvents();
                     try
                     {
-                        laserProjectorStateManager = new LaserProjectorStateManager(movementControllerStateManager,
-                            Settings.Default.LaserProjectorZLaserIP,
-                            Settings.Default.LaserProjectorZLaserPort,
-                            Settings.Default.LaserProjectorZLaserServer,
-                            Settings.Default.LaserProjectorZLaserConfiguration,
-                            Settings.Default.LaserProjectorCoordinateSystemName);
+                        laserProjectorStateManager = new LaserProjectorStateManager(laserProjector,
+                                                                                    Properties.Settings.Default.LaserProjectorLPMPath,
+                                                                                    movementControllerStateManager);
                     }
                     catch (Exception ex)
                     {
