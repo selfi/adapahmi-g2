@@ -443,8 +443,12 @@ namespace AdapaHMI.Pages.Projects
 
         private void UpdateMaxShapingDistanceButton()
         {
-            //bool enable = shapeManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && shapeManager.CanShape;
+#if SHAPE2SHAPE
             bool enable = shapeManager.CanShape;
+#else
+            bool enable = shapeManager.IsAtHome && movementControllerStateManager.IsDefaultHomePosition && shapeManager.CanShape;
+#endif
+
             if (enable)
             {
                 NavigationPage.EnableButton(maxShapingDistanceButton);
