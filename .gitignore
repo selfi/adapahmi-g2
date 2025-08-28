@@ -77,3 +77,5 @@ src/AdapaHMI/.vs/AdapaHMI.csproj.dtbcache.json
 src/zlaser_library/.vs/zlaser_library.csproj.dtbcache.json
 
 src/zlaser_library/app.config
+
+src/.vs/
