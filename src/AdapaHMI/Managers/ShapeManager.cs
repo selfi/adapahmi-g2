@@ -615,14 +615,15 @@ namespace AdapaHMI.Managers
                     shapePositions = newShapePositions;
                     toMovePositions = shapePositions.Clone() as int[];
                     OnPropertyChanged("ShapePositions");
-
+#if SHAPE2SHAPE
+                    //Shape to shape block
+                    IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
+                    CanShape = !IsAtShape;
+#else
                     if (!IsAtHome)
                     {
-#if SHAPE2SHAPE
                         //Don't change IsAtShape status
-#else
                         IsAtShape = Enumerable.SequenceEqual(mouldPositions, shapePositions);
-#endif
                         if (!IsAtShape)
                         {
                             CanShape = false;
@@ -632,7 +633,7 @@ namespace AdapaHMI.Managers
                     {
                         CanShape = true;
                     }
-
+#endif
                     UpdateShapingProperties();
                 }
             }
