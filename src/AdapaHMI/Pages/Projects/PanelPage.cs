@@ -266,17 +266,19 @@ namespace AdapaHMI.Pages.Projects
             switch (e.PropertyName)
             {
                 case "IsAtShape":
-                    UpdateShapingPanelState();
+                    //UpdateShapingPanelState();
+                    UpdateShapeButtonState();
+                    UpdateBackButtonState();
                     break;
                 case "IsAtHome":
                     UpdateBackButtonState();
                     UpdateHomingPanelState();
-                    UpdateMaxShapingDistanceButton();
+                    //UpdateMaxShapingDistanceButton();
                     break;
                 case "CanShape":
-                    UpdateShapingPanelState();
+                    //UpdateShapingPanelState();
                     UpdateShapeButtonState();
-                    UpdateMaxShapingDistanceButton();
+                    //UpdateMaxShapingDistanceButton();
                     break;
                 case "IsValid":
                     UpdateBackButtonState();
@@ -312,7 +314,7 @@ namespace AdapaHMI.Pages.Projects
                     UpdateHomeDistance();
                     break;
                 case "UpdateProperties"://at the end of a change in home position
-                    UpdateShapingPanelState();
+                    //UpdateShapingPanelState();
                     UpdateShapeButtonState();
                     UpdateHomingPanelState();
                     UpdateHomeButtonState();
@@ -408,8 +410,7 @@ namespace AdapaHMI.Pages.Projects
         private void UpdateBackButtonState()
         {
 #if SHAPE2SHAPE
-            backButton.Enabled = shapeManager.IsValid  && (shapeManager.IsAtShape || shapeManager.IsAtHome)
-                && movementControllerStateManager.MovementState == MovementState.Idle;
+            backButton.Enabled = shapeManager.IsValid && movementControllerStateManager.MovementState == MovementState.Idle;
 #else
             backButton.Enabled = shapeManager.IsAtHome
                 && movementControllerStateManager.IsDefaultHomePosition
@@ -823,30 +824,7 @@ namespace AdapaHMI.Pages.Projects
 
         private void completionPercentageTextBox_Click(object sender, EventArgs e)
         {
-            MainForm.DisableForm();
-            try
-            {
-                using (TouchNumericKeypad numericKeypad = new TouchNumericKeypad())
-                {
-                    if (numericKeypad.ShowDialog() == DialogResult.OK)
-                    {
-                        double completionPercentage = Math.Min((double)numericKeypad.Value/100, shapeManager.ShapePositionsMM.Max()/shapeManager.FileShapePositionsMM.Max());
-                        shapeManager.SetPositionToMove(completionPercentage);
-                        UpdateCompletionPercentageTextBox(completionPercentage*100);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                // Unknown exception
-                MainForm.TraceSource.TraceEvent(TraceEventType.Error, 0, "Exception occured when inputting the completion percentage in PanelPage:" + Environment.NewLine + ex.ToString());
-                TouchMessageBox.Show("Error", "An unknown error occured.");
-            }
-            finally
-            {
-                MainForm.EnableForm();
-                this.ActiveControl = null;
-            }
+
         }
 
         private void UpdateCompletionPercentageTextBox(double completionPercentage)
