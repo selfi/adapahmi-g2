@@ -1,6 +1,3 @@
 [submodule "ext/adapalib"]
 	path = ext/adapalib
 	url = git@github.com:Adapa-Adaptive-Moulds/AdapaLib.git
-[submodule "ext/laserprojectors"]
-	path = ext/laserprojectors
-	url=https://bitbucket.org/adapaaps/laserprojectors
