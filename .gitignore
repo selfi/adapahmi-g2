@@ -73,3 +73,7 @@ src/zlaser_library/bin/
 src/zlaser_library/obj/
 
 src/.vs/AdapaHMI/CopilotIndices/17.12.31.40377/
+
+src/.vs/
+
+src/AdapaHMI/.vs/
